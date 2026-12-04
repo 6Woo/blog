@@ -48,3 +48,5 @@ observer-log-3-keychain-window
 observer-log-4-shipping-window
 aws-cloudtrail-eventbridge
 aws-cloudwatch
+aws-oltp-olap
+aws-messaging-compare
