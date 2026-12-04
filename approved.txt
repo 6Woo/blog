@@ -46,3 +46,5 @@ net-05-3-server-from-scratch
 mcp-code-mode-measured
 observer-log-3-keychain-window
 observer-log-4-shipping-window
+aws-cloudtrail-eventbridge
+aws-cloudwatch
