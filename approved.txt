@@ -55,3 +55,4 @@ claude-cert-map
 devsecops-aws-scope-map
 devsecops-aws-gap-check
 devsecops-aws-12weeks
+ai-intro-free-courses-7
