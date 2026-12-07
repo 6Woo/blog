@@ -52,3 +52,6 @@ aws-oltp-olap
 aws-messaging-compare
 aws-cert-map
 claude-cert-map
+devsecops-aws-scope-map
+devsecops-aws-gap-check
+devsecops-aws-12weeks
