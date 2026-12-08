@@ -56,3 +56,6 @@ devsecops-aws-scope-map
 devsecops-aws-gap-check
 devsecops-aws-12weeks
 ai-intro-free-courses-7
+ai-dev-scope-map
+ai-dev-gap-check
+ai-dev-12weeks
