@@ -60,3 +60,4 @@ ai-dev-scope-map
 ai-dev-gap-check
 ai-dev-12weeks
 ai-cert-map-7
+cs-roadmap-read-ai-code
