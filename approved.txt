@@ -59,3 +59,4 @@ ai-intro-free-courses-7
 ai-dev-scope-map
 ai-dev-gap-check
 ai-dev-12weeks
+ai-cert-map-7
