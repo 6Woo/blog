@@ -61,3 +61,7 @@ ai-dev-gap-check
 ai-dev-12weeks
 ai-cert-map-7
 cs-roadmap-read-ai-code
+db-01-map
+db-02-rds
+db-03-mongodb
+db-04-valkey
