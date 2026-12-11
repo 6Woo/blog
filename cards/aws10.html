@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AWS 핵심 개념 10개 · 도시로 보는 클라우드</title><meta name="color-scheme" content="dark">
+<style>:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#5ee6b0;--fm:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 50% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1100px;margin:0 auto;padding:14px 12px 18px}
+svg text{font-family:inherit}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible,.c:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:2px 96px 8px 4px}
+.tag{font:700 12px var(--fm);color:#b9adff;border:1px solid rgba(155,140,255,.6);border-radius:6px;padding:3px 9px;background:rgba(155,140,255,.1)}
+h1{font-size:20px;font-weight:900;letter-spacing:-.03em}
+.hint{font-size:12px;color:var(--mono);font-weight:600}
+#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:272px;gap:14px;padding:8px}
+.c{--g:#9b7bff;position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:20px;padding:12px 16px 12px;text-align:center;cursor:pointer;box-shadow:0 0 14px color-mix(in srgb,var(--g) 14%,transparent);opacity:.62;filter:blur(.4px) saturate(.8);transition:opacity .45s,filter .45s,transform .45s,box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent;min-width:0}
+.c:nth-child(3n+2){--g:#ff6fb5}.c:nth-child(3n){--g:#5b9dff}
+.c:hover{filter:none;opacity:.88}
+.c.on{opacity:1;filter:none;transform:scale(1.03);z-index:2;border-color:var(--g);box-shadow:0 0 38px color-mix(in srgb,var(--g) 48%,transparent),0 0 0 1px color-mix(in srgb,var(--g) 40%,transparent)}
+.nb{position:absolute;top:12px;left:14px;font:800 13px var(--fm);color:#0d0b24;background:var(--g);border-radius:99px;min-width:28px;padding:2px 9px}
+.c.pin::after{content:"고정";position:absolute;top:12px;right:14px;font:700 10px var(--fm);color:#0d0b24;background:var(--g);border-radius:8px;padding:2px 8px}
+.c h2{font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.c .sb{font:600 12px var(--fm);color:var(--sub);margin-top:2px}
+svg.d{display:block;width:100%;height:150px;margin:14px auto 0;flex:none;overflow:visible}
+.an{margin-top:auto;font-size:13.5px;font-weight:600;color:#d3cdf3;line-height:1.4}
+.an span{font:700 11px var(--fm);color:#0d0b24;background:var(--g);border-radius:99px;padding:1px 9px;margin-right:6px;white-space:nowrap}
+.fn{text-align:center;font-size:12px;color:#8f89bf;margin-top:8px}
+html[data-mo=off] .c{transition:none}
+.bx{fill:#171350;stroke:var(--p);stroke-opacity:.6;stroke-width:1.4}
+.bb{fill:#1d1a5c;stroke:var(--b);stroke-width:1.5}
+.bo{fill:#1d1a5c;stroke:var(--k);stroke-width:1.4}
+.bg{fill:#0f0d31;stroke:var(--mono);stroke-opacity:.6;stroke-width:1.4}
+.bd{fill:#0f0d31;stroke:var(--mono);stroke-width:1.4;stroke-dasharray:4 3}
+.t{font-size:11.5px;font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}
+.tb{fill:var(--b)}.to{fill:var(--k)}
+.s1{font-size:10px;font-weight:600;fill:var(--mono);text-anchor:middle;dominant-baseline:central}
+.mo{font-family:var(--fm);font-size:10.5px;font-weight:600;fill:#e9e4ff;text-anchor:middle;dominant-baseline:central}
+.ts{text-anchor:start}
+.tm{fill:var(--bg);stroke:var(--p);stroke-opacity:.5;stroke-width:1.2}
+.ln{stroke:var(--p);stroke-opacity:.6;stroke-width:1.6;fill:none}
+.hd{fill:var(--p);fill-opacity:.8}
+.ld{stroke:var(--mono);stroke-opacity:.7;stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.dot{fill:var(--b);filter:drop-shadow(0 0 4px var(--b))}
+.dr{fill:var(--k);filter:drop-shadow(0 0 4px var(--k))}
+.wl{fill:var(--p)}.wd{fill:var(--mono);fill-opacity:.35}
+.pp{fill:var(--k);fill-opacity:.85}
+.m{opacity:0}
+[style*="--kf"]{transform-box:fill-box;transform-origin:center}
+.bar{transform-origin:0 50%}
+.on [style*="--kf"]{animation:var(--kf) 3.5s linear infinite both}
+html[data-mo=off] .on [style*="--kf"]{animation:none}
+@media(max-width:900px){#g{grid-auto-rows:auto}}
+@media(max-width:600px){#g{grid-template-columns:minmax(0,1fr);gap:12px;padding:6px 2px}body{padding:12px 8px 20px}header{padding:36px 4px 6px}h1{font-size:19px}svg.d{height:auto}.c h2{font-size:19px}.an{font-size:13px;margin-top:8px}}
+</style></head><body>
+<button class="mt" id="mt" type="button" aria-pressed="false">움직임 끄기</button>
+<header><span class="tag">AWS CORE 10</span><h1>AWS 핵심 개념 10개, 도시에 빗대어 봐요</h1><span class="hint">카드를 누르면 고정돼요</span></header>
+<main id="g"></main>
+<p class="fn">그림 속 숫자(지연 시간·CPU 비율·인스턴스 크기·CIDR 등)는 이해를 돕기 위한 예시 값이에요.</p>
+<style id="kf"></style>
+<script>
+const KF={};
+const K=(ty,a,b,dx,dy)=>{b=b||0;dx=dx||0;dy=dy||0;const id=`k${ty}${a}_${b}_${dx}_${dy}`.replace(/-/g,"n");
+if(!KF[id]){let s;
+if(ty=="in")s=`0%,${a-4}%{opacity:0;transform:scale(.9)}${a}%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}`;
+else if(ty=="win")s=`0%,${a-3}%{opacity:0}${a}%,${b}%{opacity:1}${b+3}%,100%{opacity:0}`;
+else if(ty=="mv")s=`0%,${a}%{opacity:0;transform:translate(0,0)}${a+2}%{opacity:1;transform:translate(0,0)}${b}%{opacity:1;transform:translate(${dx}px,${dy}px)}${b+3}%,100%{opacity:0;transform:translate(${dx}px,${dy}px)}`;
+else if(ty=="ar")s=`0%,${a}%{opacity:0;transform:translate(${dx}px,${dy}px)}${a+3}%{opacity:1;transform:translate(${dx}px,${dy}px)}${b}%{opacity:1;transform:none}${b+14}%{opacity:1}${b+18}%,100%{opacity:0}`;
+else if(ty=="sx")s=`0%,${a}%{transform:scaleX(${dx/100})}${b}%,94%{transform:scaleX(${dy/100})}100%{transform:scaleX(${dx/100})}`;
+else if(ty=="dr")s=`0%,${a}%{stroke-dashoffset:100}${b}%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}`;
+KF[id]=`@keyframes ${id}{${s}}`}return id};
+const G=(c,kf,inner,xs)=>`<g class="${c}" style="--kf:${kf};${xs||""}">${inner}</g>`;
+const T=(x,y,s,c,fs)=>`<text class="${c||"t"}" x="${x}" y="${y}"${fs?` style="font-size:${fs}px"`:""}>${s}</text>`;
+const R=(x,y,w,h,c,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r==null?9:r}"/>`;
+const B=(x,y,w,h,s,c,sub)=>R(x,y,w,h,c||"bx")+(sub?T(x+w/2,y+h/2-6,s)+T(x+w/2,y+h/2+8,sub,"s1"):T(x+w/2,y+h/2,s));
+const CK=(x,y,ok)=>`<g transform="translate(${x} ${y})"><circle r="7.5" fill="${ok?"#5ee6b0":"#ff6fb5"}"/><path d="${ok?"M-3.4 .2l2.5 2.7 4.3-5.4":"M-2.8 -2.8l5.6 5.6M2.8 -2.8l-5.6 5.6"}" stroke="#0d0b24" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const PL=(x,y,w,s,c)=>R(x,y,w,22,c,11)+T(x+w/2,y+11.5,s,"t "+(c=="bo"?"to":"tb"));
+const DOT=(x,y,c)=>`<circle class="${c||"dot"}" cx="${x}" cy="${y}" r="5.5"/>`;
+const PP=(x,y)=>`<circle class="pp" cx="${x}" cy="${y}" r="5"/><rect class="pp" x="${x-6}" y="${y+7}" width="12" height="15" rx="5"/>`;
+const BL=(x,y,w,h,c)=>{let s=R(x,y,w,h,c||"bx",3);const co=Math.max(1,Math.floor((w-4)/8)),ro=Math.max(1,Math.floor((h-4)/9)),ox=x+(w-co*8+3.5)/2;
+for(let i=0;i<ro;i++)for(let j=0;j<co;j++)s+=`<rect class="${(i*7+j*3)%3==0?"wl":"wd"}" x="${ox+j*8}" y="${y+5+i*9}" width="4.5" height="5" rx="1"/>`;return s};
+const HL=(x,y,w,h,col,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||10}" fill="none" stroke="${col||"#5b9dff"}" stroke-width="2.2" style="filter:drop-shadow(0 0 5px ${col||"#5b9dff"})"/>`;
+const SV=(x,y,w,l,c)=>R(x,y,w,26,c||"bx",7)+`<circle cx="${x+9}" cy="${y+9}" r="2.4" class="wl"/><circle cx="${x+9}" cy="${y+18}" r="2.4" class="wd"/>`+T(x+w/2+5,y+13,l);
+const TX=(x,y)=>R(x,y+8,44,14,"bb",5)+R(x+9,y,26,12,"bb",4)+R(x+17,y-5,10,5,"bo",2)+`<circle cx="${x+10}" cy="${y+24}" r="4" fill="#0d0b24" stroke="#5b9dff" stroke-width="1.6"/><circle cx="${x+34}" cy="${y+24}" r="4" fill="#0d0b24" stroke="#5b9dff" stroke-width="1.6"/>`;
+
+const C=[
+{t:"리전",s:"Region",an:"세계 곳곳의 도시 · 사용자와 가까운 리전을 고르면 지연이 짧아요",
+ v:()=>{const city=(x,n)=>BL(x-27,18,15,28)+BL(x-9,10,20,36)+BL(x+14,26,15,20)+T(x,3,n,"s1");
+ return city(50,"버지니아")+city(160,"프랑크푸르트")+city(270,"서울 (ap-northeast-2)")+
+ `<path class="ld" d="M10 49H310" style="stroke-opacity:.35"/><path class="ld" d="M50 50L155 73"/><path class="ld" d="M270 50L165 73"/>`+
+ G("s",K("in",58),BL(243,18,15,28,"bb")+BL(261,10,20,36,"bb")+BL(284,26,15,20,"bb"))+
+ PP(160,72)+T(160,104,"한국 사용자","s1")+
+ G("m",K("mv",8,32,-104,-24),DOT(158,73,"dr"))+G("m",K("mv",40,58,106,-24),DOT(162,73))+
+ G("s",K("in",30),PL(62,50,82,"약 200ms","bo"))+
+ G("s",K("in",58),PL(176,50,72,"수 ms","bb")+CK(262,61,1))+
+ T(6,104,"지연 값은 예시","s1 ts")}},
+{t:"가용 영역",s:"Availability Zone (AZ)",an:"한 도시 안의 독립 구역 · A구역이 정전돼도 B·C는 계속 응답해요",
+ v:()=>{const Z=(x,n)=>R(x,32,90,58,"bx",10)+BL(x+14,48,16,28)+BL(x+36,42,20,34)+BL(x+62,54,14,22)+T(x+45,83,n,"s1");
+ return R(6,12,308,88,"bd",14)+T(18,22,"ap-northeast-2","s1 ts")+PL(130,1,60,"사용자","bb")+
+ `<path class="ln" d="M160 24L61 34M160 24V32M160 24L259 34"/>`+
+ Z(16,"A구역")+Z(115,"B구역")+Z(214,"C구역")+
+ G("s",K("in",26),`<rect x="16" y="32" width="90" height="58" rx="10" fill="#0f0d31" fill-opacity=".92" stroke="#ff6fb5" stroke-width="1.6"/>`+T(61,83,"A구역","s1")+PL(27,48,68,"정전","bo")+CK(98,40,0))+
+ G("m",K("mv",8,22,-99,12),DOT(160,26))+
+ G("m",K("mv",30,44,0,14),DOT(160,26))+G("m",K("mv",34,48,99,12),DOT(160,26))+
+ G("m",K("mv",54,68,0,14),DOT(160,26))+G("m",K("mv",58,72,99,12),DOT(160,26))+
+ G("s",K("in",50),HL(115,32,90,58)+HL(214,32,90,58)+CK(196,41,1)+CK(295,41,1))}},
+{t:"VPC",s:"Virtual Private Cloud",an:"나만의 울타리 동네 · 웹은 퍼블릭, DB는 인터넷 경로 없는 프라이빗에 둬요",
+ v:()=>B(2,38,54,28,"인터넷")+
+ `<path class="ln" d="M56 46L90 42"/><path class="ld" d="M56 58L90 82"/>`+
+ R(90,14,224,92,"bx",14)+PL(132,3,140,"VPC 10.0.0.0/16","bb")+
+ R(100,28,204,34,"bb",9)+T(112,40,"퍼블릭 서브넷","t ts")+T(112,54,"인터넷과 연결돼요","s1 ts")+B(240,33,56,24,"웹","bg")+
+ R(100,68,204,34,"bo",9)+T(112,80,"프라이빗 서브넷","t ts")+T(112,94,"인터넷 경로 없음","s1 ts")+
+ `<ellipse cx="280" cy="76" rx="14" ry="5" class="bg"/><path class="bg" d="M266 76v16a14 5 0 0 0 28 0v-16" style="fill:#0f0d31"/><ellipse cx="280" cy="76" rx="14" ry="5" class="bg"/>`+T(280,88,"DB","mo")+
+ G("m",K("mv",8,28,100,-2),DOT(58,46))+G("m",K("mv",40,58,28,18),DOT(58,58,"dr"))+
+ G("s",K("in",30),CK(226,45,1))+G("s",K("in",60),CK(86,79,0))},
+{t:"컴퓨트",s:"Amazon EC2",an:"건물 빌려 쓰기 · 인스턴스 유형으로 vCPU와 메모리를 골라요",
+ v:()=>T(8,6,"인스턴스 유형 (예시)","s1 ts")+`<path class="ln" d="M10 76H310" style="stroke-opacity:.35"/>`+
+ BL(56,40,48,36)+BL(196,12,60,64)+
+ R(24,86,112,22,"bg",11)+T(80,97.5,"2 vCPU · 4 GiB","mo")+R(170,86,112,22,"bg",11)+T(226,97.5,"4 vCPU · 16 GiB","mo")+
+ G("m",K("win",6,46),HL(50,34,60,48)+R(24,86,112,22,"bb",11)+T(80,97.5,"2 vCPU · 4 GiB","mo tb")+BL(56,40,48,36,"bb"))+
+ G("m",K("win",52,93),HL(190,6,72,76)+R(170,86,112,22,"bb",11)+T(226,97.5,"4 vCPU · 16 GiB","mo tb")+BL(196,12,60,64,"bb"))},
+{t:"오브젝트 스토리지",s:"Amazon S3",an:"도시의 거대 창고 · 버킷 안에 키(이름)를 붙여 파일을 저장해요",
+ v:()=>{let sl="";[40,62,84].forEach((y,i)=>[140,192,244].forEach((x,j)=>{if(!(i==1&&j==1))sl+=R(x,y,46,16,"bg",3)}));
+ return `<polygon points="122,32 217,8 312,32" class="bx"/>`+R(130,32,174,72,"bx",4)+T(217,25,"버킷: my-photos","mo")+sl+
+ R(192,62,46,16,"bd",3)+G("s",K("in",44),R(192,62,46,16,"bb",3))+
+ PP(34,42)+`<path class="ln" d="M6 100H120" style="stroke-opacity:.35"/>`+
+ G("m",K("mv",8,40,157,10),R(50,48,16,20,"bb",3)+`<path d="M54 54h8M54 59h8" stroke="#5b9dff" stroke-width="1.6"/>`)+
+ G("s",K("in",52),PL(4,80,122,"키: photos/trip.jpg","bb"))}},
+{t:"IAM",s:"Identity and Access Management",an:"시청이 발급한 신분증 · 정책으로 누가 어떤 리소스에 무슨 행동을 할지 정해요",
+ v:()=>{const door=(x,n)=>R(x,56,60,46,"bg",6)+T(x+30,68,n,"mo")+`<circle cx="${x+50}" cy="82" r="2.4" class="wl"/>`;
+ return PP(160,10)+R(151,26,18,8,"bb",2)+T(186,22,"dev 역할 (예시)","s1 ts")+
+ door(50,"read")+door(210,"delete")+
+ T(160,74,"정책: read 허용","s1")+T(160,88,"delete 는 없음","s1")+
+ G("m",K("mv",8,22,-64,22),DOT(150,40))+G("m",K("mv",50,64,64,22),DOT(170,40,"dr"))+
+ G("s",K("in",24),R(50,56,60,46,"bb",6)+T(80,68,"read","mo tb")+T(80,88,"허용","t tb")+CK(104,60,1))+
+ G("s",K("in",66),R(210,56,60,46,"bo",6)+T(240,68,"delete","mo to")+T(240,88,"거부","t to")+CK(264,60,0))}},
+{t:"로드 밸런서",s:"Elastic Load Balancing (ELB)",an:"교차로 교통경찰 · 하나의 입구가 요청을 여러 서버로 나눠 보내요",
+ v:()=>PP(24,42)+T(24,82,"사용자","s1")+`<path class="ln" d="M44 56H84"/>`+
+ B(84,36,70,40,"LB","bb","로드 밸런서")+T(119,92,"하나의 입구","s1")+
+ [[8,21],[42,55],[76,89]].map(([y,c],i)=>`<path class="ln" d="M154 56L230 ${c}"/>`+SV(230,y,80,"서버 "+(i+1))+
+  G("m",K("win",10+i*24,28+i*24),HL(227,y-3,86,32,"#5b9dff",9))+
+  G("m",K("mv",8+i*24,18+i*24,40,0),DOT(48,56))+
+  G("m",K("mv",20+i*24,32+i*24,76,c-56),DOT(156,56,"dr"))).join("")},
+{t:"오토 스케일링",s:"Auto Scaling Group (ASG)",an:"출퇴근 시간 증편 버스 · CPU가 목표(예: 70%)를 넘으면 서버를 늘려요",
+ v:()=>{const bus=(x,y)=>R(x,y,46,24,"bb",6)+[0,1,2].map(i=>`<rect class="wl" x="${x+6+i*12}" y="${y+5}" width="8" height="6" rx="1.5"/>`).join("")+`<circle cx="${x+11}" cy="${y+24}" r="3" fill="#5b9dff"/><circle cx="${x+35}" cy="${y+24}" r="3" fill="#5b9dff"/>`;
+ const sl=[[160,29],[212,29],[264,29],[160,57],[212,57],[264,57]];
+ return T(10,14,"CPU","t ts")+
+ G("m",K("win",3,31),T(114,14,"30%","mo",12))+G("m",K("win",35,57),T(114,14,"50%","mo",12))+G("m",K("win",61,77),T(114,14,"70%","mo",12))+G("s",K("in",80),T(114,14,"85%","mo tb",12))+
+ R(6,24,120,12,"bg",6)+G("s bar",K("sx",8,80,41,100),R(6,24,102,12,"bb",6))+
+ `<path d="M90 19V41" stroke="#ff6fb5" stroke-width="2" stroke-dasharray="3 2"/>`+T(90,50,"목표 70%","s1 to",10)+
+ G("s",K("in",62),R(6,66,130,22,"bo",11)+T(71,77.5,"70% 초과 → 서버 추가","t to",10.5))+
+ R(148,14,166,86,"bx",12)+PL(182,3,100,"오토 스케일링 그룹","bb")+
+ sl.map(([x,y])=>R(x,y+0,46,24,"bd",6)).join("")+
+ bus(160,29)+bus(212,29)+G("s",K("in",62),bus(264,29))+G("s",K("in",80),bus(160,57))+
+ T(231,92,"버스 1대 = 서버 1대 · 최소 2 · 최대 6","s1",9.5)}},
+{t:"서버리스",s:"AWS Lambda",an:"택시 호출, 탄 만큼 결제 · 요청이 올 때만 함수가 실행돼요, 서버 관리는 AWS가",
+ v:()=>PP(30,64)+`<path class="ln" d="M6 94H150" style="stroke-opacity:.35"/>`+
+ [[8,22],[34,48],[60,74]].map(([a,b],i)=>G("s",K("ar",a,b,80,0),TX(64,66))+G("m",K("win",a-2,a+10),PL(8,34,46,"호출","bo"))+G("s",K("in",b),R(156+i*52,18,46,22,"bb",11)+T(179+i*52,29.5,(i+1)+"회","mo tb"))).join("")+
+ T(231,8,"함수 실행 횟수 (예시)","s1")+[0,1,2].map(i=>R(156+i*52,18,46,22,"bg",11)+T(179+i*52,29.5,(i+1)+"회","mo")).join("")+
+ T(255,62,"요청이 없으면","s1")+T(255,76,"실행도 요금도 없어요","s1")+T(255,94,"서버 관리 없음","t tb",11)},
+{t:"모니터링",s:"Amazon CloudWatch",an:"도시 관제실 · 지표(예: p95 지연)가 임계값을 넘으면 알람을 울려요",
+ v:()=>{const d="M16 82L52 78L88 84L122 72L150 58L172 36L196 18";
+ return R(6,6,212,98,"tm",10)+T(14,17,"p95 지연","s1 ts")+
+ `<path d="M14 40H210" stroke="#ff6fb5" stroke-width="1.5" stroke-dasharray="4 3"/>`+T(14,31,"임계값 300ms (예시)","s1 to ts")+
+ `<clipPath id="cp"><rect x="0" y="0" width="320" height="40"/></clipPath>`+
+ `<path class="s" style="--kf:${K("dr",6,56)}" d="${d}" pathLength="100" fill="none" stroke="#5b9dff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100"/>`+
+ `<path class="s" style="--kf:${K("dr",6,56)}" d="${d}" pathLength="100" fill="none" stroke="#ff6fb5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100" clip-path="url(#cp)"/>`+
+ `<path d="M14 94H210" class="ln" style="stroke-opacity:.3"/>`+T(114,99,"시간 →","s1",9)+
+ R(228,6,86,98,"tm",10)+
+ G("m",K("win",3,50),CK(271,34,1)+PL(240,62,62,"정상","bb"))+
+ G("s",K("in",54),`<path d="M271 17c-9 0-13 7-13 15v8l-4 6h34l-4-6v-8c0-8-4-15-13-15z" fill="#ff6fb5" style="filter:drop-shadow(0 0 5px #ff6fb5)"/><circle cx="271" cy="51" r="3.4" fill="#ff6fb5"/>`+PL(240,62,62,"알람","bo")+T(271,92,"알림 발송","s1"))}}
+];
+const g=document.getElementById("g");
+g.innerHTML=C.map((c,i)=>`<div class="c" role="button" tabindex="0" aria-pressed="false" aria-label="${i+1}. ${c.t} ${c.s}. ${c.an}"><span class="nb">${i+1}</span><h2>${c.t}</h2><p class="sb">${c.s}</p><svg class="d" viewBox="0 0 320 110" aria-hidden="true">${c.v()}</svg><p class="an"><span>비유</span>${c.an}</p></div>`).join("");
+document.getElementById("kf").textContent=Object.values(KF).join("");
+const cs=[...g.children],H=document.documentElement,mt=document.getElementById("mt");
+let cur=0,pin=-1,ut=0;
+["wheel","touchmove","keydown"].forEach(e=>addEventListener(e,()=>ut=Date.now(),{passive:true}));
+const show=(i,sc)=>{cs.forEach((c,j)=>c.classList.toggle("on",j==i));cur=i;
+ if(sc&&Date.now()-ut>6000){const r=cs[i].getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)cs[i].scrollIntoView({block:"center",behavior:"smooth"})}};
+const off=()=>H.dataset.mo=="off";
+const setMo=v=>{H.dataset.mo=v?"on":"off";mt.textContent=v?"움직임 끄기":"움직임 켜기";mt.setAttribute("aria-pressed",String(!v));try{localStorage.setItem("aws10-motion",v?"on":"off")}catch(e){}};
+let sv;try{sv=localStorage.getItem("aws10-motion")}catch(e){}
+setMo(sv!="off");
+mt.onclick=()=>setMo(off());
+const tog=i=>{if(pin==i){pin=-1;cs[i].classList.remove("pin");cs[i].setAttribute("aria-pressed","false")}else{cs.forEach(c=>{c.classList.remove("pin");c.setAttribute("aria-pressed","false")});pin=i;cs[i].classList.add("pin");cs[i].setAttribute("aria-pressed","true");show(i)}};
+cs.forEach((c,i)=>{c.onclick=()=>tog(i);c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();tog(i)}}});
+show(0);
+setInterval(()=>{if(pin<0&&!off()&&!document.hidden)show((cur+1)%cs.length,1)},3500);
+</script></body></html>
