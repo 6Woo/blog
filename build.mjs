@@ -315,6 +315,6 @@ for (const c of CS) {
   writeFileSync(`${OUT}/cs/${c.id}/index.html`, readFileSync(`cards/${c.file}`, 'utf8').replace(/<body[^>]*>/, (m) => m + bk));
 }
 const csCats = [...new Set(CS.map((c) => c.cat))];
-out('cs', layout(`${CSN} | ${SITE}`, `<h2>${CSN}</h2><p>움직이는 카드로 보는 CS 개념 모음이에요. 카드는 계속 늘어나요.</p><div class="cs">${csCats.map((k) => `<h3>${k}</h3><ol>${CS.filter((c) => c.cat === k).map((c) => `<li><a href="${BASE}/cs/${c.id}/"><img src="${BASE}/img/cs/${c.id}.png" alt="" loading="lazy" width="640" height="400"><div><b>${CS.indexOf(c) + 1}. ${esc(c.title)}</b><small>${esc(c.desc)}</small></div></a></li>`).join('')}</ol>`).join('')}</div>`, 'cs', `${CSN} 목차`, '/cs/'));
+out('cs', layout(`${CSN} | ${SITE}`, `<h2>${CSN}</h2><p>움직이는 카드로 보는 CS 개념 모음이에요. 카드는 계속 늘어나요.</p><div class="cs">${csCats.map((k) => `<h3>${esc(k)}</h3><ol>${CS.filter((c) => c.cat === k).map((c) => `<li><a href="${BASE}/cs/${c.id}/"><img src="${BASE}/img/cs/${c.id}.png" alt="" loading="lazy" width="640" height="400"><div><b>${CS.indexOf(c) + 1}. ${esc(c.title)}</b><small>${esc(c.desc)}</small></div></a></li>`).join('')}</ol>`).join('')}</div>`, 'cs', `${CSN} 목차`, '/cs/'));
 console.log(`글 ${posts.length}편(${ALL ? '전체 미리보기' : '승인분'}), 페이지 ${pages.length}개 -> ${OUT}/`);
 
