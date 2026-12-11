@@ -1,58 +1,59 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>네트워크 용어 12개 · QA용</title>
-<style>
-:root{--bg:#eef1f6;--ink:#1f2a44;--mute:#6b7690;--b:#3b6fd8;--bl:#e8effc;--o:#e8895a;--ol:#fdf0e8;--line:#c9d2e3;--term:#12151c;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+<title>네트워크 용어 12개 · QA용</title><meta name="color-scheme" content="dark">
+<style>:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#5ee6b0;--fm:ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(90% 50% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body{max-width:1100px;margin:0 auto;padding:14px 12px 18px}
 svg text{font-family:inherit}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:30px;padding:0 13px;border:1px solid #b6c4e4;border-radius:15px;background:#fff;color:var(--b);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(40,60,110,.12)}
-.mt:focus-visible,.c:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible,.c:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:2px 96px 8px 4px}
-.tag{font:700 12px var(--mono);color:var(--b);letter-spacing:.04em}
-h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.hint{font-size:12px;color:var(--mute);font-weight:500}
-#g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:202px;gap:10px;padding:4px}
-.c{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid #dfe5f0;border-radius:18px;padding:9px 12px 8px;text-align:center;cursor:pointer;box-shadow:0 3px 12px rgba(40,60,110,.07);opacity:.58;filter:blur(.5px) saturate(.8);transition:opacity .45s,filter .45s,transform .45s,box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent;min-width:0}
-.c:hover{filter:none;opacity:.8}
-.c.on{opacity:1;filter:none;transform:scale(1.04);z-index:2;border:2.5px solid var(--b);box-shadow:0 10px 28px rgba(59,111,216,.22),0 2px 6px rgba(40,60,110,.1);padding:8px 11px 7px}
-.c.pin::after{content:"고정";position:absolute;top:8px;right:10px;font:700 10px var(--mono);color:#fff;background:var(--b);border-radius:8px;padding:1px 7px}
-.c h2{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.c .sb{font:500 11px var(--mono);color:var(--b);margin-top:1px}
+.tag{font:700 12px var(--fm);color:#b9adff;border:1px solid rgba(155,140,255,.6);border-radius:6px;padding:3px 9px;background:rgba(155,140,255,.1)}
+h1{font-size:20px;font-weight:900;letter-spacing:-.03em}
+.hint{font-size:12px;color:var(--mono);font-weight:600}
+#g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:202px;gap:10px;padding:6px}
+.c{--g:#9b7bff;position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:20px;padding:9px 12px 8px;text-align:center;cursor:pointer;box-shadow:0 0 14px color-mix(in srgb,var(--g) 14%,transparent);opacity:.7;filter:blur(.4px) saturate(.85);transition:opacity .45s,filter .45s,transform .45s,box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent;min-width:0}
+.c:nth-child(3n+2){--g:#ff6fb5}.c:nth-child(3n){--g:#5b9dff}
+.c:hover{filter:none;opacity:.88}
+.c.on{opacity:1;filter:none;transform:scale(1.04);z-index:2;border-color:var(--g);box-shadow:0 0 38px color-mix(in srgb,var(--g) 48%,transparent),0 0 0 1px color-mix(in srgb,var(--g) 40%,transparent)}
+.c.pin::after{content:"고정";position:absolute;top:8px;right:10px;font:700 10px var(--fm);color:#0d0b24;background:var(--g);border-radius:8px;padding:1px 7px}
+.c h2{font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.c .sb{font:600 11px var(--fm);color:var(--sub);margin-top:1px}
 svg.d{display:block;width:100%;height:auto;max-height:98px;margin:3px auto 0;flex:none;overflow:visible}
-.an{margin-top:auto;font-size:12.5px;font-weight:600;color:#4a5673;line-height:1.35}
-.an span{font-size:10.5px;font-weight:700;color:var(--b);background:var(--bl);border-radius:6px;padding:1px 6px;margin-right:5px}
-.tp{min-height:32px;margin-top:4px;font-size:11.5px;line-height:1.38;color:#2b4a96;font-weight:600;background:var(--bl);border-radius:8px;padding:4px 8px;opacity:0;transform:translateY(-5px);transition:opacity .4s,transform .4s;display:flex;align-items:center;justify-content:center}
+.an{margin-top:auto;font-size:12.5px;font-weight:600;color:#d3cdf3;line-height:1.35}
+.an span{font:700 10.5px var(--fm);color:#0d0b24;background:var(--g);border-radius:99px;padding:1px 8px;margin-right:5px}
+.tp{min-height:32px;margin-top:4px;font-size:11.5px;line-height:1.38;color:#e9e4ff;font-weight:600;background:color-mix(in srgb,var(--g) 16%,#0d0b24);border:1px solid color-mix(in srgb,var(--g) 45%,transparent);border-radius:10px;padding:4px 8px;opacity:0;transform:translateY(-5px);transition:opacity .4s,transform .4s;display:flex;align-items:center;justify-content:center}
 .c.on .tp{opacity:1;transform:none}
-.tp b{font:800 10px var(--mono);color:#fff;background:var(--b);border-radius:5px;padding:1px 5px;margin-right:6px;flex:none}
-.fn{text-align:center;font-size:11.5px;color:var(--mute);margin-top:8px}
-/* svg parts */
-.bx{fill:#fff;stroke:var(--line);stroke-width:1.4}
-.bb{fill:var(--bl);stroke:var(--b);stroke-width:1.5}
-.bo{fill:var(--ol);stroke:var(--o);stroke-width:1.4}
-.bg{fill:#f3f5f9;stroke:var(--line);stroke-width:1.4}
-.bd{fill:#fff;stroke:#9aa7c2;stroke-width:1.4;stroke-dasharray:4 3}
-.t{font-size:11.5px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-.tb{fill:var(--b)}.to{fill:#c9622f}
-.s1{font-size:10px;font-weight:600;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
-.mo{font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-.tm{fill:var(--term)}
-.tl{font-family:var(--mono);font-size:10.5px;fill:#d6e2ff;dominant-baseline:central}
-.tl .a{fill:#7fb0ff}.tl .r{fill:#ffb48a}
-.ln{stroke:#9aa7c2;stroke-width:1.6;fill:none}
-.hd{fill:#9aa7c2}
+.tp b{font:800 10px var(--fm);color:#0d0b24;background:var(--g);border-radius:99px;padding:1px 6px;margin-right:6px;flex:none}
+.fn{text-align:center;font-size:12px;color:#8f89bf;margin-top:8px}
+html[data-mo=off] .c{transition:none}
+.bx{fill:#171350;stroke:var(--p);stroke-opacity:.6;stroke-width:1.4}
+.bb{fill:#1d1a5c;stroke:var(--b);stroke-width:1.5}
+.bo{fill:#1d1a5c;stroke:var(--k);stroke-width:1.4}
+.bg{fill:#0f0d31;stroke:var(--mono);stroke-opacity:.6;stroke-width:1.4}
+.bd{fill:#0f0d31;stroke:var(--mono);stroke-width:1.4;stroke-dasharray:4 3}
+.t{font-size:11.5px;font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}
+.tb{fill:var(--b)}.to{fill:var(--k)}
+.s1{font-size:10px;font-weight:600;fill:var(--mono);text-anchor:middle;dominant-baseline:central}
+.mo{font-family:var(--fm);font-size:10.5px;font-weight:600;fill:#e9e4ff;text-anchor:middle;dominant-baseline:central}
+.tm{fill:var(--bg);stroke:var(--p);stroke-opacity:.5;stroke-width:1.2}
+.tl{font-family:var(--fm);font-size:10.5px;fill:#e9e4ff;dominant-baseline:central}
+.tl .a{fill:var(--b)}.tl .r{fill:var(--k)}
+.ln{stroke:var(--p);stroke-opacity:.6;stroke-width:1.6;fill:none}
+.hd{fill:var(--p);fill-opacity:.8}
 .lb{stroke:var(--b)}
-.ld{stroke:#9aa7c2;stroke-width:1.6;stroke-dasharray:4 4;fill:none}
-.dot{fill:var(--b)}
-.dr{fill:var(--o)}
+.ld{stroke:var(--mono);stroke-opacity:.7;stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.dot{fill:var(--b);filter:drop-shadow(0 0 4px var(--b))}
+.dr{fill:var(--k);filter:drop-shadow(0 0 4px var(--k))}
 .m{opacity:0}
-[style*="--k"]{transform-box:fill-box;transform-origin:center}
+[style*="--kf"]{transform-box:fill-box;transform-origin:center}
 .bar{transform-origin:0 50%}
-.on [style*="--k"]{animation:var(--k) 3.4s linear infinite both}
-html[data-mo=off] .on [style*="--k"]{animation:none}
+.on [style*="--kf"]{animation:var(--kf) 3.4s linear infinite both}
+html[data-mo=off] .on [style*="--kf"]{animation:none}
 @media(max-width:900px){#g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}}
 @media(max-width:600px){#g{grid-template-columns:minmax(0,1fr);gap:12px}body{padding:12px 8px 20px}header{padding:36px 4px 6px}h1{font-size:19px}svg.d{max-height:none}.c .sb{font-size:11.5px}}
 </style></head><body>
@@ -71,12 +72,12 @@ else if(ty=="mv")s=`0%,${a}%{opacity:0;transform:translate(0,0)}${a+2}%{opacity:
 else if(ty=="bar")s=`0%,${a}%{opacity:1;transform:scaleX(0)}${b}%,94%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}`;
 else if(ty=="rot")s=`0%,${a}%{transform:rotate(0)}${b}%,100%{transform:rotate(${dx}deg)}`;
 KF[id]=`@keyframes ${id}{${s}}`}return id};
-const G=(c,kf,inner,xs)=>`<g class="${c}" style="--k:${kf};${xs||""}">${inner}</g>`;
+const G=(c,kf,inner,xs)=>`<g class="${c}" style="--kf:${kf};${xs||""}">${inner}</g>`;
 const T=(x,y,s,c,fs)=>`<text class="${c||"t"}" x="${x}" y="${y}"${fs?` style="font-size:${fs}px"`:""}>${s}</text>`;
 const R=(x,y,w,h,c,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r==null?9:r}"/>`;
 const B=(x,y,w,h,s,c,sub)=>R(x,y,w,h,c||"bx")+(sub?T(x+w/2,y+h/2-6,s)+T(x+w/2,y+h/2+8,sub,"s1"):T(x+w/2,y+h/2,s));
 const AR=(x1,x2,y)=>`<path class="ln" d="M${x1} ${y}H${x2-6}"/><path class="hd" d="M${x2} ${y}l-7-4v8z"/>`;
-const CK=(x,y,ok)=>`<g transform="translate(${x} ${y})"><circle r="7.5" fill="${ok?"#3b6fd8":"#e8895a"}"/><path d="${ok?"M-3.4 .2l2.5 2.7 4.3-5.4":"M-2.8 -2.8l5.6 5.6M2.8 -2.8l-5.6 5.6"}" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const CK=(x,y,ok)=>`<g transform="translate(${x} ${y})"><circle r="7.5" fill="${ok?"#5ee6b0":"#ff6fb5"}"/><path d="${ok?"M-3.4 .2l2.5 2.7 4.3-5.4":"M-2.8 -2.8l5.6 5.6M2.8 -2.8l-5.6 5.6"}" stroke="#0d0b24" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 const PL=(x,y,w,s,c)=>R(x,y,w,22,c,11)+T(x+w/2,y+11.5,s,"t "+(c=="bo"?"to":"tb"));
 const TERM=(x,y,w,h)=>R(x,y,w,h,"tm",8);
 const DOT=(x,y,c)=>`<circle class="${c||"dot"}" cx="${x}" cy="${y}" r="5.5"/>`;
@@ -102,7 +103,7 @@ const C=[
  R(18,31,124,22,"bx",6)+R(178,31,124,22,"bx",6)+
  G("s",K("in",10),T(80,42.5,"pw: 1234","mo"))+
  G("m",K("win",10,38),T(240,42.5,"pw: 1234","mo"))+
- G("s",K("in",42),T(240,42.5,"x9#Qe!2$","mo tb")+LOCK(290,48,"#3b6fd8")+"")+
+ G("s",K("in",42),T(240,42.5,"x9#Qe!2$","mo tb")+LOCK(290,48,"#5b9dff")+"")+
  T(80,66,"중간에서 엿볼 수 있어요","s1")+T(240,66,"암호화돼서 안 보여요","s1")+
  G("s",K("in",56),CK(80,81,0))+G("s",K("in",64),CK(240,81,1))},
 {t:"포트",s:"Port",an:"한 건물 안의 호수(방 번호)",tp:"주소 뒤의 ':8080' 같은 번호가 맞는지 본다. 틀리면 연결이 안 돼요.",
@@ -123,7 +124,7 @@ const C=[
 {t:"상태 코드",s:"Status Code",an:"처리 결과를 알려주는 번호표",tp:"앱에서 '불러오지 못했어요'가 뜨면 먼저 상태 코드를 본다.",
  v:()=>[[6,"200 성공","bb","tb",8,32],[36,"404 없음","bg","",34,58],[66,"500 서버 오류","bo","to",60,86]].map(([y,l,c,tc,a,b],i)=>
   R(6,y,150,24,c,12)+T(81,y+12.5,l,"t "+tc)+
-  G(i?"m":"s",K("win",a,b),R(2,y-3,158,30,"bx",15).replace('class="bx"','fill="none" stroke="'+(i==2?"#e8895a":"#3b6fd8")+'" stroke-width="2.2"'))).join("")+
+  G(i?"m":"s",K("win",a,b),R(2,y-3,158,30,"bx",15).replace('class="bx"','fill="none" stroke="'+(i==2?"#ff6fb5":"#5b9dff")+'" stroke-width="2.2"'))).join("")+
  R(176,6,138,84,"bx",12)+
  G("s",K("win",8,32),T(245,24,"200","mo tb",18)+T(245,50,"화면이 잘 떠요","t")+T(245,68,"요청이 성공했어요","s1"))+
  G("m",K("win",34,58),T(245,24,"404","mo",18)+T(245,50,"찾는 게 없어요","t")+T(245,68,"주소에 맞는 자료 없음","s1"))+
@@ -150,9 +151,9 @@ const C=[
  G("s",K("in",38),PL(226,12,88,"빠르게 도착","bb"))+
  G("s",K("in",84),PL(100,70,100,"한참 걸려요","bo"))},
 {t:"타임아웃",s:"Timeout",an:"기다림의 한계 시간",tp:"무한 로딩이면 일정 시간 뒤 '시간 초과' 안내가 뜨는지 본다.",
- v:()=>`<circle cx="40" cy="38" r="28" class="bx" stroke-width="2"/>`+[[40,14,40,19],[64,38,59,38],[40,62,40,57],[16,38,21,38]].map(p=>`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#9aa7c2" stroke-width="2"/>`).join("")+
- G("s",K("rot",8,70,360),`<path d="M40 38V19" stroke="#3b6fd8" stroke-width="2.6" stroke-linecap="round"/>`,"transform-box:view-box;transform-origin:40px 38px")+
- `<circle cx="40" cy="38" r="3" fill="#3b6fd8"/>`+
+ v:()=>`<circle cx="40" cy="38" r="28" class="bx" stroke-width="2"/>`+[[40,14,40,19],[64,38,59,38],[40,62,40,57],[16,38,21,38]].map(p=>`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#9a93d6" stroke-width="2"/>`).join("")+
+ G("s",K("rot",8,70,360),`<path d="M40 38V19" stroke="#ff6fb5" stroke-width="2.6" stroke-linecap="round"/>`,"transform-box:view-box;transform-origin:40px 38px")+
+ `<circle cx="40" cy="38" r="3" fill="#ff6fb5"/>`+
  G("m",K("win",8,26),T(40,82,"0초","mo"))+G("m",K("win",26,46),T(40,82,"10초","mo"))+G("m",K("win",46,66),T(40,82,"20초","mo"))+G("s",K("in",66),T(40,82,"30초","mo tb"))+
  R(100,8,214,30,"bd",8)+T(207,23.5,"서버 응답이 30초 동안 없어요")+
  `<path class="ln" d="M207 41V52"/><path class="hd" d="M207 58l-4-7h8z"/>`+
