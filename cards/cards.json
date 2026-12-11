@@ -1,0 +1,7 @@
+[
+  {"id":"os10","file":"os10.html","cat":"운영체제","title":"운영체제 10개념 카드","desc":"스택과 힙, RAM 과 디스크, 가상 메모리, 페이징 같은 운영체제 핵심 10개를 움직이는 그림으로 훑어요."},
+  {"id":"vibe-cs","file":"cards.html","cat":"AI 도구","title":"바이브코딩해도 이건 알고 가자","desc":"AI 코딩 도구를 쓸 때 알아야 할 Claude Code 용어 10개를 카드로 모았어요."},
+  {"id":"osi7","file":"osi7.html","cat":"네트워크","title":"OSI 7계층","desc":"데이터가 7개 계층을 지나며 포장되는 과정을 움직임으로 보여 줘요."},
+  {"id":"lb3","file":"lb3.html","cat":"네트워크","title":"로드밸런서 3종","desc":"요청이 서버로 나뉘어 가는 방식 세 가지를 나란히 비교해요."},
+  {"id":"tile-lost","file":"tile-lost.html","cat":"네트워크","title":"타일 3번이 사라지면? QUIC, UDP, TCP","desc":"패킷이 하나 유실됐을 때 세 프로토콜이 어떻게 다르게 움직이는지 비교해요."}
+]
