@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>네트워크 용어 12개 · QA용</title>
+<style>
+:root{--bg:#eef1f6;--ink:#1f2a44;--mute:#6b7690;--b:#3b6fd8;--bl:#e8effc;--o:#e8895a;--ol:#fdf0e8;--line:#c9d2e3;--term:#12151c;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1100px;margin:0 auto;padding:14px 12px 18px}
+svg text{font-family:inherit}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:30px;padding:0 13px;border:1px solid #b6c4e4;border-radius:15px;background:#fff;color:var(--b);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(40,60,110,.12)}
+.mt:focus-visible,.c:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:2px 96px 8px 4px}
+.tag{font:700 12px var(--mono);color:var(--b);letter-spacing:.04em}
+h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.hint{font-size:12px;color:var(--mute);font-weight:500}
+#g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:202px;gap:10px;padding:4px}
+.c{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid #dfe5f0;border-radius:18px;padding:9px 12px 8px;text-align:center;cursor:pointer;box-shadow:0 3px 12px rgba(40,60,110,.07);opacity:.58;filter:blur(.5px) saturate(.8);transition:opacity .45s,filter .45s,transform .45s,box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent;min-width:0}
+.c:hover{filter:none;opacity:.8}
+.c.on{opacity:1;filter:none;transform:scale(1.04);z-index:2;border:2.5px solid var(--b);box-shadow:0 10px 28px rgba(59,111,216,.22),0 2px 6px rgba(40,60,110,.1);padding:8px 11px 7px}
+.c.pin::after{content:"고정";position:absolute;top:8px;right:10px;font:700 10px var(--mono);color:#fff;background:var(--b);border-radius:8px;padding:1px 7px}
+.c h2{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.c .sb{font:500 11px var(--mono);color:var(--b);margin-top:1px}
+svg.d{display:block;width:100%;height:auto;max-height:98px;margin:3px auto 0;flex:none;overflow:visible}
+.an{margin-top:auto;font-size:12.5px;font-weight:600;color:#4a5673;line-height:1.35}
+.an span{font-size:10.5px;font-weight:700;color:var(--b);background:var(--bl);border-radius:6px;padding:1px 6px;margin-right:5px}
+.tp{min-height:32px;margin-top:4px;font-size:11.5px;line-height:1.38;color:#2b4a96;font-weight:600;background:var(--bl);border-radius:8px;padding:4px 8px;opacity:0;transform:translateY(-5px);transition:opacity .4s,transform .4s;display:flex;align-items:center;justify-content:center}
+.c.on .tp{opacity:1;transform:none}
+.tp b{font:800 10px var(--mono);color:#fff;background:var(--b);border-radius:5px;padding:1px 5px;margin-right:6px;flex:none}
+.fn{text-align:center;font-size:11.5px;color:var(--mute);margin-top:8px}
+/* svg parts */
+.bx{fill:#fff;stroke:var(--line);stroke-width:1.4}
+.bb{fill:var(--bl);stroke:var(--b);stroke-width:1.5}
+.bo{fill:var(--ol);stroke:var(--o);stroke-width:1.4}
+.bg{fill:#f3f5f9;stroke:var(--line);stroke-width:1.4}
+.bd{fill:#fff;stroke:#9aa7c2;stroke-width:1.4;stroke-dasharray:4 3}
+.t{font-size:11.5px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.tb{fill:var(--b)}.to{fill:#c9622f}
+.s1{font-size:10px;font-weight:600;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
+.mo{font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.tm{fill:var(--term)}
+.tl{font-family:var(--mono);font-size:10.5px;fill:#d6e2ff;dominant-baseline:central}
+.tl .a{fill:#7fb0ff}.tl .r{fill:#ffb48a}
+.ln{stroke:#9aa7c2;stroke-width:1.6;fill:none}
+.hd{fill:#9aa7c2}
+.lb{stroke:var(--b)}
+.ld{stroke:#9aa7c2;stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.dot{fill:var(--b)}
+.dr{fill:var(--o)}
+.m{opacity:0}
+[style*="--k"]{transform-box:fill-box;transform-origin:center}
+.bar{transform-origin:0 50%}
+.on [style*="--k"]{animation:var(--k) 3.4s linear infinite both}
+html[data-mo=off] .on [style*="--k"]{animation:none}
+@media(max-width:900px){#g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}}
+@media(max-width:600px){#g{grid-template-columns:minmax(0,1fr);gap:12px}body{padding:12px 8px 20px}header{padding:36px 4px 6px}h1{font-size:19px}svg.d{max-height:none}.c .sb{font-size:11.5px}}
+</style></head><body>
+<button class="mt" id="mt" type="button" aria-pressed="false">움직임 끄기</button>
+<header><span class="tag">NETWORK TERMS FOR QA</span><h1>QA 할 때 자주 만나는 네트워크 용어 12개</h1><span class="hint">카드를 누르면 고정돼요</span></header>
+<main id="g"></main>
+<p class="fn">그림 속 숫자와 주소는 이해를 돕기 위한 예시예요.</p>
+<style id="kf"></style>
+<script>
+const KF={};
+const K=(ty,a,b,dx,dy)=>{b=b||0;dx=dx||0;dy=dy||0;const id=`k${ty}${a}_${b}_${dx}_${dy}`.replace(/-/g,"n");
+if(!KF[id]){let s;
+if(ty=="in")s=`0%,${a-4}%{opacity:0;transform:scale(.9)}${a}%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}`;
+else if(ty=="win")s=`0%,${a-3}%{opacity:0}${a}%,${b}%{opacity:1}${b+3}%,100%{opacity:0}`;
+else if(ty=="mv")s=`0%,${a}%{opacity:0;transform:translate(0,0)}${a+2}%{opacity:1;transform:translate(0,0)}${b}%{opacity:1;transform:translate(${dx}px,${dy}px)}${b+3}%,100%{opacity:0;transform:translate(${dx}px,${dy}px)}`;
+else if(ty=="bar")s=`0%,${a}%{opacity:1;transform:scaleX(0)}${b}%,94%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}`;
+else if(ty=="rot")s=`0%,${a}%{transform:rotate(0)}${b}%,100%{transform:rotate(${dx}deg)}`;
+KF[id]=`@keyframes ${id}{${s}}`}return id};
+const G=(c,kf,inner,xs)=>`<g class="${c}" style="--k:${kf};${xs||""}">${inner}</g>`;
+const T=(x,y,s,c,fs)=>`<text class="${c||"t"}" x="${x}" y="${y}"${fs?` style="font-size:${fs}px"`:""}>${s}</text>`;
+const R=(x,y,w,h,c,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r==null?9:r}"/>`;
+const B=(x,y,w,h,s,c,sub)=>R(x,y,w,h,c||"bx")+(sub?T(x+w/2,y+h/2-6,s)+T(x+w/2,y+h/2+8,sub,"s1"):T(x+w/2,y+h/2,s));
+const AR=(x1,x2,y)=>`<path class="ln" d="M${x1} ${y}H${x2-6}"/><path class="hd" d="M${x2} ${y}l-7-4v8z"/>`;
+const CK=(x,y,ok)=>`<g transform="translate(${x} ${y})"><circle r="7.5" fill="${ok?"#3b6fd8":"#e8895a"}"/><path d="${ok?"M-3.4 .2l2.5 2.7 4.3-5.4":"M-2.8 -2.8l5.6 5.6M2.8 -2.8l-5.6 5.6"}" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const PL=(x,y,w,s,c)=>R(x,y,w,22,c,11)+T(x+w/2,y+11.5,s,"t "+(c=="bo"?"to":"tb"));
+const TERM=(x,y,w,h)=>R(x,y,w,h,"tm",8);
+const DOT=(x,y,c)=>`<circle class="${c||"dot"}" cx="${x}" cy="${y}" r="5.5"/>`;
+const LOCK=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-6" y="0" width="12" height="9" rx="2" fill="${c}"/><path d="M-3.5 0v-3a3.5 3.5 0 0 1 7 0v3" stroke="${c}" stroke-width="1.8" fill="none"/></g>`;
+
+const C=[
+{t:"IP 주소",s:"IP Address",an:"기기마다 붙는 집 주소",tp:"앱이 서버에 안 붙으면 먼저 폰이 인터넷에 연결돼 있는지 본다.",
+ v:()=>B(6,6,70,40,"폰")+B(244,6,70,40,"서버")+AR(80,240,26)+
+ G("m",K("mv",10,40,60,0),R(84,17,96,18,"bb",9)+T(132,26.5,"→ 203.0.113.10","mo tb"))+
+ TERM(6,54,308,38)+
+ G("s",K("in",8),`<text class="tl" x="18" y="68">phone <tspan class="a" dx="6">192.168.0.12</tspan></text>`)+
+ G("s",K("in",30),`<text class="tl" x="18" y="82">server <tspan class="a">203.0.113.10</tspan></text>`)},
+{t:"DNS",s:"Domain Name System",an:"이름으로 번호를 찾는 전화번호부",tp:"'서버를 찾을 수 없어요'가 뜨면 주소 철자와 인터넷 연결부터 본다.",
+ v:()=>B(6,8,92,42,"도메인","bx","shop.example")+B(114,8,92,42,"DNS","bb","전화번호부")+B(222,8,92,42,"IP 주소","bx"," ")+
+  AR(98,114,29)+AR(206,222,29)+
+ G("m",K("mv",12,34,12,0),DOT(98,29))+G("m",K("mv",40,64,12,0),DOT(206,29))+
+ G("m",K("win",8,68),T(268,38,"?","mo tb",12))+
+ G("s",K("in",68),T(268,38,"203.0.113.10","mo tb",9.5))+
+ G("s",K("in",76),PL(40,64,240,"shop.example → 203.0.113.10","bb"))},
+{t:"HTTPS",s:"HTTP Secure",an:"내용이 안 보이게 봉인한 편지봉투",tp:"주소가 https:// 로 시작하는지 먼저 본다.",
+ v:()=>R(6,4,148,88,"bo",12)+T(80,17,"HTTP")+
+ R(166,4,148,88,"bb",12)+T(240,17,"HTTPS")+
+ R(18,31,124,22,"bx",6)+R(178,31,124,22,"bx",6)+
+ G("s",K("in",10),T(80,42.5,"pw: 1234","mo"))+
+ G("m",K("win",10,38),T(240,42.5,"pw: 1234","mo"))+
+ G("s",K("in",42),T(240,42.5,"x9#Qe!2$","mo tb")+LOCK(290,48,"#3b6fd8")+"")+
+ T(80,66,"중간에서 엿볼 수 있어요","s1")+T(240,66,"암호화돼서 안 보여요","s1")+
+ G("s",K("in",56),CK(80,81,0))+G("s",K("in",64),CK(240,81,1))},
+{t:"포트",s:"Port",an:"한 건물 안의 호수(방 번호)",tp:"주소 뒤의 ':8080' 같은 번호가 맞는지 본다. 틀리면 연결이 안 돼요.",
+ v:()=>B(6,6,92,84,"서버","bx","203.0.113.10")+
+ [[6,"80","HTTP",8,30],[36,"443","HTTPS",34,58],[66,"8080","개발용 서버",60,84]].map(([y,n,l,a,b])=>
+  `<path class="ln" d="M98 ${y+12}H130"/>`+R(130,y,184,24,"bx",12)+
+  T(160,y+12.5,n,"mo")+T(240,y+12.5,l)+
+  G("m",K("win",a,b),R(130,y,184,24,"bb",12)+T(160,y+12.5,n,"mo tb")+T(240,y+12.5,l,"t tb"))+
+  G("m",K("mv",a,a+10,26,0),DOT(100,y+12))).join("")},
+{t:"요청 · 응답",s:"Request & Response",an:"물어보고 대답 듣기",tp:"안 뜨는 화면은 요청이 나갔는지, 응답이 왔는지 나눠서 본다.",
+ v:()=>B(6,6,58,32,"앱")+B(256,6,58,32,"서버")+`<path class="ld" d="M68 22H252"/>`+
+ G("m",K("mv",8,34,78,0),R(74,13,96,18,"bb",9)+T(122,22.5,"GET /api/cart","mo tb"))+
+ G("m",K("mv",44,70,-84,0),R(172,13,76,18,"bo",9)+T(210,22.5,"200 OK","mo to"))+
+ TERM(6,46,308,48)+
+ G("s",K("in",10),`<text class="tl" x="16" y="59"><tspan class="a">→</tspan> GET /api/cart</text>`)+
+ G("s",K("in",44),`<text class="tl" x="16" y="72"><tspan class="r">←</tspan> 200 OK</text>`)+
+ G("s",K("in",70),`<text class="tl" x="30" y="85">{"count": 2}</text>`)},
+{t:"상태 코드",s:"Status Code",an:"처리 결과를 알려주는 번호표",tp:"앱에서 '불러오지 못했어요'가 뜨면 먼저 상태 코드를 본다.",
+ v:()=>[[6,"200 성공","bb","tb",8,32],[36,"404 없음","bg","",34,58],[66,"500 서버 오류","bo","to",60,86]].map(([y,l,c,tc,a,b],i)=>
+  R(6,y,150,24,c,12)+T(81,y+12.5,l,"t "+tc)+
+  G(i?"m":"s",K("win",a,b),R(2,y-3,158,30,"bx",15).replace('class="bx"','fill="none" stroke="'+(i==2?"#e8895a":"#3b6fd8")+'" stroke-width="2.2"'))).join("")+
+ R(176,6,138,84,"bx",12)+
+ G("s",K("win",8,32),T(245,24,"200","mo tb",18)+T(245,50,"화면이 잘 떠요","t")+T(245,68,"요청이 성공했어요","s1"))+
+ G("m",K("win",34,58),T(245,24,"404","mo",18)+T(245,50,"찾는 게 없어요","t")+T(245,68,"주소에 맞는 자료 없음","s1"))+
+ G("m",K("win",60,86),T(245,24,"500","mo to",18)+T(245,50,"서버 쪽 오류예요","t to")+T(245,68,"5xx 는 서버 쪽 문제","s1"))},
+{t:"쿠키 · 세션",s:"Cookie & Session",an:"입장 팔찌, 한 번 받으면 계속 통과",tp:"로그인이 자꾸 풀리면 쿠키·세션이 사라졌거나 만료됐는지 본다.",
+ v:()=>B(6,6,84,40,"로그인","bx","kim / 비밀번호")+B(118,6,84,40,"세션 발급","bb","sid=ab12")+B(230,6,84,40,"쿠키 저장","bb","sid=ab12")+
+ AR(90,118,26)+AR(202,230,26)+
+ G("m",K("mv",8,22,24,0),DOT(92,26))+G("m",K("mv",26,42,24,0),DOT(204,26))+
+ T(30,61,"다음 요청","s1")+
+ G("s",K("in",48),R(6,70,166,22,"bb",11)+T(89,81.5,"요청 + 쿠키 sid=ab12","mo tb"))+
+ G("s",K("in",72),R(190,70,124,22,"bb",11)+T(238,81.5,"로그인 유지","t tb")+CK(298,81,1))},
+{t:"프록시",s:"Proxy",an:"대신 심부름해 주는 중간 대리인",tp:"앱이 보낸 요청을 중간에서 들여다볼 때(예: Charles) 프록시를 쓴다.",
+ v:()=>B(6,8,64,40,"앱")+B(128,8,64,40,"프록시","bb")+B(250,8,64,40,"서버")+
+ AR(70,128,28)+AR(192,250,28)+T(99,16,"요청","s1")+T(221,16,"요청","s1")+
+ G("m",K("mv",8,24,42,0),DOT(74,28))+G("m",K("mv",30,46,42,0),DOT(196,28))+
+ G("m",K("mv",52,68,-42,0),DOT(246,28,"dr"))+
+ G("s",K("in",60),R(10,62,300,26,"bb",13)+T(160,75.5,"서버에는 프록시 주소(예: 198.51.100.7)가 보여요","t tb",10.5))},
+{t:"CDN",s:"Content Delivery Network",an:"동네마다 둔 지점 창고",tp:"이미지가 늦게 뜨거나 옛날 그림이 보이면 CDN 쪽을 의심해 본다.",
+ v:()=>B(6,22,52,52,"폰")+
+ `<path class="lb" stroke-width="2" d="M58 36L122 22"/><path class="ld" d="M58 62L222 72"/>`+
+ B(124,4,92,40,"가까운 CDN","bb","예: 약 40ms")+B(222,52,92,40,"먼 원본 서버","bo","예: 약 800ms")+
+ G("m",K("mv",8,22,62,-13),DOT(60,36))+G("m",K("mv",26,34,-62,13),DOT(122,22))+
+ G("m",K("mv",8,78,162,10),DOT(60,62,"dr"))+
+ G("s",K("in",38),PL(226,12,88,"빠르게 도착","bb"))+
+ G("s",K("in",84),PL(100,70,100,"한참 걸려요","bo"))},
+{t:"타임아웃",s:"Timeout",an:"기다림의 한계 시간",tp:"무한 로딩이면 일정 시간 뒤 '시간 초과' 안내가 뜨는지 본다.",
+ v:()=>`<circle cx="40" cy="38" r="28" class="bx" stroke-width="2"/>`+[[40,14,40,19],[64,38,59,38],[40,62,40,57],[16,38,21,38]].map(p=>`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#9aa7c2" stroke-width="2"/>`).join("")+
+ G("s",K("rot",8,70,360),`<path d="M40 38V19" stroke="#3b6fd8" stroke-width="2.6" stroke-linecap="round"/>`,"transform-box:view-box;transform-origin:40px 38px")+
+ `<circle cx="40" cy="38" r="3" fill="#3b6fd8"/>`+
+ G("m",K("win",8,26),T(40,82,"0초","mo"))+G("m",K("win",26,46),T(40,82,"10초","mo"))+G("m",K("win",46,66),T(40,82,"20초","mo"))+G("s",K("in",66),T(40,82,"30초","mo tb"))+
+ R(100,8,214,30,"bd",8)+T(207,23.5,"서버 응답이 30초 동안 없어요")+
+ `<path class="ln" d="M207 41V52"/><path class="hd" d="M207 58l-4-7h8z"/>`+
+ G("s",K("in",66),R(100,58,214,30,"bb",8)+T(197,73.5,"'시간 초과' 안내가 떠요","t tb")+CK(292,73,1))},
+{t:"레이턴시",s:"Latency",an:"메아리가 돌아오는 데 걸린 시간",tp:"와이파이가 약하거나 느린 망에서 화면이 늦게 뜨는지 시험한다.",
+ v:()=>B(6,6,60,34,"폰")+B(254,6,60,34,"서버")+`<path class="ld" d="M70 23H250"/>`+
+ G("m",K("mv",8,30,170,0),DOT(76,17))+G("m",K("mv",34,58,-170,0),DOT(246,29,"dr"))+
+ R(6,56,226,14,"bg",7)+
+ G("s bar",K("bar",8,60),R(6,56,226,14,"bb",7),"")+
+ G("m",K("win",8,28),T(272,63,"0ms","mo"))+G("m",K("win",28,44),T(272,63,"40ms","mo"))+G("m",K("win",44,60),T(272,63,"80ms","mo"))+G("s",K("in",60),T(272,63,"120ms","mo tb"))+
+ T(120,86,"보내고 받기까지 걸린 시간 (예시)","s1")},
+{t:"웹소켓",s:"WebSocket",an:"끊지 않고 이어 둔 전화 통화",tp:"채팅·알림 화면이 새로고침 없이 바뀌는지 본다.",
+ v:()=>T(160,13,"일반 요청 · 물어볼 때만 연결","s1")+B(6,18,46,30,"폰")+B(268,18,46,30,"서버")+`<path class="ld" d="M56 33H264"/>`+
+ G("m",K("mv",8,20,150,0),DOT(70,33))+G("m",K("mv",24,36,-150,0),DOT(250,33,"dr"))+
+ T(160,62,"웹소켓 · 연결을 계속 열어 둬요","s1")+B(6,68,46,26,"폰")+B(268,68,46,26,"서버","bb")+
+ G("s bar",K("bar",40,52),R(56,79,208,4,"bb",2),"")+
+ G("m",K("mv",56,72,-150,0),R(200,71,56,18,"bb",9)+T(228,80.5,"새 메시지","s1"))+
+ G("m",K("mv",76,92,-150,0),R(200,71,56,18,"bb",9)+T(228,80.5,"새 메시지","s1"))}
+];
+const g=document.getElementById("g");
+g.innerHTML=C.map((c,i)=>`<div class="c" role="button" tabindex="0" aria-pressed="false" aria-label="${c.t} ${c.s}. 비유: ${c.an}. QA 팁: ${c.tp}"><h2>${c.t}</h2><p class="sb">${c.s}</p><svg class="d" viewBox="0 0 320 96" aria-hidden="true">${c.v()}</svg><p class="an"><span>비유</span>${c.an}</p><p class="tp"><b>QA</b><span>${c.tp}</span></p></div>`).join("");
+document.getElementById("kf").textContent=Object.values(KF).join("");
+const cs=[...g.children],H=document.documentElement,mt=document.getElementById("mt");
+let cur=0,pin=-1;
+const show=(i,sc)=>{cs.forEach((c,j)=>c.classList.toggle("on",j==i));cur=i;
+ if(sc&&innerWidth<=600){const r=cs[i].getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)cs[i].scrollIntoView({block:"center",behavior:"smooth"})}};
+const off=()=>H.dataset.mo=="off";
+const setMo=v=>{H.dataset.mo=v?"on":"off";mt.textContent=v?"움직임 끄기":"움직임 켜기";mt.setAttribute("aria-pressed",String(!v));try{localStorage.setItem("qanet-motion",v?"on":"off")}catch(e){}};
+let sv;try{sv=localStorage.getItem("qanet-motion")}catch(e){}
+setMo(sv!="off");
+mt.onclick=()=>setMo(off());
+const tog=i=>{if(pin==i){pin=-1;cs[i].classList.remove("pin");cs[i].setAttribute("aria-pressed","false")}else{cs.forEach(c=>{c.classList.remove("pin");c.setAttribute("aria-pressed","false")});pin=i;cs[i].classList.add("pin");cs[i].setAttribute("aria-pressed","true");show(i)}};
+cs.forEach((c,i)=>{c.onclick=()=>tog(i);c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();tog(i)}}});
+show(0);
+setInterval(()=>{if(pin<0&&!off()&&!document.hidden)show((cur+1)%cs.length,1)},3400);
+</script></body></html>
