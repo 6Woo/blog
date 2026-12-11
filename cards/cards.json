@@ -4,5 +4,6 @@
   {"id":"osi7","file":"osi7.html","cat":"네트워크","title":"OSI 7계층","desc":"데이터가 7개 계층을 지나며 포장되는 과정을 움직임으로 보여 줘요."},
   {"id":"lb3","file":"lb3.html","cat":"네트워크","title":"로드밸런서 3종","desc":"요청이 서버로 나뉘어 가는 방식 세 가지를 나란히 비교해요."},
   {"id":"tile-lost","file":"tile-lost.html","cat":"네트워크","title":"타일 3번이 사라지면? QUIC, UDP, TCP","desc":"패킷이 하나 유실됐을 때 세 프로토콜이 어떻게 다르게 움직이는지 비교해요."},
-  {"id":"qa-network","file":"qa-network.html","cat":"네트워크","title":"QA 할 때 자주 만나는 네트워크 용어 12개","desc":"테스트하다 마주치는 네트워크 용어 12개를 카드로 하나씩 짚어 줘요."}
+  {"id":"qa-network","file":"qa-network.html","cat":"네트워크","title":"QA 할 때 자주 만나는 네트워크 용어 12개","desc":"테스트하다 마주치는 네트워크 용어 12개를 카드로 하나씩 짚어 줘요."},
+  {"id":"aws10","file":"aws10.html","cat":"AWS","title":"AWS 핵심 10개념, 도시로 보기","desc":"리전부터 CloudWatch 까지 AWS 핵심 10개를 도시 비유와 움직이는 그림으로 훑어요."}
 ]
