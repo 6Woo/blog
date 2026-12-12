@@ -56,6 +56,14 @@
   "keywords": "AWS EC2 S3 VPC IAM RDS Lambda 클라우드 아마존"
  },
  {
+  "id": "aws-request-journey",
+  "file": "aws-request-journey.html",
+  "cat": "AWS",
+  "title": "AWS 구조, 요청이 지나가는 길",
+  "desc": "Route 53 부터 CloudWatch·IAM 까지 요청 하나가 지나가는 길을 움직이는 그림으로 따라가요.",
+  "keywords": "AWS Route53 CloudFront API Gateway EC2 ECS Lambda SQS RDS DynamoDB S3 CloudWatch IAM 아키텍처"
+ },
+ {
   "id": "linux-dirs",
   "file": "linux-dirs.html",
   "cat": "운영체제",
