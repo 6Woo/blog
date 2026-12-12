@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI · 머신러닝 · 딥러닝 차이</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6}
+.an b{color:var(--g)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.top{margin-top:0}
+/* nested rings */
+.ringwrap{max-width:420px;margin:8px auto 0}
+.rg{fill:color-mix(in srgb,var(--g) 9%,#100e38);stroke:var(--g);stroke-width:2;animation:rp var(--d) ease-in-out var(--o) infinite}
+@keyframes rp{0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--g) 40%,transparent))}50%{filter:drop-shadow(0 0 9px var(--g))}}
+.rl{font-size:12.5px;font-weight:800;fill:var(--g);text-anchor:middle}
+.rs{font-size:9.5px;font-weight:600;fill:#b9b2e6;text-anchor:middle}
+.spk{fill:var(--y);transform-box:fill-box;transform-origin:center;animation:tw 2.3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
+/* feature tables */
+.tb rect{fill:#0a0820;stroke:rgba(155,140,255,.3)}
+.tb .hl{fill:color-mix(in srgb,var(--g) 30%,transparent);stroke:var(--g);opacity:0;animation:hl 4.8s ease-in-out infinite}
+@keyframes hl{0%,8%,48%,100%{opacity:0}18%,38%{opacity:1}}
+.tt{font-size:10.5px;font-weight:700;fill:#efeaff}
+.tm{font-size:9.5px;font-weight:700;fill:var(--mono)}
+.arw{fill:none;stroke:var(--g);stroke-width:1.6;stroke-dasharray:3 4;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-7}}
+.st{opacity:.35;animation:stg 5.2s ease-in-out infinite;animation-delay:calc(var(--i)*1.2s)}
+@keyframes stg{0%,6%,40%,100%{opacity:.35}14%,32%{opacity:1}}
+.ln2{stroke:var(--g);stroke-width:2;stroke-linecap:round;fill:none}
+.px{fill:var(--g)}
+.cmp{display:grid;gap:6px;margin-top:10px}
+.cmp div{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.4;border-top:1px dashed rgba(155,140,255,.22);padding-top:6px}
+.cmp span{flex:none;width:74px;font:600 10.5px ui-monospace,Menlo,monospace;color:var(--g)}
+.cmp b{font-weight:700;color:#efeaff}
+/* net */
+.net{margin-top:8px}
+.ed{stroke:rgba(155,140,255,.4);stroke-width:1;stroke-dasharray:3 5;animation:fl 1.3s linear infinite}
+.nd{transform-box:fill-box;transform-origin:center;animation:np 3.6s ease-in-out infinite;animation-delay:calc(var(--l)*.7s)}
+@keyframes np{0%,30%,100%{transform:scale(1);filter:none}12%{transform:scale(1.28);filter:drop-shadow(0 0 7px currentColor)}}
+.ni{fill:#1b4a37;stroke:var(--ok);stroke-width:1.8;color:var(--ok)}
+.nh{fill:#17306b;stroke:var(--b);stroke-width:1.8;color:var(--b)}
+.no2{fill:#5a4710;stroke:var(--y);stroke-width:1.8;color:var(--y)}
+.nl{font-size:10px;font-weight:700;fill:var(--mono);text-anchor:middle}
+.lg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lg span{font:600 11px ui-monospace,Menlo,monospace;border-radius:999px;padding:2px 10px;border:1px solid}
+.dt{animation:dr 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.53s)}
+@keyframes dr{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--x),var(--y))}}
+.sep{stroke:var(--k);stroke-width:2;stroke-dasharray:6 5;transform-box:fill-box;transform-origin:center;animation:sw 4.6s ease-in-out infinite,fl 1.2s linear infinite}
+@keyframes sw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.el{fill:color-mix(in srgb,var(--c) 12%,transparent);stroke:var(--c);stroke-width:1.6;stroke-dasharray:4 4;animation:fl 1.6s linear infinite}
+.nw{fill:#fff;stroke:var(--c);stroke-width:2.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:nw 3.6s ease-out infinite;animation-delay:var(--dl)}
+@keyframes nw{0%,8%{opacity:0;transform:scale(0)}18%{opacity:1;transform:scale(1.8)}30%,80%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(1)}}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.row2{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>AI · 머신러닝 · 딥러닝</em></h1>
+<p class="lead">셋은 경쟁 관계가 아니라, 큰 상자 안에 작은 상자가 들어 있는 사이예요</p>
+
+<section class="c top" style="--g:#9b8cff;--d:4.8s">
+ <div class="hd"><span class="no mono">01</span><h2>포함 관계</h2><span class="pl">큰 것 → 작은 것</span></div>
+ <p class="ds">AI 안에 머신러닝, 그 안에 딥러닝, 그 안에 생성형 AI가 있어요.</p>
+ <p class="an">비유: 러시아 인형처럼 열수록 더 구체적인 기술이 나와요</p>
+ <div class="ringwrap"><svg viewBox="0 0 360 300" role="img" aria-label="AI 안에 머신러닝, 딥러닝, 생성형 AI가 차례로 들어 있는 겹친 사각형 그림">
+  <rect class="rg" style="--g:#9b8cff;--d:4.8s;--o:0s" x="2" y="2" width="356" height="296" rx="44"/>
+  <rect class="rg" style="--g:#5b9dff;--d:5.6s;--o:-1.3s" x="32" y="40" width="296" height="232" rx="36"/>
+  <rect class="rg" style="--g:#ff6fb5;--d:4.2s;--o:-2.4s" x="62" y="78" width="236" height="170" rx="30"/>
+  <rect class="rg" style="--g:#ffd45e;--d:5s;--o:-.7s" x="92" y="116" width="176" height="108" rx="24"/>
+  <text class="rl" style="fill:#9b8cff" x="180" y="24">AI · 사람 같은 판단</text>
+  <text class="rl" style="fill:#5b9dff" x="180" y="62">머신러닝 · 데이터로 배움</text>
+  <text class="rl" style="fill:#ff6fb5" x="180" y="100">딥러닝 · 층층이 신경망</text>
+  <text class="rl" style="fill:#ffd45e" x="180" y="146">생성형 AI</text>
+  <text class="rs" x="180" y="166">글·그림·소리를</text>
+  <text class="rs" x="180" y="180">새로 만들어요</text>
+  <path class="spk" style="animation-delay:-.4s" d="M120 202l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+  <path class="spk" style="animation-delay:-1.4s" d="M240 198l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+ </svg></div>
+</section>
+
+<div class="row2">
+ <section class="c" style="--g:#5b9dff;--d:4.4s;--o:-.8s">
+  <div class="hd"><span class="no mono">02</span><h2>머신러닝</h2><span class="pl">사람이 특징을 골라줘요</span></div>
+  <p class="ds">사람이 중요한 항목을 표로 정해 주면, 그 숫자들로 규칙을 배워요.</p>
+  <p class="an">비유: 집값 = <b>평수 · 역세권</b> 항목만 보고 감정하는 중개사</p>
+  <svg class="tb" viewBox="0 0 300 112" role="img" aria-label="평수와 역세권 표에서 집값을 예측하는 그림">
+   <rect x="4" y="8" width="52" height="22" rx="6"/><rect x="60" y="8" width="52" height="22" rx="6"/>
+   <text class="tm" x="30" y="23" text-anchor="middle">평수</text><text class="tm" x="86" y="23" text-anchor="middle">역세권</text>
+   <g><rect x="4" y="34" width="108" height="22" rx="6"/><rect class="hl" x="4" y="34" width="108" height="22" rx="6" style="animation-delay:0s"/><text class="tt" x="30" y="49" text-anchor="middle">24평</text><text class="tt" x="86" y="49" text-anchor="middle">5분</text></g>
+   <g><rect x="4" y="60" width="108" height="22" rx="6"/><rect class="hl" x="4" y="60" width="108" height="22" rx="6" style="animation-delay:-1.6s"/><text class="tt" x="30" y="75" text-anchor="middle">32평</text><text class="tt" x="86" y="75" text-anchor="middle">15분</text></g>
+   <g><rect x="4" y="86" width="108" height="22" rx="6"/><rect class="hl" x="4" y="86" width="108" height="22" rx="6" style="animation-delay:-3.2s"/><text class="tt" x="30" y="101" text-anchor="middle">18평</text><text class="tt" x="86" y="101" text-anchor="middle">3분</text></g>
+   <path class="arw" d="M122 58H198"/><path d="M196 52l8 6-8 6" fill="none" stroke="#5b9dff" stroke-width="1.8"/>
+   <rect x="208" y="36" width="88" height="44" rx="12" style="fill:#17306b;stroke:#5b9dff"/>
+   <text class="tm" x="252" y="53" text-anchor="middle">예상 집값</text><text class="tt" x="252" y="70" text-anchor="middle" style="fill:#fff;font-size:13px">숫자 하나</text>
+  </svg>
+  <div class="cmp">
+   <div><span>데이터 양</span><b>적어도 돼요</b> (수백~수천 건)</div>
+   <div><span>계산량</span><b>보통 노트북 CPU</b>로 충분해요</div>
+   <div><span>설명 가능성</span><b>왜 그런지 짚기 쉬워요</b></div>
+   <div><span>잘 맞는 데이터</span><b>표 형태 숫자</b>(엑셀 같은 것)</div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#ff6fb5;--d:5.2s;--o:-2s">
+  <div class="hd"><span class="no mono">03</span><h2>딥러닝</h2><span class="pl">스스로 특징을 찾아요</span></div>
+  <p class="ds">층을 깊게 쌓은 신경망이 낮은 층부터 차근차근 특징을 뽑아내요.</p>
+  <p class="an">비유: 점 → 선 → 모양 → <b>고양이</b>, 눈이 점점 높은 곳을 보는 과정</p>
+  <svg viewBox="0 0 300 112" role="img" aria-label="픽셀에서 선, 모양, 고양이로 특징이 쌓이는 그림">
+   <g class="st" style="--i:0"><rect x="6" y="22" width="56" height="56" rx="8" style="fill:#0a0820;stroke:rgba(255,111,181,.4)"/>
+    <g class="px"><rect x="14" y="30" width="8" height="8"/><rect x="30" y="30" width="8" height="8" opacity=".4"/><rect x="46" y="30" width="8" height="8"/><rect x="22" y="46" width="8" height="8"/><rect x="38" y="46" width="8" height="8" opacity=".4"/><rect x="14" y="62" width="8" height="8" opacity=".4"/><rect x="30" y="62" width="8" height="8"/><rect x="46" y="62" width="8" height="8"/></g>
+    <text class="tm" x="34" y="98" text-anchor="middle">픽셀</text></g>
+   <g class="st" style="--i:1"><rect x="82" y="22" width="56" height="56" rx="8" style="fill:#0a0820;stroke:rgba(255,111,181,.4)"/>
+    <path class="ln2" d="M92 68L128 34M92 40L128 40M100 70L100 32"/><text class="tm" x="110" y="98" text-anchor="middle">선</text></g>
+   <g class="st" style="--i:2"><rect x="158" y="22" width="56" height="56" rx="8" style="fill:#0a0820;stroke:rgba(255,111,181,.4)"/>
+    <path class="ln2" d="M170 66L170 42L180 32L192 42L202 32L202 66Z"/><text class="tm" x="186" y="98" text-anchor="middle">모양</text></g>
+   <g class="st" style="--i:3"><rect x="234" y="22" width="60" height="56" rx="8" style="fill:#2a0f3a;stroke:#ff6fb5"/>
+    <path class="ln2" d="M246 36L248 24L256 32M282 36L280 24L272 32"/><ellipse cx="264" cy="50" rx="17" ry="15" class="ln2"/><circle cx="258" cy="48" r="2" fill="#ff6fb5"/><circle cx="270" cy="48" r="2" fill="#ff6fb5"/><path class="ln2" d="M261 56L264 59L267 56" stroke-width="1.5"/>
+    <text class="tm" x="264" y="98" text-anchor="middle" style="fill:#ff9bcf">고양이!</text></g>
+   <path class="arw" d="M64 50H80M140 50H156M216 50H232"/>
+  </svg>
+  <div class="cmp">
+   <div><span>데이터 양</span><b>아주 많이 필요해요</b> (수만~수억 건)</div>
+   <div><span>계산량</span><b>GPU가 필요</b>해요, 학습이 오래 걸려요</div>
+   <div><span>설명 가능성</span><b>속을 들여다보기 어려워요</b></div>
+   <div><span>잘 맞는 데이터</span><b>이미지 · 음성 · 글</b></div>
+  </div>
+ </section>
+</div>
+
+<section class="c" style="--g:#4ee08f;--d:5.8s;--o:-3s;margin-top:14px">
+ <div class="hd"><span class="no mono">04</span><h2>작은 신경망</h2><span class="pl">신호가 층을 따라 흘러요</span></div>
+ <p class="ds">입력이 들어가 은닉층을 지나 결과로 나와요. 연결선마다 중요도(가중치)가 달라요.</p>
+ <p class="an">정답표(라벨)가 있는 데이터는 <b>지도학습</b>, 없는 데이터는 <b>비지도학습</b>, 둘 다 쓸 수 있어요</p>
+ <div class="net"><svg id="net" viewBox="0 0 480 190" role="img" aria-label="입력층 마름모, 은닉층 네모, 출력 원이 선으로 이어지고 신호가 흐르는 신경망 그림"></svg></div>
+ <div class="lg"><span style="color:#4ee08f;border-color:#4ee08f">입력 · 초록 마름모</span><span style="color:#5b9dff;border-color:#5b9dff">은닉층 · 파란 네모</span><span style="color:#ffd45e;border-color:#ffd45e">출력 · 노란 원</span></div>
+</section>
+
+<div class="row2">
+ <section class="c" style="--g:#ff6fb5;--d:4.6s;--o:-1s">
+  <div class="hd"><span class="no mono">05</span><h2>분류 모델</h2><span class="pl">Discriminative</span></div>
+  <p class="ds">두 무리 사이에 선을 그어, 새 점이 어느 쪽인지 가려내요.</p>
+  <p class="an">비유: 운동장에 <b>줄을 그어</b> 두 팀을 나누는 심판</p>
+  <svg id="cl" viewBox="0 0 300 150" role="img" aria-label="초록 점 무리와 노란 점 무리 사이를 점선이 갈라 놓은 그림"><line class="sep" x1="150" y1="6" x2="150" y2="144"/></svg>
+ </section>
+ <section class="c" style="--g:#5b9dff;--d:5.4s;--o:-2.2s">
+  <div class="hd"><span class="no mono">06</span><h2>생성 모델</h2><span class="pl">Generative</span></div>
+  <p class="ds">무리가 어떤 모양으로 퍼져 있는지 배워서, 비슷한 새 점을 만들어내요.</p>
+  <p class="an">비유: 팀 사진을 많이 보고 <b>비슷한 선수를 그려내는</b> 화가</p>
+  <svg id="ge" viewBox="0 0 300 150" role="img" aria-label="타원 두 개 안에 새 점이 하나씩 생겨나는 그림"><ellipse class="el" style="--c:#4ee08f" cx="80" cy="75" rx="62" ry="48"/><ellipse class="el" style="--c:#ffd45e" cx="220" cy="75" rx="62" ry="48"/><circle class="nw" style="--c:#4ee08f;--dl:0s" cx="92" cy="68" r="5"/><circle class="nw" style="--c:#ffd45e;--dl:1.2s" cx="208" cy="84" r="5"/></svg>
+ </section>
+</div>
+
+<p class="cap">한 줄 요약: <b>AI</b>는 목표, <b>머신러닝</b>은 데이터로 배우는 방법, <b>딥러닝</b>은 그중 신경망을 깊게 쌓은 방법이에요</p>
+
+<script>
+(()=>{const X=[70,190,310,420],Y=[[50,95,140],[30,73,116,160],[30,73,116,160],[72,118]],T=["입력","은닉1","은닉2","출력"];
+let h="";
+for(let l=0;l<3;l++)Y[l].forEach((a,i)=>Y[l+1].forEach((b,j)=>{h+=`<line class="ed" style="animation-delay:${-((i*3+j)%7)*.18}s" x1="${X[l]}" y1="${a}" x2="${X[l+1]}" y2="${b}"/>`}));
+Y.forEach((ys,l)=>{ys.forEach(y=>{const x=X[l];
+ h+=l==0?`<path class="nd ni" style="--l:${l}" d="M${x} ${y-13}L${x+13} ${y}L${x} ${y+13}L${x-13} ${y}Z"/>`:l==3?`<circle class="nd no2" style="--l:${l}" cx="${x}" cy="${y}" r="13"/>`:`<rect class="nd nh" style="--l:${l}" x="${x-12}" y="${y-12}" width="24" height="24" rx="5"/>`});
+ h+=`<text class="nl" x="${X[l]}" y="186">${T[l]}</text>`});
+document.getElementById("net").innerHTML=h;
+const R2=(i)=>{const v=Math.sin(i*12.9898)*43758.5453;return v-Math.floor(v)};
+const dots=(cx,col,o)=>{let q="";for(let i=0;i<9;i++){const a=R2(i+o)*6.28,r=R2(i+o+50)*38;q+=`<circle class="dt" style="--i:${i+o};--x:${(R2(i+o+9)*10-5).toFixed(1)}px;--y:${(R2(i+o+19)*10-5).toFixed(1)}px" cx="${(cx+Math.cos(a)*r*1.3).toFixed(1)}" cy="${(75+Math.sin(a)*r).toFixed(1)}" r="4.5" fill="${col}"/>`}return q};
+document.getElementById("cl").insertAdjacentHTML("beforeend",dots(75,"#4ee08f",0)+dots(225,"#ffd45e",20));
+document.getElementById("ge").insertAdjacentHTML("beforeend",dots(80,"#4ee08f",0).replace(/class="dt"/g,'class="dt" opacity=".55"')+dots(220,"#ffd45e",20).replace(/class="dt"/g,'class="dt" opacity=".55"'));
+const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
