@@ -16,5 +16,6 @@
   {"id":"http-methods","file":"http-methods.html","cat":"네트워크","title":"HTTP 메서드 한눈에","desc":""},
   {"id":"deploy-patterns","file":"deploy-patterns.html","cat":"서버·인프라","title":"배포 패턴 8가지","desc":""},
   {"id":"rate-limiting","file":"rate-limiting.html","cat":"서버·인프라","title":"Rate Limiting 알고리즘 5가지","desc":""},
-  {"id":"ml-vs-dl","file":"ml-vs-dl.html","cat":"AI 도구","title":"AI·머신러닝·딥러닝 차이","desc":""}
+  {"id":"ml-vs-dl","file":"ml-vs-dl.html","cat":"AI 도구","title":"AI·머신러닝·딥러닝 차이","desc":""},
+  {"id":"is-gen-ai","file":"is-gen-ai.html","cat":"AI 도구","title":"이 AI는 생성형 AI일까?","desc":""}
 ]
