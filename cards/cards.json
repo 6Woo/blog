@@ -18,5 +18,6 @@
   {"id":"rate-limiting","file":"rate-limiting.html","cat":"서버·인프라","title":"Rate Limiting 알고리즘 5가지","desc":""},
   {"id":"ml-vs-dl","file":"ml-vs-dl.html","cat":"AI 도구","title":"AI·머신러닝·딥러닝 차이","desc":""},
   {"id":"is-gen-ai","file":"is-gen-ai.html","cat":"AI 도구","title":"이 AI는 생성형 AI일까?","desc":""},
-  {"id":"gen-model-types","file":"gen-model-types.html","cat":"AI 도구","title":"생성형 AI 모델의 종류","desc":""}
+  {"id":"gen-model-types","file":"gen-model-types.html","cat":"AI 도구","title":"생성형 AI 모델의 종류","desc":""},
+  {"id":"transformer-hallucination-prompt","file":"transformer-hallucination-prompt.html","cat":"AI 도구","title":"트랜스포머·할루시네이션·프롬프트","desc":""}
 ]
