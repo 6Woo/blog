@@ -10,7 +10,7 @@
   {"id":"bigo-cheatsheet","file":"bigo-cheatsheet.html","cat":"자료구조","title":"자료구조 Big-O 치트시트","desc":""},
   {"id":"jwt","file":"jwt.html","cat":"서버·인프라","title":"JWT 란?","desc":""},
   {"id":"tree-traversal","file":"tree-traversal.html","cat":"자료구조","title":"트리 순회 알고리즘 4가지","desc":""},
-  {"id":"sharding-partition-replica","file":"sharding-partition-replica.html","cat":"서버·인프라","title":"파티셔닝 vs 샤딩 vs 복제","desc":""},
+  {"id":"sharding-partition-replica","file":"sharding-partition-replica.html","cat":"서버·인프라","title":"Partitioning vs Sharding vs Replication (파티셔닝 vs 샤딩 vs 복제)","desc":""},
   {"id":"lb-algorithms","file":"lb-algorithms.html","cat":"네트워크","title":"로드밸런싱 알고리즘 6가지","desc":""},
   {"id":"proxy-vs-reverse","file":"proxy-vs-reverse.html","cat":"네트워크","title":"프록시 vs 리버스 프록시","desc":""},
   {"id":"http-methods","file":"http-methods.html","cat":"네트워크","title":"HTTP 메서드 한눈에","desc":""},
