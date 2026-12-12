@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HTTPS 자물쇠는 어떻게 생길까</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.st{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{display:block;width:100%;height:100%}
+.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+.wide{grid-column:1/-1}
+.svg text{font-weight:700}
+.eye{animation:ey 3.2s ease-in-out infinite}
+@keyframes ey{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.pk1{animation:pk 4.6s linear infinite}
+@keyframes pk{0%{transform:translateX(0)}100%{transform:translateX(190px)}}
+.glw{animation:gw 2.4s ease-in-out infinite}
+@keyframes gw{0%,100%{opacity:.55}50%{opacity:1}}
+.stp{animation:stp 4s ease-in-out infinite}
+@keyframes stp{0%,18%{transform:translateY(-26px)}30%,42%{transform:translateY(0)}56%,100%{transform:translateY(-26px)}}
+.seal{transform-box:fill-box;transform-origin:center;animation:sl 4s ease-in-out infinite}
+@keyframes sl{0%,29%{opacity:0;transform:scale(.4)}33%{opacity:1;transform:scale(1.2)}38%,86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.ck{stroke-dasharray:30;animation:ck 4s ease-in-out infinite}
+@keyframes ck{0%,40%{stroke-dashoffset:30}55%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:30}}
+.dt2{animation:dd 1.8s linear infinite}
+@keyframes dd{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(16px);opacity:0}}
+.lm{animation:lm 4.8s linear infinite;animation-delay:calc(var(--i)*-1.6s)}
+@keyframes lm{0%{transform:translateX(0);opacity:0}8%,88%{opacity:1}100%{transform:translateX(178px);opacity:0}}
+.bm{animation:bm 4.8s linear infinite;animation-delay:calc(var(--i)*-2.4s)}
+@keyframes bm{0%{transform:translateX(0);opacity:0}8%,88%{opacity:1}100%{transform:translateX(-178px);opacity:0}}
+.kg{animation:kg 4.8s ease-in-out infinite}
+@keyframes kg{0%,100%{filter:drop-shadow(0 0 1px #ffd45e)}50%{filter:drop-shadow(0 0 6px #ffd45e)}}
+.hs{display:grid;grid-template-rows:20px repeat(4,minmax(0,1fr));gap:2px;height:100%;padding:8px 12px}
+.hh,.hr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center}
+.hn{display:flex;justify-content:space-between}
+.hr{opacity:.38;animation:ro 10s ease-in-out infinite;animation-delay:calc(var(--i)*2.5s)}
+@keyframes ro{0%{opacity:.38}2%,23%{opacity:1}25%,100%{opacity:.38}}
+.hr .pill{font-size:10.5px;padding:2px 8px;justify-self:start}
+.ht{display:block;font-size:11.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#efeaff}
+.tr{position:relative;height:2px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--g) 0 4px,transparent 4px 8px)}
+.tr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--g);border-right:0}
+.tr.rv::after{right:auto;left:-1px;border-left:0;border-right:7px solid var(--g)}
+.tr.bo::before{content:"";position:absolute;left:-1px;top:-4px;border:5px solid transparent;border-right:7px solid var(--g);border-left:0}
+.tr i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);opacity:0;animation:dt 10s linear infinite;animation-delay:calc(var(--i)*2.5s)}
+.tr i.b{animation-name:dr}
+@keyframes dt{0%{left:0;opacity:0}3%{opacity:1}21%{left:calc(100% - 8px);opacity:1}25%,100%{left:calc(100% - 8px);opacity:0}}
+@keyframes dr{0%{left:calc(100% - 8px);opacity:0}3%{opacity:1}21%{left:0;opacity:1}25%,100%{left:0;opacity:0}}
+.w5{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;height:100%;padding:8px 10px;align-items:center}
+.w5 svg{display:block;width:100%;height:100%}
+.wr{display:grid;gap:5px}
+.rs{border-radius:10px;border:1px solid color-mix(in srgb,var(--g) 50%,transparent);background:color-mix(in srgb,var(--g) 11%,#14123e);padding:3px 8px;height:34px;display:flex;flex-direction:column;justify-content:center;min-width:0;animation:ch 4.2s ease-in-out infinite;animation-delay:calc(var(--i)*-1.4s)}
+.rs b{font:700 10px ui-monospace,Menlo,monospace;color:var(--g)}
+.rs span{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes ch{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 55%,transparent);border-color:var(--g)}}
+.tri{transform-box:fill-box;transform-origin:50% 90%;animation:tri 1.6s ease-in-out infinite}
+@keyframes tri{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.brk{animation:brk 2.8s steps(1) infinite}
+@keyframes brk{0%,60%{opacity:1}64%,70%{opacity:.2}74%,100%{opacity:1}}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}.ds,.an{min-height:0}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>HTTPS 자물쇠는 어떻게 생길까</em></h1>
+<p class="lead">TLS 가 하는 일을 비유로 풀어봐요</p>
+<div class="grid">
+<section class="c" style="--g:#5b9dff;--d:4.4s;--o:-0.8s">
+ <div class="hd"><span class="no mono">01</span><h2>엽서 vs 봉인 편지</h2><span class="pl">HTTP · HTTPS</span></div>
+ <p class="ds">HTTP 는 엽서처럼 내용이 훤히 보여요. HTTPS 는 봉투에 넣고 봉인해서 보내요.</p>
+ <p class="an">비유: 우체부도 못 열어 보는 <b>봉인된 편지</b></p>
+ <div class="st" role="img" aria-label="엽서처럼 내용이 보이는 HTTP 와 봉인된 편지처럼 안 보이는 HTTPS 를 비교하는 그림"><svg class="svg" viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet"><g font-size="10"><rect x="8" y="6" width="46" height="16" rx="8" fill="#3a1840" stroke="#ff6fb5"/><text x="31" y="17.5" text-anchor="middle" fill="#ff9bcf" class="mono">HTTP</text>
+<rect x="8" y="64" width="54" height="16" rx="8" fill="#123a33" stroke="#4ee08f"/><text x="35" y="75.5" text-anchor="middle" fill="#4ee08f" class="mono">HTTPS</text></g>
+<g fill="#1a1346" stroke="#8d86c4"><rect x="10" y="26" width="22" height="24" rx="5"/><rect x="298" y="26" width="22" height="24" rx="5"/><rect x="10" y="84" width="22" height="24" rx="5"/><rect x="298" y="84" width="22" height="24" rx="5"/></g>
+<g stroke="#5b4fa8" stroke-dasharray="4 4"><path d="M36 38H294"/><path d="M36 96H294"/></g>
+<g transform="translate(165 14)"><ellipse rx="12" ry="6.5" fill="#1a0f2e" stroke="#ff6fb5" stroke-width="1.5"/><circle class="eye" r="3.2" fill="#ff6fb5"/></g>
+<text x="184" y="17.5" font-size="10" fill="#ff9bcf">다 보여요!</text>
+<g transform="translate(165 72)" opacity=".7"><ellipse rx="12" ry="6.5" fill="#1a0f2e" stroke="#6f6aa0" stroke-width="1.5"/><path d="M-10 6L10 -6" stroke="#6f6aa0" stroke-width="2"/></g>
+<text x="184" y="75.5" font-size="10" fill="#8d86c4">안 보여요</text>
+<g transform="translate(40 38)"><g class="pk1"><rect y="-11" width="58" height="22" rx="3" fill="#f3efff"/><text x="29" y="3.5" text-anchor="middle" font-size="10" fill="#1a1346" class="mono">pw:1234</text></g></g>
+<g transform="translate(40 96)"><g class="pk1" style="animation-delay:-2.3s"><rect y="-11" width="42" height="22" rx="3" fill="#14123e" stroke="#4ee08f" stroke-width="1.5"/><path d="M0 -11L21 3L42 -11" fill="none" stroke="#4ee08f" stroke-width="1.5"/><g transform="translate(21 3) scale(0.8)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#4ee08f"/><path d="M-3.5 -1v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="#4ee08f" stroke-width="2"/></g></g></g>
+<text x="165" y="124" text-anchor="middle" font-size="10" fill="#4ee08f">받는 사람만 열어 볼 수 있어요</text></svg></div>
+</section>
+<section class="c" style="--g:#9b8cff;--d:5.2s;--o:-2s">
+ <div class="hd"><span class="no mono">02</span><h2>인증서 · 인증기관</h2><span class="pl">신분증 · 도장</span></div>
+ <p class="ds">인증서는 이 사이트가 진짜라는 신분증이에요. 믿을 만한 기관이 도장을 찍어 줘요.</p>
+ <p class="an">비유: 주민등록증과 <b>도장을 찍어 주는 주민센터</b></p>
+ <div class="st" role="img" aria-label="인증기관이 사이트 인증서에 도장을 찍고 브라우저가 믿을 수 있다고 확인하는 그림"><svg class="svg" viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet"><g font-size="10"><rect x="6" y="34" width="68" height="60" rx="10" fill="#14123e" stroke="#9b8cff"/><text x="40" y="58" text-anchor="middle" fill="#d9d0ff">인증기관</text><text x="40" y="76" text-anchor="middle" fill="#9b8cff" class="mono">CA</text></g>
+<g fill="#fff"><circle class="dt2" cx="78" cy="64" r="2.5"/><circle class="dt2" cx="78" cy="64" r="2.5" style="animation-delay:-.9s"/></g>
+<g><rect x="104" y="26" width="122" height="78" rx="9" fill="#1a1346" stroke="#9b8cff" stroke-width="1.5"/><circle cx="120" cy="46" r="7" fill="#5b4fa8"/>
+<text x="134" y="45" font-size="11" fill="#fff" class="mono">bank.com</text><text x="134" y="57" font-size="8.5" fill="#b9b2e6">사이트 신분증</text>
+<text x="114" y="76" font-size="9" fill="#b9b2e6" class="mono">공개키 ab12…</text><text x="114" y="92" font-size="9" fill="#b9b2e6" class="mono">서명</text>
+<circle class="seal" cx="208" cy="88" r="10" fill="none" stroke="#ff6fb5" stroke-width="2.5"/><path class="seal" d="M203 88l4 4 7-8" fill="none" stroke="#ff6fb5" stroke-width="2"/></g>
+<g class="stp"><rect x="202" y="58" width="12" height="14" rx="3" fill="#ffd45e"/><rect x="196" y="72" width="24" height="7" rx="2" fill="#ff9bcf"/></g>
+<g fill="#fff"><circle class="dt2" cx="232" cy="64" r="2.5" style="animation-delay:-.4s"/></g>
+<g><rect x="252" y="30" width="72" height="62" rx="8" fill="#0d1236" stroke="#5b9dff"/><path d="M252 44H324" stroke="#5b9dff"/><circle cx="260" cy="37" r="2" fill="#ff6fb5"/><circle cx="267" cy="37" r="2" fill="#ffd45e"/><circle cx="274" cy="37" r="2" fill="#4ee08f"/>
+<path class="ck" d="M270 68l8 8 16-16" fill="none" stroke="#4ee08f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="288" y="88" text-anchor="middle" font-size="8.5" fill="#b9b2e6">믿는 목록</text></g>
+<text x="165" y="124" text-anchor="middle" font-size="10" fill="#c7a9ff">도장이 진짜면 브라우저가 믿어요</text></svg></div>
+</section>
+<section class="c wide" style="--g:#ff6fb5;--d:5s;--o:-3s">
+ <div class="hd"><span class="no mono">03</span><h2>핸드셰이크</h2><span class="pl">TLS 악수 4단계</span></div>
+ <p class="ds">대화를 시작하기 전에 인사하고, 신분을 확인하고, 둘만 아는 비밀 열쇠를 정해요.</p>
+ <p class="an">비유: 만나서 <b>신분증을 보여 주고 암호를 맞춘 뒤</b> 대화를 시작해요</p>
+ <div class="st" style="height:176px" role="img" aria-label="브라우저와 서버가 인사, 인증서 확인, 비밀 열쇠 합의, 암호 통신 순서로 악수하는 그림"><div class="hs">
+<div class="hh"><span></span><div class="hn"><b class="pill" style="--g:#5b9dff">브라우저</b><b class="pill" style="--g:#ff6fb5">서버</b></div></div>
+<div class="hr" style="--i:0"><span class="pill">1 인사</span><div><span class="ht">안녕! 쓸 수 있는 암호 목록이에요</span><div class="tr "><i></i></div></div></div>
+<div class="hr" style="--i:1"><span class="pill">2 인증서 확인</span><div><span class="ht">인증서를 내밀면 브라우저가 확인해요</span><div class="tr rv"><i class="b"></i></div></div></div>
+<div class="hr" style="--i:2"><span class="pill">3 열쇠 합의</span><div><span class="ht">비밀 열쇠를 잠가 보내 합의해요</span><div class="tr "><i></i></div></div></div>
+<div class="hr" style="--i:3"><span class="pill">4 암호 통신</span><div><span class="ht">같은 열쇠로 잠가서 주고받아요</span><div class="tr bo"><i></i><i class="b"></i></div></div></div>
+</div></div>
+</section>
+<section class="c" style="--g:#ffd45e;--d:4.8s;--o:-1.5s">
+ <div class="hd"><span class="no mono">04</span><h2>공개키 · 대칭키</h2><span class="pl">자물쇠 · 열쇠</span></div>
+ <p class="ds">자물쇠(공개키)는 누구에게나 나눠 줘요. 여는 열쇠(개인키)는 나만 가져요.</p>
+ <p class="an">비유: 아무나 채울 수 있지만 <b>주인만 열 수 있는 자물쇠</b></p>
+ <div class="st" role="img" aria-label="자물쇠는 누구에게나 나눠 주고 열쇠는 서버만 가져서 잠긴 상자를 서버만 여는 그림"><svg class="svg" viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet"><g font-size="10"><rect x="8" y="30" width="48" height="56" rx="9" fill="#14123e" stroke="#ffd45e"/><text x="32" y="74" text-anchor="middle" fill="#d9d0ff">서버</text>
+<g class="kg"><circle cx="22" cy="46" r="5.5" fill="none" stroke="#ffd45e" stroke-width="2.5"/><path d="M27 46H44M38 46v6M43 46v5" stroke="#ffd45e" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<rect x="272" y="30" width="50" height="56" rx="9" fill="#14123e" stroke="#5b9dff"/><text x="297" y="62" text-anchor="middle" fill="#d9d0ff">브라우저</text></g>
+<g stroke="#5b4fa8" stroke-dasharray="4 4"><path d="M64 48H264"/><path d="M64 80H264"/></g>
+<text x="165" y="33" text-anchor="middle" font-size="9.5" fill="#ffd45e">자물쇠(공개키)는 누구에게나!</text>
+<g transform="translate(70 48)"><g class="lm" style="--i:0"><g transform="translate(0 4)"><rect x="-7" y="-1" width="14" height="10" rx="2" fill="#ffd45e"/><path d="M-4 -3v-4a4 4 0 0 1 8 0" fill="none" stroke="#ffd45e" stroke-width="2"/></g></g>
+<g class="lm" style="--i:1"><g transform="translate(0 4)"><rect x="-7" y="-1" width="14" height="10" rx="2" fill="#ffd45e"/><path d="M-4 -3v-4a4 4 0 0 1 8 0" fill="none" stroke="#ffd45e" stroke-width="2"/></g></g>
+<g class="lm" style="--i:2"><g transform="translate(0 4)"><rect x="-7" y="-1" width="14" height="10" rx="2" fill="#ffd45e"/><path d="M-4 -3v-4a4 4 0 0 1 8 0" fill="none" stroke="#ffd45e" stroke-width="2"/></g></g></g>
+<g transform="translate(248 80)"><g class="bm" style="--i:0"><rect x="-12" y="-9" width="24" height="18" rx="3" fill="#14123e" stroke="#ffd45e" stroke-width="1.5"/><g transform="translate(0 1) scale(0.75)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#ffd45e"/><path d="M-3.5 -1v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="#ffd45e" stroke-width="2"/></g></g><g class="bm" style="--i:1"><rect x="-12" y="-9" width="24" height="18" rx="3" fill="#14123e" stroke="#ffd45e" stroke-width="1.5"/><g transform="translate(0 1) scale(0.75)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#ffd45e"/><path d="M-3.5 -1v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="#ffd45e" stroke-width="2"/></g></g></g>
+<text x="165" y="104" text-anchor="middle" font-size="9.5" fill="#ffd45e">잠근 상자는 열쇠 주인만 열어요</text>
+<rect x="38" y="111" width="254" height="16" rx="8" fill="#3a3010" stroke="#ffd45e" stroke-opacity=".6"/><text x="165" y="122.5" text-anchor="middle" font-size="9.5" fill="#fff0b0">합의한 뒤엔 같은 열쇠 하나(대칭키)로 빠르게</text></svg></div>
+</section>
+<section class="c" style="--g:#ff7f6e;--d:5.6s;--o:-2.6s">
+ <div class="hd"><span class="no mono">05</span><h2>경고가 뜨는 이유</h2><span class="pl">인증서 오류</span></div>
+ <p class="ds">인증서가 이상하면 브라우저가 먼저 막고 경고해요. 가짜 사이트일 수 있어서예요.</p>
+ <p class="an">비유: 신분증이 <b>만료·불일치·위조</b>면 문을 안 열어 주는 경비원</p>
+ <div class="st"><div class="w5"><svg viewBox="0 0 118 116" role="img" aria-label="주소창에 경고가 뜬 브라우저 화면 그림">
+<rect x="4" y="6" width="110" height="100" rx="9" fill="#14123e" stroke="#ff7f6e" stroke-width="1.5"/><path d="M4 26H114" stroke="#ff7f6e" stroke-opacity=".6"/>
+<circle cx="13" cy="16" r="2.2" fill="#ff6fb5"/><circle cx="21" cy="16" r="2.2" fill="#ffd45e"/><circle cx="29" cy="16" r="2.2" fill="#4ee08f"/>
+<rect x="38" y="11" width="68" height="10" rx="5" fill="#2a1030"/><g class="brk"><path d="M45 18v-3a2.5 2.5 0 0 1 5 0" fill="none" stroke="#ff7f6e" stroke-width="1.4"/><rect x="43.5" y="17.5" width="8.5" height="5" rx="1" fill="#ff7f6e"/></g><text x="86" y="19" text-anchor="middle" font-size="7.5" fill="#ffb3a8" class="mono">bank.com</text>
+<g class="tri"><path d="M59 40L80 76H38z" fill="#ffd45e" stroke="#ffd45e" stroke-width="3" stroke-linejoin="round"/><path d="M59 50v14" stroke="#2a1030" stroke-width="3.5" stroke-linecap="round"/><circle cx="59" cy="70" r="2.2" fill="#2a1030"/></g>
+<text x="59" y="94" text-anchor="middle" font-size="9" fill="#ffb3a8" font-weight="700">안전하지 않아요</text>
+<text x="59" y="102" text-anchor="middle" font-size="0"> </text></svg>
+<div class="wr"><div class="rs" style="--i:0"><b>기한 만료</b><span>유효기간이 지났어요</span></div><div class="rs" style="--i:1"><b>주소 불일치</b><span>인증서 속 주소가 달라요</span></div><div class="rs" style="--i:2"><b>모르는 발급처</b><span>아는 기관이 서명 안 했어요</span></div></div></div></div>
+</section>
+</div>
+<p class="cap">자물쇠는 <b>암호화 + 신분 확인</b>을 한 번에 해 줘요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
