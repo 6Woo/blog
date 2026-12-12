@@ -9,17 +9,17 @@ body{background:radial-gradient(90% 50% at 50% 0,#241a66 0,transparent 60%) fixe
 html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body{max-width:1100px;margin:0 auto;padding:14px 12px 18px}
 svg text{font-family:inherit}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;backdrop-filter:blur(6px)}
 .mt:focus-visible,.c:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:2px 96px 8px 4px}
 .tag{font:700 12px var(--fm);color:#b9adff;border:1px solid rgba(155,140,255,.6);border-radius:6px;padding:3px 9px;background:rgba(155,140,255,.1)}
 h1{font-size:20px;font-weight:900;letter-spacing:-.03em}
 .hint{font-size:12px;color:var(--mono);font-weight:600}
 #g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:202px;gap:10px;padding:6px}
-.c{--g:#9b7bff;position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:20px;padding:9px 12px 8px;text-align:center;cursor:pointer;box-shadow:0 0 14px color-mix(in srgb,var(--g) 14%,transparent);opacity:.7;filter:blur(.4px) saturate(.85);transition:opacity .45s,filter .45s,transform .45s,box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent;min-width:0}
+.c{--g:#9b7bff;position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:20px;padding:9px 12px 8px;text-align:center;box-shadow:0 0 14px color-mix(in srgb,var(--g) 14%,transparent);opacity:.7;filter:blur(.4px) saturate(.85);transition:opacity .45s,filter .45s,transform .45s,box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent;min-width:0}
 .c:nth-child(3n+2){--g:#ff6fb5}.c:nth-child(3n){--g:#5b9dff}
 .c:hover{filter:none;opacity:.88}
-.c.on{opacity:1;filter:none;transform:scale(1.04);z-index:2;border-color:var(--g);box-shadow:0 0 38px color-mix(in srgb,var(--g) 48%,transparent),0 0 0 1px color-mix(in srgb,var(--g) 40%,transparent)}
+.c.on{opacity:1;filter:none;border-color:var(--g);box-shadow:0 0 38px color-mix(in srgb,var(--g) 48%,transparent),0 0 0 1px color-mix(in srgb,var(--g) 40%,transparent)}
 .c.pin::after{content:"고정";position:absolute;top:8px;right:10px;font:700 10px var(--fm);color:#0d0b24;background:var(--g);border-radius:8px;padding:1px 7px}
 .c h2{font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
 .c .sb{font:600 11px var(--fm);color:var(--sub);margin-top:1px}
@@ -52,13 +52,13 @@ html[data-mo=off] .c{transition:none}
 .m{opacity:0}
 [style*="--kf"]{transform-box:fill-box;transform-origin:center}
 .bar{transform-origin:0 50%}
-.on [style*="--kf"]{animation:var(--kf) 3.4s linear infinite both}
+.on [style*="--kf"]{animation:var(--kf) var(--T,3.4s) linear var(--d,0s) infinite both}
 html[data-mo=off] .on [style*="--kf"]{animation:none}
 @media(max-width:900px){#g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}}
 @media(max-width:600px){#g{grid-template-columns:minmax(0,1fr);gap:12px}body{padding:12px 8px 20px}header{padding:36px 4px 6px}h1{font-size:19px}svg.d{max-height:none}.c .sb{font-size:11.5px}}
 </style></head><body>
 <button class="mt" id="mt" type="button" aria-pressed="false">움직임 끄기</button>
-<header><span class="tag">NETWORK TERMS FOR QA</span><h1>QA 할 때 자주 만나는 네트워크 용어 12개</h1><span class="hint">카드를 누르면 고정돼요</span></header>
+<header><span class="tag">NETWORK TERMS FOR QA</span><h1>QA 할 때 자주 만나는 네트워크 용어 12개</h1></header>
 <main id="g"></main>
 <p class="fn">그림 속 숫자와 주소는 이해를 돕기 위한 예시예요.</p>
 <style id="kf"></style>
@@ -163,7 +163,7 @@ const C=[
  G("m",K("mv",8,30,170,0),DOT(76,17))+G("m",K("mv",34,58,-170,0),DOT(246,29,"dr"))+
  R(6,56,226,14,"bg",7)+
  G("s bar",K("bar",8,60),R(6,56,226,14,"bb",7),"")+
- G("m",K("win",8,28),T(272,63,"0ms","mo"))+G("m",K("win",28,44),T(272,63,"40ms","mo"))+G("m",K("win",44,60),T(272,63,"80ms","mo"))+G("s",K("in",60),T(272,63,"120ms","mo tb"))+
+ G("m",K("win",8,24),T(272,63,"0ms","mo"))+G("m",K("win",33,40),T(272,63,"40ms","mo"))+G("m",K("win",49,56),T(272,63,"80ms","mo"))+G("s",K("in",66),T(272,63,"120ms","mo tb"))+
  T(120,86,"보내고 받기까지 걸린 시간 (예시)","s1")},
 {t:"웹소켓",s:"WebSocket",an:"끊지 않고 이어 둔 전화 통화",tp:"채팅·알림 화면이 새로고침 없이 바뀌는지 본다.",
  v:()=>T(160,13,"일반 요청 · 물어볼 때만 연결","s1")+B(6,18,46,30,"폰")+B(268,18,46,30,"서버")+`<path class="ld" d="M56 33H264"/>`+
@@ -174,19 +174,12 @@ const C=[
  G("m",K("mv",76,92,-150,0),R(200,71,56,18,"bb",9)+T(228,80.5,"새 메시지","s1"))}
 ];
 const g=document.getElementById("g");
-g.innerHTML=C.map((c,i)=>`<div class="c" role="button" tabindex="0" aria-pressed="false" aria-label="${c.t} ${c.s}. 비유: ${c.an}. QA 팁: ${c.tp}"><h2>${c.t}</h2><p class="sb">${c.s}</p><svg class="d" viewBox="0 0 320 96" aria-hidden="true">${c.v()}</svg><p class="an"><span>비유</span>${c.an}</p><p class="tp"><b>QA</b><span>${c.tp}</span></p></div>`).join("");
+g.innerHTML=C.map((c,i)=>`<div class="c on" style="--T:${(3.2+(i*7%5)*.35).toFixed(2)}s;--d:-${(i*1.37%3.2).toFixed(2)}s" aria-label="${c.t} ${c.s}. 비유: ${c.an}. QA 팁: ${c.tp}"><h2>${c.t}</h2><p class="sb">${c.s}</p><svg class="d" viewBox="0 0 320 96" aria-hidden="true">${c.v()}</svg><p class="an"><span>비유</span>${c.an}</p><p class="tp"><b>QA</b><span>${c.tp}</span></p></div>`).join("");
 document.getElementById("kf").textContent=Object.values(KF).join("");
-const cs=[...g.children],H=document.documentElement,mt=document.getElementById("mt");
-let cur=0,pin=-1;
-const show=(i,sc)=>{cs.forEach((c,j)=>c.classList.toggle("on",j==i));cur=i;
- if(sc&&innerWidth<=600){const r=cs[i].getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)cs[i].scrollIntoView({block:"center",behavior:"smooth"})}};
+const H=document.documentElement,mt=document.getElementById("mt");
 const off=()=>H.dataset.mo=="off";
 const setMo=v=>{H.dataset.mo=v?"on":"off";mt.textContent=v?"움직임 끄기":"움직임 켜기";mt.setAttribute("aria-pressed",String(!v));try{localStorage.setItem("qanet-motion",v?"on":"off")}catch(e){}};
 let sv;try{sv=localStorage.getItem("qanet-motion")}catch(e){}
 setMo(sv!="off");
 mt.onclick=()=>setMo(off());
-const tog=i=>{if(pin==i){pin=-1;cs[i].classList.remove("pin");cs[i].setAttribute("aria-pressed","false")}else{cs.forEach(c=>{c.classList.remove("pin");c.setAttribute("aria-pressed","false")});pin=i;cs[i].classList.add("pin");cs[i].setAttribute("aria-pressed","true");show(i)}};
-cs.forEach((c,i)=>{c.onclick=()=>tog(i);c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();tog(i)}}});
-show(0);
-setInterval(()=>{if(pin<0&&!off()&&!document.hidden)show((cur+1)%cs.length,1)},3400);
 </script></body></html>
