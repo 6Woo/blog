@@ -19,9 +19,7 @@ h1{font-size:20px;font-weight:900;letter-spacing:-.03em}
 .c{--g:#9b7bff;position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:20px;padding:12px 16px 12px;text-align:center;cursor:pointer;box-shadow:0 0 14px color-mix(in srgb,var(--g) 14%,transparent);transition:transform .45s,box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent;min-width:0}
 .c:nth-child(3n+2){--g:#ff6fb5}.c:nth-child(3n){--g:#5b9dff}
 .c:hover{border-color:var(--g)}
-.c.pin{transform:scale(1.03);z-index:2;border-color:var(--g);box-shadow:0 0 38px color-mix(in srgb,var(--g) 48%,transparent),0 0 0 1px color-mix(in srgb,var(--g) 40%,transparent)}
 .nb{position:absolute;top:12px;left:14px;font:800 13px var(--fm);color:#0d0b24;background:var(--g);border-radius:99px;min-width:28px;padding:2px 9px}
-.c.pin::after{content:"고정";position:absolute;top:12px;right:14px;font:700 10px var(--fm);color:#0d0b24;background:var(--g);border-radius:8px;padding:2px 8px}
 .c h2{font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
 .c .sb{font:600 12px var(--fm);color:var(--sub);margin-top:2px}
 svg.d{display:block;width:100%;height:150px;margin:14px auto 0;flex:none;overflow:visible}
@@ -56,7 +54,7 @@ html[data-mo=off] [style*="--kf"]{animation:none}
 @media(max-width:600px){#g{grid-template-columns:minmax(0,1fr);gap:12px;padding:6px 2px}body{padding:12px 8px 20px}header{padding:36px 4px 6px}h1{font-size:19px}svg.d{height:auto}.c h2{font-size:19px}.an{font-size:13px;margin-top:8px}}
 </style></head><body>
 <button class="mt" id="mt" type="button" aria-pressed="false">움직임 끄기</button>
-<header><span class="tag">AWS CORE 10</span><h1>AWS 핵심 개념 10개, 도시에 빗대어 봐요</h1><span class="hint">카드마다 따로 움직여요 · 누르면 크게 고정돼요</span></header>
+<header><span class="tag">AWS CORE 10</span><h1>AWS 핵심 개념 10개, 도시에 빗대어 봐요</h1><span class="hint">카드마다 따로 움직여요</span></header>
 <main id="g"></main>
 <p class="fn">그림 속 숫자(지연 시간·CPU 비율·인스턴스 크기·CIDR 등)는 이해를 돕기 위한 예시 값이에요.</p>
 <style id="kf"></style>
@@ -174,15 +172,12 @@ const C=[
 ];
 const DU=[3.4,4.3,3.7,4.9,3.9,5.2,4.5,3.6,4.8,4.1],DL=[0.4,2.6,1.1,3.8,0.2,4.4,2.0,3.0,1.6,3.3];
 const g=document.getElementById("g");
-g.innerHTML=C.map((c,i)=>`<div class="c" style="--du:${DU[i]}s;--dl:-${DL[i]}s" role="button" tabindex="0" aria-pressed="false" aria-label="${i+1}. ${c.t} ${c.s}. ${c.an}"><span class="nb">${i+1}</span><h2>${c.t}</h2><p class="sb">${c.s}</p><svg class="d" viewBox="0 0 320 110" aria-hidden="true">${c.v()}</svg><p class="an"><span>비유</span>${c.an}</p></div>`).join("");
+g.innerHTML=C.map((c,i)=>`<div class="c" style="--du:${DU[i]}s;--dl:-${DL[i]}s" role="group" aria-label="${i+1}. ${c.t} ${c.s}. ${c.an}"><span class="nb">${i+1}</span><h2>${c.t}</h2><p class="sb">${c.s}</p><svg class="d" viewBox="0 0 320 110" aria-hidden="true">${c.v()}</svg><p class="an"><span>비유</span>${c.an}</p></div>`).join("");
 document.getElementById("kf").textContent=Object.values(KF).join("");
 const cs=[...g.children],H=document.documentElement,mt=document.getElementById("mt");
-let pin=-1;
 const off=()=>H.dataset.mo=="off";
 const setMo=v=>{H.dataset.mo=v?"on":"off";mt.textContent=v?"움직임 끄기":"움직임 켜기";mt.setAttribute("aria-pressed",String(!v));try{localStorage.setItem("aws10-motion",v?"on":"off")}catch(e){}};
 let sv;try{sv=localStorage.getItem("aws10-motion")}catch(e){}
 setMo(sv!="off");
 mt.onclick=()=>setMo(off());
-const tog=i=>{if(pin==i){pin=-1;cs[i].classList.remove("pin");cs[i].setAttribute("aria-pressed","false")}else{cs.forEach(c=>{c.classList.remove("pin");c.setAttribute("aria-pressed","false")});pin=i;cs[i].classList.add("pin");cs[i].setAttribute("aria-pressed","true")}};
-cs.forEach((c,i)=>{c.onclick=()=>tog(i);c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();tog(i)}}});
 </script></body></html>
