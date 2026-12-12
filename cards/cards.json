@@ -1,50 +1,386 @@
 [
-  {"id":"os10","file":"os10.html","cat":"운영체제","title":"운영체제 10개념 카드","desc":"스택과 힙, RAM 과 디스크, 가상 메모리, 페이징 같은 운영체제 핵심 10개를 움직이는 그림으로 훑어요."},
-  {"id":"vibe-cs","file":"cards.html","cat":"AI 도구","title":"바이브코딩해도 이건 알고 가자","desc":"AI 코딩 도구를 쓸 때 알아야 할 Claude Code 용어 10개를 카드로 모았어요."},
-  {"id":"osi7","file":"osi7.html","cat":"네트워크","title":"OSI 7계층","desc":"데이터가 7개 계층을 지나며 포장되는 과정을 움직임으로 보여 줘요."},
-  {"id":"lb3","file":"lb3.html","cat":"네트워크","title":"로드밸런서 3종","desc":"요청이 서버로 나뉘어 가는 방식 세 가지를 나란히 비교해요."},
-  {"id":"tile-lost","file":"tile-lost.html","cat":"네트워크","title":"타일 3번이 사라지면? QUIC, UDP, TCP","desc":"패킷이 하나 유실됐을 때 세 프로토콜이 어떻게 다르게 움직이는지 비교해요."},
-  {"id":"qa-network","file":"qa-network.html","cat":"네트워크","title":"QA 할 때 자주 만나는 네트워크 용어 12개","desc":"테스트하다 마주치는 네트워크 용어 12개를 카드로 하나씩 짚어 줘요."},
-  {"id":"aws10","file":"aws10.html","cat":"AWS","title":"AWS 핵심 10개념, 도시로 보기","desc":"리전부터 CloudWatch 까지 AWS 핵심 10개를 도시 비유와 움직이는 그림으로 훑어요."},
-  {"id":"linux-dirs","file":"linux-dirs.html","cat":"운영체제","title":"리눅스 디렉터리 구조","desc":""},
-  {"id":"bigo-cheatsheet","file":"bigo-cheatsheet.html","cat":"자료구조","title":"자료구조 Big-O 치트시트","desc":""},
-  {"id":"jwt","file":"jwt.html","cat":"서버·인프라","title":"JWT 란?","desc":""},
-  {"id":"tree-traversal","file":"tree-traversal.html","cat":"자료구조","title":"트리 순회 알고리즘 4가지","desc":""},
-  {"id":"sharding-partition-replica","file":"sharding-partition-replica.html","cat":"서버·인프라","title":"Partitioning vs Sharding vs Replication (파티셔닝 vs 샤딩 vs 복제)","desc":""},
-  {"id":"lb-algorithms","file":"lb-algorithms.html","cat":"네트워크","title":"로드밸런싱 알고리즘 6가지","desc":""},
-  {"id":"proxy-vs-reverse","file":"proxy-vs-reverse.html","cat":"네트워크","title":"프록시 vs 리버스 프록시","desc":""},
-  {"id":"http-methods","file":"http-methods.html","cat":"네트워크","title":"HTTP 메서드 한눈에","desc":""},
-  {"id":"deploy-patterns","file":"deploy-patterns.html","cat":"서버·인프라","title":"배포 패턴 8가지","desc":""},
-  {"id":"rate-limiting","file":"rate-limiting.html","cat":"서버·인프라","title":"Rate Limiting 알고리즘 5가지","desc":""},
-  {"id":"ml-vs-dl","file":"ml-vs-dl.html","cat":"AI 도구","title":"AI·머신러닝·딥러닝 차이","desc":""},
-  {"id":"is-gen-ai","file":"is-gen-ai.html","cat":"AI 도구","title":"이 AI는 생성형 AI일까?","desc":""},
-  {"id":"gen-model-types","file":"gen-model-types.html","cat":"AI 도구","title":"생성형 AI 모델의 종류","desc":""},
-  {"id":"transformer-hallucination-prompt","file":"transformer-hallucination-prompt.html","cat":"AI 도구","title":"트랜스포머·할루시네이션·프롬프트","desc":""},
-  {"id":"text-to-x-models","file":"text-to-x-models.html","cat":"AI 도구","title":"Generative AI 모델 종류 한눈에","desc":""},
-  {"id":"genai-code-landscape","file":"genai-code-landscape.html","cat":"AI 도구","title":"생성형 AI 활용 지도와 코드 AI","desc":""},
-  {"id":"process-thread-deadlock","file":"process-thread-deadlock.html","cat":"운영체제","title":"프로세스 vs 스레드와 데드락","desc":""},
-  {"id":"filesystem-inode","file":"filesystem-inode.html","cat":"운영체제","title":"파일 시스템 — inode·링크·권한","desc":""},
-  {"id":"dns","file":"dns.html","cat":"네트워크","title":"DNS — 인터넷 전화번호부","desc":""},
-  {"id":"https-tls","file":"https-tls.html","cat":"네트워크","title":"HTTPS 자물쇠 (TLS)","desc":""},
-  {"id":"ip-subnet-nat","file":"ip-subnet-nat.html","cat":"네트워크","title":"IP 주소·서브넷·NAT 공유기","desc":""},
-  {"id":"aws-vpc-security","file":"aws-vpc-security.html","cat":"AWS","title":"AWS 네트워크 기본 — VPC·서브넷·보안 그룹","desc":""},
-  {"id":"aws-compute-storage","file":"aws-compute-storage.html","cat":"AWS","title":"AWS 컴퓨트·스토리지 고르기","desc":""},
-  {"id":"bedrock-overview","file":"bedrock-overview.html","cat":"AWS","title":"Amazon Bedrock 한눈에","desc":""},
-  {"id":"bedrock-rag-agents","file":"bedrock-rag-agents.html","cat":"AWS","title":"Bedrock 로 앱 만들기 — 지식 베이스·에이전트·가드레일","desc":""},
-  {"id":"ds-hash-stack-queue","file":"ds-hash-stack-queue.html","cat":"자료구조","title":"해시 테이블·스택·큐·연결 리스트","desc":""},
-  {"id":"ds-graph-heap","file":"ds-graph-heap.html","cat":"자료구조","title":"그래프·BFS/DFS·힙","desc":""},
-  {"id":"caching","file":"caching.html","cat":"서버·인프라","title":"캐시 — 자주 쓰는 건 가까이","desc":""},
-  {"id":"container-vs-vm","file":"container-vs-vm.html","cat":"서버·인프라","title":"컨테이너(도커) vs 가상머신","desc":""},
-  {"id":"autoscale-ha","file":"autoscale-ha.html","cat":"서버·인프라","title":"오토스케일링·헬스체크·고가용성","desc":""},
-  {"id":"db-index-transaction","file":"db-index-transaction.html","cat":"서버·인프라","title":"DB 인덱스와 트랜잭션(ACID)","desc":""},
-  {"id":"k8s-cluster-node-pod","file":"k8s-cluster-node-pod.html","cat":"서버·인프라","title":"쿠버네티스 구조 — 클러스터·노드·파드","desc":""},
-  {"id":"k8s-deploy-service","file":"k8s-deploy-service.html","cat":"서버·인프라","title":"쿠버네티스로 앱 굴리기 — 디플로이먼트·서비스·인그레스","desc":""},
-  {"id":"ecs-eks-fargate","file":"ecs-eks-fargate.html","cat":"AWS","title":"AWS 컨테이너 서비스 — ECS vs EKS, 그리고 Fargate","desc":""},
-  {"id":"waf","file":"waf.html","cat":"AWS","title":"WAF(웹 방화벽) — 웹 요청을 검문하는 경비","desc":""},
-  {"id":"tls-advanced","file":"tls-advanced.html","cat":"네트워크","title":"TLS 심화 — mTLS·TLS 종료·인증서 체인","desc":""},
-  {"id":"sso-oauth-oidc-saml","file":"sso-oauth-oidc-saml.html","cat":"보안·인증","title":"로그인의 큰 그림 — SSO·OAuth·OIDC·SAML","desc":""},
-  {"id":"sso-scim-mfa","file":"sso-scim-mfa.html","cat":"보안·인증","title":"계정 관리 자동화 — SCIM·MFA·RBAC","desc":""},
-  {"id":"aws-observe-trail-watch-bridge","file":"aws-observe-trail-watch-bridge.html","cat":"AWS","title":"AWS 관찰·감사 3총사 — CloudTrail·CloudWatch·EventBridge","desc":""},
-  {"id":"aws-log-audit-services","file":"aws-log-audit-services.html","cat":"AWS","title":"AWS 로그·감사·보안 감시 서비스 — 이름이 비슷해서 헷갈리는 것들","desc":""},
-  {"id":"aws-messaging-sqs-sns-kinesis","file":"aws-messaging-sqs-sns-kinesis.html","cat":"AWS","title":"AWS 메시지·스트림 서비스 — SQS·SNS·Kinesis","desc":""}
+ {
+  "id": "os10",
+  "file": "os10.html",
+  "cat": "운영체제",
+  "title": "운영체제 10개념 카드",
+  "desc": "스택과 힙, RAM 과 디스크, 가상 메모리, 페이징 같은 운영체제 핵심 10개를 움직이는 그림으로 훑어요.",
+  "keywords": "OS operating system 운영체제 프로세스 스레드 메모리 커널 스케줄링"
+ },
+ {
+  "id": "vibe-cs",
+  "file": "cards.html",
+  "cat": "AI 도구",
+  "title": "바이브코딩해도 이건 알고 가자",
+  "desc": "AI 코딩 도구를 쓸 때 알아야 할 Claude Code 용어 10개를 카드로 모았어요.",
+  "keywords": "vibe coding 바이브코딩 AI 코딩 LLM 프롬프트"
+ },
+ {
+  "id": "osi7",
+  "file": "osi7.html",
+  "cat": "네트워크",
+  "title": "OSI 7계층",
+  "desc": "데이터가 7개 계층을 지나며 포장되는 과정을 움직임으로 보여 줘요.",
+  "keywords": "OSI 7 layer 계층 네트워크 TCP IP 물리 데이터링크"
+ },
+ {
+  "id": "lb3",
+  "file": "lb3.html",
+  "cat": "네트워크",
+  "title": "로드밸런서 3종",
+  "desc": "요청이 서버로 나뉘어 가는 방식 세 가지를 나란히 비교해요.",
+  "keywords": "load balancer 로드밸런서 L4 L7 ALB NLB 부하분산"
+ },
+ {
+  "id": "tile-lost",
+  "file": "tile-lost.html",
+  "cat": "네트워크",
+  "title": "타일 3번이 사라지면? QUIC, UDP, TCP",
+  "desc": "패킷이 하나 유실됐을 때 세 프로토콜이 어떻게 다르게 움직이는지 비교해요.",
+  "keywords": "QUIC UDP TCP HTTP3 패킷 손실 head-of-line 헤드오브라인"
+ },
+ {
+  "id": "qa-network",
+  "file": "qa-network.html",
+  "cat": "네트워크",
+  "title": "QA 할 때 자주 만나는 네트워크 용어 12개",
+  "desc": "테스트하다 마주치는 네트워크 용어 12개를 카드로 하나씩 짚어 줘요.",
+  "keywords": "QA 테스트 IP DNS HTTPS 포트 쿠키 세션 프록시 CDN 타임아웃 레이턴시 웹소켓 websocket 상태코드"
+ },
+ {
+  "id": "aws10",
+  "file": "aws10.html",
+  "cat": "AWS",
+  "title": "AWS 핵심 10개념, 도시로 보기",
+  "desc": "리전부터 CloudWatch 까지 AWS 핵심 10개를 도시 비유와 움직이는 그림으로 훑어요.",
+  "keywords": "AWS EC2 S3 VPC IAM RDS Lambda 클라우드 아마존"
+ },
+ {
+  "id": "linux-dirs",
+  "file": "linux-dirs.html",
+  "cat": "운영체제",
+  "title": "리눅스 디렉터리 구조",
+  "desc": "",
+  "keywords": "linux 리눅스 디렉터리 폴더 /etc /var /usr /bin 파일시스템"
+ },
+ {
+  "id": "bigo-cheatsheet",
+  "file": "bigo-cheatsheet.html",
+  "cat": "자료구조",
+  "title": "자료구조 Big-O 치트시트",
+  "desc": "",
+  "keywords": "Big-O 빅오 시간복잡도 알고리즘 복잡도 자료구조"
+ },
+ {
+  "id": "jwt",
+  "file": "jwt.html",
+  "cat": "서버·인프라",
+  "title": "JWT 란?",
+  "desc": "",
+  "keywords": "JWT JSON web token 토큰 인증 로그인 bearer"
+ },
+ {
+  "id": "tree-traversal",
+  "file": "tree-traversal.html",
+  "cat": "자료구조",
+  "title": "트리 순회 알고리즘 4가지",
+  "desc": "",
+  "keywords": "tree 트리 순회 preorder inorder postorder 전위 중위 후위 BFS 알고리즘"
+ },
+ {
+  "id": "sharding-partition-replica",
+  "file": "sharding-partition-replica.html",
+  "cat": "서버·인프라",
+  "title": "Partitioning vs Sharding vs Replication (파티셔닝 vs 샤딩 vs 복제)",
+  "desc": "",
+  "keywords": "sharding 샤딩 partition 파티셔닝 replication replica 복제 DB 분산"
+ },
+ {
+  "id": "lb-algorithms",
+  "file": "lb-algorithms.html",
+  "cat": "네트워크",
+  "title": "로드밸런싱 알고리즘 6가지",
+  "desc": "",
+  "keywords": "load balancing round robin 라운드로빈 least connections 해시 가중치 로드밸런서"
+ },
+ {
+  "id": "proxy-vs-reverse",
+  "file": "proxy-vs-reverse.html",
+  "cat": "네트워크",
+  "title": "프록시 vs 리버스 프록시",
+  "desc": "",
+  "keywords": "proxy 프록시 reverse proxy 리버스 프록시 nginx 포워드"
+ },
+ {
+  "id": "http-methods",
+  "file": "http-methods.html",
+  "cat": "네트워크",
+  "title": "HTTP 메서드 한눈에",
+  "desc": "",
+  "keywords": "HTTP GET POST PUT PATCH DELETE REST API 메서드 멱등"
+ },
+ {
+  "id": "deploy-patterns",
+  "file": "deploy-patterns.html",
+  "cat": "서버·인프라",
+  "title": "배포 패턴 8가지",
+  "desc": "",
+  "keywords": "deploy 배포 blue green 블루그린 canary 카나리 rolling 롤링 CI/CD"
+ },
+ {
+  "id": "rate-limiting",
+  "file": "rate-limiting.html",
+  "cat": "서버·인프라",
+  "title": "Rate Limiting 알고리즘 5가지",
+  "desc": "",
+  "keywords": "rate limit 레이트리밋 throttle 쓰로틀 token bucket leaky bucket 요청 제한"
+ },
+ {
+  "id": "ml-vs-dl",
+  "file": "ml-vs-dl.html",
+  "cat": "AI 도구",
+  "title": "AI·머신러닝·딥러닝 차이",
+  "desc": "",
+  "keywords": "machine learning deep learning 머신러닝 딥러닝 AI 인공지능 신경망"
+ },
+ {
+  "id": "is-gen-ai",
+  "file": "is-gen-ai.html",
+  "cat": "AI 도구",
+  "title": "이 AI는 생성형 AI일까?",
+  "desc": "",
+  "keywords": "generative AI 생성형 AI 판별 LLM"
+ },
+ {
+  "id": "gen-model-types",
+  "file": "gen-model-types.html",
+  "cat": "AI 도구",
+  "title": "생성형 AI 모델의 종류",
+  "desc": "",
+  "keywords": "generative model 생성 모델 LLM GPT diffusion 확산 GAN 토큰 token"
+ },
+ {
+  "id": "transformer-hallucination-prompt",
+  "file": "transformer-hallucination-prompt.html",
+  "cat": "AI 도구",
+  "title": "트랜스포머·할루시네이션·프롬프트",
+  "desc": "",
+  "keywords": "transformer 트랜스포머 hallucination 할루시네이션 prompt 프롬프트 attention LLM"
+ },
+ {
+  "id": "text-to-x-models",
+  "file": "text-to-x-models.html",
+  "cat": "AI 도구",
+  "title": "Generative AI 모델 종류 한눈에",
+  "desc": "",
+  "keywords": "text-to-image text-to-video text-to-speech 텍스트 이미지 영상 음성 생성 모델 diffusion"
+ },
+ {
+  "id": "genai-code-landscape",
+  "file": "genai-code-landscape.html",
+  "cat": "AI 도구",
+  "title": "생성형 AI 활용 지도와 코드 AI",
+  "desc": "",
+  "keywords": "generative AI 생성형 AI code 코드 코파일럿 copilot 에이전트 agent 코딩 도구"
+ },
+ {
+  "id": "process-thread-deadlock",
+  "file": "process-thread-deadlock.html",
+  "cat": "운영체제",
+  "title": "프로세스 vs 스레드와 데드락",
+  "desc": "",
+  "keywords": "process thread deadlock 프로세스 스레드 데드락 교착 mutex lock 동시성"
+ },
+ {
+  "id": "filesystem-inode",
+  "file": "filesystem-inode.html",
+  "cat": "운영체제",
+  "title": "파일 시스템 — inode·링크·권한",
+  "desc": "",
+  "keywords": "inode 아이노드 file system 파일시스템 link 링크 symlink 권한 chmod permission"
+ },
+ {
+  "id": "dns",
+  "file": "dns.html",
+  "cat": "네트워크",
+  "title": "DNS — 인터넷 전화번호부",
+  "desc": "",
+  "keywords": "DNS 도메인 domain 네임서버 name server A CNAME MX TTL record 레코드"
+ },
+ {
+  "id": "https-tls",
+  "file": "https-tls.html",
+  "cat": "네트워크",
+  "title": "HTTPS 자물쇠 (TLS)",
+  "desc": "",
+  "keywords": "HTTPS TLS SSL 인증서 certificate 암호화 handshake 핸드셰이크 자물쇠"
+ },
+ {
+  "id": "ip-subnet-nat",
+  "file": "ip-subnet-nat.html",
+  "cat": "네트워크",
+  "title": "IP 주소·서브넷·NAT 공유기",
+  "desc": "",
+  "keywords": "IP subnet 서브넷 CIDR NAT 공유기 사설 private public 공인 게이트웨이"
+ },
+ {
+  "id": "aws-vpc-security",
+  "file": "aws-vpc-security.html",
+  "cat": "AWS",
+  "title": "AWS 네트워크 기본 — VPC·서브넷·보안 그룹",
+  "desc": "",
+  "keywords": "AWS VPC subnet 서브넷 security group 보안 그룹 NACL IGW 인터넷 게이트웨이 NAT"
+ },
+ {
+  "id": "aws-compute-storage",
+  "file": "aws-compute-storage.html",
+  "cat": "AWS",
+  "title": "AWS 컴퓨트·스토리지 고르기",
+  "desc": "",
+  "keywords": "AWS EC2 Lambda ECS S3 EBS EFS 컴퓨트 스토리지 서버리스"
+ },
+ {
+  "id": "bedrock-overview",
+  "file": "bedrock-overview.html",
+  "cat": "AWS",
+  "title": "Amazon Bedrock 한눈에",
+  "desc": "",
+  "keywords": "Amazon Bedrock 베드락 foundation model 파운데이션 모델 생성형 AI LLM"
+ },
+ {
+  "id": "bedrock-rag-agents",
+  "file": "bedrock-rag-agents.html",
+  "cat": "AWS",
+  "title": "Bedrock 로 앱 만들기 — 지식 베이스·에이전트·가드레일",
+  "desc": "",
+  "keywords": "Bedrock RAG knowledge base 지식 베이스 agent 에이전트 guardrails 가드레일 검색 증강"
+ },
+ {
+  "id": "ds-hash-stack-queue",
+  "file": "ds-hash-stack-queue.html",
+  "cat": "자료구조",
+  "title": "해시 테이블·스택·큐·연결 리스트",
+  "desc": "",
+  "keywords": "hash table 해시 stack 스택 queue 큐 linked list 연결 리스트 자료구조"
+ },
+ {
+  "id": "ds-graph-heap",
+  "file": "ds-graph-heap.html",
+  "cat": "자료구조",
+  "title": "그래프·BFS/DFS·힙",
+  "desc": "",
+  "keywords": "graph 그래프 BFS DFS heap 힙 priority queue 우선순위 큐 자료구조"
+ },
+ {
+  "id": "caching",
+  "file": "caching.html",
+  "cat": "서버·인프라",
+  "title": "캐시 — 자주 쓰는 건 가까이",
+  "desc": "",
+  "keywords": "cache 캐시 Redis 레디스 CDN TTL memcached 캐싱"
+ },
+ {
+  "id": "container-vs-vm",
+  "file": "container-vs-vm.html",
+  "cat": "서버·인프라",
+  "title": "컨테이너(도커) vs 가상머신",
+  "desc": "",
+  "keywords": "container 컨테이너 Docker 도커 VM virtual machine 가상머신 hypervisor"
+ },
+ {
+  "id": "autoscale-ha",
+  "file": "autoscale-ha.html",
+  "cat": "서버·인프라",
+  "title": "오토스케일링·헬스체크·고가용성",
+  "desc": "",
+  "keywords": "autoscaling 오토스케일링 health check 헬스체크 HA high availability 고가용성 이중화"
+ },
+ {
+  "id": "db-index-transaction",
+  "file": "db-index-transaction.html",
+  "cat": "서버·인프라",
+  "title": "DB 인덱스와 트랜잭션(ACID)",
+  "desc": "",
+  "keywords": "DB database 데이터베이스 index 인덱스 transaction 트랜잭션 ACID SQL B-tree 락 lock"
+ },
+ {
+  "id": "k8s-cluster-node-pod",
+  "file": "k8s-cluster-node-pod.html",
+  "cat": "서버·인프라",
+  "title": "쿠버네티스 구조 — 클러스터·노드·파드",
+  "desc": "",
+  "keywords": "Kubernetes k8s 쿠버네티스 cluster 클러스터 node 노드 pod 파드 control plane"
+ },
+ {
+  "id": "k8s-deploy-service",
+  "file": "k8s-deploy-service.html",
+  "cat": "서버·인프라",
+  "title": "쿠버네티스로 앱 굴리기 — 디플로이먼트·서비스·인그레스",
+  "desc": "",
+  "keywords": "Kubernetes k8s 쿠버네티스 deployment 디플로이먼트 service 서비스 ingress 인그레스 롤링"
+ },
+ {
+  "id": "ecs-eks-fargate",
+  "file": "ecs-eks-fargate.html",
+  "cat": "AWS",
+  "title": "AWS 컨테이너 서비스 — ECS vs EKS, 그리고 Fargate",
+  "desc": "",
+  "keywords": "AWS ECS EKS Fargate 파게이트 container 컨테이너 Kubernetes k8s 쿠버네티스"
+ },
+ {
+  "id": "waf",
+  "file": "waf.html",
+  "cat": "AWS",
+  "title": "WAF(웹 방화벽) — 웹 요청을 검문하는 경비",
+  "desc": "",
+  "keywords": "WAF web application firewall 웹 방화벽 SQL injection XSS 공격 차단 AWS"
+ },
+ {
+  "id": "tls-advanced",
+  "file": "tls-advanced.html",
+  "cat": "네트워크",
+  "title": "TLS 심화 — mTLS·TLS 종료·인증서 체인",
+  "desc": "",
+  "keywords": "TLS mTLS 상호 인증 TLS termination 종료 certificate chain 인증서 체인 CA 루트"
+ },
+ {
+  "id": "sso-oauth-oidc-saml",
+  "file": "sso-oauth-oidc-saml.html",
+  "cat": "보안·인증",
+  "title": "로그인의 큰 그림 — SSO·OAuth·OIDC·SAML",
+  "desc": "",
+  "keywords": "SSO OAuth OIDC SAML 로그인 인증 authentication 인가 authorization 싱글 사인온"
+ },
+ {
+  "id": "sso-scim-mfa",
+  "file": "sso-scim-mfa.html",
+  "cat": "보안·인증",
+  "title": "계정 관리 자동화 — SCIM·MFA·RBAC",
+  "desc": "",
+  "keywords": "SCIM MFA 2FA RBAC 계정 account provisioning 다중 인증 권한 role 역할"
+ },
+ {
+  "id": "aws-observe-trail-watch-bridge",
+  "file": "aws-observe-trail-watch-bridge.html",
+  "cat": "AWS",
+  "title": "AWS 관찰·감사 3총사 — CloudTrail·CloudWatch·EventBridge",
+  "desc": "",
+  "keywords": "AWS CloudTrail CloudWatch EventBridge 감사 audit 모니터링 monitoring 로그 log 이벤트"
+ },
+ {
+  "id": "aws-log-audit-services",
+  "file": "aws-log-audit-services.html",
+  "cat": "AWS",
+  "title": "AWS 로그·감사·보안 감시 서비스 — 이름이 비슷해서 헷갈리는 것들",
+  "desc": "",
+  "keywords": "AWS CloudTrail CloudWatch Config GuardDuty Security Hub Inspector 로그 감사 보안 감시"
+ },
+ {
+  "id": "aws-messaging-sqs-sns-kinesis",
+  "file": "aws-messaging-sqs-sns-kinesis.html",
+  "cat": "AWS",
+  "title": "AWS 메시지·스트림 서비스 — SQS·SNS·Kinesis",
+  "desc": "",
+  "keywords": "AWS SQS SNS Kinesis 큐 queue 메시지 message 스트림 stream pub/sub 구독"
+ }
 ]
