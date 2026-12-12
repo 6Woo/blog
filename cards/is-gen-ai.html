@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이 AI 는 생성형 AI 일까?</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;margin-top:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+.c.top{margin-top:0}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6}
+.an b{color:var(--g)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+@keyframes rp{0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--g) 40%,transparent))}50%{filter:drop-shadow(0 0 9px var(--g))}}
+@keyframes fl{to{stroke-dashoffset:-7}}
+/* 01 flow */
+.fw{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:center;margin-top:12px;padding:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22)}
+.bx{min-width:0;min-height:62px;display:flex;flex-direction:column;justify-content:center;border-radius:14px;padding:8px 8px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 13%,#100e38);text-align:center;animation:rp var(--d) ease-in-out infinite}
+.bx b{display:block;font-size:13px;font-weight:800;color:#fff}
+.bx small{display:block;font:600 10.5px ui-monospace,Menlo,monospace;color:var(--g);margin-top:3px;line-height:1.35}
+.ar{position:relative;height:22px}
+.ar::before{content:"";position:absolute;left:2px;right:8px;top:10px;border-top:2px dashed color-mix(in srgb,var(--g) 60%,transparent)}
+.ar::after{content:"";position:absolute;right:2px;top:5px;border:6px solid transparent;border-left:9px solid var(--g);border-right:0}
+.ar i{position:absolute;top:6px;left:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);opacity:0;animation:fo var(--t) linear infinite;animation-delay:calc(var(--k)*var(--t)/-3)}
+@keyframes fo{0%{left:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{left:calc(100% - 12px);opacity:0}}
+.fm{font:800 1.1em ui-monospace,Menlo,monospace;color:var(--y)}
+.fx{font:900 24px ui-monospace,Menlo,monospace!important;line-height:1}
+.br{text-align:center;font-size:13.5px;font-weight:700;color:#fff;margin-top:12px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--y) 14%,transparent);border:1px solid color-mix(in srgb,var(--y) 55%,transparent)}
+.br b{color:var(--y)}.br i{display:inline-block;font-style:normal;color:var(--y);animation:bn 1.4s ease-in-out infinite}
+@keyframes bn{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+/* 02 judge */
+.sys{display:flex;justify-content:center;margin-top:12px}
+.sys span{font:800 14px ui-monospace,Menlo,monospace;color:#fff;border-radius:14px;padding:8px 20px;border:1.5px solid var(--p);background:color-mix(in srgb,var(--p) 18%,#100e38);animation:rp 4.6s ease-in-out infinite;--g:var(--p)}
+.sp{height:64px;margin-top:-2px}
+.pt{fill:none;stroke-width:2;stroke-dasharray:3 5;animation:fl 1.2s linear infinite;opacity:.7}
+.dd{offset-rotate:0deg;opacity:0;animation:od var(--t) linear infinite;animation-delay:calc(var(--k)*-1s)}
+@keyframes od{0%{offset-distance:0%;opacity:0}12%{opacity:1}86%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.jg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pn{--g:#5b9dff;min-width:0;border-radius:18px;padding:10px;background:color-mix(in srgb,var(--g) 7%,#0a0820);border:1.5px dashed color-mix(in srgb,var(--g) 65%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite;display:flex;flex-direction:column}
+.pn>h3{font:800 clamp(12.5px,1.8vw,15px) ui-monospace,Menlo,monospace;color:var(--g);text-align:center;border-radius:999px;padding:3px 8px;background:color-mix(in srgb,var(--g) 16%,transparent);align-self:center;line-height:1.3}
+.pn>p{font:600 10.5px ui-monospace,Menlo,monospace;color:var(--mono);text-align:center;margin:6px 0 8px}
+.ch{display:grid;gap:7px;grid-auto-rows:1fr;flex:1}
+.ch div{min-width:0;border-radius:12px;padding:7px 9px;background:#100e38;border:1.2px solid color-mix(in srgb,var(--g) 50%,transparent);animation:cb 3.8s ease-in-out infinite;animation-delay:var(--o)}
+@keyframes cb{0%,100%{transform:translateY(0);border-color:color-mix(in srgb,var(--g) 40%,transparent)}50%{transform:translateY(-2px);border-color:var(--g)}}
+.ch small{display:block;font:700 9.5px ui-monospace,Menlo,monospace;color:var(--g);letter-spacing:.04em}
+.ch b{display:block;font-size:13px;font-weight:800;color:#fff;margin-top:1px}
+.ch em{display:block;font-style:normal;font-size:11.5px;font-weight:500;color:#b9b2e6;margin-top:1px;line-height:1.35}
+/* 03 make */
+.av{position:relative;height:30px}
+.av::before{content:"";position:absolute;left:50%;top:0;bottom:8px;border-left:2px dashed color-mix(in srgb,var(--g) 60%,transparent)}
+.av::after{content:"";position:absolute;left:calc(50% - 6px);bottom:1px;border:6px solid transparent;border-top:9px solid var(--g);border-bottom:0}
+.av i{position:absolute;left:calc(50% - 4.5px);top:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);opacity:0;animation:fov var(--t) linear infinite;animation-delay:calc(var(--k)*var(--t)/-3)}
+@keyframes fov{0%{top:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{top:calc(100% - 9px);opacity:0}}
+.mk{margin-top:12px;padding:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22)}
+.g2,.g3{display:grid;gap:8px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mk .bx{min-height:56px}
+.rs{min-width:0;border-radius:14px;padding:8px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 11%,#100e38);text-align:center;animation:rp var(--d) ease-in-out var(--o) infinite}
+.rs b{display:block;font-size:14px;font-weight:800;color:#fff}
+.rs small{display:block;font:600 10px ui-monospace,Menlo,monospace;color:var(--g);margin-top:2px;line-height:1.35}
+.rs em{display:block;font-style:normal;font-size:11.5px;color:#d6d0f5;margin-top:4px;line-height:1.35;font-weight:600}
+/* 04 analogy */
+.hl{fill:color-mix(in srgb,var(--g) 30%,transparent);stroke:var(--g);opacity:0;animation:hp 4.8s ease-in-out infinite}
+@keyframes hp{0%,6%,40%,100%{opacity:0}14%,32%{opacity:1}}
+.ob{fill:#0a0820;stroke:rgba(155,140,255,.35)}
+.tx{font-size:12px;font-weight:700;fill:#efeaff;text-anchor:middle}
+.tm{font-size:10.5px;font-weight:700;fill:var(--mono);text-anchor:middle}
+.dr{fill:none;stroke:var(--g);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dw 5s ease-in-out infinite;animation-delay:var(--o)}
+@keyframes dw{0%,6%{stroke-dashoffset:1}50%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.spk{fill:var(--y);transform-box:fill-box;transform-origin:center;animation:tw 2.3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
+.sun{fill:var(--y);transform-box:fill-box;transform-origin:center;animation:sn 3.2s ease-in-out infinite}
+@keyframes sn{0%,100%{transform:scale(.85)}50%{transform:scale(1.15)}}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.lead{font-size:13.5px}.cap{font-size:13px}.row2{grid-template-columns:minmax(0,1fr)}.fw{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);padding:8px 6px}.bx{padding:6px 4px}.bx b{font-size:12px}.bx small{font-size:9.5px}.br{font-size:12px}.g3{gap:6px}.rs{padding:7px 4px}.rs b{font-size:13px}.rs small{font-size:9px}.rs em{font-size:10.5px}.mk{padding:8px 6px}.ar::before{left:1px;right:5px}.ar::after{border-width:5px;border-left-width:7px;top:6px}.ar i{width:7px;height:7px;top:7px}.jg{gap:8px}.pn{padding:8px 6px}.ch div{padding:6px 7px}.ch b{font-size:12px}.ch em{font-size:10.5px}.pn>p{font-size:9.5px}.pl{font-size:10px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1>이 AI 는 <em>생성형 AI</em> 일까?</h1>
+<p class="lead">무엇이 나오는지, 출력(결과물)만 보면 바로 가를 수 있어요</p>
+
+<section class="c top" style="--g:#9b8cff;--d:4.8s">
+ <div class="hd"><span class="no mono">01</span><h2>모델은 함수 한 줄</h2><span class="pl">y = f(x)</span></div>
+ <p class="ds">모델은 함수 한 줄이에요: <span class="fm">y = f(x)</span></p>
+ <p class="an">비유: 숫자를 넣으면 결과가 툭 나오는 <b>계산기 상자</b>. 안은 몰라도 나온 결과만 보면 돼요</p>
+ <div class="fw" role="group" aria-label="x 입력 데이터가 f 모델 상자를 지나 y 모델 출력으로 나오는 흐름">
+  <div class="bx" style="--g:#4ee08f;--d:4.6s"><b class="fx">x</b><small>입력 데이터</small></div>
+  <div class="ar" style="--t:2.6s;--g:#4ee08f"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+  <div class="bx" style="--g:#9b8cff;--d:5.4s"><b class="fx">f</b><small>모델 · 규칙 상자</small></div>
+  <div class="ar" style="--t:3.3s;--g:#ff6fb5"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+  <div class="bx" style="--g:#ffd45e;--d:4.2s"><b class="fx">y</b><small>모델 출력 · 결과</small></div>
+ </div>
+ <p class="br">이 <b>y</b> 가 무엇이냐로 생성형 여부가 갈려요 <i aria-hidden="true">▼</i></p>
+</section>
+
+<section class="c" style="--g:#5b9dff;--d:5.2s;--o:-1.4s">
+ <div class="hd"><span class="no mono">02</span><h2>출력 판별기</h2><span class="pl">두 갈래</span></div>
+ <p class="ds">출력이 어느 통에 들어가는지 보면 끝이에요.</p>
+ <p class="an">왼쪽은 <b style="color:#5b9dff">예측형</b>(생성형 아님), 오른쪽은 <b style="color:#ff6fb5">생성형 AI</b>예요</p>
+ <div class="sys"><span>AI 시스템</span></div>
+ <svg class="sp" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true">
+  <path class="pt" style="stroke:#5b9dff" d="M280 2C275 40 150 30 150 62"/>
+  <path class="pt" style="stroke:#ff6fb5" d="M320 2C325 40 450 30 450 62"/>
+  <g style="fill:#5b9dff">
+   <circle class="dd" r="5" style="--t:2.6s;--k:0;offset-path:path('M280 2C275 40 150 30 150 62')"/>
+   <circle class="dd" r="5" style="--t:2.6s;--k:.9;offset-path:path('M280 2C275 40 150 30 150 62')"/>
+   <circle class="dd" r="5" style="--t:3.1s;--k:1.7;offset-path:path('M280 2C275 40 150 30 150 62')"/>
+  </g>
+  <g style="fill:#ff6fb5">
+   <circle class="dd" r="5" style="--t:3s;--k:.4;offset-path:path('M320 2C325 40 450 30 450 62')"/>
+   <circle class="dd" r="5" style="--t:3s;--k:1.5;offset-path:path('M320 2C325 40 450 30 450 62')"/>
+   <circle class="dd" r="5" style="--t:2.4s;--k:2.2;offset-path:path('M320 2C325 40 450 30 450 62')"/>
+  </g>
+ </svg>
+ <div class="jg">
+  <div class="pn" style="--g:#5b9dff;--d:4.4s;--o:-.6s">
+   <h3>예측형 · 생성형 아님</h3><p>숫자 · 값 · 분류 · 확률</p>
+   <div class="ch">
+    <div style="--o:0s"><small>NUMBER</small><b>숫자</b><em>내일 기온 23도</em></div>
+    <div style="--o:-.9s"><small>FIXED</small><b>딱 떨어지는 값</b><em>1 · 2 · 3등급</em></div>
+    <div style="--o:-1.8s"><small>CLASS</small><b>분류</b><em>스팸 / 정상</em></div>
+    <div style="--o:-2.7s"><small>PROB</small><b>확률</b><em>비 올 확률 70%</em></div>
+   </div>
+  </div>
+  <div class="pn" style="--g:#ff6fb5;--d:5s;--o:-2.1s">
+   <h3>생성형 AI</h3><p>글 · 그림 · 소리</p>
+   <div class="ch">
+    <div style="--o:-.4s"><small>TEXT</small><b>자연어 문장</b><em>대화 답장, 새로 쓴 글</em></div>
+    <div style="--o:-1.5s"><small>IMAGE</small><b>이미지</b><em>말로 설명하면 그려주는 그림</em></div>
+    <div style="--o:-2.4s"><small>SOUND</small><b>소리</b><em>읽어주는 음성, 새 음악</em></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="c" style="--g:#3cd2ff;--d:5s;--o:-.8s">
+ <div class="hd"><span class="no mono">03</span><h2>생성형이 아닌 AI 만들기</h2><span class="pl">전통 머신러닝</span></div>
+ <p class="ds">생성형이 아닌 AI(전통 머신러닝)는 이렇게 만들어요.</p>
+ <p class="an">비유: <b>문제집과 정답지</b>를 같이 풀며 요령을 익히는 수험생</p>
+ <div class="mk" role="group" aria-label="학습 코드와 라벨 달린 데이터를 합쳐 모델을 만들고, 예측 분류 군집 중 하나를 하는 위에서 아래로의 흐름">
+  <div class="g2">
+   <div class="bx" style="--g:#5b9dff;--d:4.6s"><b>학습 코드</b><small>규칙 쓰는 법</small></div>
+   <div class="bx" style="--g:#4ee08f;--d:5.2s"><b>라벨 달린 데이터</b><small>정답표 붙은 자료</small></div>
+  </div>
+  <div class="av" style="--t:2.4s;--g:#3cd2ff"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+  <div class="bx" style="--g:#9b8cff;--d:4.4s"><b>모델 만들기</b><small>데이터로 규칙을 익혀요</small></div>
+  <div class="av" style="--t:3s;--g:#3cd2ff"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+  <div class="g3">
+   <div class="rs" style="--g:#5b9dff;--d:4.2s;--o:-.5s"><b>예측</b><small>값을 맞혀요</small><em>내일 매출</em></div>
+   <div class="rs" style="--g:#3cd2ff;--d:5s;--o:-1.7s"><b>분류</b><small>이름표를 달아요</small><em>스팸 메일</em></div>
+   <div class="rs" style="--g:#4ee08f;--d:4.7s;--o:-2.9s"><b>군집</b><small>비슷한 것끼리 묶어요</small><em>비슷한 취향 고객 묶기</em></div>
+  </div>
+ </div>
+</section>
+
+<section class="c" style="--g:#ffd45e;--d:5.6s;--o:-3s">
+ <div class="hd"><span class="no mono">04</span><h2>한 줄 비유</h2><span class="pl">고르기 vs 만들기</span></div>
+ <p class="ds">계산기·채점기는 답을 고르고, 작가·화가는 새것을 만들어요.</p>
+ <p class="an">보기 중에 <b>하나를 고르면</b> 예측형, 없던 것을 <b>새로 지으면</b> 생성형이에요</p>
+ <div class="row2">
+  <svg viewBox="0 0 300 110" role="img" aria-label="세 개의 보기 중 하나가 번갈아 골라지는 그림" style="--g:#5b9dff">
+   <rect x="2" y="2" width="296" height="106" rx="16" style="fill:#0a0820;stroke:rgba(91,157,255,.4)"/>
+   <text class="tm" x="150" y="22">계산기 · 채점기</text>
+   <g><rect class="ob" x="14" y="36" width="84" height="40" rx="10"/><rect class="hl" x="14" y="36" width="84" height="40" rx="10" style="animation-delay:0s"/><text class="tx" x="56" y="61">21도</text></g>
+   <g><rect class="ob" x="108" y="36" width="84" height="40" rx="10"/><rect class="hl" x="108" y="36" width="84" height="40" rx="10" style="animation-delay:-1.6s"/><text class="tx" x="150" y="61">스팸</text></g>
+   <g><rect class="ob" x="202" y="36" width="84" height="40" rx="10"/><rect class="hl" x="202" y="36" width="84" height="40" rx="10" style="animation-delay:-3.2s"/><text class="tx" x="244" y="61">70%</text></g>
+   <text class="tm" x="150" y="98">정해진 보기에서 골라요</text>
+  </svg>
+  <svg viewBox="0 0 300 110" role="img" aria-label="빈 캔버스에 선이 그려지고 해와 별이 새로 생기는 그림" style="--g:#ff6fb5">
+   <rect x="2" y="2" width="296" height="106" rx="16" style="fill:#0a0820;stroke:rgba(255,111,181,.4)"/>
+   <text class="tm" x="150" y="22">작가 · 화가</text>
+   <path class="dr" pathLength="1" style="--o:0s" d="M24 80C50 50 70 50 96 70S140 84 160 62S210 44 236 66S266 76 276 70"/>
+   <path class="dr" pathLength="1" style="--o:-.8s;stroke:#5b9dff" d="M24 92H150M24 99H100"/>
+   <circle class="sun" cx="236" cy="42" r="9"/>
+   <path class="spk" style="animation-delay:-.4s" d="M70 36l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+   <path class="spk" style="animation-delay:-1.5s" d="M180 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+   <text class="tm" x="215" y="98">빈 곳에 새로 지어요</text>
+  </svg>
+ </div>
+</section>
+
+<p class="cap">한 줄 요약: 출력이 <b>숫자·분류·확률</b>이면 예측형, <b>글·그림·소리</b>면 생성형이에요</p>
+
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
