@@ -356,7 +356,6 @@ for (const p of posts) { const [h, toc] = withToc(p.html);
 const CRMARK = '© 6Woo · blog.gwo-o.info — 무단 복제 금지';
 const CRMETA = '<meta name="author" content="6Woo"><meta name="copyright" content="© 6Woo · blog.gwo-o.info">';
 const WM_SVG = encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='200' height='110'><text x='100' y='55' text-anchor='middle' transform='rotate(-18 100 55)' font-family='sans-serif' font-weight='700' font-size='15' fill='white'>blog.gwo-o.info</text></svg>");
-const HMF = `<style>@font-face{font-family:HiMelody;src:url(${BASE}/fonts/himelody-subset.woff2) format('woff2');font-weight:400;font-display:swap}</style>`;
 const WM = `<style>.wm{position:fixed;inset:0;z-index:5;pointer-events:none;user-select:none;opacity:.07;background:url("data:image/svg+xml,${WM_SVG}") 0 0/200px 110px repeat}</style><div class="wm" aria-hidden="true"></div>`;
 const COPYRIGHT = `<style>.copyright{margin:0;padding:6px 12px 18px;text-align:center;font:500 10px/14px -apple-system,sans-serif;color:rgba(200,190,240,.5)}</style><p class="copyright">© 6Woo · 무단 복제 금지</p>`;
 const BYLINE = `<style>.byline{position:absolute;top:2px;left:0;right:0;z-index:1;text-align:center;font:500 10px/12px -apple-system,sans-serif;color:rgba(200,190,240,.5);white-space:nowrap;pointer-events:none}.byline a{color:inherit;text-decoration:none;pointer-events:auto}</style><p class="byline">만든 사람 그누비서 · <a href="https://blog.gwo-o.info">blog.gwo-o.info</a></p>`;
@@ -365,7 +364,7 @@ for (const c of CS) {
   mkdirSync(`${OUT}/cs/${c.id}`, { recursive: true });
   const html0 = readFileSync(`cards/${c.file}`, 'utf8');
   if (html0.includes(CRMARK)) throw new Error(`${c.file}: 저작권 표기가 이미 들어 있어요`);
-  writeFileSync(`${OUT}/cs/${c.id}/index.html`, `<!-- ${CRMARK} -->\n` + html0.replace(/<\/head>/, (m) => CRMETA + HMF + m).replace(/<body[^>]*>/, (m) => m + bk + BYLINE + WM).replace(/<\/body>(?![\s\S]*<\/body>)/, (m) => COPYRIGHT + m) + `\n<!-- ${CRMARK} -->\n`);
+  writeFileSync(`${OUT}/cs/${c.id}/index.html`, `<!-- ${CRMARK} -->\n` + html0.replace(/<\/head>/, (m) => CRMETA + m).replace(/<body[^>]*>/, (m) => m + bk + BYLINE + WM).replace(/<\/body>(?![\s\S]*<\/body>)/, (m) => COPYRIGHT + m) + `\n<!-- ${CRMARK} -->\n`);
 }
 const csCats = [...new Set(CS.map((c) => c.cat))];
 const csOrd = csCats.flatMap((k) => CS.filter((c) => c.cat === k));
