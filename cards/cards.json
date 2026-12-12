@@ -36,5 +36,8 @@
   {"id":"caching","file":"caching.html","cat":"서버·인프라","title":"캐시 — 자주 쓰는 건 가까이","desc":""},
   {"id":"container-vs-vm","file":"container-vs-vm.html","cat":"서버·인프라","title":"컨테이너(도커) vs 가상머신","desc":""},
   {"id":"autoscale-ha","file":"autoscale-ha.html","cat":"서버·인프라","title":"오토스케일링·헬스체크·고가용성","desc":""},
-  {"id":"db-index-transaction","file":"db-index-transaction.html","cat":"서버·인프라","title":"DB 인덱스와 트랜잭션(ACID)","desc":""}
+  {"id":"db-index-transaction","file":"db-index-transaction.html","cat":"서버·인프라","title":"DB 인덱스와 트랜잭션(ACID)","desc":""},
+  {"id":"k8s-cluster-node-pod","file":"k8s-cluster-node-pod.html","cat":"서버·인프라","title":"쿠버네티스 구조 — 클러스터·노드·파드","desc":""},
+  {"id":"k8s-deploy-service","file":"k8s-deploy-service.html","cat":"서버·인프라","title":"쿠버네티스로 앱 굴리기 — 디플로이먼트·서비스·인그레스","desc":""},
+  {"id":"ecs-eks-fargate","file":"ecs-eks-fargate.html","cat":"AWS","title":"AWS 컨테이너 서비스 — ECS vs EKS, 그리고 Fargate","desc":""}
 ]
