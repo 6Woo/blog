@@ -1,290 +1,296 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AWS 네트워크 기본 — VPC·서브넷·보안 그룹</title>
+<title>AWS 네트워크 기본 - VPC, 서브넷, 보안 그룹</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e;--r:#ff5d6c}
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--g:#fff0a0}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
-body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html{background:var(--bg)}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(23px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
-.c.w{margin-top:14px}
-@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
-.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
-.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
-.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
-.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
-.an b{color:var(--g)}
-.st{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
-.st svg{display:block;width:100%;height:100%}
-svg text{font-size:10px;font-weight:700;fill:#c9c2f2}
-svg .dim{fill:#7f78b4;font-weight:600}
-.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{display:flex;justify-content:center;margin-top:14px}
+.hero svg{width:min(300px,86%);height:auto;display:block}
+h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;display:flex;flex-direction:column;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.c.full{margin-top:20px}
+.grid>.c.full{margin-top:0}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{align-self:flex-start;display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:17px;font-weight:700;line-height:1.5}
+.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.st{position:relative;margin-top:auto;height:200px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.an+.st,.ds+.st{margin-top:12px}
+.c .an{margin-bottom:12px}
+.pad{height:100%;padding:12px;display:grid;align-content:center}
+.st svg,.sv svg{display:block;width:100%;height:100%;stroke:#1f2a5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg text{stroke:none;fill:#1f2a5a;font-size:16px;font-weight:800}
+svg .m{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700}
+svg .sm{font-size:13px}
+svg .dm{font-size:14px;font-weight:700;fill:#4a5585}
+.fs{fill:var(--sk)}.fp{fill:var(--pk)}.fg{fill:var(--gr)}.fy{fill:var(--yl)}.fl{fill:var(--lv)}.fw{fill:#fff}.fn{fill:none}
+.rd{fill:#e8567a}
+.ln2{stroke:rgba(31,42,90,.55);stroke-dasharray:4 5}
+.tr{transform-box:fill-box;transform-origin:center}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+.tg2{display:flex;gap:8px;flex-wrap:wrap}
+.tg2 span{font-size:14px;font-weight:800;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 10px;background:var(--g)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.pn{min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px;border:2px solid var(--ink);border-radius:18px 8px 16px 8px/8px 16px 8px 18px;background:#fff}
+.pn h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:19px;font-weight:800}
+.pn h3 em{font-style:normal;font-size:14px;font-weight:800;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px;padding:0 8px;background:var(--g)}
+.pn p{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub)}
+.pn p b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sv{aspect-ratio:300/150;border:2px solid var(--ink);border-radius:14px 7px 16px 7px/7px 16px 7px 14px;background:#fffdf7;overflow:hidden}
+@media(max-width:640px){body{padding:48px 12px 28px}.grid,.cmp{grid-template-columns:minmax(0,1fr)}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}}
 
-/* shared dot motion */
-.dt{animation:var(--k2) var(--t,4s) linear var(--dl,0s) infinite}
-.bk{animation:bk var(--t,3s) ease-in-out var(--dl,0s) infinite}
-@keyframes bk{0%,100%{opacity:.35}50%{opacity:1}}
-
-/* 01 vpc */
-.dash{stroke-dasharray:6 5;animation:dsh 2.4s linear infinite}
+.dsh{stroke-dasharray:6 5;animation:dsh 2.4s linear infinite}
 @keyframes dsh{to{stroke-dashoffset:-22}}
 .srv{animation:bk 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.65s)}
-@keyframes bounce1{0%{transform:translateX(0);opacity:0}12%{opacity:1}60%{transform:translateX(-46px);opacity:1}72%{transform:translateX(-40px);opacity:1}100%{transform:translateX(-40px);opacity:0}}
-@keyframes lk{0%,50%,100%{opacity:.6;transform:scale(1)}62%{opacity:1;transform:scale(1.25)}}
-.lkx{transform-box:fill-box;transform-origin:center;animation:lk 3.4s ease-in-out infinite}
-
-/* 02 subnet */
-@keyframes v1{0%{transform:translateX(0);opacity:0}10%{opacity:1}68%{transform:translateX(66px);opacity:1}82%,100%{transform:translateX(66px);opacity:0}}
-@keyframes v2{0%{transform:translateX(0);opacity:0}10%{opacity:1}62%{transform:translateX(122px);opacity:1}72%,100%{transform:translateX(122px);opacity:0}}
+@keyframes bk{0%,100%{opacity:.6}50%{opacity:1}}
+.bn{animation:bn 3.4s linear infinite}
+@keyframes bn{0%{transform:translateX(0);opacity:0}10%{opacity:1}65%{transform:translateX(-62px);opacity:1}80%,100%{transform:translateX(-62px);opacity:0}}
+.lk{animation:lk 3.4s ease-in-out infinite}
+@keyframes lk{0%,50%,100%{transform:scale(1)}62%{transform:scale(1.25)}}
+.v1{animation:v1 4.4s linear infinite}.v2{animation:v2 4.4s linear -.4s infinite}.v3{animation:v3 3.2s linear infinite}
+@keyframes v1{0%{transform:translateX(0);opacity:0}10%{opacity:1}68%{transform:translateX(80px);opacity:1}82%,100%{transform:translateX(80px);opacity:0}}
+@keyframes v2{0%{transform:translateX(0);opacity:0}10%{opacity:1}62%{transform:translateX(128px);opacity:1}72%,100%{transform:translateX(128px);opacity:0}}
+@keyframes v3{0%{transform:translateX(0);opacity:0}12%{opacity:1}85%{transform:translateX(120px);opacity:1}100%{transform:translateX(120px);opacity:0}}
+.xm{animation:xf 4.4s linear -.4s infinite}
 @keyframes xf{0%,60%{opacity:0;transform:scale(.6)}68%,86%{opacity:1;transform:scale(1.1)}96%,100%{opacity:0}}
-@keyframes v3{0%,8%{transform:translateX(0);opacity:0}16%{opacity:1}60%{transform:translateX(96px);opacity:1}72%,100%{transform:translateX(96px);opacity:0}}
-.xm{transform-box:fill-box;transform-origin:center;animation:xf 4.4s linear infinite}
-
-/* 03 igw nat (ordered) */
-@keyframes out{0%{transform:translateX(0);opacity:0}4%{opacity:1}20%{transform:translateX(74px)}40%{transform:translateX(148px)}56%{transform:translateX(234px)}70%{transform:translateX(148px)}84%{transform:translateX(74px)}95%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
-@keyframes inb{0%{transform:translateX(0);opacity:0}8%{opacity:1}70%{transform:translateX(-142px);opacity:1}82%,100%{transform:translateX(-142px);opacity:0}}
+.xf3{animation:xf3 6s linear infinite}
 @keyframes xf3{0%,68%{opacity:0;transform:scale(.6)}76%,90%{opacity:1;transform:scale(1.1)}98%,100%{opacity:0}}
+.out{animation:out 6s linear infinite}
+@keyframes out{0%{transform:translateX(0);opacity:0}4%{opacity:1}20%{transform:translateX(80px)}40%{transform:translateX(160px)}56%{transform:translateX(260px)}70%{transform:translateX(160px)}84%{transform:translateX(80px)}95%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+.inb{animation:inb 6s linear infinite}
+@keyframes inb{0%{transform:translateX(0);opacity:0}8%{opacity:1}70%{transform:translateX(-150px);opacity:1}82%,100%{transform:translateX(-150px);opacity:0}}
 .hop{animation:hp 6s ease-in-out infinite;animation-delay:var(--dl)}
-@keyframes hp{0%,100%{opacity:.45}10%,16%{opacity:1}30%{opacity:.45}}
-
-/* 04 route table */
-.t4{display:grid;grid-template-rows:auto auto auto 1fr;gap:6px;height:100%;padding:10px 12px;align-content:center}
-.rh,.rw{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1.1fr);align-items:center;gap:4px;font:700 11px ui-monospace,Menlo,monospace}
-.rh{color:#7f78b4;font-size:10px;font-weight:600}
-.rw{border-radius:10px;border:1.5px solid rgba(155,140,255,.28);padding:6px 8px;color:#c9c2f2;animation:rwl 6s ease-in-out infinite;animation-delay:var(--dl)}
-.rw span:nth-child(2){text-align:center;color:var(--g)}
-@keyframes rwl{0%,4%{border-color:rgba(155,140,255,.28);background:transparent;color:#c9c2f2}8%,42%{border-color:var(--g);background:color-mix(in srgb,var(--g) 20%,transparent);color:#fff;box-shadow:0 0 12px color-mix(in srgb,var(--g) 50%,transparent)}48%,100%{border-color:rgba(155,140,255,.28);background:transparent;color:#c9c2f2;box-shadow:none}}
-.pk{display:grid;font:700 11.5px ui-monospace,Menlo,monospace;color:#efeaff;text-align:center;height:100%;align-items:center}
-.pk>span{grid-area:1/1;opacity:0;animation:pks 6s ease-in-out infinite;animation-delay:var(--dl)}
-@keyframes pks{0%,4%{opacity:0;transform:translateY(6px)}10%,42%{opacity:1;transform:none}48%,100%{opacity:0}}
-.pk b{color:var(--y)}
-
-/* 05 / 06 compare panels */
-.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.pn{--g:#5b9dff;min-width:0;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);background:#0a0820;padding:10px;display:flex;flex-direction:column;gap:6px}
-.pn h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:800 13px ui-monospace,Menlo,monospace;color:var(--g)}
-.pn p{font-size:12.5px;font-weight:500;line-height:1.45;color:#b9b2e6;min-height:calc(1.45em*3)}
-.pn p b{color:#fff}
-.pn .sv{aspect-ratio:300/112;border-radius:12px;background:#07061a;border:1px solid rgba(155,140,255,.18);overflow:hidden}
-.pn .sv svg{display:block;width:100%;height:100%}
-.tg{display:flex;gap:6px;flex-wrap:wrap}
-@keyframes inout{0%{transform:translateX(0);opacity:0}5%{opacity:1}38%{transform:translateX(184px);opacity:1}46%{transform:translateX(184px);opacity:1}50%{opacity:0}54%{transform:translateX(184px);opacity:1}88%{transform:translateX(0);opacity:1}96%,100%{transform:translateX(0);opacity:0}}
-@keyframes dn{0%{transform:translateX(0);opacity:0}8%{opacity:1}55%{transform:translateX(140px);opacity:1}66%,100%{transform:translateX(140px);opacity:0}}
-@keyframes xg{0%,54%{opacity:0;transform:scale(.6)}62%,82%{opacity:1;transform:scale(1.1)}94%,100%{opacity:0}}
-@keyframes tx1{0%,52%{opacity:0}58%,84%{opacity:1}92%,100%{opacity:0}}
-@keyframes tx2{0%,28%{opacity:0}34%,46%{opacity:1}52%,100%{opacity:0}}
-.t1x{animation:tx1 5.2s linear infinite}.t2x{animation:tx2 5.2s linear infinite}
-.xg{transform-box:fill-box;transform-origin:center;animation:xg 5.2s linear infinite}
-@keyframes flash{0%,100%{opacity:.4}50%{opacity:1}}
-.gt{animation:flash 2.6s ease-in-out infinite}
-@keyframes gate2{0%,34%{fill:#4a6bb8}38%,46%{fill:#ffd45e}52%,86%{fill:#4a6bb8}90%,94%{fill:#ffd45e}100%{fill:#4a6bb8}}
-.gk{animation:gate2 5.2s linear infinite}
-@keyframes ps{0%{transform:translateX(0);opacity:0}8%{opacity:1}70%{transform:translateX(var(--w,150px));opacity:1}80%,100%{transform:translateX(var(--w,150px));opacity:0}}
-@keyframes pg{0%{transform:translateX(0);opacity:0}8%{opacity:1}50%{transform:translateX(var(--w,150px));opacity:1}58%,100%{transform:translateX(var(--w,150px));opacity:0}}
+@keyframes hp{0%,100%{fill:var(--c)}10%,16%{fill:#ffe066}30%{fill:var(--c)}}
+/* 04 */
+.t4{gap:8px;padding:12px;align-content:center}
+.rh,.rw{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.15fr);align-items:center;gap:4px}
+.rh{font-size:15px;font-weight:800;color:var(--sub);padding:0 10px}
+.rw{border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;padding:6px 10px;font-size:15px;font-weight:700;background:#fff;animation:rwl 6s ease-in-out infinite;animation-delay:var(--dl)}
+.rw svg{width:22px;height:14px;stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mo{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700}
+@keyframes rwl{0%,4%{background:#fff;transform:none}8%,42%{background:var(--yl);transform:translateX(3px) rotate(-.6deg)}48%,100%{background:#fff;transform:none}}
+.pk{display:grid;min-height:50px;align-items:center;text-align:center;font-size:16px;font-weight:700;margin-top:4px}
+.pk>span{grid-area:1/1}
+.pk>span+span{opacity:0}
+.pk .p1{animation:pks 6s ease-in-out infinite}
+.pk .p2{animation:pks 6s ease-in-out -3s infinite}
+.pk b{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:linear-gradient(transparent 55%,var(--yl) 55%)}
+@keyframes pks{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+/* 05 06 */
+.io{animation:io 5.2s linear infinite}
+@keyframes io{0%{transform:translateX(0);opacity:0}6%{opacity:1}40%,46%{transform:translateX(170px);opacity:1}86%{transform:translateX(0);opacity:1}96%,100%{transform:translateX(0);opacity:0}}
+.pg{animation:pg 5.2s linear -.8s infinite}
+@keyframes pg{0%{transform:translateX(0);opacity:0}8%{opacity:1}55%{transform:translateX(var(--w,150px));opacity:1}62%,100%{transform:translateX(var(--w,150px));opacity:0}}
+.xg{animation:xg 5.2s linear -.8s infinite}
+@keyframes xg{0%,56%{opacity:0;transform:scale(.6)}64%,88%{opacity:1;transform:scale(1.1)}98%,100%{opacity:0}}
+.t1x{animation:t1x 5.2s linear infinite}.t2x{animation:t2x 5.2s linear infinite}
+@keyframes t1x{0%,38%{opacity:0}46%,86%{opacity:1}94%,100%{opacity:0}}
+@keyframes t2x{0%,2%{opacity:1}36%{opacity:1}42%,100%{opacity:0}}
+.gk{animation:gk 5.2s linear infinite}
+@keyframes gk{0%,34%{fill:var(--sk)}38%,46%{fill:#ffe066}52%,86%{fill:var(--sk)}90%,94%{fill:#ffe066}100%{fill:var(--sk)}}
+.ps{animation:ps var(--t,3s) linear var(--dl,0s) infinite}
+@keyframes ps{0%{transform:translateX(0);opacity:0}8%{opacity:1}70%{transform:translateX(var(--w,176px));opacity:1}80%,100%{transform:translateX(var(--w,176px));opacity:0}}
+.xs{animation:xs var(--t,3s) linear var(--dl,0s) infinite}
 @keyframes xs{0%,66%{opacity:0;transform:scale(.6)}74%,90%{opacity:1;transform:scale(1.1)}98%,100%{opacity:0}}
-@keyframes rule{0%,100%{opacity:1}50%{opacity:.35}}
-.rl{animation:rule 1.6s ease-in-out infinite}
-.xs{transform-box:fill-box;transform-origin:center;animation:xs var(--t,3s) linear var(--dl,0s) infinite}
-
-.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
-.cap b{color:#fff}
-@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid,.cmp{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}h1{font-size:20.5px}.pn p{min-height:calc(1.45em*4)}}
+.rl{animation:rl 1.8s ease-in-out infinite}
+@keyframes rl{0%,100%{opacity:1}50%{opacity:.45}}
+.t2x{opacity:1}
+.t1x.fx{opacity:1}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>AWS 네트워크 기본 — VPC·서브넷·보안 그룹</em></h1>
+
+<div class="hero" role="img" aria-label="울타리 안에 서버가 모여 있는 내 땅 그림">
+<svg viewBox="0 0 300 96" fill="none" stroke="#1f2a5a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="30" y="14" width="240" height="72" rx="16" fill="#dcd0f5" stroke-dasharray="8 7"/>
+ <g class="bob"><rect x="56" y="36" width="34" height="30" rx="6" fill="#c3e4fa"/></g>
+ <g class="bob" style="animation-delay:-1s"><rect x="108" y="36" width="34" height="30" rx="6" fill="#ffd0e0"/></g>
+ <g class="bob" style="animation-delay:-2s"><rect x="160" y="36" width="34" height="30" rx="6" fill="#d2efb6"/></g>
+ <g class="bob" style="animation-delay:-3s"><rect x="212" y="36" width="34" height="30" rx="6" fill="#fff0a0"/></g>
+</svg></div>
+<h1><span class="hl">AWS 네트워크 기본</span><br>VPC, 서브넷, 보안 그룹</h1>
 <p class="lead">내 땅, 방, 대문, 안내판, 경비원까지 한 번에 훑어요</p>
 
 <div class="grid">
- <section class="c" style="--g:#9b8cff;--d:4.4s;--o:0s">
-  <div class="hd"><span class="no mono">01</span><h2>VPC</h2><span class="pl">내 전용 땅</span></div>
-  <p class="ds">AWS 안에 나만 쓰는 가상 사설 네트워크예요. 쓸 IP 범위(CIDR)도 내가 정해요.</p>
-  <p class="an">비유: 큰 도시 안에 <b>울타리 친 내 땅</b>. 남의 땅과 섞이지 않아요</p>
-  <div class="st" role="img" aria-label="점선 울타리로 둘러싸인 내 VPC 안에서 서버들이 깜빡이고, 옆 VPC에서 오는 신호는 울타리에서 막히는 그림">
-   <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet">
-    <rect x="4" y="4" width="292" height="124" rx="12" fill="none" stroke="#3a3578" stroke-width="1"/>
-    <text x="12" y="17" class="dim">AWS 클라우드</text>
-    <rect x="16" y="26" width="178" height="94" rx="14" fill="rgba(155,140,255,.08)" stroke="#9b8cff" stroke-width="2" class="dash"/>
-    <text x="28" y="44" style="fill:#c7bcff">내 VPC</text><text x="70" y="44" class="dim">10.0.0.0/16</text>
-    <g>
-     <rect class="srv" style="--i:0" x="30" y="58" width="28" height="22" rx="5" fill="#5b9dff"/>
-     <rect class="srv" style="--i:1" x="68" y="58" width="28" height="22" rx="5" fill="#ff6fb5"/>
-     <rect class="srv" style="--i:2" x="106" y="58" width="28" height="22" rx="5" fill="#4ee08f"/>
-     <rect class="srv" style="--i:3" x="144" y="58" width="28" height="22" rx="5" fill="#ffd45e"/>
-     <rect class="srv" style="--i:2" x="30" y="90" width="28" height="22" rx="5" fill="#ffd45e"/>
-     <rect class="srv" style="--i:0" x="68" y="90" width="28" height="22" rx="5" fill="#4ee08f"/>
-     <rect class="srv" style="--i:3" x="106" y="90" width="28" height="22" rx="5" fill="#5b9dff"/>
-     <rect class="srv" style="--i:1" x="144" y="90" width="28" height="22" rx="5" fill="#ff6fb5"/>
-    </g>
-    <rect x="214" y="40" width="72" height="70" rx="12" fill="rgba(160,160,200,.06)" stroke="#5b5890" stroke-width="1.5" stroke-dasharray="4 4"/>
-    <text x="226" y="58" class="dim">남의 VPC</text>
-    <g class="lkx"><rect x="198" y="68" width="14" height="11" rx="2.5" fill="#ffd45e"/><path d="M201 68v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#ffd45e" stroke-width="2"/></g>
-    <circle cx="262" cy="88" r="4" fill="#ff6fb5" style="animation:bounce1 3.4s linear infinite;transform:translateX(0)"/>
-    <circle cx="262" cy="88" r="4" fill="#ff6fb5" style="animation:bounce1 3.4s linear -1.7s infinite"/>
-   </svg>
-  </div>
- </section>
 
- <section class="c" style="--g:#5b9dff;--d:5s;--o:-1.2s">
-  <div class="hd"><span class="no mono">02</span><h2>서브넷</h2><span class="pl">앞마당 vs 안방</span></div>
-  <p class="ds">VPC를 나눈 방이에요. 인터넷으로 나가는 길이 있으면 퍼블릭, 없으면 프라이빗이에요.</p>
-  <p class="an">비유: 손님 맞는 <b>앞마당</b>, 소중한 걸 두는 <b>안방</b></p>
-  <div class="st" role="img" aria-label="앞마당 같은 퍼블릭 서브넷에는 바깥 손님이 들어오고, 안방 같은 프라이빗 서브넷에는 바깥 손님이 들어가지 못하며 웹 서버만 DB와 통신하는 그림">
-   <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet">
-    <rect x="6" y="6" width="288" height="120" rx="14" fill="none" stroke="#3a3578" stroke-width="1.5"/>
-    <rect x="16" y="14" width="130" height="104" rx="12" fill="rgba(91,157,255,.1)" stroke="#5b9dff" stroke-width="1.5"/>
-    <rect x="156" y="14" width="128" height="104" rx="12" fill="rgba(255,111,181,.1)" stroke="#ff6fb5" stroke-width="1.5"/>
-    <text x="26" y="30" style="fill:#8ec0ff">퍼블릭 · 앞마당</text>
-    <text x="166" y="30" style="fill:#ff9fcf">프라이빗 · 안방</text>
-    <rect x="50" y="42" width="48" height="26" rx="6" fill="#2f6bff"/><text x="74" y="59" text-anchor="middle" style="fill:#fff">웹</text>
-    <rect x="198" y="42" width="48" height="26" rx="6" fill="#d94a93"/><text x="222" y="59" text-anchor="middle" style="fill:#fff">DB</text>
-    <path d="M98 55H198" stroke="#7f78b4" stroke-width="1.5" stroke-dasharray="3 4"/>
-    <circle cx="102" cy="55" r="3.5" fill="#fff" style="animation:v3 3.2s linear infinite"/>
-    <text x="26" y="97" class="dim">손님</text>
-    <circle cx="48" cy="94" r="4" fill="#4ee08f" style="animation:v1 4.4s linear infinite"/>
-    <circle cx="26" cy="108" r="4" fill="#ffd45e" style="animation:v2 4.4s linear -.4s infinite"/>
-    <g class="xm" style="animation-delay:-.4s"><path d="M146 103l8 8m0-8l-8 8" stroke="#ff5d6c" stroke-width="2.5" stroke-linecap="round"/></g>
-   </svg>
-  </div>
- </section>
+<section class="c" style="--g:var(--lv)">
+ <div class="hd"><span class="no">1</span><h2><span class="hl">VPC</span></h2><span class="pl">내 전용 땅</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">AWS 안에 나만 쓰는 가상 사설 네트워크예요. 쓸 IP 범위(CIDR)도 내가 정해요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">큰 도시 안에 <b>울타리 친 내 땅</b>. 남의 땅과 섞이지 않아요</p>
+ <div class="st" role="img" aria-label="점선 울타리로 둘러싸인 내 VPC 안에서 서버들이 깜빡이고, 옆 VPC에서 오는 신호는 울타리에서 막히는 그림"><svg viewBox="0 0 330 196">
+  <text class="dm" x="8" y="18">AWS 클라우드</text>
+  <rect class="fl dsh" x="8" y="28" width="196" height="150" rx="14"/>
+  <text x="20" y="54">내 VPC</text><text class="m sm" x="88" y="54">10.0.0.0/16</text>
+  <rect class="srv fs" style="--i:0" x="22" y="70" width="36" height="30" rx="6"/><rect class="srv fp" style="--i:1" x="68" y="70" width="36" height="30" rx="6"/><rect class="srv fg" style="--i:2" x="114" y="70" width="36" height="30" rx="6"/><rect class="srv fy" style="--i:3" x="160" y="70" width="36" height="30" rx="6"/>
+  <rect class="srv fy" style="--i:2" x="22" y="118" width="36" height="30" rx="6"/><rect class="srv fg" style="--i:0" x="68" y="118" width="36" height="30" rx="6"/><rect class="srv fs" style="--i:3" x="114" y="118" width="36" height="30" rx="6"/><rect class="srv fp" style="--i:1" x="160" y="118" width="36" height="30" rx="6"/>
+  <rect class="fw" x="232" y="50" width="92" height="120" rx="14" style="stroke-dasharray:5 5"/><text x="278" y="80" text-anchor="middle">남의 VPC</text>
+  <g class="tr lk"><rect class="fy" x="207" y="104" width="18" height="14" rx="3"/><path class="fn" d="M211 104v-5a5 5 0 0 1 10 0v5"/></g>
+  <circle class="rd bn" cx="300" cy="136" r="6"/><circle class="rd bn" style="animation-delay:-1.7s" cx="300" cy="136" r="6"/>
+ </svg></div>
+</section>
 
- <section class="c" style="--g:#4ee08f;--d:5.6s;--o:-2.2s">
-  <div class="hd"><span class="no mono">03</span><h2>IGW · NAT</h2><span class="pl">대문 vs 전화</span></div>
-  <p class="ds">IGW는 인터넷과 오가는 대문이에요. NAT는 안쪽 서버가 밖으로 먼저 거는 길만 열어 줘요.</p>
-  <p class="an">비유: <b>대문</b>은 양방향, NAT는 <b>밖에 전화만 걸 수 있는 안방 전화</b></p>
-  <div class="st" role="img" aria-label="안방 서버의 요청이 NAT와 대문 IGW를 거쳐 인터넷으로 나갔다 돌아오고, 인터넷에서 먼저 거는 연결은 NAT 앞에서 막히는 그림">
-   <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet">
-    <path d="M48 50H82M122 50H156M196 50H236" stroke="#4a4580" stroke-width="2" stroke-dasharray="4 4"/>
-    <g class="hop" style="--dl:0s"><rect x="8" y="34" width="40" height="32" rx="8" fill="#d94a93"/><text x="28" y="54" text-anchor="middle" style="fill:#fff">서버</text></g>
-    <g class="hop" style="--dl:1.2s"><rect x="82" y="34" width="40" height="32" rx="8" fill="#0f9d6a"/><text x="102" y="54" text-anchor="middle" style="fill:#fff">NAT</text></g>
-    <g class="hop" style="--dl:2.4s"><rect x="156" y="34" width="40" height="32" rx="8" fill="#2f6bff"/><text x="176" y="54" text-anchor="middle" style="fill:#fff">IGW</text></g>
-    <g class="hop" style="--dl:3.4s"><ellipse cx="262" cy="50" rx="30" ry="20" fill="#2a2470" stroke="#9b8cff" stroke-width="1.5"/><text x="262" y="54" text-anchor="middle" style="fill:#fff">인터넷</text></g>
-    <text x="28" y="82" text-anchor="middle" class="dim">안방</text>
-    <text x="102" y="82" text-anchor="middle" class="dim">안방 전화</text>
-    <text x="176" y="82" text-anchor="middle" class="dim">대문</text>
-    <circle cx="28" cy="50" r="4.5" fill="#ffd45e" style="animation:out 6s linear infinite"/>
-    <path d="M262 108H130" stroke="#4a4580" stroke-width="1.5" stroke-dasharray="3 4"/>
-    <text x="8" y="112" style="fill:#ff9fa8">밖에서 먼저 걸기는 안 돼요</text>
-    <circle cx="262" cy="108" r="4.5" fill="#ff6fb5" style="animation:inb 6s linear infinite"/>
-    <g class="xm" style="animation:xf3 6s linear infinite"><path d="M114 101l9 9m0-9l-9 9" stroke="#ff5d6c" stroke-width="2.5" stroke-linecap="round"/></g>
-   </svg>
-  </div>
- </section>
+<section class="c" style="--g:var(--sk)">
+ <div class="hd"><span class="no">2</span><h2><span class="hl">서브넷</span></h2><span class="pl">앞마당 vs 안방</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">VPC를 나눈 방이에요. 인터넷으로 나가는 길이 있으면 퍼블릭, 없으면 프라이빗이에요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">손님 맞는 <b>앞마당</b>, 소중한 걸 두는 <b>안방</b></p>
+ <div class="st" role="img" aria-label="앞마당 같은 퍼블릭 서브넷에는 바깥 손님이 들어오고, 안방 같은 프라이빗 서브넷에는 바깥 손님이 들어가지 못하며 웹 서버만 DB와 통신하는 그림"><svg viewBox="0 0 330 196">
+  <rect class="fs" x="4" y="10" width="152" height="176" rx="14"/><rect class="fp" x="174" y="10" width="152" height="176" rx="14"/>
+  <text x="80" y="36" text-anchor="middle">퍼블릭 (앞마당)</text><text x="250" y="36" text-anchor="middle">프라이빗 (안방)</text>
+  <rect class="fw" x="28" y="56" width="64" height="34" rx="9"/><text x="60" y="79" text-anchor="middle">웹</text>
+  <rect class="fw" x="222" y="56" width="64" height="34" rx="9"/><text x="254" y="79" text-anchor="middle">DB</text>
+  <path class="ln2" d="M94 73H220"/><circle class="v3 fw" cx="98" cy="73" r="6"/>
+  <text class="dm" x="12" y="122">손님</text>
+  <circle class="v1" cx="50" cy="112" r="6" style="fill:#7fd36b"/>
+  <circle class="v2" cx="24" cy="156" r="6" style="fill:#ffd23f"/>
+  <path class="xm fn" d="M158 148l14 16M172 148l-14 16" style="transform-box:fill-box;transform-origin:center;stroke:#e8567a;stroke-width:3"/>
+ </svg></div>
+</section>
 
- <section class="c" style="--g:#ffd45e;--d:4.8s;--o:-2.6s">
-  <div class="hd"><span class="no mono">04</span><h2>라우트 테이블</h2><span class="pl">길 안내판</span></div>
-  <p class="ds">서브넷마다 붙는 표예요. 목적지가 어디인지 보고 어디로 보낼지 정해요.</p>
-  <p class="an">비유: 갈림길의 <b>길 안내판</b>. 가장 딱 맞는 안내가 이겨요</p>
-  <div class="st" role="img" aria-label="라우트 테이블에서 목적지 10.0.1.5는 local 규칙으로, 목적지 8.8.8.8은 0.0.0.0/0 규칙을 따라 igw로 가는 것이 번갈아 강조되는 그림">
-   <div class="t4">
-    <div class="rh"><span>목적지</span><span></span><span>보낼 곳</span></div>
-    <div class="rw" style="--dl:0s"><span>10.0.0.0/16</span><span>→</span><span>local (VPC 안)</span></div>
-    <div class="rw" style="--dl:-3s"><span>0.0.0.0/0</span><span>→</span><span>igw (인터넷)</span></div>
-    <div class="pk"><span style="--dl:0s">패킷 목적지 <b>10.0.1.5</b> → 안쪽으로</span><span style="--dl:-3s">패킷 목적지 <b>8.8.8.8</b> → 대문으로</span></div>
-   </div>
-  </div>
- </section>
+<section class="c" style="--g:var(--gr)">
+ <div class="hd"><span class="no">3</span><h2><span class="hl">IGW, NAT</span></h2><span class="pl">대문 vs 전화</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">IGW는 인터넷과 오가는 대문이에요. NAT는 안쪽 서버가 밖으로 먼저 거는 길만 열어 줘요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>대문</b>은 양방향, NAT는 <b>밖에 전화만 걸 수 있는 안방 전화</b></p>
+ <div class="st" role="img" aria-label="안방 서버의 요청이 NAT와 대문 IGW를 거쳐 인터넷으로 나갔다 돌아오고, 인터넷에서 먼저 거는 연결은 NAT 앞에서 막히는 그림"><svg viewBox="0 0 330 196">
+  <path class="ln2" d="M56 54H84M136 54H164M216 54H254"/>
+  <rect class="hop fp" style="--dl:0s;--c:var(--pk)" x="4" y="20" width="52" height="44" rx="10"/><text x="30" y="42" text-anchor="middle">서버</text>
+  <rect class="hop fg" style="--dl:1.2s;--c:var(--gr)" x="84" y="20" width="52" height="44" rx="10"/><text x="110" y="42" text-anchor="middle">NAT</text>
+  <rect class="hop fs" style="--dl:2.4s;--c:var(--sk)" x="164" y="20" width="52" height="44" rx="10"/><text x="190" y="42" text-anchor="middle">IGW</text>
+  <ellipse class="hop fl" style="--dl:3.4s;--c:var(--lv)" cx="290" cy="42" rx="36" ry="24"/><text x="290" y="42" text-anchor="middle">인터넷</text>
+  <text class="dm" x="30" y="90" text-anchor="middle">안방</text><text class="dm" x="110" y="90" text-anchor="middle">안방 전화</text><text class="dm" x="190" y="90" text-anchor="middle">대문</text>
+  <circle class="out" cx="30" cy="54" r="6" style="fill:#ffd23f"/>
+  <text x="8" y="136">밖에서 먼저 걸기는 안 돼요</text>
+  <path class="ln2" d="M290 166H134"/>
+  <circle class="rd inb" cx="290" cy="166" r="6"/>
+  <path class="xf3 fn" d="M120 158l14 16M134 158l-14 16" style="transform-box:fill-box;transform-origin:center;stroke:#e8567a;stroke-width:3"/>
+ </svg></div>
+</section>
+
+<section class="c" style="--g:var(--yl)">
+ <div class="hd"><span class="no">4</span><h2><span class="hl">라우트 테이블</span></h2><span class="pl">길 안내판</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">서브넷마다 붙는 표예요. 목적지가 어디인지 보고 어디로 보낼지 정해요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">갈림길의 <b>길 안내판</b>. 가장 딱 맞는 안내가 이겨요</p>
+ <div class="st" role="img" aria-label="라우트 테이블에서 목적지 10.0.1.5는 local 규칙으로, 목적지 8.8.8.8은 0.0.0.0/0 규칙을 따라 igw로 가는 것이 번갈아 강조되는 그림"><div class="pad t4">
+  <div class="rh"><span>목적지</span><span></span><span>보낼 곳</span></div>
+  <div class="rw" style="--dl:0s"><span class="mo">10.0.0.0/16</span><svg viewBox="0 0 22 14"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>local (VPC 안)</span></div>
+  <div class="rw" style="--dl:-3s"><span class="mo">0.0.0.0/0</span><svg viewBox="0 0 22 14"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>igw (인터넷)</span></div>
+  <div class="pk"><span class="p1">패킷 목적지 <b>10.0.1.5</b> 는 안쪽으로</span><span class="p2">패킷 목적지 <b>8.8.8.8</b> 은 대문으로</span></div>
+ </div></div>
+</section>
 </div>
 
-<section class="c w" style="--g:#ff6fb5;--d:5.2s;--o:-1s">
- <div class="hd"><span class="no mono">05</span><h2>보안 그룹 vs NACL</h2><span class="pl">경비원 vs 정문 검문</span></div>
- <p class="ds" style="min-height:0">둘 다 트래픽을 걸러 줘요. 지키는 단위와 기억력이 달라요.</p>
- <p class="an" style="min-height:0">비유: 방 앞의 <b>경비원</b> vs 건물 <b>정문 검문소</b></p>
+<section class="c full" style="--g:var(--pk)">
+ <div class="hd"><span class="no">5</span><h2><span class="hl">보안 그룹 vs NACL</span></h2><span class="pl">경비원 vs 정문 검문</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">둘 다 트래픽을 걸러 줘요. 지키는 단위와 기억력이 달라요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an" style="margin-bottom:0">방 앞의 <b>경비원</b> vs 건물 <b>정문 검문소</b></p>
  <div class="cmp">
-  <div class="pn" style="--g:#ff6fb5">
-   <h3>보안 그룹 (SG) <span class="pill" style="--g:#ff6fb5">인스턴스 단위</span></h3>
+  <div class="pn" style="--g:var(--pk)">
+   <h3>보안 그룹 (SG) <em>인스턴스 단위</em></h3>
    <p><b>상태 저장.</b> 들어온 손님의 답장은 따로 묻지 않고 내보내 줘요. 허용 규칙만 적고, 안 적으면 막혀요.</p>
-   <div class="sv" role="img" aria-label="경비원이 들어온 손님을 허용 규칙으로 통과시키고 돌아가는 답장은 자동으로 통과시키며, 규칙에 없는 손님은 돌려보내는 그림">
-    <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid meet">
-     <rect x="196" y="12" width="96" height="88" rx="12" fill="rgba(255,111,181,.07)" stroke="#ff6fb5" stroke-width="1.5" class="dash"/>
-     <text x="204" y="26" style="fill:#ff9fcf">SG</text>
-     <rect x="232" y="42" width="48" height="28" rx="7" fill="#d94a93"/><text x="256" y="60" text-anchor="middle" style="fill:#fff">서버</text>
-     <circle cx="206" cy="42" r="6" fill="#ffd0e6"/><path d="M194 64q12-20 24 0z" fill="#ff6fb5"/>
-     <text x="8" y="22" class="dim">들어갈 땐 규칙 확인</text>
-     <circle cx="14" cy="56" r="4.5" fill="#4ee08f" style="animation:inout 5.2s linear infinite;transform:translateX(0)"/>
-     <g class="t1x"><text x="110" y="74" style="fill:#4ee08f">답장은 자동 통과</text></g>
-     <circle cx="14" cy="92" r="4.5" fill="#ffd45e" style="--w:150px;animation:pg 5.2s linear -.8s infinite"/>
-     <g class="xg" style="animation-delay:-.8s"><path d="M178 86l8 8m0-8l-8 8" stroke="#ff5d6c" stroke-width="2.5" stroke-linecap="round"/></g>
-     <text x="8" y="108" class="dim" style="font-size:9px">목록에 없는 손님은 돌려보내요</text>
-    </svg>
-   </div>
-   <div class="tg"><span class="pill" style="--g:#ff6fb5">허용만</span><span class="pill" style="--g:#ff6fb5">상태 저장</span></div>
+   <div class="sv" role="img" aria-label="경비원이 들어온 손님을 허용 규칙으로 통과시키고 돌아가는 답장은 자동으로 통과시키며, 규칙에 없는 손님은 돌려보내는 그림"><svg viewBox="0 0 300 150">
+    <text class="dm" x="8" y="20">들어갈 땐 규칙 확인</text>
+    <rect class="fp" x="190" y="28" width="104" height="114" rx="12" style="stroke-dasharray:5 4"/><text x="200" y="50">SG</text>
+    <rect class="fw" x="226" y="70" width="60" height="36" rx="8"/><text x="256" y="94" text-anchor="middle">서버</text>
+    <circle class="fy" cx="206" cy="74" r="8"/><path class="fy" d="M193 108q13-22 26 0z"/>
+    <circle class="io" cx="14" cy="62" r="6" style="fill:#7fd36b"/>
+    <text class="dm" x="30" y="90">답장은 자동 통과</text>
+    <circle class="pg" cx="14" cy="116" r="6" style="--w:140px;fill:#ffd23f"/>
+    <path class="xg fn" d="M156 108l14 16M170 108l-14 16" style="transform-box:fill-box;transform-origin:center;stroke:#e8567a;stroke-width:3"/>
+    <text class="dm" x="8" y="146">목록에 없는 손님은 돌려보내요</text>
+   </svg></div>
+   <div class="tg2"><span>허용만</span><span>상태 저장</span></div>
   </div>
-  <div class="pn" style="--g:#5b9dff">
-   <h3>NACL <span class="pill" style="--g:#5b9dff">서브넷 단위</span></h3>
+  <div class="pn" style="--g:var(--sk)">
+   <h3>NACL <em>서브넷 단위</em></h3>
    <p><b>상태 비저장.</b> 들어올 때도 나갈 때도 매번 규칙을 봐요. 허용과 거부를 번호 순서대로 따져요.</p>
-   <div class="sv" role="img" aria-label="정문 검문소가 들어올 때와 나갈 때 두 번 따로 검문하고, 거부 규칙에 걸린 손님은 돌려보내는 그림">
-    <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid meet">
-     <rect x="170" y="12" width="122" height="88" rx="12" fill="rgba(91,157,255,.07)" stroke="#5b9dff" stroke-width="1.5" class="dash"/>
-     <rect x="166" y="30" width="7" height="52" rx="2" class="gk" fill="#4a6bb8"/>
-     <text x="178" y="26" style="fill:#8ec0ff">서브넷</text>
-     <rect x="206" y="40" width="30" height="24" rx="6" fill="#2f6bff"/><rect x="246" y="40" width="30" height="24" rx="6" fill="#2f6bff"/>
-     <g class="t2x"><text x="8" y="22" style="fill:#ffd45e">검문 1 · 들어올 때</text></g>
-     <g class="t1x"><text x="8" y="22" style="fill:#ffd45e">검문 2 · 나갈 때도 또!</text></g>
-     <circle cx="14" cy="56" r="4.5" fill="#4ee08f" style="animation:inout 5.2s linear infinite;--w:0"/>
-     <circle cx="14" cy="92" r="4.5" fill="#ffd45e" style="--w:140px;animation:pg 5.2s linear -.8s infinite"/>
-     <g class="xg" style="animation-delay:-.8s"><path d="M150 86l8 8m0-8l-8 8" stroke="#ff5d6c" stroke-width="2.5" stroke-linecap="round"/></g>
-     <text x="8" y="108" class="dim" style="font-size:9px">규칙 번호가 작은 것부터 봐요</text>
-    </svg>
-   </div>
-   <div class="tg"><span class="pill" style="--g:#5b9dff">허용+거부</span><span class="pill" style="--g:#5b9dff">상태 비저장</span></div>
+   <div class="sv" role="img" aria-label="정문 검문소가 들어올 때와 나갈 때 두 번 따로 검문하고, 거부 규칙에 걸린 손님은 돌려보내는 그림"><svg viewBox="0 0 300 150">
+    <text class="dm t2x" x="8" y="20">검문 1 (들어올 때)</text><text class="dm t1x" x="8" y="20">검문 2 (나갈 때도 또!)</text>
+    <rect class="fs" x="172" y="28" width="122" height="114" rx="12" style="stroke-dasharray:5 4"/>
+    <rect class="gk fs" x="164" y="44" width="12" height="84" rx="3"/>
+    <text x="188" y="50">서브넷</text>
+    <rect class="fw" x="196" y="76" width="40" height="30" rx="7"/><rect class="fw" x="244" y="76" width="40" height="30" rx="7"/>
+    <circle class="io" cx="14" cy="62" r="6" style="fill:#7fd36b"/>
+    <circle class="pg" cx="14" cy="116" r="6" style="--w:128px;fill:#ffd23f"/>
+    <path class="xg fn" d="M142 108l14 16M156 108l-14 16" style="transform-box:fill-box;transform-origin:center;stroke:#e8567a;stroke-width:3"/>
+    <text class="dm" x="8" y="146">규칙 번호가 작은 것부터 봐요</text>
+   </svg></div>
+   <div class="tg2"><span>허용+거부</span><span>상태 비저장</span></div>
   </div>
  </div>
 </section>
 
-<section class="c w" style="--g:#ff5d6c;--d:4.6s;--o:-2s">
- <div class="hd"><span class="no mono">06</span><h2>흔한 실수</h2><span class="pl">SSH 전체 공개</span></div>
- <p class="ds" style="min-height:0">SSH(22번 포트)를 0.0.0.0/0 으로 열면 전 세계 누구나 문을 두드릴 수 있어요.</p>
- <p class="an" style="min-height:0">봇이 금방 찾아와요. <b>내 IP만 열거나</b>, 포트를 아예 닫고 SSM 세션 매니저를 써요</p>
+<section class="c full" style="--g:#ffc6c6">
+ <div class="hd"><span class="no">6</span><h2><span class="hl">흔한 실수</span></h2><span class="pl">SSH 전체 공개</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">SSH(22번 포트)를 0.0.0.0/0 으로 열면 전 세계 누구나 문을 두드릴 수 있어요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an" style="margin-bottom:0">봇이 금방 찾아와요. <b>내 IP만 열거나</b>, 포트를 아예 닫고 SSM 세션 매니저를 써요</p>
  <div class="cmp">
-  <div class="pn" style="--g:#ff5d6c">
-   <h3>이렇게 하면 위험해요 <span class="pill" style="--g:#ff5d6c">0.0.0.0/0</span></h3>
-   <p>인바운드 규칙에 <b>SSH 22 ← 0.0.0.0/0</b> 이 있으면 어디서 온 시도든 서버 문 앞까지 와요.</p>
-   <div class="sv" role="img" aria-label="여러 곳에서 온 빨간 시도들이 열린 22번 포트를 통해 모두 서버에 도달하는 그림">
-    <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid meet">
-     <rect x="226" y="30" width="58" height="52" rx="10" fill="#d94a93"/><text x="255" y="60" text-anchor="middle" style="fill:#fff">서버</text>
-     <g class="rl"><text x="8" y="16" style="fill:#ff8a96">22 ← 0.0.0.0/0</text></g>
-     <path d="M200 56h26" stroke="#ff5d6c" stroke-width="3" stroke-dasharray="3 3"/>
-     <circle cx="12" cy="36" r="4" fill="#ff5d6c" style="--w:206px;animation:ps 3.2s linear infinite"/>
-     <circle cx="12" cy="56" r="4" fill="#ff5d6c" style="--w:206px;animation:ps 2.6s linear -1s infinite"/>
-     <circle cx="12" cy="76" r="4" fill="#ff5d6c" style="--w:206px;animation:ps 3.8s linear -2s infinite"/>
-     <circle cx="12" cy="96" r="4" fill="#ff5d6c" style="--w:206px;animation:ps 3s linear -.5s infinite"/>
-    </svg>
-   </div>
+  <div class="pn" style="--g:#ffc6c6">
+   <h3>이렇게 하면 위험해요 <em>0.0.0.0/0</em></h3>
+   <p>인바운드 규칙에 <b>SSH 22 / 0.0.0.0/0</b> 이 있으면 어디서 온 시도든 서버 문 앞까지 와요.</p>
+   <div class="sv" role="img" aria-label="여러 곳에서 온 빨간 시도들이 열린 22번 포트를 통해 모두 서버에 도달하는 그림"><svg viewBox="0 0 300 150">
+    <rect class="fp" x="226" y="46" width="58" height="58" rx="12"/><text x="255" y="81" text-anchor="middle">서버</text>
+    <text class="m rl" x="8" y="22" style="font-size:15px">22 &lt;- 0.0.0.0/0</text>
+    <path class="fn" d="M202 75h24" style="stroke:#e8567a;stroke-width:4;stroke-dasharray:3 4"/>
+    <circle class="rd ps" style="--w:196px;--t:3.2s" cx="12" cy="52" r="6"/><circle class="rd ps" style="--w:196px;--t:2.6s;--dl:-1s" cx="12" cy="78" r="6"/><circle class="rd ps" style="--w:196px;--t:3.8s;--dl:-2s" cx="12" cy="104" r="6"/><circle class="rd ps" style="--w:196px;--t:3s;--dl:-.5s" cx="12" cy="130" r="6"/>
+   </svg></div>
   </div>
-  <div class="pn" style="--g:#4ee08f">
-   <h3>이렇게 해요 <span class="pill" style="--g:#4ee08f">내 IP/32</span></h3>
-   <p>규칙을 <b>SSH 22 ← 내 IP/32</b> 로 좁혀요. 우리 회사 IP나 내 집 IP만 문을 지나요.</p>
-   <div class="sv" role="img" aria-label="빨간 시도들은 좁혀진 규칙 앞에서 막히고 초록색 내 접속만 서버에 도달하는 그림">
-    <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid meet">
-     <rect x="226" y="30" width="58" height="52" rx="10" fill="#0f9d6a"/><text x="255" y="60" text-anchor="middle" style="fill:#fff">서버</text>
-     <text x="8" y="16" style="fill:#4ee08f">22 ← 내 IP/32</text>
-     <rect x="190" y="22" width="8" height="68" rx="3" fill="#4ee08f" opacity=".85"/>
-     <circle cx="12" cy="56" r="4.5" fill="#4ee08f" style="--w:206px;animation:ps 3.4s linear infinite"/>
-     <circle cx="12" cy="36" r="4" fill="#ff5d6c" style="--w:170px;animation:pg 3.2s linear infinite"/>
-     <circle cx="12" cy="76" r="4" fill="#ff5d6c" style="--w:170px;animation:pg 3.8s linear -2s infinite"/>
-     <circle cx="12" cy="96" r="4" fill="#ff5d6c" style="--w:170px;animation:pg 3s linear -.5s infinite"/>
-     <g class="xs" style="--t:3.2s;--dl:0s"><path d="M176 30l8 8m0-8l-8 8" stroke="#ff5d6c" stroke-width="2" stroke-linecap="round"/></g>
-     <g class="xs" style="--t:3.8s;--dl:-2s"><path d="M176 70l8 8m0-8l-8 8" stroke="#ff5d6c" stroke-width="2" stroke-linecap="round"/></g>
-     <g class="xs" style="--t:3s;--dl:-.5s"><path d="M176 90l8 8m0-8l-8 8" stroke="#ff5d6c" stroke-width="2" stroke-linecap="round"/></g>
-    </svg>
-   </div>
+  <div class="pn" style="--g:var(--gr)">
+   <h3>이렇게 해요 <em>내 IP/32</em></h3>
+   <p>규칙을 <b>SSH 22 / 내 IP/32</b> 로 좁혀요. 우리 회사 IP나 내 집 IP만 문을 지나요.</p>
+   <div class="sv" role="img" aria-label="빨간 시도들은 좁혀진 규칙 앞에서 막히고 초록색 내 접속만 서버에 도달하는 그림"><svg viewBox="0 0 300 150">
+    <rect class="fg" x="226" y="46" width="58" height="58" rx="12"/><text x="255" y="81" text-anchor="middle">서버</text>
+    <text class="m" x="8" y="22" style="font-size:15px">22 &lt;- 내 IP/32</text>
+    <rect class="fg" x="192" y="34" width="10" height="100" rx="4"/>
+    <circle class="ps" style="--w:196px;--t:3.4s;fill:#7fd36b" cx="12" cy="78" r="6"/>
+    <circle class="rd ps" style="--w:164px;--t:3.2s" cx="12" cy="52" r="6"/><circle class="rd ps" style="--w:164px;--t:3.8s;--dl:-2s" cx="12" cy="104" r="6"/><circle class="rd ps" style="--w:164px;--t:3s;--dl:-.5s" cx="12" cy="130" r="6"/>
+    <path class="xs fn" style="--t:3.2s;transform-box:fill-box;transform-origin:center;stroke:#e8567a;stroke-width:3" d="M170 44l12 12M182 44l-12 12"/>
+    <path class="xs fn" style="--t:3.8s;--dl:-2s;transform-box:fill-box;transform-origin:center;stroke:#e8567a;stroke-width:3" d="M170 98l12 12M182 98l-12 12"/>
+    <path class="xs fn" style="--t:3s;--dl:-.5s;transform-box:fill-box;transform-origin:center;stroke:#e8567a;stroke-width:3" d="M170 124l12 12M182 124l-12 12"/>
+   </svg></div>
   </div>
  </div>
 </section>
 
-<p class="cap">땅(<b>VPC</b>)을 나누고, 길(<b>라우트</b>)을 잇고, 문(<b>SG·NACL</b>)은 좁게 열어요</p>
+<p class="cap">땅(<b>VPC</b>)을 나누고, 길(<b>라우트</b>)을 잇고, 문(<b>SG, NACL</b>)은 좁게 열어요</p>
 
 <script>
 (()=>{const b=document.getElementById("mt"),H=document.documentElement;
@@ -292,3 +298,4 @@ const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움�
 b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
 </script>
 </body></html>
+

@@ -3,121 +3,189 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>컨테이너(도커) vs 가상머신(VM)</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--fill:#dcebf7;--gy:#e4e4e4;--g:#fff0a0;--d:4.4s;--o:0s}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
-body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html{background:var(--bg)}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
-@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
-.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
-.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
-.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
-.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
-.an b{color:var(--g)}
-.st{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
-.st svg{display:block;width:100%;height:100%}
-.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-/* shared svg */
-.st text{font-size:10px;font-weight:700}
-.bd{animation:bd 4.4s ease-in-out infinite}
-@keyframes bd{0%,100%{opacity:.55}50%{opacity:1}}
-.sm{animation:sm 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes sm{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.7}100%{transform:translate(8px,-22px) scale(1.4);opacity:0}}
+h1{font-size:clamp(30px,5.6vw,42px);font-weight:800;line-height:1.35;text-align:center;margin-top:10px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:19px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:20px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(22px,2.7vw,25px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:15px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{display:inline-block;font-size:14px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:18px;font-weight:700;line-height:1.5}
+.an{font-size:17px;font-weight:600;line-height:1.5;color:var(--sub)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.st{position:relative;margin-top:12px;height:184px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.st svg{display:block;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.st text{fill:var(--ink);stroke:none;font-size:13px;font-weight:800;text-anchor:middle}
+.st text.s{fill:var(--sub);font-size:13.5px}
+/* motion */
 .hv{animation:hv 4.2s ease-in-out infinite}
-@keyframes hv{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes hv{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.sm{animation:sm 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sm{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.9}100%{transform:translate(8px,-22px) scale(1.4);opacity:0}}
 .lt{animation:lt 5s ease-in-out infinite}
-@keyframes lt{0%,100%{opacity:.25}40%,70%{opacity:1}}
+@keyframes lt{0%,100%{opacity:.3}40%,70%{opacity:1}}
 .pp{transform-box:fill-box;transform-origin:center;animation:pp 3.6s ease-in-out infinite}
 @keyframes pp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-/* 03 fish */
-.fi{transform-box:fill-box;transform-origin:center;animation:fi 4.5s ease-out infinite;opacity:0}
+.fi{transform-box:fill-box;transform-origin:center;animation:fi 4.5s ease-out infinite}
 @keyframes fi{0%{transform:scale(.2);opacity:0}12%{transform:scale(1.15);opacity:1}20%,78%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
-/* 04 flow */
-.t4{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:4px;height:100%;padding:12px 10px}
-.nd{border-radius:12px;border:1.5px solid color-mix(in srgb,var(--g) 45%,transparent);background:#100e38;padding:8px 4px;text-align:center;animation:nd 6s ease-in-out infinite;animation-delay:calc(var(--i)*2s)}
-.nd b{display:block;font-size:12.5px;font-weight:800}
-.nd code{display:block;font:700 10px ui-monospace,Menlo,monospace;color:var(--g);margin-top:3px;white-space:nowrap}
-@keyframes nd{0%,28%{border-color:var(--g);background:color-mix(in srgb,var(--g) 24%,#100e38);box-shadow:0 0 14px color-mix(in srgb,var(--g) 55%,transparent)}36%,100%{border-color:color-mix(in srgb,var(--g) 45%,transparent);background:#100e38;box-shadow:none}}
-.t4 .ar i{animation:dt 6s linear infinite;animation-delay:calc(var(--i)*2s + 1.1s);opacity:0}
-@keyframes dt{0%{left:0;opacity:0}4%{opacity:1}22%{left:calc(100% - 8px);opacity:0}100%{left:calc(100% - 8px);opacity:0}}
-.ar{position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--g) 0 4px,transparent 4px 8px)}
-.ar i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g)}
-/* 05 move */
+/* 04 */
+.t4{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:4px;height:100%;padding:12px 10px}
+.nd{border:2px solid var(--ink);border-radius:12px 6px 13px 7px/7px 13px 6px 12px;background:#fff;padding:10px 3px;text-align:center;animation:nd 6s ease-in-out infinite;animation-delay:calc(var(--i)*2s)}
+.nd b{display:block;font-size:19px;font-weight:800}
+.nd code{display:block;font:700 12px ui-monospace,"SF Mono",Menlo,monospace;color:var(--sub);margin-top:4px;white-space:nowrap}
+@keyframes nd{0%,28%{background:var(--g);transform:rotate(-1.5deg) translateY(-2px)}36%,100%{background:#fff;transform:none}}
+.ar{position:relative;height:22px}
+.ar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ar::after{content:"";position:absolute;right:3px;top:50%;width:10px;height:10px;margin-top:-5px;border:solid var(--ink);border-width:3px 3px 0 0;border-radius:2px;transform:rotate(45deg)}
+.ar i{position:absolute;top:50%;left:0;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#e8567a;border:1.5px solid var(--ink);animation:dt 6s linear infinite;animation-delay:calc(var(--i)*2s + 1.1s)}
+@keyframes dt{0%{left:0;opacity:0}4%{opacity:1}22%{left:calc(100% - 16px);opacity:0}100%{left:calc(100% - 16px);opacity:0}}
+/* 05 */
 .mv{animation:mvp 3.6s ease-in-out infinite}
-@keyframes mvp{0%,8%{transform:translateX(0);opacity:1}50%,86%{transform:translateX(150px);opacity:1}100%{transform:translateX(150px);opacity:0}}
-.mk{animation:mk 3.6s ease-in-out infinite;opacity:0}
+@keyframes mvp{0%,8%{transform:translateX(0);opacity:1}50%,86%{transform:translateX(96px);opacity:1}100%{transform:translateX(96px);opacity:0}}
+.mk{animation:mk 3.6s ease-in-out infinite}
 @keyframes mk{0%,48%{opacity:0}58%,86%{opacity:1}100%{opacity:0}}
-/* 06 k8s */
+/* 06 */
 .wh{transform-box:fill-box;transform-origin:center;animation:wh 9s linear infinite}
 @keyframes wh{to{transform:rotate(360deg)}}
 .dd{transform-box:fill-box;transform-origin:center;animation:dd 5s ease-in-out infinite}
-@keyframes dd{0%,30%{opacity:1;transform:scale(1)}38%,52%{opacity:.15;transform:scale(.85)}60%{opacity:1;transform:scale(1.12)}70%,100%{opacity:1;transform:scale(1)}}
-.xx{animation:xx 5s ease-in-out infinite;opacity:0}
+@keyframes dd{0%,30%{opacity:1;transform:scale(1)}38%,52%{opacity:.2;transform:scale(.85)}60%{opacity:1;transform:scale(1.1)}70%,100%{opacity:1;transform:scale(1)}}
+.xx{opacity:0;animation:xx 5s ease-in-out infinite}
 @keyframes xx{0%,34%{opacity:0}40%,50%{opacity:1}56%,100%{opacity:0}}
-.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
-.cap b{color:#fff}
-@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}.ds,.an{min-height:0}}
+.cap{text-align:center;font-size:20px;font-weight:800;line-height:1.5;margin-top:24px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+@media(min-width:641px){.ds{min-height:calc(1.5em*3)}.an{min-height:calc(1.5em*2)}}
+@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:18px}.cap{font-size:19px}.pl{margin-left:0}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>컨테이너(도커) vs 가상머신</em></h1>
+<h1><span class="hl" style="--g:var(--lv)">컨테이너(도커) vs 가상머신</span></h1>
 <p class="lead">집 vs 아파트로 보면 차이가 보여요</p>
 <div class="grid">
- <section class="c" style="--g:#ff6fb5;--d:4.6s;--o:-0.8s">
-  <div class="hd"><span class="no mono">01</span><h2>VM = 독채 집</h2><span class="pl">집마다 OS 통째로</span></div>
-  <p class="ds">집 한 채마다 마당과 배관까지 따로 갖춘 것처럼, VM은 OS를 통째로 하나씩 가져요.</p>
-  <p class="an">비유: 튼튼하지만 <b>짓는 데 오래 걸리고 무거운</b> 독채 집</p>
-  <div class="st" role="img" aria-label="독채 집 세 채가 각자 앱과 운영체제를 따로 갖고 있고 아래 하이퍼바이저 위에 올라간 그림"><svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet"><g class="hv" style="animation-delay:0.0s"><circle class="sm" style="animation-delay:0.0s" cx="76" cy="22" r="3" fill="#c9bfff"/><rect x="70" y="22" width="8" height="14" fill="#3a2a6a"/>
-<path d="M5 42L53 14L101 42Z" fill="#ff6fb5"/><rect x="8" y="42" width="90" height="62" rx="4" fill="#1d1648" stroke="#ff6fb5"/>
-<rect class="lt" style="animation-delay:0.0s" x="17" y="49" width="72" height="22" rx="5" fill="#ffd45e" fill-opacity=".85"/><text x="53" y="64" text-anchor="middle" fill="#2a1840">앱</text>
-<rect x="17" y="75" width="72" height="22" rx="5" fill="#ff6fb5" fill-opacity=".35" stroke="#ff6fb5"/><text x="53" y="90" text-anchor="middle" fill="#ffd0e6">게스트 OS</text></g><g class="hv" style="animation-delay:-1.3s"><circle class="sm" style="animation-delay:-1.1s" cx="188" cy="22" r="3" fill="#c9bfff"/><rect x="182" y="22" width="8" height="14" fill="#3a2a6a"/>
-<path d="M117 42L165 14L213 42Z" fill="#ff6fb5"/><rect x="120" y="42" width="90" height="62" rx="4" fill="#1d1648" stroke="#ff6fb5"/>
-<rect class="lt" style="animation-delay:-1.6s" x="129" y="49" width="72" height="22" rx="5" fill="#ffd45e" fill-opacity=".85"/><text x="165" y="64" text-anchor="middle" fill="#2a1840">앱</text>
-<rect x="129" y="75" width="72" height="22" rx="5" fill="#ff6fb5" fill-opacity=".35" stroke="#ff6fb5"/><text x="165" y="90" text-anchor="middle" fill="#ffd0e6">게스트 OS</text></g><g class="hv" style="animation-delay:-2.6s"><circle class="sm" style="animation-delay:-2.2s" cx="300" cy="22" r="3" fill="#c9bfff"/><rect x="294" y="22" width="8" height="14" fill="#3a2a6a"/>
-<path d="M229 42L277 14L325 42Z" fill="#ff6fb5"/><rect x="232" y="42" width="90" height="62" rx="4" fill="#1d1648" stroke="#ff6fb5"/>
-<rect class="lt" style="animation-delay:-3.2s" x="241" y="49" width="72" height="22" rx="5" fill="#ffd45e" fill-opacity=".85"/><text x="277" y="64" text-anchor="middle" fill="#2a1840">앱</text>
-<rect x="241" y="75" width="72" height="22" rx="5" fill="#ff6fb5" fill-opacity=".35" stroke="#ff6fb5"/><text x="277" y="90" text-anchor="middle" fill="#ffd0e6">게스트 OS</text></g><rect x="4" y="110" width="322" height="18" rx="9" fill="#1a1346" stroke="#9b8cff"/><text x="165" y="123" text-anchor="middle" fill="#c7a9ff">하이퍼바이저 + 하드웨어</text></svg></div>
- </section>
- <section class="c" style="--g:#5b9dff;--d:5s;--o:-2s">
-  <div class="hd"><span class="no mono">02</span><h2>컨테이너 = 아파트 각 호</h2><span class="pl">커널 공유 · 가볍고 빠름</span></div>
-  <p class="ds">한 동을 같이 쓰고 방만 나눠요. 커널(운영체제 핵심)을 함께 써서 가볍고 금방 떠요.</p>
-  <p class="an">비유: 뼈대는 하나, 각 호는 <b>금방 입주하는 아파트</b></p>
-  <div class="st" role="img" aria-label="아파트 한 동의 각 호가 앱을 하나씩 품고 아래 공유 커널 위에 올라간 그림"><svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet"><rect x="58" y="6" width="214" height="90" rx="8" fill="#0f1a44" stroke="#5b9dff" stroke-opacity=".6"/><rect x="66" y="16" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:0.0s" x="70" y="20" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="88" y="30" text-anchor="middle" fill="#0a0820">앱</text><rect x="118" y="16" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:4.1s" x="122" y="20" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="140" y="30" text-anchor="middle" fill="#0a0820">앱</text><rect x="170" y="16" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:3.2s" x="174" y="20" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="192" y="30" text-anchor="middle" fill="#0a0820">앱</text><rect x="222" y="16" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:2.3s" x="226" y="20" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="244" y="30" text-anchor="middle" fill="#0a0820">앱</text><rect x="66" y="40" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:1.4s" x="70" y="44" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="88" y="54" text-anchor="middle" fill="#0a0820">앱</text><rect x="118" y="40" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:0.5s" x="122" y="44" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="140" y="54" text-anchor="middle" fill="#0a0820">앱</text><rect x="170" y="40" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:4.6s" x="174" y="44" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="192" y="54" text-anchor="middle" fill="#0a0820">앱</text><rect x="222" y="40" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:3.7s" x="226" y="44" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="244" y="54" text-anchor="middle" fill="#0a0820">앱</text><rect x="66" y="64" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:2.8s" x="70" y="68" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="88" y="78" text-anchor="middle" fill="#0a0820">앱</text><rect x="118" y="64" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:1.9s" x="122" y="68" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="140" y="78" text-anchor="middle" fill="#0a0820">앱</text><rect x="170" y="64" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:1.0s" x="174" y="68" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="192" y="78" text-anchor="middle" fill="#0a0820">앱</text><rect x="222" y="64" width="44" height="20" rx="5" fill="#14224f" stroke="#5b9dff"/><rect class="lt" style="animation-delay:0.1s" x="226" y="68" width="36" height="12" rx="3" fill="#5b9dff" fill-opacity=".8"/><text x="244" y="78" text-anchor="middle" fill="#0a0820">앱</text><rect x="58" y="100" width="214" height="14" rx="7" fill="#2f6bff" fill-opacity=".5" stroke="#5b9dff"/><text x="165" y="110" text-anchor="middle" fill="#fff" style="font-size:9.5px">공유 커널 (한 동)</text><text x="165" y="127" text-anchor="middle" fill="#8d86c4" style="font-size:9.5px">하드웨어</text></svg></div>
- </section>
- <section class="c" style="--g:#ffd45e;--d:5.2s;--o:-1.2s">
-  <div class="hd"><span class="no mono">03</span><h2>이미지 vs 컨테이너</h2><span class="pl">붕어빵 틀과 붕어빵</span></div>
-  <p class="ds">이미지는 한 번 만든 틀이고, 컨테이너는 그 틀로 찍어 낸 실행 중인 결과물이에요.</p>
-  <p class="an">비유: 틀 하나로 <b>같은 붕어빵을 몇 개든</b> 찍어요</p>
-  <div class="st" role="img" aria-label="붕어빵 틀 하나에서 같은 붕어빵이 여러 개 차례로 나오는 그림"><svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet"><defs><g id="fh"><ellipse cx="0" cy="0" rx="22" ry="13"/><path d="M-19 0L-34-11V11Z"/><circle cx="12" cy="-3" r="2.2" fill="#0a0820"/><path d="M2-8Q6 0 2 8" fill="none" stroke="#0a0820" stroke-opacity=".35" stroke-width="1.5"/></g></defs><g class="pp"><rect x="14" y="22" width="98" height="84" rx="14" fill="#1a1346" stroke="#ffd45e"/><use href="#fh" x="63" y="64" transform="translate(63 64) scale(1.35) translate(-63 -64)" fill="#0a0820" stroke="#ffd45e" stroke-width="1.5"/></g><path d="M118 64H140" stroke="#ffd45e" stroke-width="2" stroke-dasharray="3 4"/><g class="fi" style="animation-delay:0.0s"><use href="#fh" x="172" y="58" fill="#ffd45e"/></g><g class="fi" style="animation-delay:-1.5s"><use href="#fh" x="226" y="58" fill="#ffd45e"/></g><g class="fi" style="animation-delay:-3.0s"><use href="#fh" x="280" y="58" fill="#ffd45e"/></g><text x="63" y="124" text-anchor="middle" fill="#ffe9a8">이미지(틀)</text><text x="226" y="124" text-anchor="middle" fill="#ffe9a8">컨테이너(붕어빵)</text></svg></div>
- </section>
- <section class="c" style="--g:#9b8cff;--d:4.8s;--o:-2.6s">
-  <div class="hd"><span class="no mono">04</span><h2>도커 한 줄 흐름</h2><span class="pl">빌드 → 이미지 → 실행</span></div>
-  <p class="ds">레시피(Dockerfile)로 빌드해 이미지를 만들고, 그 이미지를 실행하면 컨테이너가 돼요.</p>
-  <p class="an">비유: 레시피로 <b>밀키트를 만들고, 데워 먹는</b> 순서</p>
-  <div class="st" role="img" aria-label="빌드, 이미지, 실행 세 단계가 차례로 켜지는 그림"><div class="t4"><div class="nd" style="--i:0"><b>빌드</b><code>docker build</code></div><div class="ar" style="--i:0"><i style="--i:0"></i></div><div class="nd" style="--i:1"><b>이미지</b><code>설계도 상자</code></div><div class="ar"><i style="--i:1"></i></div><div class="nd" style="--i:2"><b>실행</b><code>docker run</code></div></div></div>
- </section>
- <section class="c" style="--g:#4ee08f;--d:5.6s;--o:-1.6s">
-  <div class="hd"><span class="no mono">05</span><h2>"내 컴에선 되는데"</h2><span class="pl">환경째 포장</span></div>
-  <p class="ds">앱만 옮기면 서버 환경이 달라 멈출 수 있어요. 환경까지 상자에 담아 옮기면 어디서든 똑같이 돌아요.</p>
-  <p class="an">비유: 요리만 보내지 말고 <b>주방째 도시락처럼</b> 보내기</p>
-  <div class="st" role="img" aria-label="앱만 옮기면 서버에서 실패하고 환경째 상자에 담아 옮기면 성공하는 두 줄 비교 그림"><svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet"><text x="165" y="12" text-anchor="middle" fill="#c7a9ff" style="font-size:9.5px">앱만 옮기면</text><rect x="8" y="14" width="72" height="34" rx="9" fill="#14123e" stroke="#4ee08f"/><text x="44" y="27" text-anchor="middle" fill="#fff">내 컴</text><path d="M37 38l5 5 9-10" fill="none" stroke="#4ee08f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="14" width="72" height="34" rx="9" fill="#14123e" stroke="#ff6fb5"/><text x="286" y="27" text-anchor="middle" fill="#fff">서버</text><path class="mk" d="M279 38l14 12m0-12l-14 12" fill="none" stroke="#ff6fb5" stroke-width="2.4" stroke-linecap="round"/><g class="mv"><rect x="92" y="22" width="62" height="18" rx="5" fill="#ff9bcf"/><text x="123.0" y="34.5" text-anchor="middle" fill="#0a0820" style="font-size:9.5px">앱</text></g><text x="165" y="74" text-anchor="middle" fill="#c7a9ff" style="font-size:9.5px">환경째 상자에 담아 옮기면</text><rect x="8" y="80" width="72" height="34" rx="9" fill="#14123e" stroke="#4ee08f"/><text x="44" y="93" text-anchor="middle" fill="#fff">내 컴</text><path d="M37 104l5 5 9-10" fill="none" stroke="#4ee08f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="80" width="72" height="34" rx="9" fill="#14123e" stroke="#4ee08f"/><text x="286" y="93" text-anchor="middle" fill="#fff">서버</text><path class="mk" d="M279 104l5 5 9-10" fill="none" stroke="#4ee08f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="mv"><rect x="92" y="88" width="62" height="18" rx="5" fill="#4ee08f"/><text x="123.0" y="100.5" text-anchor="middle" fill="#0a0820" style="font-size:9.5px">앱+환경</text></g></svg></div>
- </section>
- <section class="c" style="--g:#c58bff;--d:5s;--o:-3s">
-  <div class="hd"><span class="no mono">06</span><h2>쿠버네티스</h2><span class="pl">컨테이너 관리자</span></div>
-  <p class="ds">컨테이너가 수백 개가 되면 손으로 못 돌봐요. 쿠버네티스가 대신 띄우고, 죽으면 되살려요.</p>
-  <p class="an">비유: 수많은 컨테이너를 챙기는 <b>배의 선장</b></p>
-  <div class="st" role="img" aria-label="쿠버네티스 키 모양 바퀴가 돌고 컨테이너 하나가 꺼졌다가 다시 살아나는 그림"><svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet"><g transform="translate(52 50)"><g class="wh"><circle r="22" fill="none" stroke="#c58bff" stroke-width="3"/><circle r="5" fill="#c58bff"/><g stroke="#c58bff" stroke-width="3" stroke-linecap="round"><path d="M0 0L21.0 0.0" /><path d="M0 0L10.49 18.18" /><path d="M0 0L-10.5 18.18" /><path d="M0 0L-20.99 0.0" /><path d="M0 0L-10.49 -18.18" /><path d="M0 0L10.5 -18.18" /></g></g></g><text x="52" y="94" text-anchor="middle" fill="#e7d5ff">K8s</text><g><rect x="112" y="30" width="44" height="40" rx="8" fill="#2a1a52" stroke="#c58bff"/><rect x="120" y="38" width="28" height="12" rx="3" fill="#c58bff" fill-opacity=".7"/><text x="134" y="63" text-anchor="middle" fill="#e7d5ff" style="font-size:9px">컨테이너</text></g><g class=dd><rect x="164" y="30" width="44" height="40" rx="8" fill="#2a1a52" stroke="#c58bff"/><rect x="172" y="38" width="28" height="12" rx="3" fill="#c58bff" fill-opacity=".7"/><text x="186" y="63" text-anchor="middle" fill="#e7d5ff" style="font-size:9px">컨테이너</text></g><g><rect x="216" y="30" width="44" height="40" rx="8" fill="#2a1a52" stroke="#c58bff"/><rect x="224" y="38" width="28" height="12" rx="3" fill="#c58bff" fill-opacity=".7"/><text x="238" y="63" text-anchor="middle" fill="#e7d5ff" style="font-size:9px">컨테이너</text></g><g><rect x="268" y="30" width="44" height="40" rx="8" fill="#2a1a52" stroke="#c58bff"/><rect x="276" y="38" width="28" height="12" rx="3" fill="#c58bff" fill-opacity=".7"/><text x="290" y="63" text-anchor="middle" fill="#e7d5ff" style="font-size:9px">컨테이너</text></g><path class="xx" d="M179 40l14 20m0-20l-14 20" stroke="#ff6fb5" stroke-width="2.6" stroke-linecap="round"/><text x="212" y="94" text-anchor="middle" fill="#c7a9ff" style="font-size:9.5px">죽으면 새로 띄우고, 늘리고 줄여요</text><text x="212" y="112" text-anchor="middle" fill="#8d86c4" style="font-size:9.5px">자동 복구 · 자동 확장</text></svg></div>
- </section>
+
+<section class="c" style="--g:var(--pk)">
+ <div class="hd"><span class="no">1</span><h2><span class="hl">VM = 독채 집</span></h2><span class="pl">집마다 OS 통째로</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">집 한 채마다 마당과 배관까지 따로 갖춘 것처럼, VM은 OS를 통째로 하나씩 가져요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">튼튼하지만 <b>짓는 데 오래 걸리고 무거운</b> 독채 집</p>
+ <div class="st" role="img" aria-label="독채 집 세 채가 각자 앱과 운영체제를 따로 갖고 있고 아래 하이퍼바이저 위에 올라간 그림"><svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
+  <g transform="translate(0 0)"><g class="hv"><circle class="sm" cx="74" cy="22" r="3.5" fill="#e4e4e4"/><rect x="69" y="24" width="10" height="14" fill="#e4e4e4"/><path d="M5 48L53 18L101 48Z" fill="#ffd0e0"/><rect x="8" y="48" width="90" height="58" rx="4" fill="#fff"/><rect x="14" y="53" width="78" height="22" rx="5" fill="#fff0a0"/><text x="53" y="69">앱</text><rect x="14" y="79" width="78" height="22" rx="5" fill="#dcd0f5"/><text x="53" y="95" style="font-size:12px">게스트 OS</text></g></g>
+  <g transform="translate(112 0)"><g class="hv" style="animation-delay:-1.3s"><circle class="sm" style="animation-delay:-1.1s" cx="74" cy="22" r="3.5" fill="#e4e4e4"/><rect x="69" y="24" width="10" height="14" fill="#e4e4e4"/><path d="M5 48L53 18L101 48Z" fill="#ffd0e0"/><rect x="8" y="48" width="90" height="58" rx="4" fill="#fff"/><rect x="14" y="53" width="78" height="22" rx="5" fill="#fff0a0"/><text x="53" y="69">앱</text><rect x="14" y="79" width="78" height="22" rx="5" fill="#dcd0f5"/><text x="53" y="95" style="font-size:12px">게스트 OS</text></g></g>
+  <g transform="translate(224 0)"><g class="hv" style="animation-delay:-2.6s"><circle class="sm" style="animation-delay:-2.2s" cx="74" cy="22" r="3.5" fill="#e4e4e4"/><rect x="69" y="24" width="10" height="14" fill="#e4e4e4"/><path d="M5 48L53 18L101 48Z" fill="#ffd0e0"/><rect x="8" y="48" width="90" height="58" rx="4" fill="#fff"/><rect x="14" y="53" width="78" height="22" rx="5" fill="#fff0a0"/><text x="53" y="69">앱</text><rect x="14" y="79" width="78" height="22" rx="5" fill="#dcd0f5"/><text x="53" y="95" style="font-size:12px">게스트 OS</text></g></g>
+  <rect x="4" y="114" width="322" height="30" rx="10" fill="#c3e4fa"/><text x="165" y="134">하이퍼바이저 + 하드웨어</text></svg></div>
+</section>
+
+<section class="c" style="--g:var(--sk)">
+ <div class="hd"><span class="no">2</span><h2><span class="hl">컨테이너 = 아파트 각 호</span></h2><span class="pl">커널 공유 · 가볍고 빠름</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">한 동을 같이 쓰고 방만 나눠요. 커널(운영체제 핵심)을 함께 써서 가볍고 금방 떠요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">뼈대는 하나, 각 호는 <b>금방 입주하는 아파트</b></p>
+ <div class="st" role="img" aria-label="아파트 한 동의 각 호가 앱을 하나씩 품고 아래 공유 커널 위에 올라간 그림"><svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
+  <rect x="58" y="6" width="214" height="92" rx="8" fill="#fff"/>
+  <g id="apt">
+   <rect x="66" y="12" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:0s" x="70" y="15" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="88" y="29" style="font-size:12px">앱</text>
+   <rect x="118" y="12" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-4.1s" x="122" y="15" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="140" y="29" style="font-size:12px">앱</text>
+   <rect x="170" y="12" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-3.2s" x="174" y="15" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="192" y="29" style="font-size:12px">앱</text>
+   <rect x="222" y="12" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-2.3s" x="226" y="15" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="244" y="29" style="font-size:12px">앱</text>
+   <rect x="66" y="40" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-1.4s" x="70" y="43" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="88" y="57" style="font-size:12px">앱</text>
+   <rect x="118" y="40" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-.5s" x="122" y="43" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="140" y="57" style="font-size:12px">앱</text>
+   <rect x="170" y="40" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-4.6s" x="174" y="43" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="192" y="57" style="font-size:12px">앱</text>
+   <rect x="222" y="40" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-3.7s" x="226" y="43" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="244" y="57" style="font-size:12px">앱</text>
+   <rect x="66" y="68" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-2.8s" x="70" y="71" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="88" y="85" style="font-size:12px">앱</text>
+   <rect x="118" y="68" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-1.9s" x="122" y="71" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="140" y="85" style="font-size:12px">앱</text>
+   <rect x="170" y="68" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-1s" x="174" y="71" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="192" y="85" style="font-size:12px">앱</text>
+   <rect x="222" y="68" width="44" height="24" rx="5" fill="#dcebf7"/><rect class="lt" style="animation-delay:-.1s" x="226" y="71" width="36" height="18" rx="3" fill="#fff0a0" stroke-width="1.8"/><text x="244" y="85" style="font-size:12px">앱</text>
+  </g>
+  <rect x="58" y="104" width="214" height="22" rx="10" fill="#c3e4fa"/><text x="165" y="120" style="font-size:12.5px">공유 커널 (한 동)</text><text class="s" x="165" y="143">하드웨어</text></svg></div>
+</section>
+
+<section class="c" style="--g:var(--yl)">
+ <div class="hd"><span class="no">3</span><h2><span class="hl">이미지 vs 컨테이너</span></h2><span class="pl">붕어빵 틀과 붕어빵</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">이미지는 한 번 만든 틀이고, 컨테이너는 그 틀로 찍어 낸 실행 중인 결과물이에요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">틀 하나로 <b>같은 붕어빵을 몇 개든</b> 찍어요</p>
+ <div class="st" role="img" aria-label="붕어빵 틀 하나에서 같은 붕어빵이 여러 개 차례로 나오는 그림"><svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet"><defs><g id="fh"><ellipse cx="0" cy="0" rx="22" ry="13"/><path d="M-19 0L-34-11V11Z"/><circle cx="12" cy="-3" r="2.4" fill="#1f2a5a" stroke="none"/><path d="M2-8Q6 0 2 8" fill="none" stroke-opacity=".5" stroke-width="1.6"/></g></defs>
+  <g class="pp"><rect x="14" y="24" width="98" height="88" rx="16" fill="#fff0a0"/><use href="#fh" transform="translate(64 68) scale(1.35)" fill="#fff" stroke-dasharray="4 3"/></g>
+  <path d="M120 68H146M138 60l9 8-9 8" stroke-dasharray="3 5"/>
+  <g class="fi" style="animation-delay:0s"><use href="#fh" x="178" y="68" fill="#ffe08a"/></g>
+  <g class="fi" style="animation-delay:-1.5s"><use href="#fh" x="232" y="68" fill="#ffe08a"/></g>
+  <g class="fi" style="animation-delay:-3s"><use href="#fh" x="286" y="68" fill="#ffe08a"/></g>
+  <text x="64" y="134">이미지(틀)</text><text x="232" y="134">컨테이너(붕어빵)</text></svg></div>
+</section>
+
+<section class="c" style="--g:var(--lv)">
+ <div class="hd"><span class="no">4</span><h2><span class="hl">도커 한 줄 흐름</span></h2><span class="pl">빌드 → 이미지 → 실행</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">레시피(Dockerfile)로 빌드해 이미지를 만들고, 그 이미지를 실행하면 컨테이너가 돼요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">레시피로 <b>밀키트를 만들고, 데워 먹는</b> 순서</p>
+ <div class="st" role="img" aria-label="빌드, 이미지, 실행 세 단계가 차례로 켜지는 그림"><div class="t4">
+  <div class="nd" style="--i:0"><b>빌드</b><code>docker build</code></div>
+  <div class="ar"><svg viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M2 12c30-5 60 4 94-1" stroke="#1f2a5a" stroke-width="3" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i style="--i:0"></i></div>
+  <div class="nd" style="--i:1"><b>이미지</b><code>설계도 상자</code></div>
+  <div class="ar"><svg viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M2 12c30-5 60 4 94-1" stroke="#1f2a5a" stroke-width="3" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i style="--i:1"></i></div>
+  <div class="nd" style="--i:2"><b>실행</b><code>docker run</code></div></div></div>
+</section>
+
+<section class="c" style="--g:var(--gr)">
+ <div class="hd"><span class="no">5</span><h2><span class="hl">"내 컴에선 되는데"</span></h2><span class="pl">환경째 포장</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">앱만 옮기면 서버 환경이 달라 멈출 수 있어요. 환경까지 상자에 담아 옮기면 어디서든 똑같이 돌아요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">요리만 보내지 말고 <b>주방째 도시락처럼</b> 보내기</p>
+ <div class="st" role="img" aria-label="앱만 옮기면 서버에서 실패하고 환경째 상자에 담아 옮기면 성공하는 두 줄 비교 그림"><svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
+  <text class="s" x="165" y="16">앱만 옮기면</text>
+  <rect x="8" y="22" width="72" height="40" rx="9" fill="#c3e4fa"/><text x="44" y="39">내 컴</text><path d="M36 49l5 5 10-11" stroke="#2f8f56" stroke-width="3"/>
+  <rect x="250" y="22" width="72" height="40" rx="9" fill="#ffd0e0"/><text x="286" y="39">서버</text><path class="mk" d="M278 45l14 12m0-12l-14 12" stroke="#d6335a" stroke-width="3"/>
+  <path d="M86 42H244" stroke-dasharray="3 7" stroke-opacity=".5"/>
+  <g class="mv"><rect x="92" y="31" width="58" height="22" rx="6" fill="#fff0a0"/><text x="121" y="47">앱</text></g>
+  <text class="s" x="165" y="88">환경째 상자에 담아 옮기면</text>
+  <rect x="8" y="94" width="72" height="40" rx="9" fill="#c3e4fa"/><text x="44" y="111">내 컴</text><path d="M36 121l5 5 10-11" stroke="#2f8f56" stroke-width="3"/>
+  <rect x="250" y="94" width="72" height="40" rx="9" fill="#d2efb6"/><text x="286" y="111">서버</text><path class="mk" d="M278 121l5 5 10-11" stroke="#2f8f56" stroke-width="3"/>
+  <path d="M86 114H244" stroke-dasharray="3 7" stroke-opacity=".5"/>
+  <g class="mv"><rect x="92" y="103" width="58" height="22" rx="6" fill="#d2efb6"/><text x="121" y="119" style="font-size:12px">앱+환경</text></g></svg></div>
+</section>
+
+<section class="c" style="--g:var(--pk)">
+ <div class="hd"><span class="no">6</span><h2><span class="hl">쿠버네티스</span></h2><span class="pl">컨테이너 관리자</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">컨테이너가 수백 개가 되면 손으로 못 돌봐요. 쿠버네티스가 대신 띄우고, 죽으면 되살려요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">수많은 컨테이너를 챙기는 <b>배의 선장</b></p>
+ <div class="st" role="img" aria-label="쿠버네티스 키 모양 바퀴가 돌고 컨테이너 하나가 꺼졌다가 다시 살아나는 그림"><svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
+  <g transform="translate(42 52)"><g class="wh"><circle r="22" fill="#dcd0f5"/><circle r="5" fill="#fff"/><path d="M0 0L21 0M0 0L10.5 18.2M0 0L-10.5 18.2M0 0L-21 0M0 0L-10.5 -18.2M0 0L10.5 -18.2"/></g></g>
+  <text x="42" y="96">K8s</text>
+  <g><rect x="88" y="26" width="52" height="54" rx="8" fill="#fff"/><rect x="96" y="33" width="36" height="14" rx="3" fill="#dcd0f5" stroke-width="1.8"/><text x="114" y="67" style="font-size:11.5px">컨테이너</text></g>
+  <g class="dd"><rect x="146" y="26" width="52" height="54" rx="8" fill="#fff"/><rect x="154" y="33" width="36" height="14" rx="3" fill="#dcd0f5" stroke-width="1.8"/><text x="172" y="67" style="font-size:11.5px">컨테이너</text></g>
+  <g><rect x="204" y="26" width="52" height="54" rx="8" fill="#fff"/><rect x="212" y="33" width="36" height="14" rx="3" fill="#dcd0f5" stroke-width="1.8"/><text x="230" y="67" style="font-size:11.5px">컨테이너</text></g>
+  <g><rect x="262" y="26" width="52" height="54" rx="8" fill="#fff"/><rect x="270" y="33" width="36" height="14" rx="3" fill="#dcd0f5" stroke-width="1.8"/><text x="288" y="67" style="font-size:11.5px">컨테이너</text></g>
+  <path class="xx" d="M158 38l26 30m0-30l-26 30" stroke="#d6335a" stroke-width="3.6"/>
+  <text x="201" y="112">죽으면 새로 띄우고, 늘리고 줄여요</text><text class="s" x="201" y="134">자동 복구 · 자동 확장</text></svg></div>
+</section>
 </div>
 <p class="cap">VM은 <b>집을 통째로</b>, 컨테이너는 <b>한 동의 각 호</b>를 나눠 써요</p>
 <script>

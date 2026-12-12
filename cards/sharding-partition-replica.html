@@ -3,87 +3,97 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Partitioning vs Sharding vs Replication</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff}
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--or:#ffdcb8;--g:#fff0a0;--rd:#e8567a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 16px}
-.band{--g:#5b9dff;position:relative;overflow:hidden;margin-top:12px;padding:12px 14px 12px;border-radius:20px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--gd) ease-in-out var(--go) infinite}
-.band.o{--g:#ffa04d}.band.u{--g:#5ee6a0}
-@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 40%,transparent)}}
-.hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.pill{font-weight:900;font-size:15px;color:#0d0b24;background:var(--g);border-radius:99px;padding:3px 13px;box-shadow:0 0 14px color-mix(in srgb,var(--g) 50%,transparent)}
-.tag{font:600 11px ui-monospace,Menlo,monospace;color:var(--mono)}
-.an{font-size:13px;font-weight:600;color:#efeaff;margin-top:6px}
-.an b{font:700 10.5px ui-monospace,Menlo,monospace;color:var(--g);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:99px;padding:1px 7px;margin-right:6px}
-.stage{position:relative;height:156px;margin-top:10px}
-.tb{position:absolute;left:0;top:0;width:26%;height:156px;border-radius:12px;border:1px solid color-mix(in srgb,var(--g) 40%,transparent);background:#0a0820}
-.tn{position:absolute;left:8px;top:3px;font-size:11px;font-weight:700;color:var(--g)}
-.rw{position:absolute;left:6%;right:6%;height:26px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#efeaff;background:color-mix(in srgb,var(--g) 22%,#12104a);border:1px solid color-mix(in srgb,var(--g) 45%,transparent);animation:rp var(--d) ease-in-out var(--o) infinite}
-@keyframes rp{0%,4%{box-shadow:none;filter:none}10%,18%{box-shadow:0 0 14px var(--g);filter:brightness(1.7)}30%,100%{box-shadow:none;filter:none}}
+h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:17px;font-weight:700;line-height:1.5}
+.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.fig{position:relative;margin-top:12px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+body{max-width:780px}
+.c{margin-top:18px}
+.c:nth-child(1){--g:var(--sk)}
+.an{margin-top:2px}
+.st{position:relative;margin-top:12px;padding:10px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.stage{position:relative;height:156px}
+.tb{position:absolute;left:0;top:0;width:26%;height:156px;border-radius:10px 5px 11px 6px;border:2px solid var(--ink);background:#fffdf7}
+.tn{position:absolute;left:8px;top:2px;font-size:14px;font-weight:800;font-style:normal}
+.rw{position:absolute;left:6%;right:6%;height:26px;border-radius:8px 4px 8px 5px;display:grid;place-items:center;font-size:15px;font-weight:800;background:var(--g);border:1.5px solid var(--ink);animation:rp var(--d) ease-in-out var(--o) infinite}
+@keyframes rp{0%,4%{background:var(--g)}10%,18%{background:var(--yl);transform:rotate(-2deg)}30%,100%{background:var(--g);transform:none}}
 .ln{position:absolute;inset:0;width:100%;height:156px;pointer-events:none}
-.ln path{fill:none;stroke:color-mix(in srgb,var(--g) 55%,transparent);stroke-width:1.5;stroke-dasharray:4 4;vector-effect:non-scaling-stroke;animation:dh 1.2s linear infinite}
-@keyframes dh{to{stroke-dashoffset:-8}}
-.bx{position:absolute;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);background:color-mix(in srgb,var(--g) 7%,#0a0820)}
-.bx>i{position:absolute;left:8px;top:4px;font:700 9.5px ui-monospace,Menlo,monospace;color:var(--g);font-style:normal;white-space:nowrap}
-.sv{border-style:solid;box-shadow:0 0 14px color-mix(in srgb,var(--g) 18%,transparent)}
-.sv::after{content:"";position:absolute;right:7px;top:6px;width:10px;height:6px;border-top:2px solid var(--g);border-bottom:2px solid var(--g);opacity:.7}
-.ce{border-style:dashed}
-.ch{position:absolute;left:var(--x0);top:var(--y0);width:52px;height:18px;margin:-9px 0 0 -26px;border-radius:6px;display:grid;place-items:center;font:800 10px ui-monospace,Menlo,monospace;color:#0d0b24;background:var(--g);box-shadow:0 0 10px var(--g);opacity:0;animation:fly var(--d) ease-in-out var(--o) infinite}
+.ln path{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:2;stroke-dasharray:4 5;vector-effect:non-scaling-stroke;animation:dh 1.4s linear infinite}
+@keyframes dh{to{stroke-dashoffset:-9}}
+.bx{position:absolute;border-radius:12px 6px 13px 7px;border:2px solid var(--ink);background:color-mix(in srgb,var(--g) 22%,#fffdf7)}
+.bx>i{position:absolute;left:7px;top:2px;font-size:13px;font-weight:800;font-style:normal;white-space:nowrap}
+.ce{border-style:dashed;border-width:2px}
+.ch{position:absolute;left:var(--x0);top:var(--y0);width:48px;height:20px;margin:-10px 0 0 -24px;border-radius:7px 4px 7px 5px;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--yl);border:1.5px solid var(--ink);opacity:0;z-index:3;animation:fly var(--d) ease-in-out var(--o) infinite}
 @keyframes fly{0%,6%{left:var(--x0);top:var(--y0);opacity:0;transform:scale(.7)}12%,16%{left:var(--x0);top:var(--y0);opacity:1;transform:scale(1)}40%,82%{left:var(--x1);top:var(--y1);opacity:1;transform:scale(1)}92%,100%{left:var(--x1);top:var(--y1);opacity:0;transform:scale(1)}}
-.cp{background:#fff;box-shadow:0 0 12px var(--g)}
+.cp{background:var(--pk)}
 @keyframes cpf{0%,40%{left:var(--x0);top:var(--y0);opacity:0}44%{left:var(--x0);top:var(--y0);opacity:1}66%,70%{left:var(--x1);top:var(--y1);opacity:1}78%,100%{left:var(--x1);top:var(--y1);opacity:0}}
 .cp{animation-name:cpf}
-.mb{position:absolute;left:8px;right:8px;bottom:7px;height:12px;display:flex;gap:4px;opacity:.12;animation:mbf var(--d) ease-in-out var(--o) infinite}
-.mb s{flex:1;border-radius:3px;background:var(--g)}
-@keyframes mbf{0%,64%{opacity:.12}72%,90%{opacity:1}98%,100%{opacity:.12}}
+.mb{position:absolute;left:7px;right:7px;bottom:6px;height:10px;display:flex;gap:4px;opacity:.15;animation:mbf var(--d) ease-in-out var(--o) infinite}
+.mb s{flex:1;border-radius:3px;background:var(--rd);border:1px solid var(--ink)}
+@keyframes mbf{0%,64%{opacity:.15}72%,90%{opacity:1}98%,100%{opacity:.15}}
 html[data-mo=off] .ch{opacity:1!important;left:var(--x1)!important;top:var(--y1)!important}
 html[data-mo=off] .cp{opacity:0!important}
 html[data-mo=off] .mb{opacity:1!important}
-.res{display:inline-block;margin-top:9px;font-size:13px;font-weight:700;color:#fff;border-radius:99px;padding:3px 12px;background:color-mix(in srgb,var(--g) 18%,transparent);border:1px solid color-mix(in srgb,var(--g) 60%,transparent)}
-.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px}
-.cap b{color:#fff}
-@media(max-width:520px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.band{padding:11px 10px}.an{font-size:12.5px}.res{font-size:12px}.tag{font-size:10.5px}}
+.res{display:inline-block;margin-top:12px;font-size:19px;font-weight:800;padding:0 10px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%)}
+@media(max-width:520px){body{padding:48px 10px 28px}.lead{font-size:17px}.cap{font-size:18px}.c{padding:14px 12px}.st{padding:8px}.pl{margin-left:0}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>Partitioning vs Sharding vs Replication</em></h1>
+<h1><span class="hl" style="--g:var(--sk)">Partitioning vs Sharding vs Replication</span></h1>
 <p class="lead">데이터가 커질 때 쓰는 세 가지 방법이에요</p>
 <main id="g"></main>
 <p class="cap">쪼개는 건 <b>Partitioning·Sharding</b>, 여러 벌 두는 건 <b>Replication</b>이에요</p>
 <script>
 const L=["A-F","G-L","M-R","S-Z"];
 const ch=(i,c,x0,y0,x1,y1,d,o,t,cls="")=>`<b class="ch ${cls}" style="--x0:${x0}%;--y0:${y0}px;--x1:${x1}%;--y1:${y1}px;--d:${d}s;--o:${(o+i*c).toFixed(2)}s">${t}</b>`;
-const tbl=(d,o,c)=>`<div class="tb"><i class="tn mono">users</i>${L.map((r,i)=>`<span class="rw mono" style="top:${26+i*32}px;--d:${d}s;--o:${(o+i*c).toFixed(2)}s">${r}</span>`).join("")}</div>`;
+const tbl=(d,o,c)=>`<div class="tb"><i class="tn">users</i>${L.map((r,i)=>`<span class="rw" style="top:${26+i*32}px;--d:${d}s;--o:${(o+i*c).toFixed(2)}s">${r}</span>`).join("")}</div>`;
 const Y0=i=>39+i*32;
 const B=[
-{k:"",n:"Partitioning",tag:"서버 1대 안에서 분할",an:"한 서랍을 칸막이로 나누기",res:"작은 테이블, 빠른 조회",d:7.4,o:-2.1,c:.4,gd:5.2,go:-1,
+{g:"var(--sk)",n:"Partitioning",tag:"서버 1대 안에서 분할",an:"한 서랍을 칸막이로 나누기",res:"작은 테이블, 빠른 조회",d:7.4,o:-2.1,c:.4,
  st(d,o,c){const X=[63,85,63,85],Y=[56,56,120,120];
   return tbl(d,o,c)+`<svg class="ln" viewBox="0 0 100 156" preserveAspectRatio="none" aria-hidden="true"><path d="M26 78H50"/></svg>
-  <div class="bx sv" style="left:50%;width:48%;top:0;height:156px"><i>서버 1대 · DB</i></div>`+
+  <div class="bx" style="left:50%;width:48%;top:0;height:156px"><i>서버 1대 DB</i></div>`+
   X.map((x,i)=>`<div class="bx ce" style="left:${x-10.5}%;width:21%;top:${Y[i]-28}px;height:56px"><i>파티션 ${i+1}</i></div>`).join("")+
   L.map((r,i)=>ch(i,c,13,Y0(i),X[i],Y[i]+6,d,o,r)).join("")}},
-{k:"o",n:"Sharding",tag:"서버 여러 대로 분산",an:"서랍을 여러 방에 나눠 두기",res:"쓰기와 저장 용량을 늘려요",d:9.1,o:-5.5,c:.55,gd:6.1,go:-3,
+{g:"var(--or)",n:"Sharding",tag:"서버 여러 대로 분산",an:"서랍을 여러 방에 나눠 두기",res:"쓰기와 저장 용량을 늘려요",d:9.1,o:-5.5,c:.55,
  st(d,o,c){const X=[63,87,63,87],Y=[46,46,124,124],T=[6,6,84,84];
   return tbl(d,o,c)+`<svg class="ln" viewBox="0 0 100 156" preserveAspectRatio="none" aria-hidden="true"><path d="M26 78H87M63 72V84M87 72V84"/></svg>`+
-  X.map((x,i)=>`<div class="bx sv" style="left:${x-11}%;width:22%;top:${T[i]}px;height:66px"><i>서버 ${i+1}</i></div>`).join("")+
+  X.map((x,i)=>`<div class="bx" style="left:${x-11}%;width:22%;top:${T[i]}px;height:66px"><i>서버 ${i+1}</i></div>`).join("")+
   L.map((r,i)=>ch(i,c,13,Y0(i),X[i],Y[i]+4,d,o,r)).join("")}},
-{k:"u",n:"Replication",tag:"같은 데이터를 여러 벌",an:"서류를 복사해 여러 곳에 보관",res:"서버가 죽어도 살아남고 읽기를 나눠요",d:11.3,o:-1.2,c:.3,gd:7,go:-5,
+{g:"var(--gr)",n:"Replication",tag:"같은 데이터를 여러 벌",an:"서류를 복사해 여러 곳에 보관",res:"서버가 죽어도 살아남고 읽기를 나눠요",d:11.3,o:-1.2,c:.3,
  st(d,o,c){const RY=[26,78,130];
   return tbl(d,o,c)+`<svg class="ln" viewBox="0 0 100 156" preserveAspectRatio="none" aria-hidden="true"><path d="M26 79H33M57 79H62M62 26V130M62 26H68M62 78H68M62 130H68"/></svg>
-  <div class="bx sv" style="left:33%;width:24%;top:22px;height:112px"><i>primary</i></div>`+
-  RY.map((y,i)=>`<div class="bx sv" style="left:68%;width:30%;top:${y-22}px;height:44px"><i>replica ${i+1}</i><div class="mb" style="--d:${d}s;--o:${(o+i*.5).toFixed(2)}s"><s></s><s></s><s></s><s></s></div></div>`).join("")+
+  <div class="bx" style="left:33%;width:24%;top:22px;height:112px"><i>primary</i></div>`+
+  RY.map((y,i)=>`<div class="bx" style="left:68%;width:30%;top:${y-24}px;height:48px"><i>replica ${i+1}</i><div class="mb" style="--d:${d}s;--o:${(o+i*.5).toFixed(2)}s"><s></s><s></s><s></s><s></s></div></div>`).join("")+
   L.map((r,i)=>ch(i,c,13,Y0(i),45,48+i*21,d,o,r)).join("")+
-  RY.map((y,i)=>ch(i,0,45,79,83,y-4,d,o+i*.5,"A-Z","cp")).join("")}}];
-document.getElementById("g").innerHTML=B.map(b=>`<section class="band ${b.k}" style="--gd:${b.gd}s;--go:${b.go}s"><div class="hd"><span class="pill">${b.n}</span><span class="tag">${b.tag}</span></div><p class="an"><b>비유</b>${b.an}</p><div class="stage" role="img" aria-label="${b.n}: ${b.an}. ${b.res}">${b.st(b.d,b.o,b.c)}</div><span class="res">${b.res}</span></section>`).join("");
-(()=>{const b=document.getElementById("mt"),R=document.documentElement;
-const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
-b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+  RY.map((y,i)=>ch(i,0,45,79,83,y+8,d,o+i*.5,"A-Z","cp")).join("")}}];
+document.getElementById("g").innerHTML=B.map((b,k)=>`<section class="c" style="--g:${b.g}"><div class="hd"><span class="no">${k+1}</span><h2><span class="hl">${b.n}</span></h2><span class="pl">${b.tag}</span></div><span class="lb u">쉬운 비유</span><p class="an">${b.an}</p><div class="st"><div class="stage" role="img" aria-label="${b.n}: ${b.an}. ${b.res}">${b.st(b.d,b.o,b.c)}</div></div><span class="res">${b.res}</span></section>`).join("");
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
 </script>
 </body></html>

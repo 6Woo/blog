@@ -3,140 +3,142 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>트랜스포머 · 할루시네이션 · 프롬프트</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--g:#fff0a0}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
-body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html{background:var(--bg)}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
-.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
-@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
-.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
-.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
-.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff}
-.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6}
-.an b{color:var(--g)}
-svg{display:block;width:100%;height:auto;overflow:visible}
-svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-.top{margin-top:0}
-.ds,.an{min-height:calc(1.45em*2)}
-/* transformer */
-.tf{position:relative;height:96px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
-.tf svg{height:100%}
-.tf .dt{fill:#fff;opacity:0;animation:dt 3.6s linear infinite;animation-delay:calc(var(--i)*-.9s);filter:drop-shadow(0 0 4px #5b9dff)}
-@keyframes dt{0%{transform:translateX(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateX(250px);opacity:0}}
-.tf .bx{animation:bp 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
-@keyframes bp{0%,100%{opacity:.8}50%{opacity:1}}
-.tf text{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
-.tf .sm{font-size:9.5px;font-weight:500;fill:#c7baff}
-.ex{display:flex;align-items:center;gap:8px;margin-top:8px;height:64px;padding:8px 10px;border-radius:14px;background:#0a0820;border:1px solid rgba(155,140,255,.22);font-size:12px;font-weight:700;line-height:1.35}
-.ex span{flex:1;min-width:0}
-.ex .a{color:#9fc4ff}.ex .r{color:#ffb0d6}
-.ex u{text-decoration:none;color:var(--g);font-size:16px;flex:none;animation:nx 1.6s ease-in-out infinite}
-@keyframes nx{50%{transform:translateX(4px)}}
-.gp{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;min-height:50px;align-content:flex-start}
-.gp span{font:600 11px ui-monospace,Menlo,monospace;border-radius:999px;padding:3px 10px;border:1px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);animation:gb 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-1.6s)}
-@keyframes gb{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 10px var(--c)}}
-.gp b{color:#c7a9ff;font-size:12px;align-self:center}
-/* hallucination */
-.hl{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);display:flex;align-items:center;justify-content:center;padding:12px}
-.hc{position:relative;width:100%;max-width:300px;border-radius:14px;padding:12px 14px;border:1.5px solid #5b9dff;background:#12123a;animation:hf 4.2s ease-in-out infinite}
-@keyframes hf{0%,100%{box-shadow:0 0 6px rgba(91,157,255,.3);border-color:#5b9dff}50%{box-shadow:0 0 18px rgba(255,111,181,.55);border-color:#ff6fb5}}
-.hc small{display:block;font:600 10px ui-monospace,Menlo,monospace;color:#8fb5ff;margin-bottom:4px}
-.hc p{font-size:13px;font-weight:700;line-height:1.4}
-.hs{position:absolute;right:-6px;top:-14px;font:800 11px ui-monospace,Menlo,monospace;color:#ff6fb5;border:2px solid #ff6fb5;border-radius:8px;padding:2px 8px;background:#1d0f2e;transform:rotate(-8deg);opacity:0;animation:hs 4.2s ease-in-out infinite}
-@keyframes hs{0%,30%{opacity:0;transform:rotate(-8deg) scale(1.6)}40%,75%{opacity:1;transform:rotate(-8deg) scale(1)}88%,100%{opacity:0;transform:rotate(-8deg) scale(1)}}
-.hk{margin-top:8px;border-radius:12px;padding:8px 10px;background:color-mix(in srgb,var(--ok) 11%,#0a0820);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);font-size:12px;font-weight:600;line-height:1.4;min-height:50px;color:#dff8ea}
-.hk b{color:var(--ok)}
-/* prompt */
-.pg{display:grid;grid-template-columns:minmax(0,1fr) 40px 92px 40px minmax(0,1fr);grid-template-rows:repeat(3,72px);gap:8px 0;margin-top:12px;align-items:stretch}
-.bb,.ob{min-width:0;border-radius:14px;padding:8px 10px;font-size:12.5px;font-weight:700;line-height:1.4;display:flex;flex-direction:column;justify-content:center}
-.bb{background:#17143f;border:1.5px solid color-mix(in srgb,var(--g) 70%,transparent);border-radius:14px 14px 14px 4px;color:#fff}
-.ob{background:#0a0820;border:1px solid rgba(155,140,255,.22);color:#efeaff}
-.bb small,.ob em{font:700 10.5px ui-monospace,Menlo,monospace;font-style:normal;color:var(--c,var(--g));margin-bottom:2px}
-.ob small{font-size:11.5px;font-weight:500;color:#b9b2e6}
-.ln{position:relative}
-.ln::before{content:"";position:absolute;left:4px;right:6px;top:50%;border-top:2px dashed color-mix(in srgb,var(--g) 60%,transparent)}
-.ln::after{content:"";position:absolute;right:0;top:calc(50% - 5px);border:5px solid transparent;border-left:8px solid var(--g);border-right:0}
-.ln i{position:absolute;top:calc(50% - 4px);left:4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);opacity:0;animation:pl 2.2s linear infinite;animation-delay:calc(var(--k)*-.73s)}
-@keyframes pl{0%{left:4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:26px;opacity:0}}
-.llm{grid-column:3;grid-row:1/4;border-radius:18px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 14%,#100e38);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:rp 4.6s ease-in-out infinite}
-.llm svg{width:44px;margin-bottom:6px}
-.llm b{font-size:14px;font-weight:800}
-.llm small{font:600 10px ui-monospace,Menlo,monospace;color:var(--g);margin-top:3px}
-.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
-.cap b{color:#fff}
-.an{min-height:0}.hd+.ds{min-height:calc(1.45em*2)}
-@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.row2{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}
-.ds,.an{min-height:0}.hd+.ds{min-height:0}
-.c{padding:12px}
-.pg{grid-template-columns:minmax(0,1fr) 22px 54px 22px minmax(0,1fr);grid-template-rows:repeat(3,84px)}
-.bb,.ob{font-size:11.5px;padding:6px 7px}.ob small{font-size:10.5px}
-.llm b{font-size:12px}.llm svg{width:32px}.llm small{font-size:9px}
-.ln::before{left:2px;right:4px}
-@keyframes pl{0%{left:2px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:10px;opacity:0}}
-.ex{font-size:11.5px}}
+h1{font-size:clamp(26px,5.2vw,38px);font-weight:800;line-height:1.35;text-align:center;margin-top:14px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:17px;font-weight:700;line-height:1.5}
+.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.st{position:relative;margin-top:12px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.dot{position:absolute;top:50%;left:0;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#e8567a;border:1.5px solid var(--ink)}
+/* 1 transformer */
+.fw{position:relative;height:104px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fw::before{content:"";position:absolute;left:10px;right:10px;top:50%;border-top:2px dashed rgba(31,42,90,.55)}
+.fw .dot{left:10px;z-index:1;animation:fwm 4s linear infinite}
+@keyframes fwm{0%{left:10px}100%{left:calc(100% - 23px)}}
+.bx{position:relative;z-index:2;flex:1;min-width:0;padding:6px 3px;text-align:center;border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;background:var(--b);animation:fx 4s infinite;animation-delay:calc(var(--i)*1s)}
+.bx b{display:block;font-size:17px;font-weight:800;line-height:1.2}
+.bx small{display:block;font-size:14px;font-weight:700;line-height:1.2;color:var(--sub);margin-top:2px}
+@keyframes fx{0%,20%{background:var(--yl);transform:rotate(-2deg)}28%,100%{background:var(--b);transform:none}}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.5fr);gap:6px;align-items:center;margin-top:12px}
+.ex span{border:2px solid var(--ink);border-radius:12px 6px 12px 6px/6px 12px 6px 12px;padding:6px 9px;font-size:16px;font-weight:700;line-height:1.35}
+.ex .a{background:var(--sk)}.ex .r{background:var(--pk)}
+.ex u{text-decoration:none;font-size:19px;font-weight:800;text-align:center;animation:nx 1.6s ease-in-out infinite}
+@keyframes nx{50%{transform:translateX(3px)}}
+.gp{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.gp span{border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;background:#fffdf7;padding:2px 10px;font-size:16px;font-weight:700;animation:ch 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-1.6s)}
+@keyframes ch{0%,100%{background:#fffdf7;transform:none}50%{background:var(--yl);transform:rotate(-1.5deg)}}
+/* 2 hallucination */
+.hlb{display:grid;place-items:center;height:140px;padding:14px}
+.hc{position:relative;width:100%;max-width:320px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px 7px 16px 7px/7px 16px 7px 14px;background:var(--sk)}
+.hc small{display:block;font-size:14px;font-weight:800;color:var(--sub);margin-bottom:2px}
+.hc p{font-size:17px;font-weight:700;line-height:1.4}
+.hs{position:absolute;right:-6px;top:-18px;font-size:18px;font-weight:800;color:#c4264f;border:3px solid #c4264f;border-radius:10px 5px 10px 6px;padding:0 9px;background:#fff;transform:rotate(-8deg);animation:hs 4.2s ease-in-out infinite}
+@keyframes hs{0%,30%{opacity:0;transform:rotate(-8deg) scale(1.5)}40%,75%{opacity:1;transform:rotate(-8deg) scale(1)}88%,100%{opacity:0;transform:rotate(-8deg) scale(1)}}
+.hk{margin-top:12px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px 6px 14px 6px/6px 14px 6px 12px;background:var(--gr);font-size:16px;font-weight:700;line-height:1.45}
+.hk b{background:#fff;padding:0 6px;border-radius:6px;margin-right:4px}
+.ex2{margin-top:12px}
+/* 3 prompt */
+.llm{display:flex;align-items:center;justify-content:center;gap:12px;width:min(300px,100%);margin:14px auto 4px;padding:8px 14px;border:2px solid var(--ink);border-radius:18px 8px 20px 8px/8px 20px 8px 18px;background:var(--lv);box-shadow:3px 4px 0 rgba(31,42,90,.16);animation:bob 4.6s ease-in-out infinite}
+.llm svg{flex:none;width:44px;height:44px}
+.llm b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.llm small{display:block;font-size:15px;font-weight:700;color:var(--sub)}
+.pg{display:grid;gap:12px;margin-top:6px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:6px;align-items:center}
+.bb,.ob{min-width:0;height:84px;padding:8px 12px;border:2px solid var(--ink);display:flex;flex-direction:column;justify-content:center;font-size:17px;font-weight:700;line-height:1.35}
+.bb{background:#fff;border-radius:16px 16px 16px 4px}
+.ob{background:var(--c);border-radius:14px 7px 16px 7px/7px 16px 7px 14px}
+.bb small{font-size:14px;font-weight:800;color:var(--sub)}
+.ob em{font-style:normal;font-size:17px;font-weight:800}
+.ob small{font-size:15px;font-weight:600;color:var(--sub);line-height:1.3}
+.ln{position:relative;height:30px}
+.ln::before{content:"";position:absolute;left:0;right:4px;top:50%;border-top:2px dashed rgba(31,42,90,.55)}
+.ln::after{content:"";position:absolute;right:-2px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid var(--ink);border-right:0}
+.ln .dot{animation:pl 2.4s ease-in-out infinite;animation-delay:calc(var(--k)*-.8s)}
+@keyframes pl{0%{left:0;opacity:1}75%{left:calc(100% - 18px);opacity:1}100%{left:calc(100% - 18px);opacity:0}}
+.full{grid-column:1/-1}
+.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}.bx b{font-size:16px}.bx small{font-size:13px}.fw{padding:0 6px;gap:8px}.ex{grid-template-columns:minmax(0,1fr) 18px minmax(0,1.5fr)}.pr{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}.bb,.ob{height:104px;padding:6px 9px;font-size:16px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>트랜스포머 · 할루시네이션 · 프롬프트</em></h1>
+<h1><span class="hl">트랜스포머 · 할루시네이션 · 프롬프트</span></h1>
 <p class="lead">글 만드는 AI를 이해하는 세 가지 열쇠말이에요</p>
 
-<div class="row2 top">
- <section class="c" style="--g:#5b9dff;--d:4.4s;--o:-.8s">
-  <div class="hd"><span class="no mono">01</span><h2>트랜스포머</h2><span class="pl">읽고 → 쓰는 구조</span></div>
-  <p class="ds">문장을 읽어 뜻을 정리하고, 그 뜻으로 답을 써 내려가는 구조예요.</p>
-  <p class="an">비유: 귀로 듣고 입으로 말하는 <b>통역사</b></p>
-  <div class="tf"><svg viewBox="0 0 440 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="입력 문장이 인코더와 디코더를 거쳐 출력이 되는 흐름 그림">
-   <path d="M80 48H360" stroke="#5b9dff" stroke-width="2" stroke-dasharray="5 5" opacity=".6"/>
-   <circle class="dt" style="--i:0" cx="80" cy="48" r="4"/><circle class="dt" style="--i:1" cx="80" cy="48" r="4"/><circle class="dt" style="--i:2" cx="80" cy="48" r="4"/><circle class="dt" style="--i:3" cx="80" cy="48" r="4"/>
-   <g class="bx" style="--i:0"><rect x="2" y="26" width="78" height="44" rx="12" fill="#17143f" stroke="#9b8cff" stroke-width="1.5"/><text x="41" y="52">입력</text></g>
-   <g class="bx" style="--i:1"><rect x="112" y="20" width="96" height="56" rx="12" fill="#13244f" stroke="#5b9dff" stroke-width="1.5"/><text x="160" y="44">인코더</text><text class="sm" x="160" y="60">읽고 뜻 정리</text></g>
-   <g class="bx" style="--i:2"><rect x="232" y="20" width="96" height="56" rx="12" fill="#3a1546" stroke="#ff6fb5" stroke-width="1.5"/><text x="280" y="44">디코더</text><text class="sm" x="280" y="60">뜻으로 답 쓰기</text></g>
-   <g class="bx" style="--i:3"><rect x="360" y="26" width="78" height="44" rx="12" fill="#17143f" stroke="#9b8cff" stroke-width="1.5"/><text x="399" y="52">출력</text></g>
-  </svg></div>
-  <div class="ex"><span class="a">"잘 지내?"</span><u aria-hidden="true">→</u><span class="r">"잘 지내요, 물어봐 줘서 고마워요. 당신은요?"</span></div>
-  <div class="gp" style="margin-top:8px"><span style="--c:#ffd45e;--i:0">생성형 · 새로 만들어요</span><span style="--c:#4ee08f;--i:1">사전학습 · 미리 많이 배웠어요</span><span style="--c:#5b9dff;--i:2">트랜스포머 · 위 구조</span></div>
-  <p class="an" style="margin-top:0">2018년 무렵 이 구조가 글 생성 실력을 크게 바꿔 놓았어요. GPT 같은 이름이 바로 이 세 단어예요.</p>
- </section>
- <section class="c" style="--g:#ff6fb5;--d:5.2s;--o:-2s">
-  <div class="hd"><span class="no mono">02</span><h2>할루시네이션</h2><span class="pl">방해 요소</span></div>
-  <p class="ds">그럴듯하지만 틀렸거나 말이 안 되는 내용을 지어내는 현상이에요.</p>
-  <p class="an">비유: 모르는데도 <b>아는 척 자신 있게</b> 대답하는 친구</p>
-  <div class="hl"><div class="hc" role="img" aria-label="자신 있게 쓰인 틀린 문장에 근거 없음 도장이 찍혔다 사라지는 그림"><small>AI의 답변</small><p>"에펠탑은 1750년에 완공됐고, 높이는 500미터예요."</p><span class="hs">근거 없음</span></div></div>
-  <div class="hk"><b>확인 습관</b> 글이 매끄러워도 맞는다는 보장은 없어요. 중요한 숫자·날짜는 출처로 다시 확인해요.</div>
-  <p class="an" style="margin-top:8px">글을 이해하기 어렵게 하고, 틀린 정보나 오해를 부르는 정보가 나올 가능성을 키워요.</p>
- </section>
-</div>
+<div class="grid">
 
-<section class="c" style="--g:#9b8cff;--d:5.4s;--o:-1.2s;margin-top:14px">
- <div class="hd"><span class="no mono">03</span><h2>프롬프트</h2><span class="pl">모델에 주는 지시문</span></div>
- <p class="ds">같은 큰 언어 모델이라도, 어떤 지시문을 받느냐에 따라 하는 일이 달라져요.</p>
- <div class="pg" role="img" aria-label="세 가지 프롬프트가 큰 언어 모델을 거쳐 요약, 글쓰기, 키워드 뽑기 결과가 되는 그림">
-  <div class="bb" style="grid-row:1;grid-column:1"><small>프롬프트 1</small>이 글을 세 줄로 요약해 줘</div>
-  <div class="ln" style="grid-row:1;grid-column:2"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
-  <div class="ln" style="grid-row:1;grid-column:4;--g:#5b9dff"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
-  <div class="ob" style="grid-row:1;grid-column:5;--c:#5b9dff"><em>요약</em><small>긴 글이 세 줄로 줄어요</small></div>
-  <div class="bb" style="grid-row:2;grid-column:1"><small>프롬프트 2</small>이 분위기로 시 한 편 써 줘</div>
-  <div class="ln" style="grid-row:2;grid-column:2"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
-  <div class="ln" style="grid-row:2;grid-column:4;--g:#ff6fb5"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
-  <div class="ob" style="grid-row:2;grid-column:5;--c:#ff6fb5"><em>글쓰기</em><small>새 시가 한 편 나와요</small></div>
-  <div class="bb" style="grid-row:3;grid-column:1"><small>프롬프트 3</small>이 글의 핵심 키워드만 뽑아 줘</div>
-  <div class="ln" style="grid-row:3;grid-column:2"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
-  <div class="ln" style="grid-row:3;grid-column:4;--g:#4ee08f"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
-  <div class="ob" style="grid-row:3;grid-column:5;--c:#4ee08f"><em>키워드 뽑기</em><small>핵심 단어만 남아요</small></div>
-  <div class="llm"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#9b8cff" stroke-width="3" stroke-linecap="round"><circle cx="22" cy="22" r="6"/><circle cx="7" cy="9" r="3"/><circle cx="37" cy="9" r="3"/><circle cx="7" cy="35" r="3"/><circle cx="37" cy="35" r="3"/><path d="M10 11L17 18M34 11L27 18M10 33L17 26M34 33L27 26"/></g></svg><b>큰 언어 모델</b><small>같은 모델 하나</small></div>
- </div>
- <p class="an" style="margin-top:10px">프롬프트는 모델의 출력을 <b>조종하는 핸들</b>이에요.</p>
+<section class="c" style="--g:var(--sk)">
+ <div class="hd"><span class="no">1</span><h2><span class="hl">트랜스포머</span></h2><span class="pl">읽고 → 쓰는 구조</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">문장을 읽어 뜻을 정리하고, 그 뜻으로 답을 써 내려가는 구조예요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">귀로 듣고 입으로 말하는 <b>통역사</b></p>
+ <div class="st" role="img" aria-label="입력 문장이 인코더와 디코더를 거쳐 출력이 되는 흐름 그림"><div class="fw">
+  <i class="dot"></i>
+  <div class="bx" style="--i:0;--b:#fff"><b>입력</b></div>
+  <div class="bx" style="--i:1;--b:var(--sk)"><b>인코더</b><small>읽고 뜻 정리</small></div>
+  <div class="bx" style="--i:2;--b:var(--pk)"><b>디코더</b><small>뜻으로 답 쓰기</small></div>
+  <div class="bx" style="--i:3;--b:#fff"><b>출력</b></div>
+ </div></div>
+ <div class="ex"><span class="a">"잘 지내?"</span><u aria-hidden="true">→</u><span class="r">"잘 지내요, 물어봐 줘서 고마워요. 당신은요?"</span></div>
+ <div class="gp"><span style="--i:0">생성형 · 새로 만들어요</span><span style="--i:1">사전학습 · 미리 많이 배웠어요</span><span style="--i:2">트랜스포머 · 위 구조</span></div>
+ <p class="an" style="margin-top:12px">2018년 무렵 이 구조가 글 생성 실력을 크게 바꿔 놓았어요. GPT 같은 이름이 바로 이 세 단어예요.</p>
 </section>
+
+<section class="c" style="--g:var(--pk)">
+ <div class="hd"><span class="no">2</span><h2><span class="hl">할루시네이션</span></h2><span class="pl">방해 요소</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">그럴듯하지만 틀렸거나 말이 안 되는 내용을 지어내는 현상이에요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">모르는데도 <b>아는 척 자신 있게</b> 대답하는 친구</p>
+ <div class="st hlb" role="img" aria-label="자신 있게 쓰인 틀린 문장에 근거 없음 도장이 찍혔다 사라지는 그림"><div class="hc"><small>AI의 답변</small><p>"에펠탑은 1750년에 완공됐고, 높이는 500미터예요."</p><span class="hs">근거 없음</span></div></div>
+ <div class="hk"><b>확인 습관</b>글이 매끄러워도 맞는다는 보장은 없어요. 중요한 숫자·날짜는 출처로 다시 확인해요.</div>
+ <p class="an" style="margin-top:12px">글을 이해하기 어렵게 하고, 틀린 정보나 오해를 부르는 정보가 나올 가능성을 키워요.</p>
+</section>
+
+<section class="c full" style="--g:var(--lv)">
+ <div class="hd"><span class="no">3</span><h2><span class="hl">프롬프트</span></h2><span class="pl">모델에 주는 지시문</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">같은 큰 언어 모델이라도, 어떤 지시문을 받느냐에 따라 하는 일이 달라져요.</p>
+ <div class="llm" role="img" aria-label="세 가지 프롬프트가 같은 큰 언어 모델을 거쳐 요약, 글쓰기, 키워드 뽑기 결과가 되는 그림">
+  <svg viewBox="0 0 44 44" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round"><circle cx="22" cy="22" r="6" fill="#fff0a0"/><circle cx="7" cy="9" r="3" fill="#fff"/><circle cx="37" cy="9" r="3" fill="#fff"/><circle cx="7" cy="35" r="3" fill="#fff"/><circle cx="37" cy="35" r="3" fill="#fff"/><path d="M10 11L17 18M34 11L27 18M10 33L17 26M34 33L27 26"/></svg>
+  <div><b>큰 언어 모델</b><small>같은 모델 하나</small></div>
+ </div>
+ <div class="pg">
+  <div class="pr"><div class="bb"><small>프롬프트 1</small>이 글을 세 줄로 요약해 줘</div><div class="ln"><i class="dot" style="--k:0"></i></div><div class="ob" style="--c:var(--sk)"><em>요약</em><small>긴 글이 세 줄로 줄어요</small></div></div>
+  <div class="pr"><div class="bb"><small>프롬프트 2</small>이 분위기로 시 한 편 써 줘</div><div class="ln"><i class="dot" style="--k:1"></i></div><div class="ob" style="--c:var(--pk)"><em>글쓰기</em><small>새 시가 한 편 나와요</small></div></div>
+  <div class="pr"><div class="bb"><small>프롬프트 3</small>이 글의 핵심 키워드만 뽑아 줘</div><div class="ln"><i class="dot" style="--k:2"></i></div><div class="ob" style="--c:var(--gr)"><em>키워드 뽑기</em><small>핵심 단어만 남아요</small></div></div>
+ </div>
+ <hr class="sep">
+ <p class="an">프롬프트는 모델의 출력을 <b>조종하는 핸들</b>이에요.</p>
+</section>
+
+</div>
 
 <p class="cap">트랜스포머가 <b>글을 쓰고</b>, 할루시네이션은 <b>확인으로 막고</b>, 프롬프트로 <b>방향을 잡아요</b></p>
 

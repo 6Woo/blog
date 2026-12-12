@@ -3,215 +3,229 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Generative AI 모델 종류 한눈에</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--g:#fff0a0}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
-body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html{background:var(--bg)}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
-@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
-.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
-.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
-.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
-.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
-.an b{color:var(--g)}
-.st{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+h1{font-size:clamp(27px,5.2vw,38px);font-weight:800;line-height:1.35;text-align:center;margin-top:14px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:17px;font-weight:700;line-height:1.5;min-height:calc(1.5em*2)}
+.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub);min-height:calc(1.5em*2)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.st{position:relative;margin-top:12px;height:158px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
 .st svg{display:block;width:100%;height:100%}
-.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-/* 01 text->text */
-.t1{display:grid;grid-template-columns:minmax(0,96px) 28px minmax(0,1fr);align-items:center;gap:6px;height:100%;padding:12px}
-.q{border-radius:12px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 13%,#100e38);padding:10px 8px;text-align:center;font-size:12px;font-weight:800;animation:rp 4s ease-in-out infinite}
-@keyframes rp{0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--g) 40%,transparent))}50%{filter:drop-shadow(0 0 9px var(--g))}}
-.ar{position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--g) 0 4px,transparent 4px 8px)}
-.ar i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);animation:mv 1.8s linear infinite}
-@keyframes mv{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
-.ans{display:grid;gap:6px;min-width:0}
+.box{border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;padding:3px 8px;font-size:17px;font-weight:800;text-align:center;background:var(--sk)}
+/* 1 text->text */
+.t1{display:grid;grid-template-columns:minmax(0,100px) 40px minmax(0,1fr);align-items:center;gap:4px;height:100%;padding:12px}
+.q{animation:bob 4s ease-in-out infinite;padding:10px 6px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.ar{position:relative;height:2px;border-top:2px dashed rgba(31,42,90,.55)}
+.ar i{position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:#e8567a;border:1.5px solid var(--ink);animation:mv 1.8s ease-in-out infinite}
+@keyframes mv{0%{left:0;opacity:1}80%{left:calc(100% - 13px);opacity:1}100%{left:calc(100% - 13px);opacity:0}}
+.ans{display:grid;gap:8px;min-width:0}
 .ans div{display:flex;align-items:center;gap:6px;min-width:0}
-.ans .pill{flex:0 0 auto;font-size:10.5px}
-.ans s{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--g),#fff);transform-origin:left;transform:scaleX(.1);animation:ty var(--t,3s) ease-in-out infinite;flex:1;min-width:0}
-@keyframes ty{0%{transform:scaleX(.08)}55%,80%{transform:scaleX(1)}100%{transform:scaleX(.08)}}
-/* 02 painter */
-.t2 text{font-size:11px;font-weight:700}
+.ans .pill{flex:none;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px;padding:0 7px;font-size:15px;font-weight:800;background:var(--gr)}
+.ans s{display:block;height:9px;border:1.5px solid var(--ink);border-radius:5px;background:var(--yl);transform-origin:left;animation:ty var(--t,3s) ease-in-out infinite;flex:1;min-width:0}
+@keyframes ty{0%{transform:scaleX(.1)}55%,80%{transform:scaleX(1)}100%{transform:scaleX(.1)}}
+/* 2 painter */
 .sun{animation:sun 4.6s ease-in-out infinite}
-@keyframes sun{0%,100%{transform:translateY(8px)}50%{transform:translateY(-6px)}}
+@keyframes sun{0%,100%{transform:translateY(6px)}50%{transform:translateY(-4px)}}
 .wv{animation:wv 3.2s linear infinite}
 @keyframes wv{to{transform:translateX(-40px)}}
-.br{transform-box:fill-box;transform-origin:30% 90%;animation:br 2.8s ease-in-out infinite}
-@keyframes br{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(70px,-8px) rotate(10deg)}}
-.sp{animation:sp 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes sp{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
-/* 03 diffusion (ordered) */
-.t3{display:grid;grid-template-columns:minmax(0,1fr);height:100%;padding:10px 12px 8px;gap:6px}
-.pic{position:relative;border-radius:10px;overflow:hidden;min-height:0}
-.pic svg.im{position:absolute;inset:0;animation:bl 7s ease-in-out infinite}
-@keyframes bl{0%,6%{filter:blur(9px)}60%,88%{filter:blur(0)}100%{filter:blur(9px)}}
-.pic svg.nz{position:absolute;inset:0;animation:nz 7s ease-in-out infinite}
-@keyframes nz{0%,6%{opacity:1}60%,88%{opacity:0}100%{opacity:1}}
-.steps{display:flex;justify-content:space-between;align-items:center;gap:4px;font:700 10px ui-monospace,Menlo,monospace;color:#8d86c4}
-.steps span{flex:1;text-align:center;border-radius:999px;padding:2px 0;border:1px solid rgba(155,140,255,.25);animation:sa 7s ease-in-out infinite;animation-delay:calc(var(--i)*.7s)}
-@keyframes sa{0%,10%{color:#fff;border-color:var(--g);background:color-mix(in srgb,var(--g) 25%,transparent)}22%,100%{color:#8d86c4;border-color:rgba(155,140,255,.25);background:transparent}}
-/* 04 video */
-.t4{display:grid;grid-template-rows:minmax(0,1fr) 34px;height:100%;padding:10px 12px;gap:8px}
-.scr{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(#1b2a66,#1f5a46 70%);border:1px solid rgba(155,140,255,.3)}
-.ball{position:absolute;bottom:14%;left:0;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd45e 55%,#e0902b);animation:bx 3.4s linear infinite}
-@keyframes bx{0%{left:-6%;transform:translateY(0)}25%{transform:translateY(-34px)}50%{transform:translateY(0)}75%{transform:translateY(-34px)}100%{left:100%;transform:translateY(0)}}
-.tg{position:absolute;left:12%;right:12%;bottom:10%;height:2px;background:rgba(255,255,255,.25)}
-.film{display:flex;gap:6px;overflow:hidden;border-radius:6px;position:relative}
+.brs{transform-box:fill-box;transform-origin:30% 90%;animation:brs 2.8s ease-in-out infinite}
+@keyframes brs{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(50px,-6px) rotate(8deg)}}
+.sp{transform-box:fill-box;transform-origin:center;animation:sp 1.8s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+/* 3 diffusion */
+.t3{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;padding:10px 12px 8px;gap:8px}
+.pic{position:relative;border:2px solid var(--ink);border-radius:10px;overflow:hidden;min-height:0}
+.pic svg{position:absolute;inset:0}
+.pic .im{animation:blr 7s ease-in-out infinite}
+@keyframes blr{0%,6%{filter:blur(9px)}60%,88%{filter:blur(0)}100%{filter:blur(9px)}}
+.pic .nz{opacity:0;animation:nzo 7s ease-in-out infinite}
+@keyframes nzo{0%,6%{opacity:.9}60%,88%{opacity:0}100%{opacity:.9}}
+.steps{display:flex;gap:5px}
+.steps span{flex:1;text-align:center;border:1.5px solid var(--ink);border-radius:8px 4px 8px 5px;font-size:15px;font-weight:800;line-height:1.3;background:#fff;animation:sa 7s ease-in-out infinite;animation-delay:calc(var(--i)*.7s)}
+@keyframes sa{0%,10%{background:var(--yl)}22%,100%{background:#fff}}
+/* 4 video */
+.t4{display:grid;grid-template-rows:minmax(0,1fr) 38px;height:100%;padding:10px 12px;gap:8px}
+.scr{position:relative;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:linear-gradient(var(--sk) 70%,var(--gr) 70%)}
+.ball{position:absolute;bottom:14%;left:50%;width:22px;height:22px;border-radius:50%;background:var(--yl);border:2px solid var(--ink);animation:bx 3.4s linear infinite}
+@keyframes bx{0%{left:-6%;transform:translateY(0)}25%{transform:translateY(-30px)}50%{transform:translateY(0)}75%{transform:translateY(-30px)}100%{left:100%;transform:translateY(0)}}
+.film{display:flex;gap:6px;overflow:hidden;position:relative}
 .film div{display:flex;gap:6px;flex:none;animation:fm 5s linear infinite}
 @keyframes fm{to{transform:translateX(-50%)}}
-.film b{flex:none;width:38px;height:34px;border-radius:5px;border:1.5px solid color-mix(in srgb,var(--g) 70%,transparent);background:linear-gradient(#1b2a66,#1f5a46)}
-.film b::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#ffd45e;margin:20px 0 0 calc(var(--x)*1px)}
-/* 05 foundation */
-.f5{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1.05fr) 78px minmax(0,1.2fr);gap:8px;align-items:center;margin-top:12px}
-.col{border-radius:16px;border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);background:#0a0820;padding:10px;display:grid;gap:6px;height:100%;align-content:center}
-.col h3{font:800 12px ui-monospace,Menlo,monospace;color:var(--g);text-align:center;margin-bottom:2px}
-.chip{border-radius:8px;background:color-mix(in srgb,var(--g) 13%,#14123e);border:1px solid color-mix(in srgb,var(--g) 35%,transparent);padding:5px 6px;font-size:12px;font-weight:700;text-align:center;animation:ch 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.8s)}
-@keyframes ch{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 55%,transparent);border-color:var(--g)}}
-.fm{border-radius:16px;border:1.5px solid var(--b);background:linear-gradient(180deg,#14224f,#0d1236);padding:10px 8px;text-align:center;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.film b{flex:none;width:40px;height:38px;border:2px solid var(--ink);border-radius:6px;background:linear-gradient(var(--sk) 65%,var(--gr) 65%)}
+.film b::after{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--yl);border:1.5px solid var(--ink);margin:22px 0 0 calc(var(--x)*1px)}
+/* 5 foundation */
+.f5{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1.05fr) 70px minmax(0,1.2fr);gap:8px;align-items:center;margin-top:14px}
+.col{border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;padding:10px;display:grid;gap:7px;height:100%;align-content:center}
+.col h3{font-size:18px;font-weight:800;text-align:center;margin-bottom:2px}
+.chip{border:2px solid var(--ink);border-radius:9px 5px 10px 6px/6px 10px 5px 9px;background:var(--cc);padding:2px 6px;font-size:16px;font-weight:700;text-align:center;animation:ch 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.8s)}
+@keyframes ch{0%,100%{transform:none}50%{transform:rotate(-1.5deg) translateY(-1px);background:var(--yl)}}
+.fm{border:2px solid var(--ink);border-radius:18px 8px 20px 8px/8px 20px 8px 18px;background:var(--sk);padding:10px 8px;text-align:center;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
 .fm svg{width:84px;height:84px;overflow:visible}
-.fm b{font-size:13px;font-weight:800}
-.fm small{font-size:11.5px;font-weight:500;color:#b9b2e6;line-height:1.35}
+.fm b{font-size:19px;font-weight:800}
+.fm small{font-size:15px;font-weight:700;color:var(--sub);line-height:1.3}
 .sh{animation:fall 2.6s ease-in infinite;animation-delay:calc(var(--i)*-.43s)}
-@keyframes fall{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}100%{transform:translateY(24px);opacity:.2}}
-.bx{animation:bb 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fall{0%{transform:translateY(-8px);opacity:.2}25%{opacity:1}100%{transform:translateY(22px);opacity:.3}}
+.bxs{animation:bb 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes bb{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.lk{display:grid;gap:4px;justify-items:center;font:700 11px ui-monospace,Menlo,monospace;color:var(--sub)}
+.lk{display:grid;gap:6px;justify-items:center;font-size:17px;font-weight:800}
 .lk .ar{width:100%}
-.kd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin-top:10px}
-.kc{border-radius:16px;border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);background:#0a0820;padding:10px}
-.kc h3{font:800 13px ui-monospace,Menlo,monospace;color:var(--g)}
-.kc p{font-size:12px;font-weight:500;color:#b9b2e6;margin:2px 0 8px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{border-radius:10px;border:1px solid color-mix(in srgb,var(--g) 40%,transparent);background:color-mix(in srgb,var(--g) 13%,#14123e);padding:4px 9px;font:700 11.5px ui-monospace,Menlo,monospace;animation:ch 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.8s)}
-.tags small{display:block;font:500 10.5px -apple-system,"Apple SD Gothic Neo",sans-serif;color:#b9b2e6;margin-top:1px}
-@media(max-width:640px){.kd{grid-template-columns:minmax(0,1fr)}}
-.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
-.cap b{color:#fff}
-@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}
-.ds,.an{min-height:0}
-.f5{grid-template-columns:minmax(0,1fr)}
-.lk{grid-template-columns:1fr;justify-items:center}.lk .ar{width:2px;height:26px;background:repeating-linear-gradient(180deg,var(--g) 0 4px,transparent 4px 8px)}
-.lk .ar i{left:-3px;animation-name:mvv}
+/* 6 kinds */
+.kd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-top:12px}
+.kc{border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;padding:12px}
+.kc h3{display:inline-block;font-size:17px;font-weight:800;background:var(--g);border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px;padding:0 9px;transform:rotate(-2deg)}
+.kc p{font-size:16px;font-weight:600;color:var(--sub);margin:6px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;background:#fffdf7;padding:2px 10px;font-size:16px;font-weight:800;line-height:1.3;animation:ch 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.8s)}
+.tags small{display:block;font-size:14px;font-weight:600;color:var(--sub)}
+.full{grid-column:1/-1}
+.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.ds,.an{min-height:0}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}.kd{grid-template-columns:minmax(0,1fr)}
+.f5{grid-template-columns:minmax(0,1fr)}.lk{grid-template-columns:1fr}.lk .ar{width:2px;height:28px;border-top:0;border-left:2px dashed rgba(31,42,90,.55)}.lk .ar i{top:0;left:-8px;animation-name:mvv}
 .col{grid-template-columns:repeat(2,minmax(0,1fr))}.col h3{grid-column:1/-1}}
-@keyframes mvv{0%{top:0;opacity:0}15%,85%{opacity:1}100%{top:calc(100% - 8px);opacity:0}}
+@keyframes mvv{0%{top:0;opacity:1}80%{top:calc(100% - 13px);opacity:1}100%{top:calc(100% - 13px);opacity:0}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>Generative AI 모델 종류 한눈에</em></h1>
+<h1><span class="hl">Generative AI 모델 종류 한눈에</span></h1>
 <p class="lead">무엇을 넣고 무엇이 나오는지로 보면 쉬워요</p>
 
 <div class="grid">
- <section class="c" style="--g:#5b9dff;--d:4.4s;--o:-.8s">
-  <div class="hd"><span class="no mono">01</span><h2>글 → 글</h2><span class="pl">질문 답하기 · 검색 · 요약</span></div>
-  <p class="ds">글을 넣으면 글로 답해 줘요. 물어보면 답하고, 찾아 주고, 줄여 줘요.</p>
-  <p class="an">비유: 뭐든 물어보면 <b>척척 대답하는 똑똑한 비서</b></p>
-  <div class="st" role="img" aria-label="질문 글이 들어가면 답하기, 검색, 요약 글이 차례로 쓰여 나오는 그림">
-   <div class="t1">
-    <div class="q">"요약해 줘"</div>
-    <div class="ar"><i></i></div>
-    <div class="ans">
-     <div><span class="pill">답하기</span><s style="--t:3s"></s></div>
-     <div><span class="pill">검색</span><s style="--t:3.7s"></s></div>
-     <div><span class="pill">요약</span><s style="--t:2.6s"></s></div>
-    </div>
-   </div>
-  </div>
- </section>
 
- <section class="c" style="--g:#ff6fb5;--d:5.2s;--o:-2s">
-  <div class="hd"><span class="no mono">02</span><h2>글 → 이미지</h2><span class="pl">그림 생성</span></div>
-  <p class="ds">장면을 글로 설명하면, 설명대로 새 그림을 만들어 줘요.</p>
-  <p class="an">비유: 말로 주문하면 <b>그려 주는 화가</b></p>
-  <div class="st" role="img" aria-label="노을 진 바다라는 주문을 받아 붓이 해와 파도를 그리는 그림">
-   <svg class="t2" viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
-    <rect x="12" y="10" width="112" height="22" rx="11" fill="#2a1840" stroke="#ff6fb5"/>
-    <text x="68" y="25" text-anchor="middle" fill="#ffd0e6">"노을 진 바다"</text>
-    <rect x="150" y="12" width="168" height="108" rx="10" fill="#1a1346" stroke="#ff6fb5" stroke-opacity=".5"/>
-    <clipPath id="cv"><rect x="151" y="13" width="166" height="106" rx="9"/></clipPath>
-    <g clip-path="url(#cv)">
-     <rect x="151" y="13" width="166" height="106" fill="#3a1f5e"/>
-     <circle class="sun" cx="234" cy="70" r="20" fill="#ffd45e"/>
-     <rect x="151" y="76" width="166" height="44" fill="#1b3f8a"/>
-     <g class="wv" fill="none" stroke="#8ec0ff" stroke-width="2.5" stroke-linecap="round"><path d="M150 90q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/><path d="M150 104q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#5b9dff"/></g>
-    </g>
-    <g class="br"><rect x="150" y="30" width="6" height="34" rx="3" fill="#fff" transform="rotate(35 153 47)"/><circle cx="141" cy="66" r="5" fill="#ff6fb5"/></g>
-    <path class="sp" d="M60 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffd45e"/>
-    <path class="sp" style="animation-delay:-.8s" d="M104 92l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ff9bcf"/>
-    <path d="M128 44H146" stroke="#ff6fb5" stroke-width="2" stroke-dasharray="3 4"/>
-   </svg>
+<section class="c" style="--g:var(--sk)">
+ <div class="hd"><span class="no">1</span><h2><span class="hl">글 → 글</span></h2><span class="pl">질문 답하기 · 검색 · 요약</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">글을 넣으면 글로 답해 줘요. 물어보면 답하고, 찾아 주고, 줄여 줘요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">뭐든 물어보면 <b>척척 대답하는 똑똑한 비서</b></p>
+ <div class="st" role="img" aria-label="질문 글이 들어가면 답하기, 검색, 요약 글이 차례로 쓰여 나오는 그림"><div class="t1">
+  <div class="box q">"요약해 줘"</div>
+  <div class="ar"><i></i></div>
+  <div class="ans">
+   <div><span class="pill">답하기</span><s style="--t:3s"></s></div>
+   <div><span class="pill" style="background:var(--pk)">검색</span><s style="--t:3.7s"></s></div>
+   <div><span class="pill" style="background:var(--lv)">요약</span><s style="--t:2.6s"></s></div>
   </div>
- </section>
+ </div></div>
+</section>
 
- <section class="c" style="--g:#9b8cff;--d:5.4s;--o:-1.2s">
-  <div class="hd"><span class="no mono">03</span><h2>확산(diffusion)</h2><span class="pl">노이즈 → 선명</span></div>
-  <p class="ds">뿌연 노이즈에서 시작해, 조금씩 걷어 내며 또렷한 그림을 만들어요.</p>
-  <p class="an">비유: 김 서린 유리를 <b>닦을수록 풍경이 보이는</b> 느낌</p>
-  <div class="st" role="img" aria-label="뿌연 노이즈가 단계마다 걷히며 해와 산 그림이 또렷해지는 그림">
-   <div class="t3">
-    <div class="pic">
-     <svg class="im" viewBox="0 0 300 80" preserveAspectRatio="xMidYMid slice"><rect width="300" height="80" fill="#2a1f6e"/><circle cx="214" cy="30" r="15" fill="#ffd45e"/><path d="M0 80V52L60 24L110 56L170 30L240 66L300 40V80Z" fill="#7a6bff"/><path d="M0 80V64L80 46L150 68L230 54L300 70V80Z" fill="#ff6fb5"/></svg>
-     <svg class="nz" viewBox="0 0 300 80" preserveAspectRatio="none"><filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><rect width="300" height="80" filter="url(#f)" opacity=".95"/></svg>
-    </div>
-    <div class="steps"><span style="--i:0">노이즈</span><span style="--i:1">1</span><span style="--i:2">2</span><span style="--i:3">3</span><span style="--i:4">선명</span></div>
-   </div>
+<section class="c" style="--g:var(--pk)">
+ <div class="hd"><span class="no">2</span><h2><span class="hl">글 → 이미지</span></h2><span class="pl">그림 생성</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">장면을 글로 설명하면, 설명대로 새 그림을 만들어 줘요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">말로 주문하면 <b>그려 주는 화가</b></p>
+ <div class="st" role="img" aria-label="노을 진 바다라는 주문을 받아 붓이 해와 파도를 그리는 그림">
+  <svg viewBox="0 0 330 150" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <rect x="8" y="12" width="124" height="30" rx="14" fill="#ffd0e0"/>
+   <text x="70" y="33" text-anchor="middle" font-size="17" font-weight="800" fill="#1f2a5a" stroke="none" style="font-family:inherit">"노을 진 바다"</text>
+   <path d="M70 44V70" stroke-dasharray="2 7"/>
+   <clipPath id="cv"><rect x="152" y="14" width="168" height="122" rx="10"/></clipPath>
+   <rect x="152" y="14" width="168" height="122" rx="10" fill="#fff0a0" stroke="none"/>
+   <g clip-path="url(#cv)" stroke-width="2.6">
+    <circle class="sun" cx="236" cy="78" r="21" fill="#ffd0e0"/>
+    <rect x="150" y="84" width="172" height="54" fill="#c3e4fa"/>
+    <g class="wv"><path d="M148 100q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/><path d="M148 118q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/></g>
+   </g>
+   <rect x="152" y="14" width="168" height="122" rx="10"/>
+   <g class="brs"><rect x="40" y="86" width="8" height="40" rx="4" fill="#fff" transform="rotate(35 44 106)"/><circle cx="30" cy="124" r="6" fill="#e8567a"/></g>
+   <path class="sp" d="M96 96l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff0a0" stroke-width="2.2"/>
+   <path class="sp" style="animation-delay:-.9s" d="M118 128l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d2efb6" stroke-width="2"/>
+  </svg>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--lv)">
+ <div class="hd"><span class="no">3</span><h2><span class="hl">확산(diffusion)</span></h2><span class="pl">노이즈 → 선명</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">뿌연 노이즈에서 시작해, 조금씩 걷어 내며 또렷한 그림을 만들어요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">김 서린 유리를 <b>닦을수록 풍경이 보이는</b> 느낌</p>
+ <div class="st" role="img" aria-label="뿌연 노이즈가 단계마다 걷히며 해와 산 그림이 또렷해지는 그림"><div class="t3">
+  <div class="pic">
+   <svg class="im" viewBox="0 0 300 80" preserveAspectRatio="xMidYMid slice"><rect width="300" height="80" fill="#c3e4fa"/><circle cx="214" cy="26" r="14" fill="#fff0a0" stroke="#1f2a5a" stroke-width="3"/><path d="M0 80V52L60 24L110 56L170 30L240 66L300 40V80Z" fill="#dcd0f5" stroke="#1f2a5a" stroke-width="3"/><path d="M0 80V64L80 46L150 68L230 54L300 70V80Z" fill="#ffd0e0" stroke="#1f2a5a" stroke-width="3"/></svg>
+   <svg class="nz" viewBox="0 0 300 80" preserveAspectRatio="none"><filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><rect width="300" height="80" filter="url(#f)"/></svg>
   </div>
- </section>
+  <div class="steps"><span style="--i:0">노이즈</span><span style="--i:1">1</span><span style="--i:2">2</span><span style="--i:3">3</span><span style="--i:4">선명</span></div>
+ </div></div>
+</section>
 
- <section class="c" style="--g:#ffd45e;--d:4.8s;--o:-2.6s">
-  <div class="hd"><span class="no mono">04</span><h2>글 → 영상</h2><span class="pl">움직이는 그림</span></div>
-  <p class="ds">글로 장면을 설명하면, 그림이 이어진 짧은 영상을 만들어요.</p>
-  <p class="an">비유: 대본만 주면 <b>알아서 찍어 오는 영화감독</b></p>
-  <div class="st" role="img" aria-label="축구 태클이라는 글에 맞춰 공이 굴러가는 영상과 이어지는 장면 필름 그림">
-   <div class="t4">
-    <div class="scr"><div class="tg"></div><div class="ball"></div></div>
-    <div class="film"><div>
-     <b style="--x:2"></b><b style="--x:10"></b><b style="--x:18"></b><b style="--x:26"></b><b style="--x:2"></b><b style="--x:10"></b><b style="--x:18"></b><b style="--x:26"></b><b style="--x:2"></b><b style="--x:10"></b><b style="--x:18"></b><b style="--x:26"></b><b style="--x:2"></b><b style="--x:10"></b><b style="--x:18"></b><b style="--x:26"></b>
-    </div></div>
-   </div>
-  </div>
- </section>
-</div>
+<section class="c" style="--g:var(--yl)">
+ <div class="hd"><span class="no">4</span><h2><span class="hl">글 → 영상</span></h2><span class="pl">움직이는 그림</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">글로 장면을 설명하면, 그림이 이어진 짧은 영상을 만들어요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">대본만 주면 <b>알아서 찍어 오는 영화감독</b></p>
+ <div class="st" role="img" aria-label="축구 태클이라는 글에 맞춰 공이 굴러가는 영상과 이어지는 장면 필름 그림"><div class="t4">
+  <div class="scr"><div class="ball"></div></div>
+  <div class="film"><div>
+   <b style="--x:2"></b><b style="--x:10"></b><b style="--x:18"></b><b style="--x:26"></b><b style="--x:2"></b><b style="--x:10"></b><b style="--x:18"></b><b style="--x:26"></b><b style="--x:2"></b><b style="--x:10"></b><b style="--x:18"></b><b style="--x:26"></b><b style="--x:2"></b><b style="--x:10"></b><b style="--x:18"></b><b style="--x:26"></b>
+  </div></div>
+ </div></div>
+</section>
 
-<section class="c" style="--g:#4ee08f;--d:5.6s;--o:-1.6s;margin-top:14px">
- <div class="hd"><span class="no mono">05</span><h2>파운데이션 모델</h2><span class="pl">한 번 배워서 여러 일</span></div>
+<section class="c full" style="--g:var(--gr)">
+ <div class="hd"><span class="no">5</span><h2><span class="hl">파운데이션 모델</span></h2><span class="pl">한 번 배워서 여러 일</span></div>
+ <span class="lb k">핵심 포인트</span>
  <p class="ds" style="min-height:0">여러 종류의 데이터로 크게 한 번 배워 두고, 필요한 일에 맞게 살짝 조정해서 써요.</p>
- <p class="an" style="min-height:0">비유: 기초를 탄탄히 닦은 <b>만능 신입사원</b>에게 업무만 알려 주는 것</p>
- <div class="f5" style="--g:#4ee08f">
-  <div class="col" style="--g:#5b9dff"><h3>데이터</h3>
-   <div class="chip" style="--i:0">글</div><div class="chip" style="--i:1">이미지</div><div class="chip" style="--i:2">음성</div><div class="chip" style="--i:3">표 데이터</div><div class="chip" style="--i:4">3D 신호</div>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an" style="min-height:0">기초를 탄탄히 닦은 <b>만능 신입사원</b>에게 업무만 알려 주는 것</p>
+ <div class="f5">
+  <div class="col"><h3>데이터</h3>
+   <div class="chip" style="--i:0;--cc:var(--sk)">글</div><div class="chip" style="--i:1;--cc:var(--sk)">이미지</div><div class="chip" style="--i:2;--cc:var(--sk)">음성</div><div class="chip" style="--i:3;--cc:var(--sk)">표 데이터</div><div class="chip" style="--i:4;--cc:var(--sk)">3D 신호</div>
   </div>
   <div class="lk"><span>훈련</span><div class="ar"><i></i></div></div>
   <div class="fm" role="img" aria-label="여러 모양이 상자로 떨어져 들어가는 파운데이션 모델 그림">
-   <svg viewBox="0 0 84 84"><g><rect class="sh" style="--i:0" x="14" y="2" width="10" height="10" rx="2" fill="#5b9dff"/><path class="sh" style="--i:1" d="M36 2l6 10h-12z" fill="#ff6fb5"/><circle class="sh" style="--i:2" cx="58" cy="7" r="5" fill="#ffd45e"/><rect class="sh" style="--i:3" x="66" y="2" width="10" height="10" rx="2" fill="#4ee08f"/><circle class="sh" style="--i:4" cx="28" cy="7" r="4" fill="#9b8cff"/></g>
-    <g class="bx"><path d="M8 44h68l-6 34H14z" fill="#2f6bff"/><path d="M8 44l12-10h44l12 10z" fill="#5b9dff"/></g></svg>
+   <svg viewBox="0 0 84 84" fill="none" stroke="#1f2a5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g><rect class="sh" style="--i:0" x="10" y="2" width="10" height="10" rx="2" fill="#c3e4fa"/><path class="sh" style="--i:1" d="M36 2l6 10h-12z" fill="#ffd0e0"/><circle class="sh" style="--i:2" cx="58" cy="7" r="5" fill="#fff0a0"/><rect class="sh" style="--i:3" x="66" y="2" width="10" height="10" rx="2" fill="#d2efb6"/><circle class="sh" style="--i:4" cx="26" cy="7" r="4" fill="#dcd0f5"/></g>
+    <g class="bxs"><path d="M8 44h68l-6 34H14z" fill="#fff0a0"/><path d="M8 44l12-10h44l12 10z" fill="#fff"/></g></svg>
    <b>파운데이션 모델</b><small>큰 기초 모델</small>
   </div>
   <div class="lk"><span>적응</span><div class="ar"><i></i></div></div>
-  <div class="col" style="--g:#ffd45e"><h3>할 일</h3>
-   <div class="chip" style="--i:0">질문답변</div><div class="chip" style="--i:1">감성분석</div><div class="chip" style="--i:2">정보추출</div><div class="chip" style="--i:3">이미지 캡셔닝</div><div class="chip" style="--i:4">객체인식</div><div class="chip" style="--i:5">지시따르기</div>
+  <div class="col"><h3>할 일</h3>
+   <div class="chip" style="--i:0;--cc:var(--pk)">질문답변</div><div class="chip" style="--i:1;--cc:var(--pk)">감성분석</div><div class="chip" style="--i:2;--cc:var(--pk)">정보추출</div><div class="chip" style="--i:3;--cc:var(--pk)">이미지 캡셔닝</div><div class="chip" style="--i:4;--cc:var(--pk)">객체인식</div><div class="chip" style="--i:5;--cc:var(--pk)">지시따르기</div>
   </div>
  </div>
 </section>
 
-<section class="c" style="--g:#ff6fb5;--d:5s;--o:-3s;margin-top:14px">
- <div class="hd"><span class="no mono">06</span><h2>파운데이션 모델 종류</h2><span class="pl">언어 / 비전</span></div>
+<section class="c full" style="--g:var(--pk)">
+ <div class="hd"><span class="no">6</span><h2><span class="hl">파운데이션 모델 종류</span></h2><span class="pl">언어 / 비전</span></div>
+ <span class="lb k">핵심 포인트</span>
  <p class="ds" style="min-height:0">기초 모델도 다루는 대상에 따라 말을 잘하는 쪽, 눈이 좋은 쪽으로 나뉘어요.</p>
  <div class="kd">
-  <div class="kc" style="--g:#5b9dff"><h3>언어 기반</h3><p>글을 읽고 쓰는 데 강해요</p>
+  <div class="kc" style="--g:var(--sk)"><h3>언어 기반</h3><p>글을 읽고 쓰는 데 강해요</p>
    <div class="tags"><span style="--i:0">채팅</span><span style="--i:1">텍스트</span><span style="--i:2">코드</span></div></div>
-  <div class="kc" style="--g:#ff6fb5"><h3>비전 기반</h3><p>그림을 보고 만드는 데 강해요</p>
+  <div class="kc" style="--g:var(--pk)"><h3>비전 기반</h3><p>그림을 보고 만드는 데 강해요</p>
    <div class="tags"><span style="--i:0">Stable Diffusion<small>글 설명 → 고화질 그림</small></span><span style="--i:1">BLIP<small>이미지 캡션</small></span><span style="--i:2">BLIP VQA<small>그림 보고 질문 답하기</small></span><span style="--i:3">CLIP<small>그림과 글 이어 주기</small></span><span style="--i:4">OWL-ViT<small>물체 찾기</small></span><span style="--i:5">ViT-GPT2<small>그림 설명 글쓰기</small></span></div></div>
  </div>
 </section>
+
+</div>
 
 <p class="cap">무엇을 넣고 무엇을 받느냐에 따라 <b>모델 종류</b>가 갈려요</p>
 
