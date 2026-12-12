@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>데이터베이스 기본: 인덱스와 트랜잭션(ACID)</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e;--rd:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wide{grid-column:1/-1}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.st{position:relative;height:172px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden;padding:10px 12px}
+.pill{display:inline-block;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.sql{font:600 11px ui-monospace,Menlo,monospace;color:#d9d0ff;background:#06051a;border:1px solid rgba(155,140,255,.25);border-radius:8px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sql i{font-style:normal;color:var(--k)}.sql u{text-decoration:none;color:var(--b)}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+/* 01 */
+.ln{display:grid;gap:5px;margin-bottom:8px}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:700;color:#d9d0ff}
+.cells{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:26px}
+.cells b{border-radius:5px;background:#1a1650;border:1px solid rgba(155,140,255,.25)}
+.cells b.t{background:color-mix(in srgb,var(--k) 35%,#1a1650);border-color:var(--k)}
+.scan{position:absolute;left:0;top:-2px;bottom:-2px;width:calc((100% - 33px)/12);border-radius:6px;border:2px solid var(--y);box-shadow:0 0 10px var(--y);animation:scn 4.8s steps(8,end) infinite}
+@keyframes scn{0%{transform:translateX(0);opacity:1}100%{transform:translateX(calc(800% + 24px));opacity:1}}
+.jump{position:absolute;left:calc(8*(100% - 33px)/12 + 24px);top:-2px;bottom:-2px;width:calc((100% - 33px)/12);border-radius:6px;border:2px solid var(--ok);animation:jp 2.6s ease-in-out infinite}
+@keyframes jp{0%,100%{box-shadow:0 0 0 var(--ok);transform:scale(1)}50%{box-shadow:0 0 14px var(--ok);transform:scale(1.18)}}
+.ptr{position:absolute;left:calc(8*(100% - 33px)/12 + 24px);top:-14px;width:calc((100% - 33px)/12);text-align:center;font-size:10px;color:var(--ok);animation:pt 1.3s ease-in-out infinite}
+@keyframes pt{50%{transform:translateY(3px)}}
+/* 02 */
+.w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:relative}
+.bx2{border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:#0f0d34;padding:5px;display:grid;gap:3px}
+.bx2 h3{font:800 10.5px ui-monospace,Menlo,monospace;color:var(--c);text-align:center}
+.bx2 s{display:block;height:9px;border-radius:3px;background:color-mix(in srgb,var(--c) 22%,#151244)}
+.bx2 s.n{animation:nr 4.2s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes nr{0%,12%{background:color-mix(in srgb,var(--c) 22%,#151244);box-shadow:none}20%,40%{background:var(--c);box-shadow:0 0 10px var(--c)}60%,100%{background:color-mix(in srgb,var(--c) 22%,#151244);box-shadow:none}}
+.ins{position:absolute;top:-6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:fl 4.2s ease-in-out infinite}
+@keyframes fl{0%{transform:translate(0,-4px);opacity:0}6%{opacity:1}14%{transform:translate(-62px,22px)}15%{opacity:0}16%{transform:translate(0,-4px)}18%{opacity:1;transform:translate(0,-4px)}28%{transform:translate(62px,22px);opacity:1}30%,100%{opacity:0}}
+.sp{margin-top:9px;font-size:11px;font-weight:700;color:#b9b2e6}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#151244;margin-top:4px;border:1px solid rgba(155,140,255,.25)}
+.bar i{display:block;height:100%}
+.bar .a{width:46%;background:var(--b)}
+.bar .x{background:var(--k);animation:gr 4.2s ease-in-out infinite}
+@keyframes gr{0%,100%{width:10%}50%{width:30%}}
+.sl{display:flex;justify-content:space-between;font:600 10px ui-monospace,Menlo,monospace;color:#8d86c4;margin-top:3px}
+/* 03 */
+.tr{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;align-items:center;gap:6px;margin-top:4px}
+.ac{border-radius:12px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 12%,#100e38);text-align:center;padding:7px 2px;font-size:11px;font-weight:800}
+.ac small{display:block;font:700 12px ui-monospace,Menlo,monospace;color:#fff;margin-top:2px;position:relative;height:15px}
+.ac small span{position:absolute;inset:0}
+.lane{position:relative;height:2px;background:repeating-linear-gradient(90deg,#6b63b8 0 4px,transparent 4px 8px)}
+.coin{position:absolute;top:-9px;left:0;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd45e 55%,#e0902b);font:800 11px/20px ui-monospace,Menlo,monospace;color:#6a4300;text-align:center;opacity:0}
+.c1{animation:ok 12s linear infinite}.c2{animation:ng 12s linear infinite}
+@keyframes ok{0%{left:0;opacity:0}3%{opacity:1}22%{left:calc(100% - 20px);opacity:1}26%,100%{left:calc(100% - 20px);opacity:0}}
+@keyframes ng{0%,50%{left:0;opacity:0}53%{opacity:1}64%{left:calc(50% - 10px);opacity:1}72%{left:calc(50% - 10px);opacity:1}86%{left:0;opacity:1}90%,100%{left:0;opacity:0}}
+.cm{position:absolute;left:50%;top:-30px;transform:translateX(-50%);opacity:0;font:800 11px ui-monospace,Menlo,monospace;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.cok{color:var(--ok);border:1px solid var(--ok);background:rgba(78,224,143,.12);animation:cok 12s ease-in-out infinite}
+.cng{color:var(--rd);border:1px solid var(--rd);background:rgba(255,93,108,.12);animation:cng 12s ease-in-out infinite}
+@keyframes cok{0%,24%{opacity:0}28%,46%{opacity:1}50%,100%{opacity:0}}
+@keyframes cng{0%,64%{opacity:0}68%,92%{opacity:1}96%,100%{opacity:0}}
+.sc{display:grid;gap:3px;margin-top:34px;font-size:11.5px;font-weight:700;color:#b9b2e6;text-align:center}
+.sc span{position:absolute;left:0;right:0;opacity:0}
+.sw{position:relative;height:16px}
+.s1{animation:sa1 12s infinite}.s2{animation:sa2 12s infinite}.s3{animation:sa3 12s infinite}.s4{animation:sa4 12s infinite}
+@keyframes sa1{0%,3%{opacity:0}5%,20%{opacity:1}24%,100%{opacity:0}}
+@keyframes sa2{0%,24%{opacity:0}28%,46%{opacity:1}50%,100%{opacity:0}}
+@keyframes sa3{0%,52%{opacity:0}55%,70%{opacity:1}74%,100%{opacity:0}}
+@keyframes sa4{0%,74%{opacity:0}78%,94%{opacity:1}98%,100%{opacity:0}}
+.ba{animation:bA 12s steps(1) infinite}.bb{animation:bB 12s steps(1) infinite}.bc{animation:bC 12s steps(1) infinite}.bz{animation:bZ 12s steps(1) infinite}
+@keyframes bA{0%{opacity:1}3%{opacity:0}50%{opacity:1}53%{opacity:0}86%{opacity:1}}
+@keyframes bB{0%{opacity:0}3%{opacity:1}50%{opacity:0}53%{opacity:1}86%{opacity:0}}
+@keyframes bC{0%{opacity:0}26%{opacity:1}50%{opacity:0}}
+@keyframes bZ{0%{opacity:1}26%{opacity:0}50%{opacity:1}}
+/* 04 */
+.ac4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.q{--g:#9b8cff;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);background:linear-gradient(180deg,#15123f,#0f0d31);padding:10px 8px;display:grid;gap:6px;justify-items:center;text-align:center;align-content:start;animation:gl var(--d,4s) ease-in-out var(--o,0s) infinite}
+.q .L{font:800 26px ui-monospace,Menlo,monospace;color:var(--g);line-height:1}
+.q h3{font-size:13.5px;font-weight:800}
+.q p{font-size:12px;font-weight:500;line-height:1.45;color:#b9b2e6}
+.q p b{color:var(--g)}
+.mv{position:relative;width:100%;height:58px;border-radius:10px;background:#0a0820;border:1px solid rgba(155,140,255,.2);overflow:hidden}
+/* A */
+.pz{position:absolute;top:19px;width:20px;height:20px;border-radius:5px;background:var(--g)}
+.pz1{left:calc(50% - 21px);animation:pa1 4s ease-in-out infinite}.pz2{left:calc(50% + 1px);background:var(--k);animation:pa2 4s ease-in-out infinite}
+@keyframes pa1{0%,100%{transform:translateX(-26px)}40%,70%{transform:translateX(0)}}
+@keyframes pa2{0%,100%{transform:translateX(26px)}40%,70%{transform:translateX(0)}}
+/* C */
+.ck{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);font:800 17px/26px sans-serif;text-align:center;animation:ckk 3.6s ease-in-out infinite}
+@keyframes ckk{0%,100%{transform:scale(.85);box-shadow:0 0 0 var(--ok)}50%{transform:scale(1.1);box-shadow:0 0 12px var(--ok)}}
+.nb{position:absolute;left:10px;top:21px;font:700 11px ui-monospace,Menlo,monospace;color:var(--rd)}
+.nb2{left:auto;right:10px;color:var(--ok)}
+/* I */
+.wl{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--g);box-shadow:0 0 6px var(--g)}
+.dt{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--b)}
+.dl{left:calc(25% - 5px);top:8px;animation:dy1 2.8s ease-in-out infinite}
+.dr{left:calc(75% - 5px);top:8px;background:var(--k);animation:dy2 2.8s ease-in-out infinite;animation-delay:-1.4s}
+@keyframes dy1{0%,100%{transform:translateY(0)}50%{transform:translateY(36px)}}
+@keyframes dy2{0%,100%{transform:translateY(0)}50%{transform:translateY(36px)}}
+/* D */
+.bolt{position:absolute;left:8px;top:6px;font-size:18px;color:var(--y);animation:bo 4s steps(1) infinite}
+@keyframes bo{0%,28%{opacity:0}30%,34%{opacity:1}36%,44%{opacity:0}46%,50%{opacity:1}52%,100%{opacity:0}}
+.mem{position:absolute;right:8px;top:7px;font:700 10px ui-monospace,Menlo,monospace;color:#8d86c4}
+.disk{position:absolute;left:10px;right:10px;bottom:7px;height:18px;border-radius:6px;background:color-mix(in srgb,var(--g) 18%,#14123e);border:1px solid var(--g);font:800 10px/16px ui-monospace,Menlo,monospace;color:#fff;text-align:center;animation:ds 4s ease-in-out infinite}
+@keyframes ds{0%,100%{box-shadow:0 0 0 transparent}30%{box-shadow:0 0 12px var(--g)}}
+.dark{position:absolute;inset:0;background:#000;opacity:0;animation:dk 4s steps(1) infinite}
+@keyframes dk{0%,36%{opacity:0}38%,58%{opacity:.7}60%,100%{opacity:0}}
+/* 05 */
+.sn{display:grid;grid-template-columns:44px minmax(0,1fr) 62px;gap:8px;align-items:center;margin-bottom:7px}
+.sn .pill{text-align:center;padding:2px 0}
+.sr{position:relative;height:34px;border-radius:9px;background:#100e38;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.seat{position:absolute;right:8px;top:6px;width:58px;height:20px;border-radius:6px;background:#26225e;border:1px solid var(--g);font:800 10px/18px ui-monospace,Menlo,monospace;text-align:center;color:#fff}
+.seat span{position:absolute;inset:0;opacity:0}
+.who{position:absolute;top:6px;width:20px;height:20px;border-radius:50%;font:800 11px/20px ui-monospace,Menlo,monospace;text-align:center;color:#0d0b24;opacity:0}
+.wa{background:var(--b)}.wb{background:var(--k)}
+.bad .wa{animation:xa 6s ease-in-out infinite}.bad .wb{animation:xb 6s ease-in-out infinite}
+@keyframes xa{0%{left:6px;opacity:0}6%{opacity:1}34%,70%{left:calc(100% - 120px);opacity:1}80%,100%{left:calc(100% - 120px);opacity:0}}
+@keyframes xb{0%,6%{left:30px;opacity:0}12%{opacity:1}36%,70%{left:calc(100% - 94px);opacity:1}80%,100%{left:calc(100% - 94px);opacity:0}}
+.bad .seat{animation:sbd 6s steps(1) infinite}
+@keyframes sbd{0%,38%{border-color:var(--ok);background:#26225e}39%,72%{border-color:var(--rd);background:rgba(255,93,108,.3)}73%,100%{border-color:var(--ok);background:#26225e}}
+.bad .s0{animation:t0 6s steps(1) infinite}.bad .s1b{animation:t1 6s steps(1) infinite}
+@keyframes t0{0%,38%{opacity:1}39%,100%{opacity:0}}@keyframes t1{0%,38%{opacity:0}39%,72%{opacity:1}73%,100%{opacity:0}}
+.bad .s0{opacity:1}
+.ok2 .wa{animation:ya 6s ease-in-out infinite}.ok2 .wb{animation:yb 6s ease-in-out infinite}
+@keyframes ya{0%{left:6px;opacity:0}6%{opacity:1}30%,70%{left:calc(100% - 120px);opacity:1}80%,100%{left:calc(100% - 120px);opacity:0}}
+@keyframes yb{0%,6%{left:30px;opacity:0}12%{opacity:1}30%,50%{left:56px;opacity:1}60%{left:56px;opacity:.5}75%,100%{left:30px;opacity:0}}
+.ok2 .seat{animation:sok 6s steps(1) infinite}
+@keyframes sok{0%,30%{border-color:var(--ok);background:#26225e}31%,72%{border-color:var(--b);background:rgba(91,157,255,.28)}73%,100%{border-color:var(--ok);background:#26225e}}
+.ok2 .s0{animation:t0b 6s steps(1) infinite}.ok2 .s1b{animation:t1b 6s steps(1) infinite}
+@keyframes t0b{0%,30%{opacity:1}31%,100%{opacity:0}}@keyframes t1b{0%,30%{opacity:0}31%,72%{opacity:1}73%,100%{opacity:0}}
+.wt{font-size:10.5px;font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}
+.ds,.an{min-height:0}.ac4{grid-template-columns:repeat(2,minmax(0,1fr))}.st{padding:10px}.tr{grid-template-columns:54px minmax(0,1fr) 54px}.sn{grid-template-columns:40px minmax(0,1fr) 56px}.sql{font-size:10.5px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>데이터베이스 기본: 인덱스와 트랜잭션</em></h1>
+<p class="lead">빨리 찾는 법, 안전하게 바꾸는 법을 비유로 봐요</p>
+<div class="grid">
+ <section class="c" style="--g:#9b8cff;--d:4.4s;--o:0s">
+  <div class="hd"><span class="no mono">01</span><h2>인덱스</h2><span class="pl">찾는 속도</span></div>
+  <p class="ds">데이터가 많아도 원하는 줄을 빨리 찾게 도와주는 색인표예요.</p>
+  <p class="an">비유: 책 맨 뒤의 <b>찾아보기</b>. 없으면 첫 장부터 한 장씩 넘겨야 해요.</p>
+  <div class="st" role="img" aria-label="인덱스가 없으면 아홉 칸을 차례로 확인하고, 있으면 바로 아홉 번째 칸으로 가는 모습">
+   <div class="ln"><div class="lh"><span class="pill" style="--g:#ffd45e">인덱스 없음</span><span style="color:#ffd45e">한 장씩 9번 확인</span></div>
+    <div class="cells"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="t"></b><b></b><b></b><b></b><div class="scan"></div></div></div>
+   <div class="ln" style="margin-top:16px"><div class="lh"><span class="pill" style="--g:#4ee08f">인덱스 있음</span><span style="color:#4ee08f">바로 1번에 도착</span></div>
+    <div class="cells"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="t"></b><b></b><b></b><b></b><div class="jump"></div><div class="ptr">▼</div></div></div>
+   <div class="sql" style="margin-top:12px"><i>CREATE INDEX</i> idx_email <u>ON</u> users(email);</div>
+  </div>
+ </section>
+ <section class="c" style="--g:#ff6fb5;--d:5s;--o:-1.4s">
+  <div class="hd"><span class="no mono">02</span><h2>인덱스의 대가</h2><span class="pl">쓰기 느려짐</span></div>
+  <p class="ds">새 데이터를 넣을 때마다 표와 색인표를 둘 다 고쳐야 해서 쓰기가 느려져요.</p>
+  <p class="an">비유: 새 장을 끼우면 <b>찾아보기도 다시 적는</b> 것. 색인표는 자리도 차지해요.</p>
+  <div class="st" role="img" aria-label="새 데이터가 들어오면 표와 인덱스 두 곳이 모두 갱신되고, 인덱스가 디스크 공간을 더 차지하는 모습">
+   <div class="w2"><div class="ins"></div>
+    <div class="bx2" style="--c:#5b9dff"><h3>데이터 표</h3><s></s><s></s><s></s><s class="n" style="--dl:.5s"></s></div>
+    <div class="bx2" style="--c:#ff6fb5"><h3>인덱스</h3><s></s><s></s><s></s><s class="n" style="--dl:1.2s"></s></div></div>
+   <p class="sp">INSERT 한 번 = 2곳 기록</p>
+   <div class="sp" style="margin-top:6px">디스크 공간</div>
+   <div class="bar"><i class="a"></i><i class="x"></i></div>
+   <div class="sl"><span style="color:#5b9dff">표</span><span style="color:#ff6fb5">인덱스가 덤으로 차지</span></div>
+  </div>
+ </section>
+ <section class="c wide" style="--g:#4ee08f;--d:5.2s;--o:-2.2s">
+  <div class="hd"><span class="no mono">03</span><h2>트랜잭션</h2><span class="pl">전부 아니면 전무</span></div>
+  <p class="ds" style="min-height:0">여러 단계의 일을 하나의 묶음으로 보고, 모두 성공하면 확정하고 하나라도 실패하면 처음으로 되돌려요.</p>
+  <p class="an" style="min-height:0">비유: 계좌이체는 <b>출금과 입금이 둘 다 되거나, 둘 다 없던 일</b>이 돼요.</p>
+  <div class="st" style="height:150px" role="img" aria-label="계좌이체에서 출금과 입금이 모두 성공하면 확정, 입금이 실패하면 출금까지 취소되는 순서 그림">
+   <div class="tr">
+    <div class="ac" style="--g:#5b9dff">A 계좌<small><span class="ba">10만</span><span class="bb">0원</span></small></div>
+    <div class="lane"><div class="cm cok">COMMIT 확정</div><div class="cm cng">ROLLBACK 취소</div><div class="coin c1">₩</div><div class="coin c2">₩</div></div>
+    <div class="ac" style="--g:#ff6fb5">B 계좌<small><span class="bz">0원</span><span class="bc" style="opacity:0">10만</span></small></div>
+   </div>
+   <div class="sc"><div class="sw"><span class="s1">1) A 에서 10만 원을 빼요 (출금)</span><span class="s2">2) B 에 넣고 둘 다 확정해요</span><span class="s3">3) 입금이 실패하면?</span><span class="s4">4) 출금도 취소해서 A 는 그대로예요</span></div></div>
+   <div class="sql" style="margin-top:12px"><i>BEGIN</i>; UPDATE A…; UPDATE B…; <i>COMMIT</i>;</div>
+  </div>
+ </section>
+ <section class="c wide" style="--g:#ffd45e;--d:5.6s;--o:-0.8s">
+  <div class="hd"><span class="no mono">04</span><h2>ACID</h2><span class="pl">트랜잭션의 약속 4가지</span></div>
+  <p class="ds" style="min-height:0">트랜잭션이 믿을 만하려고 지키는 네 가지 약속이에요.</p>
+  <div class="ac4" style="margin-top:10px">
+   <div class="q" style="--g:#9b8cff;--d:4.4s;--o:0s"><span class="L">A</span><h3>원자성</h3>
+    <div class="mv" role="img" aria-label="쪼개진 두 조각이 하나로 합쳐졌다 떨어지는 그림"><div class="pz pz1"></div><div class="pz pz2"></div></div>
+    <p>쪼갤 수 없는 <b>한 덩어리</b>. 반만 되는 일은 없어요.</p></div>
+   <div class="q" style="--g:#4ee08f;--d:5s;--o:-1s"><span class="L">C</span><h3>일관성</h3>
+    <div class="mv" role="img" aria-label="잔액이 마이너스면 안 된다는 규칙에 체크 표시가 깜빡이는 그림"><span class="nb">-5</span><div class="ck">✓</div><span class="nb nb2">≥0</span></div>
+    <p>끝난 뒤에도 <b>규칙 그대로</b>. 잔액은 마이너스가 안 돼요.</p></div>
+   <div class="q" style="--g:#5b9dff;--d:4.8s;--o:-2s"><span class="L">I</span><h3>격리성</h3>
+    <div class="mv" role="img" aria-label="벽으로 나뉜 두 칸에서 점이 각자 움직이는 그림"><div class="wl"></div><div class="dt dl"></div><div class="dt dr"></div></div>
+    <p>시험 칸막이처럼 <b>서로 안 보여요</b>. 남의 작업에 안 섞여요.</p></div>
+   <div class="q" style="--g:#ff6fb5;--d:5.4s;--o:-3s"><span class="L">D</span><h3>지속성</h3>
+    <div class="mv" role="img" aria-label="정전이 나도 디스크에 저장된 기록이 남아 있는 그림"><span class="bolt">⚡</span><span class="mem">메모리</span><div class="disk">DISK 저장됨</div><div class="dark"></div></div>
+    <p>확정하면 <b>도장 쾅</b>. 정전이 나도 기록은 남아요.</p></div>
+  </div>
+ </section>
+ <section class="c wide" style="--g:#ff5d6c;--d:4.6s;--o:-3.4s">
+  <div class="hd"><span class="no mono">05</span><h2>격리가 깨지면</h2><span class="pl">마지막 한 좌석</span></div>
+  <p class="ds" style="min-height:0">두 사람이 동시에 같은 마지막 좌석을 예매해도, 격리가 지켜지면 한 명만 성공해요.</p>
+  <p class="an" style="min-height:0">비유: 분실물 창구에서 <b>번호표 없이 둘이 한 우산을 집는</b> 것. 순서를 세워 주면 안 싸워요.</p>
+  <div class="st" style="height:128px" role="img" aria-label="격리가 깨지면 두 사람이 같은 좌석을 예매해 두 명이 되고, 격리를 지키면 한 명만 예매하고 다른 사람은 기다리는 그림">
+   <div class="sn bad" style="--g:#ff5d6c"><span class="pill" style="--g:#ff5d6c">깨짐</span>
+    <div class="sr"><span class="who wa">A</span><span class="who wb">B</span><div class="seat" style="--g:#4ee08f"><span class="s0" style="opacity:1">빈 1석</span><span class="s1b" style="color:#ff5d6c">2명?!</span></div></div><span class="wt" style="color:#ff5d6c">중복 예매</span></div>
+   <div class="sn ok2" style="--g:#4ee08f"><span class="pill" style="--g:#4ee08f">지킴</span>
+    <div class="sr"><span class="who wa">A</span><span class="who wb">B</span><div class="seat" style="--g:#4ee08f"><span class="s0" style="opacity:1">빈 1석</span><span class="s1b" style="color:#5b9dff">A 예매</span></div></div><span class="wt" style="color:#4ee08f">B 는 대기</span></div>
+   <div class="sql"><i>SELECT</i> seat <u>FROM</u> seats <u>WHERE</u> id=7 <i>FOR UPDATE</i>;</div>
+  </div>
+ </section>
+</div>
+<p class="cap">빨리 찾는 건 <b>인덱스</b>, 안전하게 바꾸는 건 <b>트랜잭션</b>이에요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>

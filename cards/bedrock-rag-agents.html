@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bedrock 로 앱 만들기 — 지식 베이스·에이전트·가드레일</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(24px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.2;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*3)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.st{position:relative;height:150px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{display:block;width:100%;height:100%}
+.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+/* 01 map */
+.w1{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);height:100%;gap:10px;align-items:stretch}
+.w1 svg{height:100%}
+.cmp{display:grid;gap:8px;align-content:center;padding:8px 10px 8px 0}
+.cm{border-radius:12px;border:1px solid color-mix(in srgb,var(--g) 40%,transparent);background:color-mix(in srgb,var(--g) 10%,#100e38);padding:7px 10px;font-size:12px;font-weight:600;line-height:1.4;color:#d9d3f5}
+.cm b{display:block;font:800 11px ui-monospace,Menlo,monospace;color:var(--g);margin-bottom:1px}
+.cm.on{border-color:var(--g);animation:rp 4s ease-in-out infinite}
+@keyframes rp{0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--g) 40%,transparent))}50%{filter:drop-shadow(0 0 9px var(--g))}}
+.dr{animation:dr 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
+@keyframes dr{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-5px)}}
+.rg{transform-box:fill-box;transform-origin:center;animation:rg 2.4s ease-out infinite}
+@keyframes rg{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.ln{animation:ln 2.4s ease-in-out infinite}
+@keyframes ln{0%,100%{opacity:.15}50%{opacity:.9}}
+/* ordered flow boxes */
+.fl{display:grid;gap:5px;height:100%;padding:8px 10px;align-content:center}
+.fr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fr+.fr{margin-top:0}
+.rl{font:700 10.5px ui-monospace,Menlo,monospace;color:var(--sub);margin-top:2px}
+.sx{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:36px;padding:3px 4px;border-radius:10px;border:1px solid rgba(155,140,255,.3);background:#100e38;font-size:11px;font-weight:700;line-height:1.25;color:#a9a2d8;animation:lit 8s linear infinite;animation-delay:calc(var(--i)*1s - 8s)}
+.sx:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:50%;transform:translateY(-52%);color:var(--g);font-weight:900;font-size:14px}
+@keyframes lit{0%,11%{color:#fff;border-color:var(--g);background:color-mix(in srgb,var(--g) 26%,#100e38);box-shadow:0 0 12px color-mix(in srgb,var(--g) 60%,transparent)}15%,100%{color:#a9a2d8;border-color:rgba(155,140,255,.3);background:#100e38;box-shadow:none}}
+/* 03 */
+.w3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;height:100%;padding:10px}
+.pn{border-radius:12px;border:1px solid color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--g) 8%,#0f0d34);padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pn h3{font:800 11px ui-monospace,Menlo,monospace;color:var(--g)}
+.bar{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--g),#fff);transform-origin:left;animation:ty 4s ease-in-out infinite}
+@keyframes ty{0%{transform:scaleX(.08)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(.08)}}
+.q{display:inline-block;align-self:flex-start;font:800 12px ui-monospace,Menlo,monospace;color:var(--k);animation:wb 1.4s ease-in-out infinite}
+@keyframes wb{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(8deg)}}
+.pn p{font-size:11px;font-weight:600;color:#b9b2e6;line-height:1.35;margin-top:auto}
+.src{align-self:flex-start;font:700 10.5px ui-monospace,Menlo,monospace;color:#0d0b24;background:var(--g);border-radius:999px;padding:2px 9px;transform-origin:left;animation:pp 4s ease-in-out infinite}
+@keyframes pp{0%,45%{opacity:0;transform:scale(.6)}58%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+/* 04 */
+.w4{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;height:100%;padding:10px}
+.w4 .col{display:grid;gap:5px;align-content:center}
+.rq{font:700 10.5px ui-monospace,Menlo,monospace;color:var(--y);border:1px dashed color-mix(in srgb,var(--y) 60%,transparent);border-radius:999px;padding:2px 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s4{border-radius:9px;border:1px solid rgba(155,140,255,.3);background:#100e38;padding:4px 8px;font-size:11px;font-weight:700;color:#a9a2d8;animation:l4 8s linear infinite;animation-delay:calc(var(--i)*2s - 8s)}
+@keyframes l4{0%,22%{color:#fff;border-color:var(--g);background:color-mix(in srgb,var(--g) 24%,#100e38);box-shadow:0 0 10px color-mix(in srgb,var(--g) 55%,transparent)}28%,100%{color:#a9a2d8;border-color:rgba(155,140,255,.3);background:#100e38;box-shadow:none}}
+.tool{border-radius:9px;border:1px solid rgba(155,140,255,.3);background:#100e38;padding:5px 8px;font:700 11px ui-monospace,Menlo,monospace;color:#a9a2d8;animation:tl 8s linear infinite}
+@keyframes tl{0%,22%{color:#a9a2d8;border-color:rgba(155,140,255,.3)}28%,48%{color:#fff;border-color:var(--b);background:color-mix(in srgb,var(--b) 25%,#100e38);box-shadow:0 0 10px color-mix(in srgb,var(--b) 55%,transparent)}54%,100%{color:#a9a2d8;border-color:rgba(155,140,255,.3);background:#100e38;box-shadow:none}}
+.w4 h3{font:800 11px ui-monospace,Menlo,monospace;color:var(--b)}
+/* 05 */
+.m{transform-box:fill-box}
+.pa{animation:pa 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes pa{0%{transform:translateX(0);opacity:0}8%{opacity:1}40%,46%{transform:translateX(52px);opacity:1}86%{transform:translateX(206px);opacity:1}96%,100%{transform:translateX(206px);opacity:0}}
+.pb{animation:pb 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes pb{0%{transform:translateX(0);opacity:0}8%{opacity:1}40%{transform:translateX(52px);opacity:1}46%{transform:translateX(52px) ;opacity:1}50%{transform:translateX(52px);opacity:1}58%,100%{transform:translateX(52px);opacity:0}}
+.px{animation:px 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes px{0%{opacity:0}8%{opacity:1}40%{transform:translateX(52px);opacity:1}43%{transform:translateX(48px)}46%{transform:translateX(56px)}49%{transform:translateX(52px)}60%{transform:translateX(52px);opacity:1}70%,100%{transform:translateX(52px);opacity:0}}
+.xx{animation:xx 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes xx{0%,44%{opacity:0;transform:scale(.4)}52%,66%{opacity:1;transform:scale(1)}74%,100%{opacity:0;transform:scale(1)}}
+.mk{animation:mk 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes mk{0%,48%{opacity:0;transform:translateX(150px)}56%{opacity:1;transform:translateX(150px)}86%{opacity:1;transform:translateX(206px)}96%,100%{opacity:0;transform:translateX(206px)}}
+.gt{animation:gt 3s ease-in-out infinite}
+@keyframes gt{0%,100%{opacity:.55}50%{opacity:1}}
+/* 06 combo */
+.cb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;margin-top:12px}
+.nd{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:92px;padding:8px 6px;text-align:center;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--g) 8%,#0f0d34);animation:nd 8.4s linear infinite;animation-delay:calc(var(--i)*1.2s - 8.4s)}
+.nd .n{font:700 10px ui-monospace,Menlo,monospace;color:var(--g)}
+.nd b{font-size:12.5px;font-weight:800;color:#fff;line-height:1.3}
+.nd small{font-size:11px;font-weight:500;color:#b9b2e6;line-height:1.35}
+.nd:not(:last-child)::after{content:"›";position:absolute;right:-14px;top:50%;transform:translateY(-55%);color:var(--sub);font-weight:900;font-size:18px}
+@keyframes nd{0%,11%{background:color-mix(in srgb,var(--g) 28%,#0f0d34);border-color:var(--g);box-shadow:0 0 18px color-mix(in srgb,var(--g) 60%,transparent)}16%,100%{background:color-mix(in srgb,var(--g) 8%,#0f0d34);border-color:color-mix(in srgb,var(--g) 45%,transparent);box-shadow:none}}
+.lg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+@media(max-width:640px){
+body{padding:46px 10px 26px}h1{margin-top:0}.lead{font-size:13.5px}.cap{font-size:13px}
+.grid{grid-template-columns:minmax(0,1fr)}
+.ds{min-height:calc(1.45em*3)}
+.w1{height:auto!important;grid-template-columns:minmax(0,1fr);grid-template-rows:150px auto}.cmp{padding:0 10px 10px}
+.cb{grid-template-columns:minmax(0,1fr);gap:16px}
+.nd{min-height:0}
+.nd:not(:last-child)::after{content:"⌄";right:auto;left:50%;top:auto;bottom:-17px;transform:translateX(-50%)}
+}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>Bedrock 로 앱 만들기</em><br>지식 베이스 · 에이전트 · 가드레일</h1>
+<p class="lead">내 자료를 알고, 일을 처리하고, 선을 지키는 앱으로 만들어 봐요</p>
+
+<section class="c" style="--g:#9b8cff;--d:5.2s;--o:-1s">
+ <div class="hd"><span class="no mono">01</span><h2>임베딩 · 벡터 저장소</h2><span class="pl">글 → 뜻 좌표</span></div>
+ <p class="ds" style="min-height:0">글을 뜻이 담긴 숫자 좌표로 바꾸는 게 임베딩이고, 그 좌표를 모아 두는 곳이 벡터 저장소예요. 뜻이 비슷한 글은 가까이 놓여요.</p>
+ <p class="an" style="min-height:0">비유: 책을 제목이 아니라 <b>뜻이 비슷한 것끼리 꽂아 둔 도서관</b></p>
+ <div class="st" style="height:auto" role="img" aria-label="뜻이 비슷한 단어끼리 지도 위에 가까이 모여 있고, 멍멍이로 찾으면 강아지와 고양이가 가까운 이웃으로 잡히는 그림">
+  <div class="w1" style="height:150px">
+   <svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
+    <ellipse cx="85" cy="62" rx="68" ry="46" fill="#9b8cff" fill-opacity=".08" stroke="#9b8cff" stroke-opacity=".35" stroke-dasharray="3 4"/>
+    <ellipse cx="262" cy="42" rx="52" ry="30" fill="#ff6fb5" fill-opacity=".08" stroke="#ff6fb5" stroke-opacity=".35" stroke-dasharray="3 4"/>
+    <ellipse cx="255" cy="112" rx="58" ry="28" fill="#5b9dff" fill-opacity=".08" stroke="#5b9dff" stroke-opacity=".35" stroke-dasharray="3 4"/>
+    <g class="ln"><path d="M42 84L86 44M42 84L128 66" stroke="#ffd45e" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/></g>
+    <g class="dr" style="--i:0"><circle cx="86" cy="44" r="5" fill="#9b8cff"/><text x="86" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#e6e0ff">강아지</text></g>
+    <g class="dr" style="--i:1"><circle cx="128" cy="66" r="5" fill="#9b8cff"/><text x="128" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#e6e0ff">고양이</text></g>
+    <g class="dr" style="--i:2"><circle cx="100" cy="92" r="5" fill="#9b8cff"/><text x="100" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#e6e0ff">토끼</text></g>
+    <g class="dr" style="--i:3"><circle cx="240" cy="32" r="5" fill="#ff6fb5"/><text x="240" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="#ffd0e6">김치</text></g>
+    <g class="dr" style="--i:4"><circle cx="286" cy="52" r="5" fill="#ff6fb5"/><text x="286" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#ffd0e6">비빔밥</text></g>
+    <g class="dr" style="--i:2"><circle cx="228" cy="110" r="5" fill="#5b9dff"/><text x="228" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#cfe2ff">자동차</text></g>
+    <g class="dr" style="--i:5"><circle cx="280" cy="102" r="5" fill="#5b9dff"/><text x="280" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#cfe2ff">버스</text></g>
+    <circle class="rg" cx="42" cy="84" r="20" fill="none" stroke="#ffd45e" stroke-width="2"/>
+    <circle cx="42" cy="84" r="6" fill="#ffd45e"/><text x="42" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#ffd45e">멍멍이?</text>
+   </svg>
+   <div class="cmp">
+    <div class="cm" style="--g:#c7a9ff"><b>글자로 찾기</b>'멍멍이' 라는 글자가 없으면 '강아지' 글을 놓칠 수 있어요</div>
+    <div class="cm on" style="--g:#ffd45e"><b>뜻으로 찾기</b>'멍멍이' 와 뜻이 가까운 '강아지' 도 같이 찾아와요</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="grid">
+ <section class="c" style="--g:#5b9dff;--d:4.8s;--o:-2s">
+  <div class="hd"><span class="no mono">02</span><h2>Knowledge Bases</h2><span class="pl">관리형 RAG</span></div>
+  <p class="ds">문서를 쪼개 임베딩해 벡터 저장소에 넣어 두고, 질문이 오면 관련 조각을 찾아 모델에게 함께 건네요. 이 과정을 관리형으로 맡길 수 있어요.</p>
+  <p class="an">비유: 시험 전에 <b>책에 색인 붙여 두고</b>, 문제가 나오면 해당 쪽만 펴서 답하기</p>
+  <div class="st" role="img" aria-label="미리 준비하는 단계인 문서, 쪼개기, 임베딩, 벡터 저장소와, 질문할 때 단계인 질문, 조각 찾기, 모델에 함께 전달, 답변이 차례로 이어지는 그림">
+   <div class="fl" style="--g:#5b9dff">
+    <div class="rl">미리 준비해 둬요</div>
+    <div class="fr"><div class="sx" style="--i:0">문서</div><div class="sx" style="--i:1">쪼개기<br>(청크)</div><div class="sx" style="--i:2">임베딩<br>(뜻 좌표)</div><div class="sx" style="--i:3">벡터<br>저장소</div></div>
+    <div class="rl">질문이 오면</div>
+    <div class="fr"><div class="sx" style="--i:4">질문</div><div class="sx" style="--i:5">관련 조각<br>찾기</div><div class="sx" style="--i:6">모델에<br>함께 전달</div><div class="sx" style="--i:7">답변<br>(+출처)</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#4ee08f;--d:5.4s;--o:-3s">
+  <div class="hd"><span class="no mono">03</span><h2>RAG 와 출처</h2><span class="pl">지어내기 줄이기</span></div>
+  <p class="ds">모델이 기억에만 기대면 그럴듯하게 지어낼 수 있어요. 찾아온 자료를 보고 답하게 하면 근거가 생기고, 어디서 가져왔는지 출처도 보여 줄 수 있어요.</p>
+  <p class="an">비유: 기억으로 대답하기 vs <b>책을 펴 놓고 쪽수까지 말해 주기</b></p>
+  <div class="st" role="img" aria-label="왼쪽은 기억에만 의존해 물음표가 흔들리는 답, 오른쪽은 찾은 자료를 근거로 답하고 출처 라벨이 붙는 답을 비교한 그림">
+   <div class="w3">
+    <div class="pn" style="--g:#ff6fb5"><h3>그냥 물으면</h3><span class="q">? ? ?</span><div class="bar" style="opacity:.55;animation-delay:-1s"></div><div class="bar" style="width:70%;opacity:.55;animation-delay:-2s"></div><p>기억에 의존해서 틀려도 자신 있게 말할 수 있어요</p></div>
+    <div class="pn" style="--g:#4ee08f"><h3>RAG 로 물으면</h3><div class="bar"></div><div class="bar" style="width:70%;animation-delay:.3s"></div><span class="src">출처: 회사 문서</span><p>찾은 자료에 근거해서 답해요</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#ffd45e;--d:5s;--o:-.5s">
+  <div class="hd"><span class="no mono">04</span><h2>Agents</h2><span class="pl">계획 → 도구 호출</span></div>
+  <p class="ds">모델이 할 일을 스스로 계획하고, 필요한 도구나 API 를 불러 결과를 보며 끝까지 처리해요.</p>
+  <p class="an">비유: 시키면 <b>전화하고 검색해 와서 보고하는 비서</b></p>
+  <div class="st" role="img" aria-label="요청을 받은 에이전트가 계획 세우기, 도구 부르기, 결과 보고 판단하기, 완료 순서로 일하고, 도구 부를 때 검색과 외부 API 와 일정 앱이 켜지는 그림">
+   <div class="w4" style="--g:#ffd45e">
+    <div class="col"><div class="rq">요청: 내일 회의 잡아줘</div>
+     <div class="s4" style="--i:0">1. 계획 세우기</div><div class="s4" style="--i:1">2. 도구 부르기</div><div class="s4" style="--i:2">3. 결과 보고 판단</div><div class="s4" style="--i:3">4. 끝났다고 알리기</div></div>
+    <div class="col"><h3>쓸 수 있는 도구</h3><div class="tool">검색</div><div class="tool">외부 API</div><div class="tool">일정 앱</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#ff6fb5;--d:4.6s;--o:-2.4s">
+  <div class="hd"><span class="no mono">05</span><h2>Guardrails</h2><span class="pl">입출력 검문소</span></div>
+  <p class="ds">금지 주제는 막고, 개인정보는 가리고, 들어오고 나가는 말을 걸러 내는 안전 규칙이에요.</p>
+  <p class="an">비유: 도로 옆 <b>안전 가드레일, 그리고 검문소</b></p>
+  <div class="st" role="img" aria-label="검문소를 지나는 말 세 개. 일반 질문은 통과하고, 금지 주제는 막히고, 전화번호는 가려져서 나가는 그림">
+   <svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
+    <g class="gt"><rect x="156" y="12" width="18" height="126" rx="9" fill="#ff6fb5" fill-opacity=".25" stroke="#ff6fb5" stroke-width="1.5"/><text x="165" y="9" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ff9bcf">검문소</text></g>
+    <g transform="translate(0,22)"><g class="pa" style="--dl:0s"><rect x="8" y="0" width="92" height="24" rx="12" fill="#14123e" stroke="#4ee08f"/><text x="54" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#c9f5dc">날씨 알려줘</text></g></g>
+    <g transform="translate(0,62)"><g class="px" style="--dl:-2s"><rect x="8" y="0" width="92" height="24" rx="12" fill="#14123e" stroke="#ff6fb5"/><text x="54" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#ffd0e6">금지 주제</text></g>
+     <g class="xx" style="--dl:-2s"><text x="165" y="18" text-anchor="middle" font-size="22" font-weight="900" fill="#ff6fb5" style="transform-box:fill-box;transform-origin:center">✕</text></g></g>
+    <g transform="translate(0,102)"><g class="pb" style="--dl:-4s"><rect x="8" y="0" width="92" height="24" rx="12" fill="#14123e" stroke="#ffd45e"/><text x="54" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff0b8">전화 010-1234</text></g>
+     <g class="mk" style="--dl:-4s"><rect x="8" y="0" width="92" height="24" rx="12" fill="#14123e" stroke="#ffd45e"/><text x="54" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff0b8">전화 ●●●●●●</text></g></g>
+    <text x="8" y="146" font-size="9.5" fill="#8d86c4" font-weight="700">통과 · 차단 · 가리기</text>
+   </svg>
+  </div>
+ </section>
+</div>
+
+<section class="c" style="--g:#9b8cff;--d:5.6s;--o:-1.6s;margin-top:14px">
+ <div class="hd"><span class="no mono">06</span><h2>세 가지를 한 요청으로</h2><span class="pl">조합</span></div>
+ <p class="ds" style="min-height:0">한 번의 요청 안에서 가드레일이 앞뒤를 지키고, 에이전트가 계획을 짜고, 지식 베이스가 근거 자료를 찾아 줘요.</p>
+ <div class="lg"><span class="pill" style="--g:#ff6fb5">가드레일</span><span class="pill" style="--g:#ffd45e">에이전트</span><span class="pill" style="--g:#5b9dff">지식 베이스</span></div>
+ <div class="cb" role="list" aria-label="요청이 처리되는 순서">
+  <div class="nd" role="listitem" style="--g:#9b8cff;--i:0"><span class="n">1</span><b>사용자 요청</b><small>질문이 들어와요</small></div>
+  <div class="nd" role="listitem" style="--g:#ff6fb5;--i:1"><span class="n">2 · 가드레일</span><b>입력 검사</b><small>금지 주제·민감정보 확인</small></div>
+  <div class="nd" role="listitem" style="--g:#ffd45e;--i:2"><span class="n">3 · 에이전트</span><b>계획 세우기</b><small>무엇이 필요한지 판단</small></div>
+  <div class="nd" role="listitem" style="--g:#5b9dff;--i:3"><span class="n">4 · 지식 베이스</span><b>자료 찾기</b><small>관련 조각을 가져와요</small></div>
+  <div class="nd" role="listitem" style="--g:#ffd45e;--i:4"><span class="n">5 · 에이전트</span><b>도구 호출·답 만들기</b><small>필요하면 API 도 불러요</small></div>
+  <div class="nd" role="listitem" style="--g:#ff6fb5;--i:5"><span class="n">6 · 가드레일</span><b>출력 검사</b><small>나가는 답을 한 번 더 확인</small></div>
+  <div class="nd" role="listitem" style="--g:#4ee08f;--i:6"><span class="n">7</span><b>답변 + 출처</b><small>사용자에게 전달</small></div>
+ </div>
+</section>
+
+<p class="cap">자료는 <b>지식 베이스</b>, 실행은 <b>에이전트</b>, 안전은 <b>가드레일</b>이 맡아요</p>
+
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>

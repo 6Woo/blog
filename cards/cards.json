@@ -21,5 +21,20 @@
   {"id":"gen-model-types","file":"gen-model-types.html","cat":"AI 도구","title":"생성형 AI 모델의 종류","desc":""},
   {"id":"transformer-hallucination-prompt","file":"transformer-hallucination-prompt.html","cat":"AI 도구","title":"트랜스포머·할루시네이션·프롬프트","desc":""},
   {"id":"text-to-x-models","file":"text-to-x-models.html","cat":"AI 도구","title":"Generative AI 모델 종류 한눈에","desc":""},
-  {"id":"genai-code-landscape","file":"genai-code-landscape.html","cat":"AI 도구","title":"생성형 AI 활용 지도와 코드 AI","desc":""}
+  {"id":"genai-code-landscape","file":"genai-code-landscape.html","cat":"AI 도구","title":"생성형 AI 활용 지도와 코드 AI","desc":""},
+  {"id":"process-thread-deadlock","file":"process-thread-deadlock.html","cat":"운영체제","title":"프로세스 vs 스레드와 데드락","desc":""},
+  {"id":"filesystem-inode","file":"filesystem-inode.html","cat":"운영체제","title":"파일 시스템 — inode·링크·권한","desc":""},
+  {"id":"dns","file":"dns.html","cat":"네트워크","title":"DNS — 인터넷 전화번호부","desc":""},
+  {"id":"https-tls","file":"https-tls.html","cat":"네트워크","title":"HTTPS 자물쇠 (TLS)","desc":""},
+  {"id":"ip-subnet-nat","file":"ip-subnet-nat.html","cat":"네트워크","title":"IP 주소·서브넷·NAT 공유기","desc":""},
+  {"id":"aws-vpc-security","file":"aws-vpc-security.html","cat":"AWS","title":"AWS 네트워크 기본 — VPC·서브넷·보안 그룹","desc":""},
+  {"id":"aws-compute-storage","file":"aws-compute-storage.html","cat":"AWS","title":"AWS 컴퓨트·스토리지 고르기","desc":""},
+  {"id":"bedrock-overview","file":"bedrock-overview.html","cat":"AWS","title":"Amazon Bedrock 한눈에","desc":""},
+  {"id":"bedrock-rag-agents","file":"bedrock-rag-agents.html","cat":"AWS","title":"Bedrock 로 앱 만들기 — 지식 베이스·에이전트·가드레일","desc":""},
+  {"id":"ds-hash-stack-queue","file":"ds-hash-stack-queue.html","cat":"자료구조","title":"해시 테이블·스택·큐·연결 리스트","desc":""},
+  {"id":"ds-graph-heap","file":"ds-graph-heap.html","cat":"자료구조","title":"그래프·BFS/DFS·힙","desc":""},
+  {"id":"caching","file":"caching.html","cat":"서버·인프라","title":"캐시 — 자주 쓰는 건 가까이","desc":""},
+  {"id":"container-vs-vm","file":"container-vs-vm.html","cat":"서버·인프라","title":"컨테이너(도커) vs 가상머신","desc":""},
+  {"id":"autoscale-ha","file":"autoscale-ha.html","cat":"서버·인프라","title":"오토스케일링·헬스체크·고가용성","desc":""},
+  {"id":"db-index-transaction","file":"db-index-transaction.html","cat":"서버·인프라","title":"DB 인덱스와 트랜잭션(ACID)","desc":""}
 ]

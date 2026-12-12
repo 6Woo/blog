@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Generative AI 모델 종류 한눈에</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.st{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{display:block;width:100%;height:100%}
+.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+@keyframes rp{0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--g) 40%,transparent))}50%{filter:drop-shadow(0 0 9px var(--g))}}
+/* ds */
+.pr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.st svg text{font-size:10.5px;font-weight:700;fill:#c7a9ff}
+.st svg text.w{fill:#fff}
+/* stack */
+.pl0{animation:p0 8s ease-in-out infinite}.pl1{animation:p1 8s ease-in-out infinite}.pl2{animation:p2 8s ease-in-out infinite}.pl3{animation:p3 8s ease-in-out infinite}
+@keyframes p0{0%{opacity:0;transform:translateY(-46px)}9%,80%{opacity:1;transform:none}87%,100%{opacity:0;transform:translateY(-46px)}}
+@keyframes p1{0%,10%{opacity:0;transform:translateY(-46px)}19%,70%{opacity:1;transform:none}77%,100%{opacity:0;transform:translateY(-46px)}}
+@keyframes p2{0%,20%{opacity:0;transform:translateY(-46px)}29%,60%{opacity:1;transform:none}67%,100%{opacity:0;transform:translateY(-46px)}}
+@keyframes p3{0%,30%{opacity:0;transform:translateY(-46px)}39%,50%{opacity:1;transform:none}57%,100%{opacity:0;transform:translateY(-46px)}}
+/* queue */
+.qi{transform:translateX(calc(var(--i)*58px));animation:qm 7s linear infinite;animation-delay:calc(var(--i)*-1.4s)}
+@keyframes qm{0%{transform:translateX(0);opacity:0}6%{opacity:1}92%{opacity:1}100%{transform:translateX(262px);opacity:0}}
+.gate{animation:gl 2.4s ease-in-out infinite}
+/* hash */
+.tk{transform:translate(var(--dx),var(--dy));animation:fly 6s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes fly{0%{transform:translate(0,0);opacity:0}6%{opacity:1}40%,88%{transform:translate(var(--dx),var(--dy));opacity:1}96%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.hf{animation:rp 3s ease-in-out infinite}
+.col2{animation:cl 6s ease-in-out infinite;animation-delay:-5s}
+@keyframes cl{0%,36%{opacity:0}42%,88%{opacity:1}96%,100%{opacity:0}}
+/* linked list */
+.hn{animation:hop 6s ease-in-out infinite}
+@keyframes hop{0%,18%{transform:translateX(0)}25%,43%{transform:translateX(82px)}50%,68%{transform:translateX(164px)}75%,93%{transform:translateX(246px)}100%{transform:translateX(0)}}
+.nd{animation:ng 6s ease-in-out infinite;animation-delay:calc(var(--i)*1.5s)}
+@keyframes ng{0%{fill:#14123e;stroke:var(--g)}2%,18%{fill:#4a2a6e;stroke:#fff}25%,100%{fill:#14123e;stroke:var(--g)}}
+/* array vs list */
+.cmp{display:grid;gap:10px;margin-top:10px}
+.rw{border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);padding:10px 12px}
+.rw .pill{margin-bottom:8px}
+.cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.cells b{position:relative;display:flex;align-items:center;justify-content:center;height:34px;border-radius:9px;border:1.5px solid color-mix(in srgb,var(--g) 45%,transparent);background:#14123e;font:700 12px ui-monospace,Menlo,monospace;color:#b9b2e6}
+.cells.ls b:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:6px;height:2px;background:var(--g);opacity:.7}
+.cells.ar2 b:nth-child(7){border-color:#fff;background:color-mix(in srgb,var(--g) 35%,#14123e);color:#fff;animation:jp 7s ease-in-out infinite}
+@keyframes jp{0%{background:#14123e;border-color:color-mix(in srgb,var(--g) 45%,transparent);color:#b9b2e6;box-shadow:none}3%,40%{background:color-mix(in srgb,var(--g) 40%,#14123e);border-color:#fff;color:#fff;box-shadow:0 0 14px var(--g)}50%,100%{background:#14123e;border-color:color-mix(in srgb,var(--g) 45%,transparent);color:#b9b2e6;box-shadow:none}}
+.cells.ls b{animation:sq 7s ease-in-out infinite;animation-delay:calc(var(--i)*.8s)}
+@keyframes sq{0%{background:#14123e;color:#b9b2e6;border-color:color-mix(in srgb,var(--g) 45%,transparent)}2%,12%{background:color-mix(in srgb,var(--g) 40%,#14123e);color:#fff;border-color:#fff;box-shadow:0 0 12px var(--g)}16%,100%{background:#14123e;color:#b9b2e6;border-color:color-mix(in srgb,var(--g) 45%,transparent);box-shadow:none}}
+.w2{grid-column:1/-1}
+@media(max-width:640px){.cells b{height:30px;font-size:11px}.cells{gap:5px}}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}.ds,.an{min-height:0}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>자료구조</em> 기본기 4가지</h1>
+<p class="lead">접시, 줄서기, 사물함, 쪽지로 보면 쉬워요</p>
+
+<div class="grid">
+ <section class="c" style="--g:#9b8cff;--d:4.4s;--o:-.8s">
+  <div class="hd"><span class="no mono">01</span><h2>스택</h2><span class="pl">넣기·빼기 O(1)</span></div>
+  <p class="ds">맨 위에만 얹고, 맨 위에서만 꺼내요. 나중에 넣은 게 먼저 나와요(LIFO).</p>
+  <p class="an">비유: 설거지한 <b>접시 쌓기</b>, 맨 위 접시부터 써요</p>
+  <div class="st" role="img" aria-label="접시가 1, 2, 3, 4 순서로 쌓이고, 맨 위부터 4, 3, 2, 1 순서로 꺼내지는 그림">
+   <svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
+    <path d="M108 40V122H222V40" fill="none" stroke="#9b8cff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="pl0"><rect x="116" y="106" width="98" height="13" rx="6.5" fill="#5b9dff"/><text class="w" x="165" y="116" text-anchor="middle">1</text></g>
+    <g class="pl1"><rect x="116" y="91" width="98" height="13" rx="6.5" fill="#9b8cff"/><text class="w" x="165" y="101" text-anchor="middle">2</text></g>
+    <g class="pl2"><rect x="116" y="76" width="98" height="13" rx="6.5" fill="#ff6fb5"/><text class="w" x="165" y="86" text-anchor="middle">3</text></g>
+    <g class="pl3"><rect x="116" y="61" width="98" height="13" rx="6.5" fill="#ffd45e"/><text x="165" y="71" text-anchor="middle" style="fill:#2a1a00">4</text></g>
+    <text x="14" y="28">push ↓ 얹기</text><text x="316" y="28" text-anchor="end">pop ↑ 꺼내기</text>
+   </svg>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#5b9dff;--d:5.2s;--o:-2s">
+  <div class="hd"><span class="no mono">02</span><h2>큐</h2><span class="pl">넣기·빼기 O(1)</span></div>
+  <p class="ds">뒤에서 들어가고 앞에서 나가요. 먼저 온 게 먼저 나와요(FIFO).</p>
+  <p class="an">비유: 맛집 <b>줄서기</b>, 먼저 온 손님이 먼저 입장해요</p>
+  <div class="st" role="img" aria-label="번호표를 든 손님들이 줄을 서서 왼쪽에서 들어와 오른쪽 문으로 먼저 온 순서대로 나가는 그림">
+   <svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
+    <path d="M10 88H300" stroke="#5b9dff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="4 6"/>
+    <rect class="gate" x="304" y="46" width="14" height="52" rx="5" fill="#1b3f8a" stroke="#5b9dff"/>
+    <g transform="translate(12 52)">
+     <g class="qi" style="--i:0"><rect width="30" height="30" rx="10" fill="#ffd45e"/><text class="w" x="15" y="20" text-anchor="middle" style="fill:#2a1a00">1</text></g>
+     <g class="qi" style="--i:1"><rect width="30" height="30" rx="10" fill="#ff6fb5"/><text class="w" x="15" y="20" text-anchor="middle">2</text></g>
+     <g class="qi" style="--i:2"><rect width="30" height="30" rx="10" fill="#9b8cff"/><text class="w" x="15" y="20" text-anchor="middle">3</text></g>
+     <g class="qi" style="--i:3"><rect width="30" height="30" rx="10" fill="#4ee08f"/><text x="15" y="20" text-anchor="middle" style="fill:#052a14">4</text></g>
+     <g class="qi" style="--i:4"><rect width="30" height="30" rx="10" fill="#5b9dff"/><text class="w" x="15" y="20" text-anchor="middle">5</text></g>
+    </g>
+    <text x="14" y="28">enqueue → 줄 뒤로</text><text x="316" y="28" text-anchor="end">dequeue 앞에서</text>
+   </svg>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#ff6fb5;--d:5s;--o:-3s">
+  <div class="hd"><span class="no mono">03</span><h2>해시 테이블</h2><span class="pl">평균 O(1)</span></div>
+  <p class="ds">이름표(키)를 번호로 바꿔서 그 칸에 바로 넣고 꺼내요. 같은 칸이면 한 줄로 이어요.</p>
+  <p class="an">비유: <b>사물함 번호표</b>, 번호만 알면 바로 열어요</p>
+  <div class="st" role="img" aria-label="키 A, B, C가 해시 함수를 거쳐 사물함 번호 칸으로 들어가고, A와 C는 3번 칸에서 충돌해 한 칸에 줄을 서는 그림">
+   <svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
+    <rect class="hf" x="10" y="6" width="110" height="24" rx="12" fill="#2a1840" stroke="#ff6fb5"/>
+    <text class="w" x="65" y="22" text-anchor="middle">해시 함수</text>
+    <text x="132" y="22">키 → 칸 번호</text>
+    <g font-size="10"><text x="31" y="57" text-anchor="middle">0</text><text x="84" y="57" text-anchor="middle">1</text><text x="137" y="57" text-anchor="middle">2</text><text x="190" y="57" text-anchor="middle">3</text><text x="243" y="57" text-anchor="middle">4</text><text x="296" y="57" text-anchor="middle">5</text></g>
+    <g fill="#14123e" stroke="#ff6fb5" stroke-opacity=".7" stroke-width="1.5"><rect x="8" y="62" width="46" height="36" rx="7"/><rect x="61" y="62" width="46" height="36" rx="7"/><rect x="114" y="62" width="46" height="36" rx="7"/><rect x="167" y="62" width="46" height="36" rx="7"/><rect x="220" y="62" width="46" height="36" rx="7"/><rect x="273" y="62" width="46" height="36" rx="7"/></g>
+    <rect x="167" y="102" width="46" height="24" rx="7" fill="none" stroke="#ffd45e" stroke-dasharray="3 3" stroke-opacity=".8"/>
+    <text class="col2" x="222" y="118" style="fill:#ffd45e">충돌! 줄</text>
+    <g class="tk" style="--dx:130px;--dy:38px;--dl:0s"><circle cx="65" cy="42" r="10" fill="#5b9dff"/><text class="w" x="65" y="46" text-anchor="middle">A</text></g>
+    <g class="tk" style="--dx:-4px;--dy:38px;--dl:-2.5s"><circle cx="65" cy="42" r="10" fill="#4ee08f"/><text x="65" y="46" text-anchor="middle" style="fill:#052a14">B</text></g>
+    <g class="tk" style="--dx:130px;--dy:76px;--dl:-5s"><circle cx="65" cy="42" r="10" fill="#ffd45e"/><text x="65" y="46" text-anchor="middle" style="fill:#2a1a00">C</text></g>
+   </svg>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#4ee08f;--d:4.8s;--o:-1.5s">
+  <div class="hd"><span class="no mono">04</span><h2>연결 리스트</h2><span class="pl">찾기 O(n) · 끼우기 O(1)</span></div>
+  <p class="ds">각 칸엔 값과 다음 칸 위치만 적혀 있어요. 처음부터 한 칸씩 따라가요.</p>
+  <p class="an">비유: <b>보물찾기 쪽지</b>, 쪽지가 다음 쪽지 위치만 알려 줘요</p>
+  <div class="st" role="img" aria-label="쪽지 1에서 4까지 화살표를 따라 한 장씩 차례로 이동하는 그림">
+   <svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
+    <g style="--g:#4ee08f" stroke-width="1.8">
+     <rect class="nd" style="--i:0" x="6" y="62" width="62" height="46" rx="10" fill="#14123e" stroke="#4ee08f"/>
+     <rect class="nd" style="--i:1" x="88" y="62" width="62" height="46" rx="10" fill="#14123e" stroke="#4ee08f"/>
+     <rect class="nd" style="--i:2" x="170" y="62" width="62" height="46" rx="10" fill="#14123e" stroke="#4ee08f"/>
+     <rect class="nd" style="--i:3" x="252" y="62" width="62" height="46" rx="10" fill="#14123e" stroke="#4ee08f"/>
+    </g>
+    <g stroke="#4ee08f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 85H86M81 80l5 5-5 5"/><path d="M152 85H168M163 80l5 5-5 5"/><path d="M234 85H250M245 80l5 5-5 5"/></g>
+    <g class="w" font-size="11"><text class="w" x="37" y="82" text-anchor="middle">쪽지 1</text><text class="w" x="119" y="82" text-anchor="middle">쪽지 2</text><text class="w" x="201" y="82" text-anchor="middle">쪽지 3</text><text class="w" x="283" y="82" text-anchor="middle">쪽지 4</text></g>
+    <g font-size="9.5"><text x="37" y="98" text-anchor="middle">다음: 2</text><text x="119" y="98" text-anchor="middle">다음: 3</text><text x="201" y="98" text-anchor="middle">다음: 4</text><text x="283" y="98" text-anchor="middle">다음: 끝</text></g>
+    <g class="hn"><circle cx="37" cy="38" r="9" fill="#ff6fb5"/><path d="M37 47V56M32 52l5 5 5-5" stroke="#ff6fb5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="316" y="20" text-anchor="end">건너뛰기 없이 차례로</text>
+   </svg>
+  </div>
+ </section>
+
+ <section class="c w2" style="--g:#ffd45e;--d:5.6s;--o:-2.4s">
+  <div class="hd"><span class="no mono">05</span><h2>배열 vs 연결 리스트</h2><span class="pl">7번째 칸 찾기</span></div>
+  <p class="ds" style="min-height:0">배열은 번호로 바로 점프하고, 연결 리스트는 처음부터 하나씩 따라가서 느려요.</p>
+  <div class="cmp" role="img" aria-label="배열은 7번째 칸으로 한 번에 점프하고, 연결 리스트는 1번째 칸부터 7번째까지 차례로 지나가는 그림">
+   <div class="rw"><span class="pill">배열 · 한 번에 O(1)</span>
+    <div class="cells ar2" style="--g:#5b9dff"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b></div></div>
+   <div class="rw"><span class="pill" style="--g:#4ee08f">연결 리스트 · 하나씩 O(n)</span>
+    <div class="cells ls" style="--g:#4ee08f"><b style="--i:0">1</b><b style="--i:1">2</b><b style="--i:2">3</b><b style="--i:3">4</b><b style="--i:4">5</b><b style="--i:5">6</b><b style="--i:6">7</b><b style="--i:7">8</b></div></div>
+  </div>
+ </section>
+</div>
+
+<p class="cap">넣고 빼는 규칙이 달라서 <b>쓰임새</b>가 갈려요</p>
+
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
