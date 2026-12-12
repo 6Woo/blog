@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>리눅스 디렉터리 구조</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.term{display:flex;align-items:center;gap:8px;max-width:420px;margin:0 auto;padding:9px 14px;border-radius:14px;background:#0a0820;border:1px solid rgba(155,140,255,.4);box-shadow:0 0 18px rgba(155,140,255,.18);font-size:14px;min-height:40px}
+.term i{display:flex;gap:4px;font-style:normal}.term i b{width:8px;height:8px;border-radius:50%;background:#ff6fb5}.term i b:nth-child(2){background:#9b8cff}.term i b:nth-child(3){background:#5b9dff}
+.term .pr{color:#7be3b3;white-space:nowrap}.term .cm{color:#f3efff;white-space:nowrap}
+.cr{display:inline-block;width:8px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--k);animation:cr 1s steps(1) infinite}
+@keyframes cr{50%{opacity:0}}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0}
+.legend span{font:600 11px ui-monospace,Menlo,monospace;color:var(--mono);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:99px;padding:2px 9px}
+.legend span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:5px}
+.root{position:relative;z-index:2;width:78px;height:78px;margin:12px auto 0;border-radius:50%;display:grid;place-items:center;font:900 34px ui-monospace,Menlo,monospace;color:#fff;background:radial-gradient(circle at 35% 30%,#7a62ff,#2a1f8a);border:2px solid #c3b6ff;animation:rg 3.6s ease-in-out infinite}
+@keyframes rg{0%,100%{box-shadow:0 0 22px rgba(155,140,255,.5)}50%{box-shadow:0 0 42px rgba(255,111,181,.55)}}
+.rl{text-align:center;font:600 11px ui-monospace,Menlo,monospace;color:var(--mono);margin-top:4px}
+.wrap{position:relative;margin-top:6px}
+.trunk{position:absolute;left:50%;top:-6px;bottom:48px;width:2px;margin-left:-1px;background:rgba(155,140,255,.28);overflow:hidden;border-radius:2px}
+.trunk::after{content:"";position:absolute;left:0;top:-90px;width:100%;height:90px;background:linear-gradient(180deg,transparent,#d7ccff,#ff6fb5);animation:tr 3.4s linear infinite}
+@keyframes tr{to{transform:translateY(1400px)}}
+#g{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px;row-gap:10px}
+.c{--g:#5b9dff;--d:4s;--o:0s;--sd:2.4s;position:relative}
+.c.o{--g:#ffa04d}.c.u{--g:#5ee6a0}.c.v{--g:#ff5c7a}.c.x{--g:#a3a7b8}.c.p{--g:#d27bff}
+.in{position:relative;overflow:hidden;height:100%;border-radius:18px;padding:11px 12px 11px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 26px color-mix(in srgb,var(--g) 42%,transparent)}}
+.in::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--g) 22%,transparent),transparent);transform:skewX(-18deg);animation:sh calc(var(--d)*2.2) ease-in-out calc(var(--o)*1.7) infinite}
+@keyframes sh{0%,55%{left:-60%}100%{left:130%}}
+.hd{display:flex;align-items:center;gap:8px;position:relative}
+.ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--g) 18%,#12104a);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);animation:bob calc(var(--d)*.9) ease-in-out var(--o) infinite}
+.ic svg{width:18px;height:18px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5px) rotate(-6deg)}}
+.pa{font:800 16px ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.ds{position:relative;font-size:12.5px;font-weight:700;line-height:1.4;margin-top:8px;color:#efeaff}
+.an{position:relative;font-size:12px;font-weight:500;line-height:1.4;margin-top:3px;color:#b9b2e6}
+.st{position:absolute;top:50%;width:18px;height:2px;margin-top:-1px;background:color-mix(in srgb,var(--g) 40%,transparent);overflow:hidden}
+.st::after{content:"";position:absolute;top:0;width:9px;height:2px;border-radius:2px;background:#fff;box-shadow:0 0 6px var(--g);animation:var(--fl) var(--sd) linear var(--o) infinite}
+.c:nth-child(odd) .st{right:-26px;--fl:fl}
+.c:nth-child(even) .st{left:-26px;--fl:fr}
+@keyframes fl{0%{left:100%}100%{left:-9px}}
+@keyframes fr{0%{left:-9px}100%{left:100%}}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px;padding-top:12px;position:relative}
+.cap b{color:#fff}
+@media(max-width:520px){body{padding:44px 10px 26px}h1{margin-top:0}#g{column-gap:22px}.st{width:12px}.c:nth-child(odd) .st{right:-17px}.c:nth-child(even) .st{left:-17px}.pa{font-size:15px}.ds{font-size:12px}.an{font-size:11.5px}.in{padding:10px 9px}.lead{font-size:13px}.term{font-size:13px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>리눅스 디렉터리 구조</em></h1>
+<p class="lead">모든 길은 맨 위 <span class="mono">/</span> 하나에서 시작해요</p>
+<div class="term mono" role="img" aria-label="터미널 예시 cd 명령"><i><b></b><b></b><b></b></i><span class="pr">user@linux:~$</span><span class="cm" id="cm">cd /etc</span><span class="cr"></span></div>
+<div class="legend">
+<span style="--g:#5b9dff">명령·라이브러리</span><span style="--g:#ffa04d">설정·부팅</span><span style="--g:#5ee6a0">사용자</span><span style="--g:#d27bff">변하는 데이터</span><span style="--g:#ff5c7a">가상</span><span style="--g:#a3a7b8">외부 저장장치</span>
+</div>
+<div class="root mono" aria-label="루트 디렉터리">/</div>
+<div class="rl">루트 (모든 것의 시작)</div>
+<div class="wrap"><div class="trunk"></div><main id="g"></main></div>
+<p class="cap">어디에 뭐가 있는지만 알아도 <b>리눅스 길이 훤히 보여요</b></p>
+<script>
+const I={
+bin:"M4 6l6 6-6 6M12 18h8",sbin:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+lib:"M5 4v16M10 4v16M15 6l4 13",lib64:"M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5",
+usr:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",opt:"M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9",
+etc:"M4 8h9M17 8h3M4 16h3M11 16h9M15 5v6M9 13v6",boot:"M12 3v9M6.5 6.5a8 8 0 1 0 11 0",
+home:"M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6",root:"M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.7-4.9 2.7.9-5.5-4-3.9 5.5-.8z",
+var:"M5 4h14v16H5zM8 9h8M8 13h8M8 17h5",tmp:"M7 3h10M7 21h10M8 3v3l4 6-4 6v3M16 3v3l-4 6 4 6v3",
+proc:"M3 12h4l3-7 4 14 3-7h4",sys:"M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4",
+dev:"M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3",run:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5v7l6-3.5z",
+media:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",mnt:"M3 14h18v6H3zM5 14l2-9h10l2 9M7 17h.01M11 17h6"};
+// [경로, 클래스(색), 표준 의미, 비유]
+const D=[
+["bin","","기본 명령어(ls, cp 등)","누구나 쓰는 기본 연장통"],
+["sbin","","시스템 관리용 명령어","관리자 전용 공구함"],
+["lib","","명령어가 쓰는 공유 라이브러리","명령어가 빌려 쓰는 부품 창고"],
+["lib64","","64비트용 라이브러리","64비트 전용 부품 창고"],
+["usr","","설치된 프로그램과 읽기 전용 자료","프로그램이 모인 큰 건물"],
+["opt","","따로 설치하는 추가 소프트웨어","별채에 들인 외부 앱"],
+["etc","o","시스템 설정 파일","설정 서랍"],
+["boot","o","커널·부트로더 등 부팅 파일","시동 거는 열쇠"],
+["home","u","사용자별 개인 폴더","각자 방"],
+["root","u","관리자(root)의 홈 폴더","관리자 전용 방"],
+["var","p","로그·캐시 등 계속 변하는 데이터","일지와 우편함"],
+["tmp","p","임시 파일, 재부팅하면 비워져요","쓰고 버리는 메모지"],
+["proc","v","실행 중 프로세스·커널 정보","시스템 계기판"],
+["sys","v","커널이 보여 주는 장치·드라이버 정보","하드웨어 상태창"],
+["dev","v","장치 파일(디스크, 터미널 등)","장치로 통하는 문"],
+["run","v","부팅 후 실행 중인 서비스 정보","지금 켜진 것들의 쪽지"],
+["media","x","USB·CD 같은 이동식 장치 연결 자리","꽂으면 나타나는 책상 위"],
+["mnt","x","임시로 저장장치를 붙이는 자리","잠깐 연결하는 임시 자리"]];
+document.getElementById("g").innerHTML=D.map(([n,k,d,a],i)=>{
+ const du=(3.2+(i*37%23)/6).toFixed(2),o=(-(i*53%17)/3.2).toFixed(2),sd=(1.6+(i*29%11)/5).toFixed(2);
+ return `<section class="c ${k}" style="--d:${du}s;--o:${o}s;--sd:${sd}s"><i class="st"></i><div class="in"><div class="hd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg></span><span class="pa">/${n}</span></div><p class="ds">${d}</p><p class="an">${a}</p></div></section>`}).join("");
+(()=>{const b=document.getElementById("mt"),R=document.documentElement,cm=document.getElementById("cm");
+let tm=0,idx=6;
+const names=D.map(x=>"cd /"+x[0]);
+const stop=()=>{clearTimeout(tm)};
+const run=()=>{stop();const s=names[idx++%names.length];let n=0;
+ const type=()=>{cm.textContent=s.slice(0,++n);if(n<s.length)tm=setTimeout(type,90);else tm=setTimeout(()=>{cm.textContent="";run()},1500)};
+ cm.textContent="";tm=setTimeout(type,300)};
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}
+ stop();if(o)cm.textContent="cd /etc";else run()};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
