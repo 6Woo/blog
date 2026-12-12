@@ -1,160 +1,215 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WAF — 웹 요청을 검문하는 경비</title>
+<title>WAF, 웹 요청을 검문하는 경비</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--g:#fff0a0}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
-body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html{background:var(--bg)}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
-@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
-.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
-.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
-.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
-.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
-.an b{color:var(--g)}
-.st{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.hero{display:flex;justify-content:center;margin-top:14px}
+.hero svg{width:min(300px,86%);height:auto;display:block}
+h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:17px;font-weight:700;line-height:1.5;min-height:calc(1.5em*2)}
+.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub);min-height:calc(1.5em*2)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.st{position:relative;margin-top:12px;height:214px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.st.s1{height:150px}.st.s2{height:190px}.st.s3{height:236px}.st.s5{height:176px}
+.pad{height:100%;padding:12px;display:grid;align-content:center}
+.box{flex:none;border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;padding:3px 6px;font-size:14px;font-weight:800;text-align:center;white-space:nowrap;background:var(--sk)}
+.tk{position:relative;height:30px;min-width:0}
+.tk::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(31,42,90,.55)}
+.stp{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:800;background:#fff;border:1.5px solid var(--ink);border-radius:8px 4px 8px 5px;padding:0 6px;white-space:nowrap}
+.dot{position:absolute;top:50%;left:0;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#e8567a;border:1.5px solid var(--ink);z-index:2}
+.rs{text-align:center;font-size:15px;font-weight:800}
+/* shared svg */
 .st svg{display:block;width:100%;height:100%}
-.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.sv text{font-size:10px;font-weight:700}
-.sv .sm{font-size:9.5px;fill:#b9b2e6;font-weight:600}
+.sv text{font-size:15px;font-weight:800;fill:var(--ink);stroke:none}
+.sv .sm{font-size:14px;font-weight:700;fill:var(--sub)}
+.sv{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sv .dash{stroke-dasharray:3 6;stroke-width:2}
+.sv .fy{fill:var(--yl)}.sv .fk{fill:var(--pk)}.sv .fg{fill:var(--gr)}.sv .fs{fill:var(--sk)}.sv .fw{fill:#fff}.sv .fl{fill:var(--lv)}
+.st.h2{height:206px}.st.h3{height:196px}
+/* 01 */
 .ev{animation:evm 3.6s linear infinite}
 @keyframes evm{0%{transform:translateX(0)}85%,100%{transform:translateX(142px)}}
-.gl{animation:rp 3s ease-in-out infinite}
 .mag{animation:mg 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes mg{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-.th{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;align-items:center;height:100%;padding:10px 12px}
-.th svg{width:60px;height:100%}
-.rw{display:grid;gap:6px;min-width:0}
-.rw div{display:flex;align-items:center;gap:8px;min-width:0;animation:ch 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-1.6s);border-radius:10px}
-.rw .pill{flex:0 0 auto;font-size:10.5px}
-.rw span.d{font-size:10.5px;font-weight:600;color:#b9b2e6;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 02 */
+.th{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;height:100%;padding:12px}
+.th svg{width:64px;height:auto}
+.rw2{display:grid;gap:8px;min-width:0;align-content:center}
+.rw2 div{display:grid;gap:2px;justify-items:start;padding:3px 6px;border:2px solid transparent;border-radius:10px 5px 11px 6px/6px 11px 5px 10px;animation:ch 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-1.6s)}
+.tg2{font-size:15px;font-weight:800;background:var(--pk);border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px;padding:0 9px}
+.rw2 .d{font-size:15px;font-weight:700;line-height:1.25;color:var(--sub)}
+@keyframes ch{0%,100%{background:transparent;border-color:transparent;transform:none}50%{background:var(--yl);border-color:var(--ink);transform:rotate(-1deg)}}
 .scan{animation:sc 2.6s ease-in-out infinite}
 @keyframes sc{0%,100%{transform:translateY(0)}50%{transform:translateY(26px)}}
-.t3{display:grid;grid-template-rows:40px 12px 40px;gap:4px;height:100%;padding:10px 12px;align-content:center}
+/* 03 */
+.t3{display:grid;gap:8px;height:100%;padding:12px;align-content:center}
 .bx4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.rb{border-radius:10px;border:1.5px solid rgba(155,140,255,.35);background:#14123e;text-align:center;font:700 11px ui-monospace,Menlo,monospace;color:#b9b2e6;display:flex;align-items:center;justify-content:center;animation:rl 5.6s linear infinite;animation-delay:calc(var(--o) - 5.6s)}
-@keyframes rl{0%,14%{border-color:var(--g);color:#fff;background:color-mix(in srgb,var(--g) 28%,#14123e);box-shadow:0 0 12px color-mix(in srgb,var(--g) 55%,transparent)}22%,100%{border-color:rgba(155,140,255,.35);color:#b9b2e6;background:#14123e;box-shadow:none}}
-.trk{position:relative;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(155,140,255,.45) 0 4px,transparent 4px 8px);height:2px;margin-top:5px}
-.trk i{position:absolute;top:-4px;left:4%;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 9px var(--g);animation:tk 5.6s linear infinite}
-@keyframes tk{0%{left:4%}100%{left:calc(94% - 6px)}}
-.ac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.ac div{border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 13%,#10102e);text-align:center;padding:4px 0;color:var(--c);font:800 10.5px ui-monospace,Menlo,monospace;line-height:1.25;animation:ch 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-1.2s)}
-.ac small{display:block;font:600 9.5px -apple-system,"Apple SD Gothic Neo",sans-serif;color:#b9b2e6}
-.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:100%;padding:10px}
-.pb{border-radius:12px;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:#100e38;padding:7px;min-width:0;display:flex;flex-direction:column;gap:5px}
-.pb h3{font:800 11px ui-monospace,Menlo,monospace;color:var(--c);display:flex;justify-content:space-between;align-items:center;gap:4px;white-space:nowrap}
-.sw{flex:none;width:30px;height:16px;border-radius:8px;background:#2a2760;position:relative;animation:swb 5s ease-in-out infinite}
-.sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;animation:swk 5s ease-in-out infinite}
-@keyframes swb{0%,8%{background:#2a2760}18%,80%{background:var(--c)}90%,100%{background:#2a2760}}
-@keyframes swk{0%,8%{transform:translateX(0)}18%,80%{transform:translateX(14px)}90%,100%{transform:translateX(0)}}
-.lb{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c),#fff);transform-origin:left;animation:lbx 5s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
-@keyframes lbx{0%,8%{transform:scaleX(.15);opacity:.4}22%,80%{transform:scaleX(1);opacity:1}90%,100%{transform:scaleX(.15);opacity:.4}}
-.pb p{font-size:10px;font-weight:600;color:#b9b2e6}
-.cd{border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 12%,#14123e);padding:3px 6px;font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cd.ad{border-style:dashed;animation:ch 3s ease-in-out infinite}
+.rb{border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;background:#fff;text-align:center;font-size:15px;font-weight:800;padding:4px 0;animation:rl 5.6s linear infinite;animation-delay:calc(var(--o) - 5.6s)}
+@keyframes rl{0%,14%{background:var(--yl);transform:rotate(-2deg)}22%,100%{background:#fff;transform:none}}
+.t3 .tk{height:22px}
+.ac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ac div{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;background:var(--c);padding:3px 4px;font-size:16px;font-weight:800;animation:ch2 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-1.2s)}
+.ac small{font-size:14px;font-weight:700;color:var(--sub)}
+@keyframes ch2{0%,100%{transform:none}50%{transform:rotate(-2deg) translateY(-2px)}}
+.trk{animation:tk 5.6s linear infinite}
+@keyframes tk{0%{left:2%}100%{left:calc(96% - 13px)}}
+/* 04 */
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:100%;padding:12px}
+.pb{border:2px solid var(--ink);border-radius:12px 6px 13px 7px/7px 13px 6px 12px;background:#fffdf7;padding:8px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.pb h3{font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.sw4{flex:none;width:34px;height:18px;border:2px solid var(--ink);border-radius:10px;background:#fff;position:relative;animation:swb 5s ease-in-out infinite}
+.sw4::after{content:"";position:absolute;top:1px;left:1px;width:12px;height:12px;border-radius:50%;background:var(--ink);animation:swk 5s ease-in-out infinite}
+@keyframes swb{0%,8%{background:#fff}18%,80%{background:var(--gr)}90%,100%{background:#fff}}
+@keyframes swk{0%,8%{transform:translateX(0)}18%,80%{transform:translateX(16px)}90%,100%{transform:translateX(0)}}
+.lb4{height:12px;border:2px solid var(--ink);border-radius:6px;background:var(--lv);transform-origin:left;animation:lbx 5s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
+@keyframes lbx{0%,8%{transform:scaleX(.25)}22%,80%{transform:scaleX(1)}90%,100%{transform:scaleX(.25)}}
+.pb p{font-size:15px;font-weight:700;color:var(--sub);line-height:1.25}
+.cd{border:1.5px solid var(--ink);border-radius:8px 4px 9px 5px;background:var(--sk);padding:2px 6px;font-size:15px;font-weight:700;line-height:1.25}
+.cd.ad{border-style:dashed;background:#fff;animation:ch 3s ease-in-out infinite}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px}
+/* 05 */
 .d1{animation:dm .9s linear infinite}
 @keyframes dm{0%{transform:translateX(0)}100%{transform:translateX(86px)}}
 .mt5{transform-box:fill-box;transform-origin:bottom;animation:mf 4.8s ease-in-out infinite}
 @keyframes mf{0%{transform:scaleY(.08)}70%,88%{transform:scaleY(1)}100%{transform:scaleY(.08)}}
 .dr{animation:dc 4.8s ease-in-out infinite}
-@keyframes dc{0%,60%{fill:#1b3f8a}72%,88%{fill:#8a2a5c}100%{fill:#1b3f8a}}
-.stp{animation:sp5 4.8s ease-in-out infinite}
-@keyframes sp5{0%,55%{opacity:.25}72%,88%{opacity:1}100%{opacity:.25}}
+@keyframes dc{0%,60%{fill:#c3e4fa}72%,88%{fill:#ffd0e0}100%{fill:#c3e4fa}}
+.stp5{animation:sp5 4.8s ease-in-out infinite}
+@keyframes sp5{0%,55%{opacity:.35}72%,88%{opacity:1}100%{opacity:.35}}
+/* 06 */
 .pk{animation:pk 3.6s linear infinite}
 @keyframes pk{0%{transform:translateX(0)}100%{transform:translateX(246px)}}
 .pk2{animation:pk2 3.6s linear infinite;animation-delay:-1.8s}
-@keyframes pk2{0%{transform:translateX(0);opacity:1}45%{transform:translateX(16px);opacity:1}60%,100%{transform:translateX(16px);opacity:0}}
+@keyframes pk2{0%{transform:translateX(0);opacity:1}45%{transform:translateX(14px);opacity:1}60%,100%{transform:translateX(14px);opacity:0}}
 .xm{animation:xm 3.6s linear infinite;animation-delay:-1.8s}
-@keyframes xm{0%,40%{opacity:.25}50%,70%{opacity:1}100%{opacity:.25}}
-.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
-.cap b{color:#fff}
-@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}.ds,.an{min-height:0}}
+@keyframes xm{0%,40%{opacity:.2}50%,70%{opacity:1}100%{opacity:.2}}
+.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+@media(min-width:641px){.ds,.an{min-height:0}}
+@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.ds,.an{min-height:0}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>WAF — 웹 요청을 검문하는 경비</em></h1>
+<h1><span class="hl">WAF, 웹 요청을 검문하는 경비</span></h1>
 <p class="lead">주소만 보는 문지기와, 내용까지 열어 보는 검문소</p>
 <div class="grid">
- <section class="c" style="--g:#5b9dff;--d:4.4s;--o:-.8s">
-  <div class="hd"><span class="no mono">01</span><h2>WAF 란</h2><span class="pl">7계층 · HTTP</span></div>
-  <p class="ds">일반 방화벽은 주소·포트만 보고, WAF 는 웹 요청의 내용까지 열어 봐요.</p>
-  <p class="an">비유: 문 앞 경비 vs <b>봉투를 열어 보는 검문소</b></p>
-  <div class="st" role="img" aria-label="일반 방화벽은 겉봉의 주소와 포트만 보고, WAF 는 봉투를 열어 내용까지 보는 그림"><svg class="sv" viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
-<text x="8" y="14" fill="#8ec0ff">일반 방화벽 · 겉봉의 주소·포트만 봐요</text>
-<path d="M8 36H260" stroke="#5b9dff" stroke-opacity=".4" stroke-dasharray="4 5"/>
-<g class="ev" style="animation-delay:0s"><rect x="10" y="28" width="24" height="16" rx="3" fill="#2f6bff" stroke="#8ec0ff"/><path d="M10 28l12 8l12-8" fill="none" stroke="#8ec0ff"/></g><g class="ev" style="animation-delay:-1.8s"><rect x="10" y="28" width="24" height="16" rx="3" fill="#2f6bff" stroke="#8ec0ff"/><path d="M10 28l12 8l12-8" fill="none" stroke="#8ec0ff"/></g>
-<rect x="176" y="20" width="7" height="32" rx="3" fill="#5b9dff"/><text class="sm" x="180" y="64" text-anchor="middle">주소·포트</text>
-<rect x="262" y="22" width="60" height="28" rx="9" fill="#14123e" stroke="#5b9dff"/><text x="292" y="40" text-anchor="middle" fill="#dfe8ff">서버</text>
-<text x="8" y="80" fill="#ff9bcf">WAF · 봉투를 열어 내용(HTTP)까지 봐요</text>
-<path d="M8 104H260" stroke="#ff6fb5" stroke-opacity=".4" stroke-dasharray="4 5"/>
-<g class="ev" style="animation-delay:0s"><rect x="10" y="96" width="24" height="16" rx="3" fill="#2f6bff" stroke="#8ec0ff"/><rect x="14" y="99" width="16" height="2" rx="1" fill="#fff"/><rect x="14" y="103" width="12" height="2" rx="1" fill="#fff"/></g><g class="ev" style="animation-delay:-1.8s"><rect x="10" y="96" width="24" height="16" rx="3" fill="#2f6bff" stroke="#8ec0ff"/><rect x="14" y="99" width="16" height="2" rx="1" fill="#fff"/><rect x="14" y="103" width="12" height="2" rx="1" fill="#fff"/></g>
-<g class="mag"><circle cx="180" cy="102" r="12" fill="#ff6fb5" fill-opacity=".15" stroke="#ff6fb5" stroke-width="2.5"/><path d="M189 111l8 8" stroke="#ff6fb5" stroke-width="3.5" stroke-linecap="round"/></g>
-<rect x="262" y="90" width="60" height="28" rx="9" fill="#14123e" stroke="#ff6fb5"/><text x="292" y="108" text-anchor="middle" fill="#ffe0ef">서버</text>
+
+<section class="c" style="--g:var(--sk)">
+ <div class="hd"><span class="no">1</span><h2><span class="hl">WAF 란</span></h2><span class="pl">7계층 · HTTP</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">일반 방화벽은 주소·포트만 보고, WAF 는 웹 요청의 내용까지 열어 봐요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">문 앞 경비 vs <b>봉투를 열어 보는 검문소</b></p>
+ <div class="st h2" role="img" aria-label="일반 방화벽은 겉봉의 주소와 포트만 보고, WAF 는 봉투를 열어 내용까지 보는 그림"><svg class="sv" viewBox="0 0 330 196" preserveAspectRatio="xMidYMid meet">
+<text x="8" y="18">일반 방화벽</text><text class="sm" x="8" y="36">겉봉의 주소·포트만 봐요</text>
+<path class="dash" d="M8 66H260"/>
+<g class="ev" style="animation-delay:0s"><rect class="fs" x="10" y="57" width="24" height="18" rx="3"/><path d="M10 57l12 10l12-10"/></g><g class="ev" style="animation-delay:-1.8s"><rect class="fs" x="10" y="57" width="24" height="18" rx="3"/><path d="M10 57l12 10l12-10"/></g>
+<rect class="fs" x="176" y="46" width="9" height="40" rx="3"/><text class="sm" x="180" y="104" text-anchor="middle">주소·포트</text>
+<rect class="fw" x="264" y="48" width="58" height="36" rx="9"/><text x="293" y="72" text-anchor="middle">서버</text>
+<text x="8" y="130">WAF</text><text class="sm" x="8" y="148">봉투를 열어 내용(HTTP)까지 봐요</text>
+<path class="dash" d="M8 176H260"/>
+<g class="ev" style="animation-delay:0s"><rect class="fs" x="10" y="167" width="24" height="18" rx="3"/><path d="M15 172h14M15 177h9" stroke-width="2"/></g><g class="ev" style="animation-delay:-1.8s"><rect class="fs" x="10" y="167" width="24" height="18" rx="3"/><path d="M15 172h14M15 177h9" stroke-width="2"/></g>
+<g class="mag"><circle class="fk" cx="180" cy="172" r="12" fill-opacity=".6"/><path d="M189 181l8 8" stroke-width="3.4"/></g>
+<rect class="fw" x="264" y="158" width="58" height="34" rx="9"/><text x="293" y="181" text-anchor="middle">서버</text>
 </svg></div>
- </section>
- <section class="c" style="--g:#ff6fb5;--d:5.2s;--o:-2s">
-  <div class="hd"><span class="no mono">02</span><h2>무엇을 막나</h2><span class="pl">흔한 공격 패턴</span></div>
-  <p class="ds">자주 쓰이는 공격 수법의 패턴을 알아보고 걸러 내요.</p>
-  <p class="an">비유: 수상한 행동을 <b>알아보는 경비</b></p>
-  <div class="st" role="img" aria-label="방패가 SQL 인젝션, XSS, 나쁜 봇 같은 공격 이름을 걸러 내는 그림"><div class="th"><svg viewBox="0 0 60 100" preserveAspectRatio="xMidYMid meet"><clipPath id="sc"><path d="M30 8L52 18V46C52 64 42 78 30 86C18 78 8 64 8 46V18Z"/></clipPath><path class="gl" d="M30 8L52 18V46C52 64 42 78 30 86C18 78 8 64 8 46V18Z" fill="#1a1346" stroke="#9b8cff" stroke-width="2.5"/><g clip-path="url(#sc)"><rect class="scan" x="8" y="26" width="44" height="6" fill="#ff6fb5" opacity=".8"/></g><path d="M20 46l7 7l13-14" fill="none" stroke="#4ee08f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="rw"><div style="--i:0"><span class="pill">SQL 인젝션</span><span class="d">DB 를 속이는 입력</span></div><div style="--i:1"><span class="pill">XSS</span><span class="d">남의 화면에 코드 심기</span></div><div style="--i:2"><span class="pill">나쁜 봇</span><span class="d">로봇의 반복 접속</span></div></div></div></div>
- </section>
- <section class="c" style="--g:#ffd45e;--d:5.4s;--o:-1.2s">
-  <div class="hd"><span class="no mono">03</span><h2>규칙과 동작</h2><span class="pl">위에서부터 차례로</span></div>
-  <p class="ds">요청은 규칙을 순서대로 거치고, 맞는 규칙의 동작을 해요. 처음엔 카운트부터요.</p>
-  <p class="an">비유: <b>검문 체크리스트</b>를 위에서 아래로</p>
-  <div class="st" role="img" aria-label="요청이 규칙 1, 2, 3을 차례로 지나며 허용, 차단, 카운트, CAPTCHA 중 동작이 정해지는 그림"><div class="t3"><div class="bx4"><div class="rb" style="--o:.08s">규칙 1</div><div class="rb" style="--o:1.63s">규칙 2</div><div class="rb" style="--o:3.19s">규칙 3</div><div class="rb" style="--o:4.75s">그 외</div></div>
-<div class="trk"><i></i></div>
-<div class="ac"><div style="--c:#4ee08f;--i:0">허용<small>통과</small></div><div style="--c:#ff6fb5;--i:1">차단<small>막음</small></div><div style="--c:#ffd45e;--i:2">카운트<small>세기만</small></div><div style="--c:#5b9dff;--i:3">CAPTCHA<small>사람 확인</small></div></div></div></div>
- </section>
- <section class="c" style="--g:#9b8cff;--d:4.8s;--o:-2.6s">
-  <div class="hd"><span class="no mono">04</span><h2>관리형 vs 내 규칙</h2><span class="pl">켜기 vs 만들기</span></div>
-  <p class="ds">남이 만든 표준 묶음은 켜기만 하고, 내 서비스용 조건은 직접 더해요.</p>
-  <p class="an">비유: <b>기성복</b>을 입고 내 몸에 맞게 <b>수선</b></p>
-  <div class="st" role="img" aria-label="관리형 규칙 묶음을 켜는 스위치와 내 규칙에 조건을 더하는 그림"><div class="pn"><div class="pb" style="--c:#9b8cff"><h3>관리형<span class="sw"></span></h3><div class="lb" style="--i:0"></div><div class="lb" style="--i:1"></div><div class="lb" style="--i:2"></div><p>남이 만든 표준 묶음</p></div>
-<div class="pb" style="--c:#ff6fb5"><h3>내 규칙</h3><div class="cd">경로가 /admin 이면</div><div class="cd">허용 IP 가 아니면</div><div class="cd ad">+ 조건 추가</div></div></div></div>
- </section>
- <section class="c" style="--g:#4ee08f;--d:5.6s;--o:-1.6s">
-  <div class="hd"><span class="no mono">05</span><h2>속도 제한</h2><span class="pl">한 IP 의 연타 막기</span></div>
-  <p class="ds">한 IP 가 너무 자주 요청하면 한동안 막는 규칙이에요.</p>
-  <p class="an">비유: 한 사람이 <b>문을 연타</b>하면 잠가요</p>
-  <div class="st" role="img" aria-label="한 사람의 요청이 문에 몰리면 횟수 막대가 차고 문이 닫히는 그림"><svg class="sv" viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
-<circle cx="24" cy="46" r="9" fill="#ffd45e"/><path d="M8 78q0-20 16-20t16 20z" fill="#ffd45e"/><text x="24" y="98" text-anchor="middle" fill="#ffe9a8">한 IP</text>
-<g fill="#fff"><circle class="d1" cx="46" cy="64" r="3.5"/><circle class="d1" style="animation-delay:-.3s" cx="46" cy="64" r="3.5"/><circle class="d1" style="animation-delay:-.6s" cx="46" cy="64" r="3.5"/></g>
-<rect class="dr" x="146" y="26" width="44" height="74" rx="7" stroke="#8ec0ff" stroke-width="2"/><circle cx="180" cy="64" r="3" fill="#ffd45e"/><text class="sm" x="168" y="116" text-anchor="middle">문</text>
-<rect x="212" y="26" width="18" height="74" rx="9" fill="#0d0b24" stroke="#ffd45e" stroke-width="1.5"/><rect class="mt5" x="215" y="29" width="12" height="68" rx="6" fill="#ffd45e"/><text class="sm" x="221" y="116" text-anchor="middle">요청 횟수</text>
-<g class="stp"><rect x="250" y="40" width="70" height="26" rx="13" fill="#ff6fb5" fill-opacity=".2" stroke="#ff6fb5"/><text x="285" y="57" text-anchor="middle" fill="#ffd0e6">차단!</text></g><text class="sm" x="285" y="84" text-anchor="middle">한도를 넘으면</text><text class="sm" x="285" y="97" text-anchor="middle">잠깐 막아요</text>
+</section>
+
+<section class="c" style="--g:var(--pk)">
+ <div class="hd"><span class="no">2</span><h2><span class="hl">무엇을 막나</span></h2><span class="pl">흔한 공격 패턴</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">자주 쓰이는 공격 수법의 패턴을 알아보고 걸러 내요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">수상한 행동을 <b>알아보는 경비</b></p>
+ <div class="st h2" role="img" aria-label="방패가 SQL 인젝션, XSS, 나쁜 봇 같은 공격 이름을 걸러 내는 그림"><div class="th"><svg class="sv" viewBox="0 0 60 100"><clipPath id="sc"><path d="M30 8L52 18V46C52 64 42 78 30 86C18 78 8 64 8 46V18Z"/></clipPath><path class="fs" d="M30 8L52 18V46C52 64 42 78 30 86C18 78 8 64 8 46V18Z" stroke-width="3"/><g clip-path="url(#sc)"><rect class="scan fk" x="8" y="26" width="44" height="6" stroke="none" fill-opacity=".9"/></g><path d="M20 46l7 7l13-14" stroke-width="4"/></svg>
+<div class="rw2"><div style="--i:0"><span class="tg2">SQL 인젝션</span><span class="d">DB 를 속이는 입력</span></div><div style="--i:1"><span class="tg2">XSS</span><span class="d">남의 화면에 코드 심기</span></div><div style="--i:2"><span class="tg2">나쁜 봇</span><span class="d">로봇의 반복 접속</span></div></div></div></div>
+</section>
+
+<section class="c" style="--g:var(--yl)">
+ <div class="hd"><span class="no">3</span><h2><span class="hl">규칙과 동작</span></h2><span class="pl">위에서부터 차례로</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">요청은 규칙을 순서대로 거치고, 맞는 규칙의 동작을 해요. 처음엔 카운트부터요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>검문 체크리스트</b>를 위에서 아래로</p>
+ <div class="st h2" role="img" aria-label="요청이 규칙 1, 2, 3을 차례로 지나며 허용, 차단, 카운트, CAPTCHA 중 동작이 정해지는 그림"><div class="t3"><div class="bx4"><div class="rb" style="--o:.08s">규칙 1</div><div class="rb" style="--o:1.63s">규칙 2</div><div class="rb" style="--o:3.19s">규칙 3</div><div class="rb" style="--o:4.75s">그 외</div></div>
+<div class="tk"><i class="dot trk"></i></div>
+<div class="ac"><div style="--c:var(--gr);--i:0">허용<small>통과</small></div><div style="--c:var(--pk);--i:1">차단<small>막음</small></div><div style="--c:var(--yl);--i:2">카운트<small>세기만</small></div><div style="--c:var(--sk);--i:3">CAPTCHA<small>사람 확인</small></div></div></div></div>
+</section>
+
+<section class="c" style="--g:var(--lv)">
+ <div class="hd"><span class="no">4</span><h2><span class="hl">관리형 vs 내 규칙</span></h2><span class="pl">켜기 vs 만들기</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">남이 만든 표준 묶음은 켜기만 하고, 내 서비스용 조건은 직접 더해요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>기성복</b>을 입고 내 몸에 맞게 <b>수선</b></p>
+ <div class="st h2" role="img" aria-label="관리형 규칙 묶음을 켜는 스위치와 내 규칙에 조건을 더하는 그림"><div class="pn"><div class="pb"><h3>관리형<span class="sw4"></span></h3><div class="lb4" style="--i:0"></div><div class="lb4" style="--i:1"></div><div class="lb4" style="--i:2"></div><p>남이 만든 표준 묶음</p></div>
+<div class="pb" style="background:#fff"><h3>내 규칙</h3><div class="cd">경로가 <span class="mono">/admin</span> 이면</div><div class="cd">허용 IP 가 아니면</div><div class="cd ad">+ 조건 추가</div></div></div></div>
+</section>
+
+<section class="c" style="--g:var(--gr)">
+ <div class="hd"><span class="no">5</span><h2><span class="hl">속도 제한</span></h2><span class="pl">한 IP 의 연타 막기</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">한 IP 가 너무 자주 요청하면 한동안 막는 규칙이에요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">한 사람이 <b>문을 연타</b>하면 잠가요</p>
+ <div class="st h2" role="img" aria-label="한 사람의 요청이 문에 몰리면 횟수 막대가 차고 문이 닫히는 그림"><svg class="sv" viewBox="0 0 330 196" preserveAspectRatio="xMidYMid meet">
+<circle class="fy" cx="26" cy="64" r="11"/><path class="fy" d="M8 100q0-22 18-22t18 22z"/><text x="26" y="124" text-anchor="middle">한 IP</text>
+<g class="fk" stroke-width="2"><circle class="d1" cx="50" cy="84" r="4"/><circle class="d1" style="animation-delay:-.3s" cx="50" cy="84" r="4"/><circle class="d1" style="animation-delay:-.6s" cx="50" cy="84" r="4"/></g>
+<rect class="dr fs" x="146" y="46" width="44" height="84" rx="7"/><circle class="fy" cx="180" cy="88" r="3.5" stroke-width="1.8"/><text class="sm" x="168" y="150" text-anchor="middle">문</text>
+<rect class="fw" x="214" y="46" width="20" height="84" rx="10"/><rect class="mt5 fy" x="217" y="49" width="14" height="78" rx="7" stroke-width="1.8"/><text class="sm" x="224" y="150" text-anchor="middle">요청 횟수</text>
+<g class="stp5"><rect class="fk" x="252" y="50" width="70" height="30" rx="14"/><text x="287" y="71" text-anchor="middle">차단!</text></g><text class="sm" x="287" y="104" text-anchor="middle">한도를 넘으면</text><text class="sm" x="287" y="122" text-anchor="middle">잠깐 막아요</text>
 </svg></div>
- </section>
- <section class="c" style="--g:#ff9bcf;--d:5s;--o:-3s">
-  <div class="hd"><span class="no mono">06</span><h2>어디에 붙이나</h2><span class="pl">요청 → WAF → 서버</span></div>
-  <p class="ds">CloudFront·ALB·API Gateway 같은 앞단에 붙이고, 요청은 WAF 를 먼저 지나요.</p>
-  <p class="an">비유: 건물 <b>정문 앞 검문소</b></p>
-  <div class="st" role="img" aria-label="사용자 요청이 WAF 를 지나 앞단과 서버로 가고 위험한 요청은 막히는 그림"><svg class="sv" viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
-<g stroke="#8d86c4" stroke-dasharray="3 4"><path d="M60 41H84"/><path d="M150 41H172"/><path d="M260 41H274"/></g>
-<rect x="6" y="16" width="54" height="50" rx="10" fill="#14123e" stroke="#9b8cff"/><text x="33" y="45" text-anchor="middle" fill="#e6e0ff">사용자</text>
-<rect class="gl" x="84" y="16" width="66" height="50" rx="10" fill="#2a1840" stroke="#ff6fb5" stroke-width="2"/><text x="117" y="38" text-anchor="middle" fill="#ffd0e6" style="font-size:13px">WAF</text><text class="sm" x="117" y="54" text-anchor="middle">검문소</text>
-<rect x="172" y="16" width="88" height="50" rx="10" fill="#14123e" stroke="#5b9dff"/><text class="sm" x="216" y="31" text-anchor="middle" style="fill:#dfe8ff">CloudFront</text><text class="sm" x="216" y="44" text-anchor="middle" style="fill:#dfe8ff">ALB</text><text class="sm" x="216" y="57" text-anchor="middle" style="fill:#dfe8ff">API Gateway</text>
-<rect x="274" y="16" width="52" height="50" rx="10" fill="#14123e" stroke="#4ee08f"/><text x="300" y="45" text-anchor="middle" fill="#d8ffe8">서버</text>
-<circle class="pk" cx="64" cy="41" r="4" fill="#fff"/><circle class="pk2" cx="64" cy="41" r="4" fill="#ff6fb5"/><text class="xm" x="72" y="30" fill="#ff6fb5" text-anchor="middle" style="font-size:11px">✕</text>
-<text class="sm" x="165" y="88" text-anchor="middle">요청은 WAF 를 먼저, 그다음 서버로 가요</text>
-<rect x="8" y="98" width="314" height="26" rx="13" fill="#9b8cff" fill-opacity=".12" stroke="#9b8cff" stroke-opacity=".5"/><text x="165" y="115" text-anchor="middle" fill="#e6e0ff" style="font-size:10px">보안 그룹·NACL 은 주소·포트, WAF 는 요청 내용</text>
+</section>
+
+<section class="c" style="--g:var(--pk)">
+ <div class="hd"><span class="no">6</span><h2><span class="hl">어디에 붙이나</span></h2><span class="pl">요청 → WAF → 서버</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">CloudFront·ALB·API Gateway 같은 앞단에 붙이고, 요청은 WAF 를 먼저 지나요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">건물 <b>정문 앞 검문소</b></p>
+ <div class="st h2" role="img" aria-label="사용자 요청이 WAF 를 지나 앞단과 서버로 가고 위험한 요청은 막히는 그림"><svg class="sv" viewBox="0 0 330 196" preserveAspectRatio="xMidYMid meet">
+<path class="dash" d="M54 48H80M140 48H156M266 48H282"/>
+<circle class="pk fw" cx="60" cy="48" r="5"/><circle class="pk2 fk" cx="60" cy="48" r="5"/>
+<rect class="fl" x="6" y="16" width="48" height="64" rx="10"/><text x="30" y="53" text-anchor="middle">사용자</text>
+<rect class="fk" x="80" y="16" width="60" height="64" rx="10" stroke-width="3"/><text x="110" y="42" text-anchor="middle">WAF</text><text class="sm" x="110" y="62" text-anchor="middle">검문소</text>
+<rect class="fs" x="156" y="16" width="110" height="64" rx="10"/><text class="sm" x="211" y="37" text-anchor="middle" style="fill:var(--ink)">CloudFront</text><text class="sm" x="211" y="54" text-anchor="middle" style="fill:var(--ink)">ALB</text><text class="sm" x="211" y="71" text-anchor="middle" style="fill:var(--ink)">API Gateway</text>
+<rect class="fg" x="282" y="16" width="44" height="64" rx="10"/><text x="304" y="53" text-anchor="middle">서버</text>
+<path class="xm" d="M64 20l12 12M76 20l-12 12" stroke="#e8567a" stroke-width="3.4"/>
+<text class="sm" x="165" y="104" text-anchor="middle">요청은 WAF 를 먼저, 그다음 서버로 가요</text>
+<rect class="fy" x="8" y="120" width="314" height="62" rx="16"/><text x="165" y="146" text-anchor="middle">보안 그룹·NACL 은 주소·포트,</text><text x="165" y="168" text-anchor="middle">WAF 는 요청 내용</text>
 </svg></div>
- </section>
+</section>
 </div>
+
 <p class="cap">처음엔 <b>카운트</b>로 지켜보다가, 오탐이 없으면 <b>차단</b>으로 바꿔요</p>
+
 <script>
 (()=>{const b=document.getElementById("mt"),H=document.documentElement;
 const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};

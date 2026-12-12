@@ -3,272 +3,297 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>데이터베이스 종류: 어떤 DB 를 언제 쓰나</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e;--rd:#ff5d6c}
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--or:#ffd9b8;--fill:#dcebf7;--g:#fff0a0}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
-body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html{background:var(--bg)}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.wide{grid-column:1/-1}
-.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
-@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
-.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
-.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
-.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
-.an,.wn{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
-.an b,.wn b{color:var(--g)}
-.ex{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}
-.ex .k{font:700 10.5px ui-monospace,Menlo,monospace;color:#8d86c4}
-.pill{display:inline-block;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 9px;white-space:nowrap}
-.st{position:relative;height:172px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden;padding:8px}
+h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:14px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;display:flex;flex-direction:column;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{display:inline-block;align-self:flex-start;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:17px;font-weight:700;line-height:1.5;min-height:calc(1.5em*2)}
+.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub);min-height:calc(1.5em*2)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.wn{align-self:flex-start;font-size:16px;font-weight:800;line-height:1.4;margin-top:8px;padding:0 8px;background:linear-gradient(transparent 40%,var(--pk) 40% 94%,transparent 94%)}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;align-items:center}
+.ex .k{font-size:15px;font-weight:800;color:var(--sub)}
+.pill{display:inline-block;text-align:center;font-size:15px;font-weight:800;background:#fff;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;padding:0 9px;white-space:nowrap}
+.st{position:relative;margin-top:auto;height:178px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
 .st svg{display:block;width:100%;height:100%}
-svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;fill:#d9d0ff}
-svg .kr{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
-.cap b{color:#fff}
+.st svg text{font-size:13px;font-weight:800;fill:var(--ink)}
+.st svg .s{fill:var(--sub)}
+.st svg .m{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px}
+.cell{fill:#fff;stroke:var(--ink);stroke-width:1.4}
+.hdc{fill:var(--fill);stroke:var(--ink);stroke-width:1.4}
 .f{transform-box:fill-box;transform-origin:center}
-/* 01 */
-.cell{fill:#14113f;stroke:rgba(155,140,255,.3);stroke-width:1}
-.hdc{fill:color-mix(in srgb,var(--g) 28%,#14113f);stroke:var(--g);stroke-width:1}
-.lnk{stroke:var(--g);stroke-width:1.4;stroke-dasharray:3 3;opacity:.6}
-.dot{fill:var(--y);filter:drop-shadow(0 0 4px var(--y))}
-.d1{animation:m1 2.6s ease-in-out infinite}.d2{animation:m2 3.2s ease-in-out -1s infinite}.d3{animation:m7 2.9s ease-in-out -2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:26px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+/* 1 관계형 */
+.lnk{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+.dot{fill:#ff7a96;stroke:var(--ink);stroke-width:1.4}
+.d1{animation:m1 2.8s ease-in-out infinite}.d2{animation:m2 3.4s ease-in-out -1s infinite}.d3{animation:m7 3.1s ease-in-out -2s infinite}
 @keyframes m1{0%{transform:translate(0,0)}100%{transform:translate(-60px,18px)}}
 @keyframes m2{0%{transform:translate(0,0)}100%{transform:translate(-60px,-18px)}}
 @keyframes m7{0%{transform:translate(0,0)}100%{transform:translate(-60px,0)}}
-.rp{animation:rp 3.4s ease-in-out infinite}
-@keyframes rp{0%,100%{opacity:.15}50%{opacity:.7}}
-/* 02 */
-.lk{fill:#14113f;stroke:var(--g);stroke-width:1.2}
-.hl{fill:var(--g);opacity:0;animation:hl 5.4s ease-in-out infinite}
-@keyframes hl{0%,10%{opacity:0}20%,32%{opacity:.55}45%,100%{opacity:0}}
-.ar{stroke:var(--g);stroke-width:2;stroke-dasharray:5 4;animation:da 1s linear infinite}
+.rp{fill:var(--yl);animation:rpl 3.6s ease-in-out infinite}
+@keyframes rpl{0%,100%{opacity:.25}50%{opacity:.85}}
+/* 2 키-값 */
+.lk{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.hlk{fill:var(--yl);opacity:0;animation:hlk 5.4s ease-in-out infinite}
+.hlk.on{opacity:.7}
+@keyframes hlk{0%,10%{opacity:0}20%,32%{opacity:.8}45%,100%{opacity:0}}
+.arw{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:5 4;fill:none;animation:da 1.2s linear infinite}
 @keyframes da{to{stroke-dashoffset:-9}}
-.vl{animation:vl 2.8s ease-in-out infinite}
-@keyframes vl{0%,100%{opacity:.7}50%{opacity:1}}
-/* 03 */
-.dc{animation:bob 3.6s ease-in-out infinite}
-.dc:nth-child(2){animation-duration:4.2s;animation-delay:-1.3s}.dc:nth-child(3){animation-duration:3.1s;animation-delay:-2.1s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.pg{fill:#14113f;stroke:var(--g);stroke-width:1.3}
-/* 04 */
-.ed{stroke:rgba(155,140,255,.5);stroke-width:1.6}
-.rec{stroke:var(--k);stroke-width:1.8;stroke-dasharray:5 4;animation:rc 2.4s ease-in-out infinite}
-@keyframes rc{0%,100%{opacity:.25}50%{opacity:1}}
-.nd{fill:#14113f;stroke:var(--g);stroke-width:2}
-.nn{fill:var(--k);stroke:var(--k)}
-.g1{animation:m4 2.4s ease-in-out infinite}.g2{animation:m5 2.4s ease-in-out -1.2s infinite}
+.vl{animation:vl 3s ease-in-out infinite}
+@keyframes vl{0%,100%{opacity:.75}50%{opacity:1}}
+/* 3 문서형 */
+.dc{animation:bob 3.8s ease-in-out infinite}
+.dc:nth-child(2){animation-duration:4.4s;animation-delay:-1.3s}.dc:nth-child(3){animation-duration:3.3s;animation-delay:-2.1s}
+.pg{stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+/* 4 그래프 */
+.ed{stroke:var(--ink);stroke-width:2;fill:none}
+.rec{stroke:#e0507a;stroke-width:2.4;stroke-dasharray:5 4;fill:none;animation:rc 2.6s ease-in-out infinite}
+@keyframes rc{0%,100%{opacity:.35}50%{opacity:1}}
+.nd{stroke:var(--ink);stroke-width:2}
+.g1{animation:m4 2.6s ease-in-out infinite}.g2{animation:m5 2.6s ease-in-out -1.3s infinite}
 @keyframes m4{0%{transform:translate(0,0)}100%{transform:translate(90px,-40px)}}
 @keyframes m5{0%{transform:translate(0,0)}100%{transform:translate(90px,40px)}}
-.nb{animation:nb 3s ease-in-out infinite}
-@keyframes nb{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
-/* 05 */
-.ln{fill:none;stroke:var(--g);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.ln.bg{opacity:.25}
-.ln.dr{stroke-dasharray:100;stroke-dashoffset:100;animation:dw 5s ease-in-out infinite;filter:drop-shadow(0 0 4px var(--g))}
+.nb{animation:nb 3.2s ease-in-out infinite}
+@keyframes nb{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* 5 시계열 */
+.ax{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.tkm{stroke:var(--ink);stroke-width:1.4;opacity:.5}
+.ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ln.bg{opacity:.22}
+.ln.dr{stroke:#e0507a;stroke-dasharray:100;stroke-dashoffset:100;animation:dw 5.4s ease-in-out infinite}
 @keyframes dw{0%{stroke-dashoffset:100}70%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
-.hd2{fill:var(--g);animation:bl 1.4s ease-in-out infinite}
-@keyframes bl{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
-.tk{stroke:rgba(155,140,255,.3);stroke-width:1}
-/* 06 */
-.rb{fill:var(--b);opacity:.35;animation:rb 3s ease-in-out infinite}
-@keyframes rb{0%,100%{opacity:.25}50%{opacity:.9}}
-.fn{fill:none;stroke:rgba(155,140,255,.5);stroke-width:1.5;stroke-dasharray:4 4;animation:da 1s linear infinite}
-.sm{fill:color-mix(in srgb,var(--g) 18%,#14113f);stroke:var(--g);stroke-width:2;animation:sm 3s ease-in-out infinite}
-@keyframes sm{0%,100%{filter:drop-shadow(0 0 0 var(--g))}50%{filter:drop-shadow(0 0 9px var(--g))}}
-.fd{fill:var(--y);animation:fa 2.4s ease-in infinite}
-@keyframes fa{0%{transform:translate(0,0);opacity:1}100%{transform:translate(78px,36px);opacity:.2}}
-@keyframes fb{0%{transform:translate(0,0);opacity:1}100%{transform:translate(78px,0);opacity:.2}}
-@keyframes fc{0%{transform:translate(0,0);opacity:1}100%{transform:translate(78px,-36px);opacity:.2}}
-/* 07 */
-.ca{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.7fr) minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1fr);gap:0;align-items:center;height:100%}
-.bx{border-radius:12px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,#100e38);text-align:center;padding:8px 4px;font:800 12px ui-monospace,Menlo,monospace;color:var(--c);position:relative;z-index:1}
-.bx small{display:block;font:600 10px ui-monospace,Menlo,monospace;color:#b9b2e6;margin-top:2px}
-.fast{animation:sm 2.2s ease-in-out infinite}
-.wire{position:relative;height:2px;background:repeating-linear-gradient(90deg,#6b63b8 0 4px,transparent 4px 8px)}
-.wire i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--c)}
-.w1 i{animation:wr 1s linear infinite}.w2 i{animation:wr 3.4s linear -1s infinite}
-.w1 i:nth-child(2){animation-delay:-.5s}
-@keyframes wr{0%{left:0;opacity:0}10%,90%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
-/* 08 */
-.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;align-content:center;height:100%}
-.rw{display:grid;grid-template-columns:minmax(0,1fr) 18px auto;align-items:center;gap:6px;height:38px;padding:0 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--g) 40%,transparent);background:color-mix(in srgb,var(--g) 7%,#100e38)}
-.rw span{font-size:12px;font-weight:600;line-height:1.3;color:#e6e0ff}
-.rw em{font:800 14px ui-monospace,Menlo,monospace;font-style:normal;color:var(--g);text-align:center;animation:ap var(--d,2.4s) ease-in-out infinite}
-@keyframes ap{0%,100%{transform:translateX(-2px);opacity:.5}50%{transform:translateX(3px);opacity:1}}
-.rw .pill{animation:pg 3s ease-in-out var(--o,0s) infinite}
-@keyframes pg{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 10px color-mix(in srgb,var(--g) 60%,transparent)}}
-@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}
-.ds,.an,.wn{min-height:0}.pk{grid-template-columns:minmax(0,1fr);gap:6px}.rw{height:34px;padding:0 8px}.rw span{font-size:11.5px}.st.s8{height:272px!important}}
+.hd2{fill:var(--yl);stroke:var(--ink);stroke-width:2;animation:bl 1.8s ease-in-out infinite}
+@keyframes bl{0%,100%{opacity:.6;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
+/* 6 분석용 */
+.rb{fill:var(--sk);stroke:var(--ink);stroke-width:1.6;animation:rb 3.4s ease-in-out infinite}
+@keyframes rb{0%,100%{opacity:.55}50%{opacity:1}}
+.fn{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 4;animation:da 1.2s linear infinite}
+.sm{fill:var(--or);stroke:var(--ink);stroke-width:2.2}
+.fd{fill:#ff7a96;stroke:var(--ink);stroke-width:1.2;animation:fa 2.6s ease-in infinite}
+@keyframes fa{0%{transform:translate(0,0);opacity:1}100%{transform:translate(78px,36px);opacity:.25}}
+@keyframes fb{0%{transform:translate(0,0);opacity:1}100%{transform:translate(78px,0);opacity:.25}}
+@keyframes fc{0%{transform:translate(0,0);opacity:1}100%{transform:translate(78px,-36px);opacity:.25}}
+/* 7 캐시 */
+.st.s7{height:150px}
+.ca{display:grid;grid-template-columns:minmax(0,.8fr) minmax(24px,.7fr) minmax(0,1.2fr) minmax(24px,.7fr) minmax(0,1.2fr);align-items:center;height:100%;padding:0 10px}
+.bx{border:2px solid var(--ink);border-radius:14px 6px 14px 7px/7px 14px 6px 14px;background:var(--c);text-align:center;padding:8px 4px;font-size:18px;font-weight:800;line-height:1.25;position:relative;z-index:1}
+.bx small{display:block;font-size:14px;font-weight:700;color:var(--sub);margin-top:2px;line-height:1.25}
+.fast{animation:bob 2.4s ease-in-out infinite}
+.wire{position:relative;height:0;border-top:2.5px dashed rgba(31,42,90,.6)}
+.wire i{position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:#ff7a96;border:2px solid var(--ink)}
+.w1 i{animation:wr 1.2s linear infinite}.w2 i{animation:wr 3.6s linear -1s infinite;background:var(--lv)}
+.w1 i:nth-child(2){animation-delay:-.6s}
+@keyframes wr{0%{left:0;opacity:.2}12%,88%{opacity:1}100%{left:calc(100% - 13px);opacity:.2}}
+/* 8 요약 */
+.st.s8{height:196px}
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-content:center;height:100%;padding:10px 12px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 18px auto;align-items:center;gap:6px;min-height:46px;padding:0 10px;border:2px dotted rgba(31,42,90,.5);border-radius:12px 6px 12px 7px/7px 12px 6px 12px}
+.rw span{font-size:17px;font-weight:700;line-height:1.25}
+.rw svg{width:18px;height:12px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:ap var(--d,2.6s) ease-in-out infinite}
+@keyframes ap{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+.rw .pill{background:var(--h);font-size:16px;animation:pp 3.6s ease-in-out var(--o,0s) infinite}
+@keyframes pp{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) scale(1.06)}}
+html[data-mo=off] .ln.dr{stroke-dashoffset:0}
+@media(min-width:641px){.wide{grid-column:1/-1}.wide .ds{min-height:0}}
+@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.ds,.an{min-height:0}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}.st.s7{height:176px}.ca{padding:0 6px}.bx{font-size:16px;padding:6px 2px}.bx small{font-size:13px}.st.s8{height:350px}.pk{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>데이터베이스 종류</em></h1>
+<h1><span class="hl" style="--g:var(--lv)">데이터베이스 종류</span></h1>
 <p class="lead">어떤 DB 를 언제 쓰는지 비유로 봐요</p>
 <div class="grid">
 
- <section class="c" style="--g:#9b8cff;--d:4.4s;--o:0s">
-  <div class="hd"><span class="no mono">01</span><h2>관계형 (RDBMS)</h2><span class="pl">표 + SQL</span></div>
+ <section class="c" style="--g:var(--lv)">
+  <div class="hd"><span class="no">1</span><h2><span class="hl">관계형 (RDBMS)</span></h2><span class="pl">표 + SQL</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">행과 열로 된 표에 담고, 표끼리 키로 이어요. 트랜잭션에 강해요.</p>
-  <p class="an">비유: <b>엑셀 시트 여러 장</b>을 서로 연결해 둔 것.</p>
-  <p class="wn"><b>언제:</b> 돈·주문처럼 틀리면 안 되는 데이터.</p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an"><b>엑셀 시트 여러 장</b>을 서로 연결해 둔 것.</p>
+  <p class="wn">언제: 돈·주문처럼 틀리면 안 되는 데이터.</p>
   <div class="ex"><span class="k">예</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">Aurora</span></div>
   <div class="st" role="img" aria-label="회원 표와 주문 표가 점선으로 연결되고 점이 오가는 그림">
    <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet">
-    <text x="10" y="14" font-size="10" style="fill:var(--g)">회원</text><text x="190" y="14" font-size="10" style="fill:var(--g)">주문</text>
-    <g class="kr" font-size="9">
+    <text x="10" y="14">회원</text><text x="190" y="14">주문</text>
+    <g font-size="12">
      <rect class="hdc" x="10" y="20" width="30" height="18"/><rect class="hdc" x="40" y="20" width="90" height="18"/>
-     <text x="15" y="33">id</text><text x="46" y="33">이름</text>
+     <text x="15" y="33" class="m">id</text><text x="46" y="33">이름</text>
      <rect class="cell" x="10" y="38" width="30" height="18"/><rect class="cell" x="40" y="38" width="90" height="18"/><text x="18" y="51">1</text><text x="46" y="51">하나</text>
      <rect class="cell" x="10" y="56" width="30" height="18"/><rect class="cell" x="40" y="56" width="90" height="18"/><text x="18" y="69">2</text><text x="46" y="69">두리</text>
      <rect class="cell" x="10" y="74" width="30" height="18"/><rect class="cell" x="40" y="74" width="90" height="18"/><text x="18" y="87">3</text><text x="46" y="87">세나</text>
      <rect class="hdc" x="190" y="20" width="32" height="18"/><rect class="hdc" x="222" y="20" width="36" height="18"/><rect class="hdc" x="258" y="20" width="52" height="18"/>
-     <text x="195" y="33">번호</text><text x="227" y="33">회원</text><text x="263" y="33">상품</text>
+     <text x="194" y="33">번호</text><text x="226" y="33">회원</text><text x="263" y="33">상품</text>
      <rect class="cell" x="190" y="38" width="32" height="18"/><rect class="cell" x="222" y="38" width="36" height="18"/><rect class="cell" x="258" y="38" width="52" height="18"/><text x="198" y="51">1</text><text x="236" y="51">2</text><text x="263" y="51">책</text>
      <rect class="cell" x="190" y="56" width="32" height="18"/><rect class="cell" x="222" y="56" width="36" height="18"/><rect class="cell" x="258" y="56" width="52" height="18"/><text x="198" y="69">2</text><text x="236" y="69">1</text><text x="263" y="69">펜</text>
      <rect class="cell" x="190" y="74" width="32" height="18"/><rect class="cell" x="222" y="74" width="36" height="18"/><rect class="cell" x="258" y="74" width="52" height="18"/><text x="198" y="87">3</text><text x="236" y="87">3</text><text x="263" y="87">컵</text>
     </g>
-    <rect class="f rp" x="40" y="56" width="90" height="18" style="fill:var(--g)"/>
-    <line class="lnk" x1="190" y1="47" x2="130" y2="65"/><line class="lnk" x1="190" y1="65" x2="130" y2="47"/><line class="lnk" x1="190" y1="83" x2="130" y2="83"/>
-    <circle class="dot d1" cx="190" cy="47" r="3.5"/><circle class="dot d2" cx="190" cy="65" r="3.5"/><circle class="dot d3" cx="190" cy="83" r="3.5"/>
-    <text class="kr" x="160" y="118" font-size="10" text-anchor="middle" style="fill:var(--ok)">주문의 회원 번호로 회원 표를 찾아가요</text>
-    <text class="kr" x="160" y="138" font-size="10" text-anchor="middle" style="fill:#b9b2e6">정해진 칸(스키마)에 맞춰 저장</text>
+    <rect class="rp" x="40" y="56" width="90" height="18"/><text x="46" y="69" font-size="12">두리</text>
+    <path class="lnk" d="M190 47L130 65M190 65L130 47M190 83L130 83"/>
+    <circle class="dot d1" cx="190" cy="47" r="4"/><circle class="dot d2" cx="190" cy="65" r="4"/><circle class="dot d3" cx="190" cy="83" r="4"/>
+    <text x="160" y="116" text-anchor="middle">주문의 회원 번호로 회원 표를 찾아가요</text>
+    <text class="s" x="160" y="138" text-anchor="middle">정해진 칸(스키마)에 맞춰 저장</text>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#ffd45e;--d:5s;--o:-1.4s">
-  <div class="hd"><span class="no mono">02</span><h2>키-값</h2><span class="pl">이름표로 바로</span></div>
+ <section class="c" style="--g:var(--yl)">
+  <div class="hd"><span class="no">2</span><h2><span class="hl">키-값</span></h2><span class="pl">이름표로 바로</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">이름표(키)를 말하면 값을 바로 꺼내 줘요. 복잡한 조건 검색은 약해요.</p>
-  <p class="an">비유: <b>사물함 번호</b>만 알면 곧장 열 수 있어요.</p>
-  <p class="wn"><b>언제:</b> 아주 빠른 조회, 로그인 세션, 장바구니.</p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an"><b>사물함 번호</b>만 알면 곧장 열 수 있어요.</p>
+  <p class="wn">언제: 아주 빠른 조회, 로그인 세션, 장바구니.</p>
   <div class="ex"><span class="k">예</span><span class="pill">Redis</span><span class="pill">DynamoDB</span></div>
   <div class="st" role="img" aria-label="번호가 붙은 사물함 여덟 칸 중 하나가 켜지고, 키가 값으로 이어지는 그림">
    <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet">
-    <g>
-     <rect class="lk" x="10" y="8" width="68" height="34" rx="6"/><rect class="lk" x="86" y="8" width="68" height="34" rx="6"/><rect class="lk" x="162" y="8" width="68" height="34" rx="6"/><rect class="lk" x="238" y="8" width="68" height="34" rx="6"/>
-     <rect class="lk" x="10" y="50" width="68" height="34" rx="6"/><rect class="lk" x="86" y="50" width="68" height="34" rx="6"/><rect class="lk" x="162" y="50" width="68" height="34" rx="6"/><rect class="lk" x="238" y="50" width="68" height="34" rx="6"/>
-     <rect class="hl" x="86" y="8" width="68" height="34" rx="6" style="animation-delay:0s"/>
-     <rect class="hl" x="238" y="50" width="68" height="34" rx="6" style="animation-delay:-1.8s"/>
-     <rect class="hl" x="10" y="50" width="68" height="34" rx="6" style="animation-delay:-3.6s"/>
-     <text x="44" y="29" font-size="11" text-anchor="middle">#1</text><text x="120" y="29" font-size="11" text-anchor="middle">#2</text><text x="196" y="29" font-size="11" text-anchor="middle">#3</text><text x="272" y="29" font-size="11" text-anchor="middle">#4</text>
-     <text x="44" y="71" font-size="11" text-anchor="middle">#5</text><text x="120" y="71" font-size="11" text-anchor="middle">#6</text><text x="196" y="71" font-size="11" text-anchor="middle">#7</text><text x="272" y="71" font-size="11" text-anchor="middle">#8</text>
-    </g>
-    <rect x="10" y="102" width="92" height="30" rx="15" fill="#1a1650" stroke="#ffd45e" stroke-width="1.4"/><text x="56" y="121" font-size="11" text-anchor="middle" style="fill:#ffd45e">키 user:7</text>
-    <line class="ar" x1="108" y1="117" x2="204" y2="117"/><path d="M204 111l9 6-9 6z" fill="#ffd45e"/>
-    <rect class="vl" x="218" y="102" width="92" height="30" rx="15" fill="#1a1650" stroke="#4ee08f" stroke-width="1.4"/><text class="kr vl" x="264" y="121" font-size="11" text-anchor="middle" style="fill:#4ee08f">값 로그인 중</text>
+    <rect class="lk" x="10" y="8" width="68" height="34" rx="6"/><rect class="lk" x="86" y="8" width="68" height="34" rx="6"/><rect class="lk" x="162" y="8" width="68" height="34" rx="6"/><rect class="lk" x="238" y="8" width="68" height="34" rx="6"/>
+    <rect class="lk" x="10" y="50" width="68" height="34" rx="6"/><rect class="lk" x="86" y="50" width="68" height="34" rx="6"/><rect class="lk" x="162" y="50" width="68" height="34" rx="6"/><rect class="lk" x="238" y="50" width="68" height="34" rx="6"/>
+    <rect class="hlk on" x="86" y="8" width="68" height="34" rx="6" style="animation-delay:0s"/>
+    <rect class="hlk" x="238" y="50" width="68" height="34" rx="6" style="animation-delay:-1.8s"/>
+    <rect class="hlk" x="10" y="50" width="68" height="34" rx="6" style="animation-delay:-3.6s"/>
+    <g text-anchor="middle" font-size="14"><text x="44" y="31">#1</text><text x="120" y="31">#2</text><text x="196" y="31">#3</text><text x="272" y="31">#4</text><text x="44" y="73">#5</text><text x="120" y="73">#6</text><text x="196" y="73">#7</text><text x="272" y="73">#8</text></g>
+    <rect x="8" y="100" width="96" height="32" rx="12" fill="#fff0a0" stroke="#1f2a5a" stroke-width="2"/><text x="56" y="121" text-anchor="middle">키 user:7</text>
+    <path class="arw" d="M110 116H200"/><path d="M200 108l11 8-11 8" fill="none" stroke="#1f2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="vl"><rect x="216" y="100" width="96" height="32" rx="12" fill="#d2efb6" stroke="#1f2a5a" stroke-width="2"/><text x="264" y="121" text-anchor="middle">값 로그인 중</text></g>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#4ee08f;--d:5.2s;--o:-2.2s">
-  <div class="hd"><span class="no mono">03</span><h2>문서형</h2><span class="pl">모양이 자유</span></div>
+ <section class="c" style="--g:var(--gr)">
+  <div class="hd"><span class="no">3</span><h2><span class="hl">문서형</span></h2><span class="pl">모양이 자유</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">JSON 같은 문서를 통째로 저장해요. 문서마다 항목이 달라도 돼요.</p>
-  <p class="an">비유: <b>서류철 한 장씩</b>. 장마다 적힌 칸이 달라도 괜찮아요.</p>
-  <p class="wn"><b>언제:</b> 모양이 제각각이고 자주 바뀌는 데이터.</p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an"><b>서류철 한 장씩</b>. 장마다 적힌 칸이 달라도 괜찮아요.</p>
+  <p class="wn">언제: 모양이 제각각이고 자주 바뀌는 데이터.</p>
   <div class="ex"><span class="k">예</span><span class="pill">MongoDB</span><span class="pill">DocumentDB</span></div>
   <div class="st" role="img" aria-label="항목 수가 서로 다른 세 장의 문서가 위아래로 살짝 움직이는 그림">
    <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet">
-    <g class="dc"><path class="pg" d="M10 22h24l6 8h58v88H10z"/><g font-size="9"><text x="18" y="48">{</text><text class="kr" x="24" y="64">"이름":"하나"</text><text x="24" y="80">"나이":20</text><text x="18" y="96">}</text></g></g>
-    <g class="dc"><path class="pg" d="M112 22h24l6 8h58v88H112z"/><g font-size="9"><text x="120" y="48">{</text><text class="kr" x="126" y="64">"이름":"두리"</text><text class="kr" x="126" y="80">"취미":["책"]</text><text class="kr" x="126" y="96">"나이":31</text><text x="120" y="112">}</text></g></g>
-    <g class="dc"><path class="pg" d="M214 22h24l6 8h58v88H214z"/><g font-size="9"><text x="222" y="48">{</text><text class="kr" x="228" y="64">"이름":"세나"</text><text class="kr" x="228" y="80">"주소":{…}</text><text x="222" y="96">}</text></g></g>
-    <text class="kr" x="160" y="140" font-size="10" text-anchor="middle" style="fill:var(--g)">표처럼 칸을 미리 정하지 않아요</text>
+    <g class="dc"><path class="pg" fill="#c3e4fa" d="M10 20h24l6 8h58v88H10z"/><g font-size="11"><text x="18" y="48" class="m">{</text><text x="24" y="66">"이름":"하나"</text><text x="24" y="84">"나이":20</text><text x="18" y="102" class="m">}</text></g></g>
+    <g class="dc"><path class="pg" fill="#ffd0e0" d="M112 20h24l6 8h58v88H112z"/><g font-size="11"><text x="120" y="48" class="m">{</text><text x="126" y="64">"이름":"두리"</text><text x="126" y="80">"취미":["책"]</text><text x="126" y="96">"나이":31</text><text x="120" y="112" class="m">}</text></g></g>
+    <g class="dc"><path class="pg" fill="#fff0a0" d="M214 20h24l6 8h58v88H214z"/><g font-size="11"><text x="222" y="48" class="m">{</text><text x="228" y="66">"이름":"세나"</text><text x="228" y="84">"주소":{..}</text><text x="222" y="102" class="m">}</text></g></g>
+    <text x="160" y="140" text-anchor="middle">표처럼 칸을 미리 정하지 않아요</text>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#ff6fb5;--d:4.8s;--o:-0.8s">
-  <div class="hd"><span class="no mono">04</span><h2>그래프</h2><span class="pl">점과 선</span></div>
+ <section class="c" style="--g:var(--pk)">
+  <div class="hd"><span class="no">4</span><h2><span class="hl">그래프</span></h2><span class="pl">점과 선</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">점(사람·물건)과 선(관계)으로 저장해서, 관계를 따라가는 질문에 강해요.</p>
-  <p class="an">비유: <b>인맥 지도</b>. 친구의 친구를 찾아 친구를 추천해요.</p>
-  <p class="wn"><b>언제:</b> 관계 자체가 중요한 일. 추천, 소셜 연결.</p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an"><b>인맥 지도</b>. 친구의 친구를 찾아 친구를 추천해요.</p>
+  <p class="wn">언제: 관계 자체가 중요한 일. 추천, 소셜 연결.</p>
   <div class="ex"><span class="k">예</span><span class="pill">Neptune</span><span class="pill">Neo4j</span></div>
   <div class="st" role="img" aria-label="나와 친구 두 명, 친구의 친구가 선으로 이어지고 추천 선이 깜빡이는 그림">
    <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet">
-    <line class="ed" x1="70" y1="75" x2="160" y2="35"/><line class="ed" x1="70" y1="75" x2="160" y2="115"/><line class="ed" x1="160" y1="35" x2="250" y2="75"/><line class="ed" x1="160" y1="115" x2="250" y2="75"/>
-    <path class="rec" d="M70 75 Q160 75 250 75"/>
-    <circle class="dot g1 f" cx="70" cy="75" r="3.5"/><circle class="dot g2 f" cx="160" cy="35" r="3.5"/>
-    <circle class="nd" cx="70" cy="75" r="17"/><circle class="nd" cx="160" cy="35" r="14"/><circle class="nd" cx="160" cy="115" r="14"/>
-    <circle class="nd nn nb f" cx="250" cy="75" r="17" style="fill:#2a1245"/>
-    <g class="kr" font-size="10" text-anchor="middle"><text x="70" y="79">나</text><text x="160" y="39">A</text><text x="160" y="119">B</text><text x="250" y="79">새</text></g>
-    <text class="kr" x="160" y="68" font-size="10" text-anchor="middle" style="fill:var(--k)">추천?</text>
-    <text class="kr" x="160" y="146" font-size="9.5" text-anchor="middle" style="fill:#b9b2e6">A, B 가 모두 아는 사람이에요</text>
+    <path class="ed" d="M70 75L160 35M70 75L160 115M160 35L250 75M160 115L250 75"/>
+    <path class="rec" d="M70 75Q160 75 250 75"/>
+    <circle class="nd" fill="#c3e4fa" cx="70" cy="75" r="18"/><circle class="nd" fill="#fff" cx="160" cy="35" r="15"/><circle class="nd" fill="#fff" cx="160" cy="115" r="15"/>
+    <circle class="nd nb f" fill="#ffd0e0" cx="250" cy="75" r="18"/>
+    <circle class="dot g1 f" cx="70" cy="75" r="4"/><circle class="dot g2 f" cx="160" cy="35" r="4"/>
+    <g text-anchor="middle" font-size="14"><text x="70" y="80">나</text><text x="160" y="40">A</text><text x="160" y="120">B</text><text x="250" y="80">새</text></g>
+    <text x="160" y="67" text-anchor="middle" font-size="14" style="fill:#c0305c">추천?</text>
+    <text class="s" x="160" y="146" text-anchor="middle">A, B 가 모두 아는 사람이에요</text>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#5b9dff;--d:5.6s;--o:-2.8s">
-  <div class="hd"><span class="no mono">05</span><h2>시계열</h2><span class="pl">시간 순서로 쌓여요</span></div>
+ <section class="c" style="--g:var(--sk)">
+  <div class="hd"><span class="no">5</span><h2><span class="hl">시계열</span></h2><span class="pl">시간 순서로 쌓여요</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">시간이 붙은 수치를 차곡차곡 쌓고, 기간별로 보는 데 강해요.</p>
-  <p class="an">비유: <b>체온 기록표</b>. 매 시각 값을 한 줄씩 적어요.</p>
-  <p class="wn"><b>언제:</b> 센서, 서버 지표처럼 시간별 수치.</p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an"><b>체온 기록표</b>. 매 시각 값을 한 줄씩 적어요.</p>
+  <p class="wn">언제: 센서, 서버 지표처럼 시간별 수치.</p>
   <div class="ex"><span class="k">예</span><span class="pill">Timestream</span><span class="pill">InfluxDB</span></div>
   <div class="st" role="img" aria-label="시간이 지날수록 선이 오른쪽으로 이어지며 그려지는 기록 그래프">
    <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet">
-    <line x1="30" y1="12" x2="30" y2="116" stroke="rgba(155,140,255,.5)"/><line x1="30" y1="116" x2="310" y2="116" stroke="rgba(155,140,255,.5)"/>
-    <line class="tk" x1="86" y1="116" x2="86" y2="108"/><line class="tk" x1="142" y1="116" x2="142" y2="108"/><line class="tk" x1="198" y1="116" x2="198" y2="108"/><line class="tk" x1="254" y1="116" x2="254" y2="108"/>
+    <path class="ax" d="M30 12V116H310"/>
+    <path class="tkm" d="M86 116V108M142 116V108M198 116V108M254 116V108"/>
     <path class="ln bg" d="M30 90L58 78L86 84L114 56L142 66L170 40L198 52L226 32L254 48L282 28"/>
     <path class="ln dr" pathLength="100" d="M30 90L58 78L86 84L114 56L142 66L170 40L198 52L226 32L254 48L282 28"/>
-    <circle class="f hd2" cx="282" cy="28" r="5"/>
-    <text class="kr" x="170" y="136" font-size="10" text-anchor="middle" style="fill:#b9b2e6">시간 →</text><text class="kr" x="40" y="24" font-size="10" style="fill:var(--g)">수치</text>
+    <circle class="f hd2" cx="282" cy="28" r="6"/>
+    <text class="s" x="170" y="138" text-anchor="middle">시간이 흘러요</text><path d="M214 134H236M230 129l6 5-6 5" fill="none" stroke="#1f2a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="s" x="38" y="24">수치</text>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#ff9a5e;--d:5.4s;--o:-3.4s">
-  <div class="hd"><span class="no mono">06</span><h2>분석용 (웨어하우스)</h2><span class="pl">큰 집계</span></div>
+ <section class="c" style="--g:var(--or)">
+  <div class="hd"><span class="no">6</span><h2><span class="hl">분석용 (웨어하우스)</span></h2><span class="pl">큰 집계</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">쌓인 기록을 한꺼번에 읽어 합계·평균을 내는 데 강해요.</p>
-  <p class="an">비유: <b>연말 결산 장부</b>. 1년치를 모아 한 번에 계산해요.</p>
-  <p class="wn"><b>언제:</b> 큰 합계·평균, 보고서, 분석.</p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an"><b>연말 결산 장부</b>. 1년치를 모아 한 번에 계산해요.</p>
+  <p class="wn">언제: 큰 합계·평균, 보고서, 분석.</p>
   <div class="ex"><span class="k">예</span><span class="pill">Redshift</span></div>
   <div class="st" role="img" aria-label="길이가 다른 많은 기록 막대가 모여 하나의 합계 상자로 흘러드는 그림">
    <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet">
-    <g>
-     <rect class="rb" x="10" y="14" width="80" height="12" rx="3" style="animation-delay:0s"/><rect class="rb" x="10" y="32" width="56" height="12" rx="3" style="animation-delay:-.5s"/><rect class="rb" x="10" y="50" width="92" height="12" rx="3" style="animation-delay:-1s"/>
-     <rect class="rb" x="10" y="68" width="68" height="12" rx="3" style="animation-delay:-1.5s"/><rect class="rb" x="10" y="86" width="86" height="12" rx="3" style="animation-delay:-2s"/><rect class="rb" x="10" y="104" width="48" height="12" rx="3" style="animation-delay:-2.5s"/>
-    </g>
+    <rect class="rb" x="10" y="14" width="80" height="12" rx="3" style="animation-delay:0s"/><rect class="rb" x="10" y="32" width="56" height="12" rx="3" style="animation-delay:-.5s"/><rect class="rb" x="10" y="50" width="92" height="12" rx="3" style="animation-delay:-1s"/>
+    <rect class="rb" x="10" y="68" width="68" height="12" rx="3" style="animation-delay:-1.5s"/><rect class="rb" x="10" y="86" width="86" height="12" rx="3" style="animation-delay:-2s"/><rect class="rb" x="10" y="104" width="48" height="12" rx="3" style="animation-delay:-2.5s"/>
     <path class="fn" d="M108 20L190 56M108 62L190 62M108 110L190 74"/>
-    <circle class="fd" cx="112" cy="20" r="3"/><circle class="fd" cx="112" cy="62" r="3" style="animation-delay:-.8s;animation-name:fb"/><circle class="fd" cx="112" cy="110" r="3" style="animation-delay:-1.6s;animation-name:fc"/>
-    <rect class="sm" x="194" y="36" width="116" height="52" rx="12"/>
-    <text x="252" y="58" font-size="16" text-anchor="middle" style="fill:var(--g)">Σ</text><text class="kr" x="252" y="77" font-size="11" text-anchor="middle">합계 · 평균</text>
-    <text class="kr" x="160" y="140" font-size="10" text-anchor="middle" style="fill:#b9b2e6">기록 하나보다 전체를 훑는 일에 맞아요</text>
+    <circle class="fd" cx="112" cy="20" r="3.5"/><circle class="fd" cx="112" cy="62" r="3.5" style="animation-delay:-.9s;animation-name:fb"/><circle class="fd" cx="112" cy="110" r="3.5" style="animation-delay:-1.8s;animation-name:fc"/>
+    <rect class="sm" x="194" y="34" width="116" height="56" rx="14"/>
+    <text x="252" y="68" text-anchor="middle" font-size="15">합계 · 평균</text>
+    <text class="s" x="160" y="140" text-anchor="middle">기록 하나보다 전체를 훑는 일에 맞아요</text>
    </svg>
   </div>
  </section>
 
- <section class="c wide" style="--g:#ff5d6c;--d:4.6s;--o:-1.6s">
-  <div class="hd"><span class="no mono">07</span><h2>인메모리 캐시</h2><span class="pl">메모리에 잠깐</span></div>
-  <p class="ds" style="min-height:0">자주 읽는 값을 빠른 메모리에 잠깐 두는 용도예요. 원본은 다른 DB 가 지켜요. (Redis, Memcached)</p>
-  <div class="st" style="height:92px" role="img" aria-label="앱이 빠른 메모리 캐시와 자주 오가고, 느린 DB 와는 가끔 오가는 그림">
+ <section class="c wide" style="--g:var(--pk)">
+  <div class="hd"><span class="no">7</span><h2><span class="hl">인메모리 캐시</span></h2><span class="pl">메모리에 잠깐</span></div>
+  <span class="lb k">핵심 포인트</span>
+  <p class="ds">자주 읽는 값을 빠른 메모리에 잠깐 두는 용도예요. 원본은 다른 DB 가 지켜요. (Redis, Memcached)</p>
+  <div class="st s7" style="margin-top:12px" role="img" aria-label="앱이 빠른 메모리 캐시와 자주 오가고, 느린 DB 와는 가끔 오가는 그림">
    <div class="ca">
-    <div class="bx" style="--c:#5b9dff">앱</div>
-    <div class="wire w1" style="--c:#ff5d6c"><i></i><i></i></div>
-    <div class="bx fast" style="--c:#ff5d6c;--g:#ff5d6c">메모리 캐시<small>빠름</small></div>
-    <div class="wire w2" style="--c:#8d86c4"><i></i></div>
-    <div class="bx" style="--c:#8d86c4">원본 DB<small>느리지만 믿음직</small></div>
+    <div class="bx" style="--c:var(--sk)">앱</div>
+    <div class="wire w1"><i></i><i></i></div>
+    <div class="bx fast" style="--c:var(--pk)">메모리 캐시<small>빠름</small></div>
+    <div class="wire w2"><i></i></div>
+    <div class="bx" style="--c:var(--lv)">원본 DB<small>느리지만 믿음직</small></div>
    </div>
   </div>
  </section>
 
- <section class="c wide" style="--g:#c7a9ff;--d:5s;--o:-0.4s">
-  <div class="hd"><span class="no mono">08</span><h2>고르는 기준</h2><span class="pl">한 장 요약</span></div>
-  <p class="ds" style="min-height:0">내 데이터가 어떤 모양이고 어떻게 쓰이는지로 골라요.</p>
-  <div class="st s8" style="height:166px" role="img" aria-label="상황별 추천: 정확해야 하면 관계형, 빠른 조회는 키-값, 모양이 제각각이면 문서형, 관계가 중요하면 그래프, 시간별 수치는 시계열, 큰 합계는 분석용">
+ <section class="c wide" style="--g:var(--lv)">
+  <div class="hd"><span class="no">8</span><h2><span class="hl">고르는 기준</span></h2><span class="pl">한 장 요약</span></div>
+  <span class="lb k">핵심 포인트</span>
+  <p class="ds">내 데이터가 어떤 모양이고 어떻게 쓰이는지로 골라요.</p>
+  <div class="st s8" style="margin-top:12px" role="img" aria-label="상황별 추천: 정확해야 하면 관계형, 빠른 조회는 키-값, 모양이 제각각이면 문서형, 관계가 중요하면 그래프, 시간별 수치는 시계열, 큰 합계는 분석용">
    <div class="pk">
-    <div class="rw" style="--g:#9b8cff"><span>돈·주문처럼 정확해야 하면</span><em style="--d:2.2s">→</em><b class="pill" style="--o:0s">관계형</b></div>
-    <div class="rw" style="--g:#ffd45e"><span>아주 빠른 조회·세션이면</span><em style="--d:2.6s">→</em><b class="pill" style="--o:-.7s">키-값</b></div>
-    <div class="rw" style="--g:#4ee08f"><span>모양이 제각각이면</span><em style="--d:2s">→</em><b class="pill" style="--o:-1.4s">문서형</b></div>
-    <div class="rw" style="--g:#ff6fb5"><span>관계 자체가 중요하면</span><em style="--d:2.9s">→</em><b class="pill" style="--o:-2.1s">그래프</b></div>
-    <div class="rw" style="--g:#5b9dff"><span>시간별 수치면</span><em style="--d:2.4s">→</em><b class="pill" style="--o:-2.8s">시계열</b></div>
-    <div class="rw" style="--g:#ff9a5e"><span>큰 합계·분석이면</span><em style="--d:3.1s">→</em><b class="pill" style="--o:-3.5s">분석용</b></div>
+    <div class="rw"><span>돈·주문처럼 정확해야 하면</span><svg viewBox="0 0 18 12" style="--d:2.2s"><path d="M1 6h14M11 1.5L16 6l-5 4.5"/></svg><b class="pill" style="--h:var(--lv);--o:0s">관계형</b></div>
+    <div class="rw"><span>아주 빠른 조회·세션이면</span><svg viewBox="0 0 18 12" style="--d:2.6s"><path d="M1 6h14M11 1.5L16 6l-5 4.5"/></svg><b class="pill" style="--h:var(--yl);--o:-.7s">키-값</b></div>
+    <div class="rw"><span>모양이 제각각이면</span><svg viewBox="0 0 18 12" style="--d:2s"><path d="M1 6h14M11 1.5L16 6l-5 4.5"/></svg><b class="pill" style="--h:var(--gr);--o:-1.4s">문서형</b></div>
+    <div class="rw"><span>관계 자체가 중요하면</span><svg viewBox="0 0 18 12" style="--d:2.9s"><path d="M1 6h14M11 1.5L16 6l-5 4.5"/></svg><b class="pill" style="--h:var(--pk);--o:-2.1s">그래프</b></div>
+    <div class="rw"><span>시간별 수치면</span><svg viewBox="0 0 18 12" style="--d:2.4s"><path d="M1 6h14M11 1.5L16 6l-5 4.5"/></svg><b class="pill" style="--h:var(--sk);--o:-2.8s">시계열</b></div>
+    <div class="rw"><span>큰 합계·분석이면</span><svg viewBox="0 0 18 12" style="--d:3.1s"><path d="M1 6h14M11 1.5L16 6l-5 4.5"/></svg><b class="pill" style="--h:var(--or);--o:-3.5s">분석용</b></div>
    </div>
   </div>
  </section>

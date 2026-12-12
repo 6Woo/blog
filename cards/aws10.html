@@ -1,60 +1,64 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AWS 핵심 개념 10개 · 도시로 보는 클라우드</title><meta name="color-scheme" content="dark">
-<style>:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#5ee6b0;--fm:ui-monospace,"SF Mono",Menlo,monospace}
+<title>AWS 핵심 개념 10개 · 도시로 보는 클라우드</title>
+<style>:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--tx:var(--ink);--mono:ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-body{background:radial-gradient(90% 50% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1100px;margin:0 auto;padding:14px 12px 18px}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1100px;margin:0 auto;padding:34px 16px 28px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
 svg text{font-family:inherit}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible,.c:focus-visible{outline:2px solid var(--k);outline-offset:2px}
-header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:2px 96px 8px 4px}
-.tag{font:700 12px var(--fm);color:#b9adff;border:1px solid rgba(155,140,255,.6);border-radius:6px;padding:3px 9px;background:rgba(155,140,255,.1)}
-h1{font-size:20px;font-weight:900;letter-spacing:-.03em}
-.hint{font-size:12px;color:var(--mono);font-weight:600}
-#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:272px;gap:14px;padding:8px}
-.c{--g:#9b7bff;position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:20px;padding:12px 16px 12px;text-align:center;cursor:pointer;box-shadow:0 0 14px color-mix(in srgb,var(--g) 14%,transparent);transition:transform .45s,box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent;min-width:0}
-.c:nth-child(3n+2){--g:#ff6fb5}.c:nth-child(3n){--g:#5b9dff}
-.c:hover{border-color:var(--g)}
-.nb{position:absolute;top:12px;left:14px;font:800 13px var(--fm);color:#0d0b24;background:var(--g);border-radius:99px;min-width:28px;padding:2px 9px}
-.c h2{font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
-.c .sb{font:600 12px var(--fm);color:var(--sub);margin-top:2px}
-svg.d{display:block;width:100%;height:150px;margin:14px auto 0;flex:none;overflow:visible}
-.an{margin-top:auto;font-size:13.5px;font-weight:600;color:#d3cdf3;line-height:1.4}
-.an span{font:700 11px var(--fm);color:#0d0b24;background:var(--g);border-radius:99px;padding:1px 9px;margin-right:6px;white-space:nowrap}
-.fn{text-align:center;font-size:12px;color:#8f89bf;margin-top:8px}
-html[data-mo=off] .c{transition:none}
-.bx{fill:#171350;stroke:var(--p);stroke-opacity:.6;stroke-width:1.4}
-.bb{fill:#1d1a5c;stroke:var(--b);stroke-width:1.5}
-.bo{fill:#1d1a5c;stroke:var(--k);stroke-width:1.4}
-.bg{fill:#0f0d31;stroke:var(--mono);stroke-opacity:.6;stroke-width:1.4}
-.bd{fill:#0f0d31;stroke:var(--mono);stroke-width:1.4;stroke-dasharray:4 3}
-.t{font-size:11.5px;font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}
-.tb{fill:var(--b)}.to{fill:var(--k)}
-.s1{font-size:10px;font-weight:600;fill:var(--mono);text-anchor:middle;dominant-baseline:central}
-.mo{font-family:var(--fm);font-size:10.5px;font-weight:600;fill:#e9e4ff;text-anchor:middle;dominant-baseline:central}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
+header{text-align:center;margin-top:10px}
+.tag{display:inline-block;font:700 14px var(--mono);border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;padding:0 9px;background:var(--lv);transform:rotate(-2deg)}
+h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;margin-top:6px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g,var(--yl)) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hint{display:block;font-size:18px;font-weight:700;color:var(--sub);margin:6px 0 22px}
+#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:6px}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.c h2{font-size:clamp(22px,2.6vw,25px);font-weight:800;line-height:1.3}
+.c .sb{font:700 13px var(--mono);color:var(--sub);padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.lb{display:inline-block;font-size:15px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:20px;font-weight:700;line-height:1.45;min-height:1.45em}
+.an{font-size:19px;font-weight:600;line-height:1.45;color:var(--sub);min-height:1.45em}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 4px}
+svg.d{display:block;width:100%;height:auto;aspect-ratio:320/110;margin-top:14px;padding:6px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.fn{text-align:center;font-size:16px;font-weight:700;color:var(--sub);margin-top:22px}
+.bx{fill:#fff;stroke:var(--ink);stroke-width:1.8}
+.bb{fill:var(--sk);stroke:var(--ink);stroke-width:1.8}
+.bo{fill:var(--pk);stroke:var(--ink);stroke-width:1.8}
+.bg{fill:#f1efe8;stroke:var(--ink);stroke-width:1.8}
+.bd{fill:#fff;stroke:var(--ink);stroke-opacity:.6;stroke-width:1.8;stroke-dasharray:5 4}
+.t{font-size:15px;font-weight:800;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.tb,.to{fill:var(--ink)}
+.s1{font-size:14.5px;font-weight:700;fill:var(--sub);text-anchor:middle;dominant-baseline:central}
+.mo{font-family:var(--mono);font-size:10.5px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .ts{text-anchor:start}
-.tm{fill:var(--bg);stroke:var(--p);stroke-opacity:.5;stroke-width:1.2}
-.ln{stroke:var(--p);stroke-opacity:.6;stroke-width:1.6;fill:none}
-.hd{fill:var(--p);fill-opacity:.8}
-.ld{stroke:var(--mono);stroke-opacity:.7;stroke-width:1.6;stroke-dasharray:4 4;fill:none}
-.dot{fill:var(--b);filter:drop-shadow(0 0 4px var(--b))}
-.dr{fill:var(--k);filter:drop-shadow(0 0 4px var(--k))}
-.wl{fill:var(--p)}.wd{fill:var(--mono);fill-opacity:.35}
-.pp{fill:var(--k);fill-opacity:.85}
+.tm{fill:#fff;stroke:var(--ink);stroke-width:1.8}
+.ln{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round}
+.hd{fill:var(--ink)}
+.ld{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:4 4;fill:none}
+.dot{fill:#e8567a;stroke:var(--ink);stroke-width:1.6}
+.dr{fill:var(--yl);stroke:var(--ink);stroke-width:1.6}
+.wl{fill:#f2c94c}.wd{fill:var(--ink);fill-opacity:.2}
+.pp{fill:var(--pk);stroke:var(--ink);stroke-width:1.6}
 .m{opacity:0}
 [style*="--kf"]{transform-box:fill-box;transform-origin:center}
 .bar{transform-origin:0 50%}
 [style*="--kf"]{animation:var(--kf) var(--du,3.5s) linear var(--dl,0s) infinite both}
 html[data-mo=off] [style*="--kf"]{animation:none}
-@media(max-width:900px){#g{grid-auto-rows:auto}}
-@media(max-width:600px){#g{grid-template-columns:minmax(0,1fr);gap:12px;padding:6px 2px}body{padding:12px 8px 20px}header{padding:36px 4px 6px}h1{font-size:19px}svg.d{height:auto}.c h2{font-size:19px}.an{font-size:13px;margin-top:8px}}
+@media(max-width:600px){body{padding:48px 12px 24px}#g{grid-template-columns:minmax(0,1fr)}.ds{min-height:0}.hint{font-size:17px}}
 </style></head><body>
 <button class="mt" id="mt" type="button" aria-pressed="false">움직임 끄기</button>
-<header><span class="tag">AWS CORE 10</span><h1>AWS 핵심 개념 10개, 도시에 빗대어 봐요</h1><span class="hint">카드마다 따로 움직여요</span></header>
+<header><span class="tag">AWS CORE 10</span><h1><span class="hl">AWS 핵심 개념 10개, 도시에 빗대어 봐요</span></h1><span class="hint">카드마다 따로 움직여요</span></header>
 <main id="g"></main>
 <p class="fn">그림 속 숫자(지연 시간·CPU 비율·인스턴스 크기·CIDR 등)는 이해를 돕기 위한 예시 값이에요.</p>
 <style id="kf"></style>
@@ -73,15 +77,15 @@ const G=(c,kf,inner,xs)=>`<g class="${c}" style="--kf:${kf};${xs||""}">${inner}<
 const T=(x,y,s,c,fs)=>`<text class="${c||"t"}" x="${x}" y="${y}"${fs?` style="font-size:${fs}px"`:""}>${s}</text>`;
 const R=(x,y,w,h,c,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r==null?9:r}"/>`;
 const B=(x,y,w,h,s,c,sub)=>R(x,y,w,h,c||"bx")+(sub?T(x+w/2,y+h/2-6,s)+T(x+w/2,y+h/2+8,sub,"s1"):T(x+w/2,y+h/2,s));
-const CK=(x,y,ok)=>`<g transform="translate(${x} ${y})"><circle r="7.5" fill="${ok?"#5ee6b0":"#ff6fb5"}"/><path d="${ok?"M-3.4 .2l2.5 2.7 4.3-5.4":"M-2.8 -2.8l5.6 5.6M2.8 -2.8l-5.6 5.6"}" stroke="#0d0b24" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const CK=(x,y,ok)=>`<g transform="translate(${x} ${y})"><circle r="7.5" fill="${ok?"#d2efb6":"#ffd0e0"}" stroke="#1f2a5a" stroke-width="1.8"/><path d="${ok?"M-3.4 .2l2.5 2.7 4.3-5.4":"M-2.8 -2.8l5.6 5.6M2.8 -2.8l-5.6 5.6"}" stroke="#1f2a5a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 const PL=(x,y,w,s,c)=>R(x,y,w,22,c,11)+T(x+w/2,y+11.5,s,"t "+(c=="bo"?"to":"tb"));
 const DOT=(x,y,c)=>`<circle class="${c||"dot"}" cx="${x}" cy="${y}" r="5.5"/>`;
 const PP=(x,y)=>`<circle class="pp" cx="${x}" cy="${y}" r="5"/><rect class="pp" x="${x-6}" y="${y+7}" width="12" height="15" rx="5"/>`;
 const BL=(x,y,w,h,c)=>{let s=R(x,y,w,h,c||"bx",3);const co=Math.max(1,Math.floor((w-4)/8)),ro=Math.max(1,Math.floor((h-4)/9)),ox=x+(w-co*8+3.5)/2;
 for(let i=0;i<ro;i++)for(let j=0;j<co;j++)s+=`<rect class="${(i*7+j*3)%3==0?"wl":"wd"}" x="${ox+j*8}" y="${y+5+i*9}" width="4.5" height="5" rx="1"/>`;return s};
-const HL=(x,y,w,h,col,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||10}" fill="none" stroke="${col||"#5b9dff"}" stroke-width="2.2" style="filter:drop-shadow(0 0 5px ${col||"#5b9dff"})"/>`;
+const HL=(x,y,w,h,col,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||10}" fill="none" stroke="#e8567a" stroke-width="2.8" stroke-dasharray="6 3"/>`;
 const SV=(x,y,w,l,c)=>R(x,y,w,26,c||"bx",7)+`<circle cx="${x+9}" cy="${y+9}" r="2.4" class="wl"/><circle cx="${x+9}" cy="${y+18}" r="2.4" class="wd"/>`+T(x+w/2+5,y+13,l);
-const TX=(x,y)=>R(x,y+8,44,14,"bb",5)+R(x+9,y,26,12,"bb",4)+R(x+17,y-5,10,5,"bo",2)+`<circle cx="${x+10}" cy="${y+24}" r="4" fill="#0d0b24" stroke="#5b9dff" stroke-width="1.6"/><circle cx="${x+34}" cy="${y+24}" r="4" fill="#0d0b24" stroke="#5b9dff" stroke-width="1.6"/>`;
+const TX=(x,y)=>R(x,y+8,44,14,"bb",5)+R(x+9,y,26,12,"bb",4)+R(x+17,y-5,10,5,"bo",2)+`<circle cx="${x+10}" cy="${y+24}" r="4" fill="#fff" stroke="#1f2a5a" stroke-width="1.8"/><circle cx="${x+34}" cy="${y+24}" r="4" fill="#fff" stroke="#1f2a5a" stroke-width="1.8"/>`;
 
 const C=[
 {t:"리전",s:"Region",an:"세계 곳곳의 도시 · 사용자와 가까운 리전을 고르면 지연이 짧아요",
@@ -99,7 +103,7 @@ const C=[
  return R(6,12,308,88,"bd",14)+T(18,22,"ap-northeast-2","s1 ts")+PL(130,1,60,"사용자","bb")+
  `<path class="ln" d="M160 24L61 34M160 24V32M160 24L259 34"/>`+
  Z(16,"A구역")+Z(115,"B구역")+Z(214,"C구역")+
- G("s",K("in",26),`<rect x="16" y="32" width="90" height="58" rx="10" fill="#0f0d31" fill-opacity=".92" stroke="#ff6fb5" stroke-width="1.6"/>`+T(61,83,"A구역","s1")+PL(27,48,68,"정전","bo")+CK(98,40,0))+
+ G("s",K("in",26),`<rect x="16" y="32" width="90" height="58" rx="10" fill="#ffd0e0" stroke="#1f2a5a" stroke-width="2.2"/>`+T(61,83,"A구역","s1")+PL(27,48,68,"정전","bo")+CK(98,40,0))+
  G("m",K("mv",8,22,-99,12),DOT(160,26))+
  G("m",K("mv",30,44,0,14),DOT(160,26))+G("m",K("mv",34,48,99,12),DOT(160,26))+
  G("m",K("mv",54,68,0,14),DOT(160,26))+G("m",K("mv",58,72,99,12),DOT(160,26))+
@@ -110,7 +114,7 @@ const C=[
  R(90,14,224,92,"bx",14)+PL(132,3,140,"VPC 10.0.0.0/16","bb")+
  R(100,28,204,34,"bb",9)+T(112,40,"퍼블릭 서브넷","t ts")+T(112,54,"인터넷과 연결돼요","s1 ts")+B(240,33,56,24,"웹","bg")+
  R(100,68,204,34,"bo",9)+T(112,80,"프라이빗 서브넷","t ts")+T(112,94,"인터넷 경로 없음","s1 ts")+
- `<ellipse cx="280" cy="76" rx="14" ry="5" class="bg"/><path class="bg" d="M266 76v16a14 5 0 0 0 28 0v-16" style="fill:#0f0d31"/><ellipse cx="280" cy="76" rx="14" ry="5" class="bg"/>`+T(280,88,"DB","mo")+
+ `<ellipse cx="280" cy="76" rx="14" ry="5" class="bg"/><path class="bg" d="M266 76v16a14 5 0 0 0 28 0v-16" style="fill:#fff"/><ellipse cx="280" cy="76" rx="14" ry="5" class="bg"/>`+T(280,88,"DB","mo")+
  G("m",K("mv",8,28,100,-2),DOT(58,46))+G("m",K("mv",40,58,28,18),DOT(58,58,"dr"))+
  G("s",K("in",30),CK(226,45,1))+G("s",K("in",60),CK(86,79,0))},
 {t:"컴퓨트",s:"Amazon EC2",an:"건물 빌려 쓰기 · 인스턴스 유형으로 vCPU와 메모리를 골라요",
@@ -124,7 +128,7 @@ const C=[
  return `<polygon points="122,32 217,8 312,32" class="bx"/>`+R(130,32,174,72,"bx",4)+T(217,25,"버킷: my-photos","mo")+sl+
  R(192,62,46,16,"bd",3)+G("s",K("in",44),R(192,62,46,16,"bb",3))+
  PP(34,42)+`<path class="ln" d="M6 100H120" style="stroke-opacity:.35"/>`+
- G("m",K("mv",8,40,157,10),R(50,48,16,20,"bb",3)+`<path d="M54 54h8M54 59h8" stroke="#5b9dff" stroke-width="1.6"/>`)+
+ G("m",K("mv",8,40,157,10),R(50,48,16,20,"bb",3)+`<path d="M54 54h8M54 59h8" stroke="#1f2a5a" stroke-width="1.6"/>`)+
  G("s",K("in",52),PL(4,80,122,"키: photos/trip.jpg","bb"))}},
 {t:"IAM",s:"Identity and Access Management",an:"시청이 발급한 신분증 · 정책으로 누가 어떤 리소스에 무슨 행동을 할지 정해요",
  v:()=>{const door=(x,n)=>R(x,56,60,46,"bg",6)+T(x+30,68,n,"mo")+`<circle cx="${x+50}" cy="82" r="2.4" class="wl"/>`;
@@ -138,41 +142,41 @@ const C=[
  v:()=>PP(24,42)+T(24,82,"사용자","s1")+`<path class="ln" d="M44 56H84"/>`+
  B(84,36,70,40,"LB","bb","로드 밸런서")+T(119,92,"하나의 입구","s1")+
  [[8,21],[42,55],[76,89]].map(([y,c],i)=>`<path class="ln" d="M154 56L230 ${c}"/>`+SV(230,y,80,"서버 "+(i+1))+
-  G("m",K("win",10+i*24,28+i*24),HL(227,y-3,86,32,"#5b9dff",9))+
+  G("m",K("win",10+i*24,28+i*24),HL(227,y-3,86,32,"#e8567a",9))+
   G("m",K("mv",8+i*24,18+i*24,40,0),DOT(48,56))+
   G("m",K("mv",20+i*24,32+i*24,76,c-56),DOT(156,56,"dr"))).join("")},
 {t:"오토 스케일링",s:"Auto Scaling Group (ASG)",an:"출퇴근 시간 증편 버스 · CPU가 목표(예: 70%)를 넘으면 서버를 늘려요",
- v:()=>{const bus=(x,y)=>R(x,y,46,24,"bb",6)+[0,1,2].map(i=>`<rect class="wl" x="${x+6+i*12}" y="${y+5}" width="8" height="6" rx="1.5"/>`).join("")+`<circle cx="${x+11}" cy="${y+24}" r="3" fill="#5b9dff"/><circle cx="${x+35}" cy="${y+24}" r="3" fill="#5b9dff"/>`;
+ v:()=>{const bus=(x,y)=>R(x,y,46,24,"bb",6)+[0,1,2].map(i=>`<rect class="wl" x="${x+6+i*12}" y="${y+5}" width="8" height="6" rx="1.5"/>`).join("")+`<circle cx="${x+11}" cy="${y+24}" r="3" fill="#1f2a5a"/><circle cx="${x+35}" cy="${y+24}" r="3" fill="#1f2a5a"/>`;
  const sl=[[160,29],[212,29],[264,29],[160,57],[212,57],[264,57]];
  return T(10,14,"CPU","t ts")+
- G("m",K("win",3,31),T(114,14,"30%","mo",12))+G("m",K("win",35,57),T(114,14,"50%","mo",12))+G("m",K("win",61,77),T(114,14,"70%","mo",12))+G("s",K("in",80),T(114,14,"85%","mo tb",12))+
+ G("m",K("win",3,31),T(114,14,"30%","mo",13))+G("m",K("win",35,57),T(114,14,"50%","mo",13))+G("m",K("win",61,77),T(114,14,"70%","mo",13))+G("s",K("in",80),T(114,14,"85%","mo tb",13))+
  R(6,24,120,12,"bg",6)+G("s bar",K("sx",8,80,41,100),R(6,24,102,12,"bb",6))+
- `<path d="M90 19V41" stroke="#ff6fb5" stroke-width="2" stroke-dasharray="3 2"/>`+T(90,50,"목표 70%","s1 to",10)+
- G("s",K("in",62),R(6,66,130,22,"bo",11)+T(71,77.5,"70% 초과 → 서버 추가","t to",10.5))+
+ `<path d="M90 19V41" stroke="#e8567a" stroke-width="2" stroke-dasharray="3 2"/>`+T(90,50,"목표 70%","s1 to",12)+
+ G("s",K("in",62),R(6,66,130,22,"bo",11)+T(71,77.5,"70% 초과 → 서버 추가","t to",12))+
  R(148,14,166,86,"bx",12)+PL(182,3,100,"오토 스케일링 그룹","bb")+
  sl.map(([x,y])=>R(x,y+0,46,24,"bd",6)).join("")+
  bus(160,29)+bus(212,29)+G("s",K("in",62),bus(264,29))+G("s",K("in",80),bus(160,57))+
- T(231,92,"버스 1대 = 서버 1대 · 최소 2 · 최대 6","s1",9.5)}},
+ T(231,92,"버스 1대 = 서버 1대 · 최소 2 · 최대 6","s1",11.5)}},
 {t:"서버리스",s:"AWS Lambda",an:"택시 호출, 탄 만큼 결제 · 요청이 올 때만 함수가 실행돼요, 서버 관리는 AWS가",
  v:()=>PP(30,64)+`<path class="ln" d="M6 94H150" style="stroke-opacity:.35"/>`+
  [[8,22],[34,48],[60,74]].map(([a,b],i)=>G("s",K("ar",a,b,80,0),TX(64,66))+G("m",K("win",a-2,a+10),PL(8,34,46,"호출","bo"))+G("s",K("in",b),R(156+i*52,18,46,22,"bb",11)+T(179+i*52,29.5,(i+1)+"회","mo tb"))).join("")+
  T(231,8,"함수 실행 횟수 (예시)","s1")+[0,1,2].map(i=>R(156+i*52,18,46,22,"bg",11)+T(179+i*52,29.5,(i+1)+"회","mo")).join("")+
- T(255,62,"요청이 없으면","s1")+T(255,76,"실행도 요금도 없어요","s1")+T(255,94,"서버 관리 없음","t tb",11)},
+ T(255,62,"요청이 없으면","s1")+T(255,76,"실행도 요금도 없어요","s1")+T(255,94,"서버 관리 없음","t tb",13)},
 {t:"모니터링",s:"Amazon CloudWatch",an:"도시 관제실 · 지표(예: p95 지연)가 임계값을 넘으면 알람을 울려요",
  v:()=>{const d="M16 82L52 78L88 84L122 72L150 58L172 36L196 18";
  return R(6,6,212,98,"tm",10)+T(14,17,"p95 지연","s1 ts")+
- `<path d="M14 40H210" stroke="#ff6fb5" stroke-width="1.5" stroke-dasharray="4 3"/>`+T(14,31,"임계값 300ms (예시)","s1 to ts")+
+ `<path d="M14 40H210" stroke="#e8567a" stroke-width="1.5" stroke-dasharray="4 3"/>`+T(14,31,"임계값 300ms (예시)","s1 to ts")+
  `<clipPath id="cp"><rect x="0" y="0" width="320" height="40"/></clipPath>`+
- `<path class="s" style="--kf:${K("dr",6,56)}" d="${d}" pathLength="100" fill="none" stroke="#5b9dff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100"/>`+
- `<path class="s" style="--kf:${K("dr",6,56)}" d="${d}" pathLength="100" fill="none" stroke="#ff6fb5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100" clip-path="url(#cp)"/>`+
- `<path d="M14 94H210" class="ln" style="stroke-opacity:.3"/>`+T(114,99,"시간 →","s1",9)+
+ `<path class="s" style="--kf:${K("dr",6,56)}" d="${d}" pathLength="100" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100"/>`+
+ `<path class="s" style="--kf:${K("dr",6,56)}" d="${d}" pathLength="100" fill="none" stroke="#e8567a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100" clip-path="url(#cp)"/>`+
+ `<path d="M14 94H210" class="ln" style="stroke-opacity:.3"/>`+T(114,99,"시간 →","s1",11.5)+
  R(228,6,86,98,"tm",10)+
  G("m",K("win",3,50),CK(271,34,1)+PL(240,62,62,"정상","bb"))+
- G("s",K("in",54),`<path d="M271 17c-9 0-13 7-13 15v8l-4 6h34l-4-6v-8c0-8-4-15-13-15z" fill="#ff6fb5" style="filter:drop-shadow(0 0 5px #ff6fb5)"/><circle cx="271" cy="51" r="3.4" fill="#ff6fb5"/>`+PL(240,62,62,"알람","bo")+T(271,92,"알림 발송","s1"))}}
+ G("s",K("in",54),`<path d="M271 17c-9 0-13 7-13 15v8l-4 6h34l-4-6v-8c0-8-4-15-13-15z" fill="#ffd0e0" stroke="#1f2a5a" stroke-width="2.2" stroke-linejoin="round"/><circle cx="271" cy="51" r="3.4" fill="#e8567a" stroke="#1f2a5a" stroke-width="1.4"/>`+PL(240,62,62,"알람","bo")+T(271,92,"알림 발송","s1"))}}
 ];
 const DU=[3.4,4.3,3.7,4.9,3.9,5.2,4.5,3.6,4.8,4.1],DL=[0.4,2.6,1.1,3.8,0.2,4.4,2.0,3.0,1.6,3.3];
 const g=document.getElementById("g");
-g.innerHTML=C.map((c,i)=>`<div class="c" style="--du:${DU[i]}s;--dl:-${DL[i]}s" role="group" aria-label="${i+1}. ${c.t} ${c.s}. ${c.an}"><span class="nb">${i+1}</span><h2>${c.t}</h2><p class="sb">${c.s}</p><svg class="d" viewBox="0 0 320 110" aria-hidden="true">${c.v()}</svg><p class="an"><span>비유</span>${c.an}</p></div>`).join("");
+g.innerHTML=C.map((c,i)=>{const [a,p]=c.an.split(" · ");return `<div class="c" style="--du:${DU[i]}s;--dl:-${DL[i]}s;--g:var(--${["yl","pk","sk","gr","lv"][i%5]})" role="group" aria-label="${i+1}. ${c.t} ${c.s}. ${c.an}"><div class="hd"><span class="no">${i+1}</span><h2><span class="hl">${c.t}</span></h2></div><p class="sb">${c.s}</p><span class="lb k">핵심 포인트</span><p class="ds">${p}</p><hr class="sep"><span class="lb u">쉬운 비유</span><p class="an">${a}</p><svg class="d" viewBox="0 0 320 110" role="img" aria-label="${c.t} 그림">${c.v()}</svg></div>`}).join("");
 document.getElementById("kf").textContent=Object.values(KF).join("");
 const cs=[...g.children],H=document.documentElement,mt=document.getElementById("mt");
 const off=()=>H.dataset.mo=="off";

@@ -3,269 +3,288 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AWS 로그·감사·보안 감시 서비스, 헷갈리는 것들</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--or:#ffdcbc;--tl:#bfeee6;--g:#fff0a0}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
-body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html{background:var(--bg)}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(24px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:17px;font-weight:700;line-height:1.5;min-height:calc(1.5em*2)}
+.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub);min-height:calc(1.5em*2)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.an i{font-style:normal}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.st{position:relative;margin-top:12px;height:190px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.st.w7{height:200px}
+.st svg{display:block;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.st svg text{stroke:none;fill:var(--ink);font-family:inherit;font-weight:700;font-size:13px}
+.st svg .dim{fill:var(--sub);font-size:12px}
+.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
 .wide{grid-column:1/-1}
-.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
-@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
-.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
-.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
-.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
-.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
-.an b{color:var(--g)}
-.st{position:relative;height:150px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
-.st svg{display:block;width:100%;height:100%}
-svg text{font-size:10.5px;font-weight:700}
-.dim{fill:#8d86c4}
-.w7{height:190px}
-.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
-.cap b{color:#fff}
-/* 01 flow logs */
+.wide .ds,.wide .an{min-height:0}
+/* 01 */
 .fi{animation:fi 3s linear infinite}
-@keyframes fi{0%{transform:translateX(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateX(78px);opacity:0}}
+@keyframes fi{0%{transform:translateX(0);opacity:.2}15%{opacity:1}80%{opacity:1}100%{transform:translateX(82px);opacity:.2}}
 .fo{animation:fo 3.4s linear infinite}
-@keyframes fo{0%{transform:translateX(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateX(-78px);opacity:0}}
+@keyframes fo{0%{transform:translateX(0);opacity:.2}15%{opacity:1}80%{opacity:1}100%{transform:translateX(-86px);opacity:.2}}
 .rw{animation:rw 3.6s ease-in-out infinite}
-@keyframes rw{0%,100%{stroke-opacity:.3;fill-opacity:.1}50%{stroke-opacity:1;fill-opacity:.3}}
+@keyframes rw{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 .gate{animation:gt 2.6s ease-in-out infinite}
-@keyframes gt{0%,100%{opacity:.55}50%{opacity:1}}
-/* 02 config */
+@keyframes gt{0%,100%{opacity:.6}50%{opacity:1}}
+/* 02 */
 .tl{animation:tl 5s ease-in-out infinite}
-@keyframes tl{0%,100%{transform:translateX(0)}50%{transform:translateX(112px)}}
+@keyframes tl{0%,100%{transform:translateX(0)}50%{transform:translateX(120px)}}
 .vb{animation:vb 5s ease-in-out infinite}
-@keyframes vb{0%,100%{stroke-opacity:.35}50%{stroke-opacity:1}}
+@keyframes vb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .sw1{animation:sa 4s ease-in-out infinite}
-.sw2{animation:sb 4s ease-in-out infinite}
+.sw2{opacity:0;animation:sb 4s ease-in-out infinite}
 @keyframes sa{0%,45%{opacity:1}55%,95%{opacity:0}100%{opacity:1}}
 @keyframes sb{0%,45%{opacity:0}55%,95%{opacity:1}100%{opacity:0}}
 .kn{animation:kn 4s ease-in-out infinite}
-@keyframes kn{0%,45%{transform:translateX(0)}55%,95%{transform:translateX(10px)}100%{transform:translateX(0)}}
-/* 03 insights */
+@keyframes kn{0%,45%{transform:translateX(0)}55%,95%{transform:translateX(32px)}100%{transform:translateX(0)}}
+/* 03 */
 .sc{animation:sc 6s linear infinite}
 @keyframes sc{to{transform:translateY(-60px)}}
 .bar{transform-box:fill-box;transform-origin:50% 100%;animation:bar 3.2s ease-in-out infinite}
-@keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes bar{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
 .cur{animation:cur 1s steps(2) infinite}
 @keyframes cur{50%{opacity:0}}
-.hl{animation:hl 3s ease-in-out infinite}
-@keyframes hl{0%,100%{opacity:.45}50%{opacity:1}}
-/* 04 guardduty */
-.rd{transform-box:view-box;transform-origin:78px 72px;animation:rd 4s linear infinite}
+/* 04 */
+.rd{transform-box:view-box;transform-origin:68px 76px;animation:rd 4s linear infinite}
 @keyframes rd{to{transform:rotate(360deg)}}
 .pu{transform-box:fill-box;transform-origin:center;animation:pu 2.4s ease-in-out infinite}
-@keyframes pu{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.3);opacity:1}}
-.al{animation:al 1.8s ease-in-out infinite}
-@keyframes al{0%,100%{stroke-opacity:.4;fill-opacity:.12}50%{stroke-opacity:1;fill-opacity:.3}}
-/* 05 hub */
-.fl{stroke-dasharray:5 5;animation:fl 1.2s linear infinite}
-@keyframes fl{to{stroke-dashoffset:-20}}
+@keyframes pu{0%,100%{transform:scale(.85)}50%{transform:scale(1.25)}}
+.al{transform-box:fill-box;transform-origin:center;animation:al 1.8s ease-in-out infinite}
+@keyframes al{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg) scale(1.03)}}
+/* 05 */
+.fl{stroke-dasharray:5 6;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-22}}
 .hb{transform-box:fill-box;transform-origin:0 50%;animation:hb 3.6s ease-in-out infinite}
-@keyframes hb{0%,100%{transform:scaleX(.45)}50%{transform:scaleX(1)}}
-/* 06 xray */
-.pk{animation:pk 5s ease-in-out infinite}
-@keyframes pk{0%{transform:translateX(0)}20%{transform:translateX(80px)}32%{transform:translateX(160px)}78%{transform:translateX(240px)}100%{transform:translateX(240px)}}
+@keyframes hb{0%,100%{transform:scaleX(.5)}50%{transform:scaleX(1)}}
+/* 06 */
+.pkg{animation:pkg 5s ease-in-out infinite}
+@keyframes pkg{0%{transform:translateX(0)}20%{transform:translateX(84px)}32%{transform:translateX(168px)}78%,100%{transform:translateX(252px)}}
 .wf{transform-box:fill-box;transform-origin:0 50%;animation:wf 5s ease-in-out infinite}
-@keyframes wf{0%,100%{transform:scaleX(.6)}50%{transform:scaleX(1)}}
-.sl{animation:sl 1.6s ease-in-out infinite}
-@keyframes sl{0%,100%{stroke-opacity:.4}50%{stroke-opacity:1}}
-/* 07 pipeline (ordered) */
+@keyframes wf{0%,100%{transform:scaleX(.65)}50%{transform:scaleX(1)}}
+.sl{transform-box:fill-box;transform-origin:center;animation:sl 1.6s ease-in-out infinite}
+@keyframes sl{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+/* 07 */
 .nd{animation:nd 8s ease-in-out infinite;animation-delay:calc(var(--i)*2s)}
-@keyframes nd{0%,22%{opacity:1}30%,100%{opacity:.45}}
+@keyframes nd{0%,22%{opacity:1}30%,100%{opacity:.5}}
 .mv{animation:mv 8s linear infinite}
-@keyframes mv{0%{transform:translateX(0)}100%{transform:translateX(270px)}}
-.dr{stroke-dasharray:4 5;animation:fl 1.4s linear infinite}
-/* 08 summary */
-.sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:12px}
-.rw2{--g:#9b8cff;display:flex;align-items:center;gap:8px;min-width:0;border-radius:14px;border:1px solid color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--g) 9%,#0a0820);padding:8px 10px;animation:gl var(--d,4.4s) ease-in-out var(--o,0s) infinite}
-.rw2 span{flex:1;min-width:0;font-size:13px;font-weight:700}
-.rw2 i{font-style:normal;color:#8d86c4}
-.rw2 .pill{flex:none;font:800 11.5px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 16%,transparent);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-@media(max-width:640px){.w7{height:132px}body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}
-.sm{grid-template-columns:minmax(0,1fr)}.ds,.an{min-height:0}.hd .pl{margin-left:0}}
+@keyframes mv{0%{transform:translateX(0)}100%{transform:translateX(250px)}}
+.dr{stroke-dasharray:4 6;animation:fl 1.4s linear infinite}
+/* 08 */
+.sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-top:12px}
+.rw2{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0;padding:8px 12px;border:2px solid var(--ink);border-radius:12px 5px 13px 6px/6px 13px 5px 12px;background:var(--b,#fff);animation:wg var(--t,4s) ease-in-out var(--o,0s) infinite}
+@keyframes wg{0%,100%{transform:rotate(0)}50%{transform:rotate(-.8deg) translateX(2px)}}
+.rw2 span{flex:1 1 140px;min-width:0;font-size:16px;font-weight:700;line-height:1.4}
+.rw2 i{font-style:normal;color:var(--sub);font-weight:600}
+.rw2 em{font-style:normal;flex:none;font-size:14px;font-weight:800;padding:1px 10px;background:#fff;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px}
+@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.ds,.an{min-height:0}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}.st{height:170px}.st.w7{height:150px}.sm{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>AWS 로그·감사·보안 감시 서비스</em></h1>
+<h1><span class="hl" style="--g:var(--sk)">AWS 로그·감사·보안 감시 서비스</span></h1>
 <p class="lead">이름이 비슷해서 헷갈리는 것들, 하는 일로 가르면 쉬워요</p>
 
 <div class="grid">
- <section class="c" style="--g:#5b9dff;--d:4.4s;--o:-.8s">
-  <div class="hd"><span class="no mono">01</span><h2>VPC Flow Logs</h2><span class="pl">네트워크 통행 기록</span></div>
+ <section class="c" style="--g:var(--sk)">
+  <div class="hd"><span class="no">1</span><h2><span class="hl">VPC Flow Logs</span></h2><span class="pl">네트워크 통행 기록</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">네트워크 인터페이스를 지나간 트래픽을 기록해요. 누가 어디로 들어오고 나갔는지 알 수 있어요.</p>
-  <p class="an">비유: 건물 출입구에 놓인 <b>통행 기록부</b></p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an">건물 출입구에 놓인 <b>통행 기록부</b></p>
   <div class="st" role="img" aria-label="건물 출입구로 들어오고 나가는 점들이 오른쪽 기록부에 한 줄씩 남는 그림">
    <svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
-    <text x="14" y="18" class="dim">밖</text>
-    <rect x="100" y="20" width="92" height="110" rx="10" fill="#14224f" stroke="#5b9dff" stroke-opacity=".6"/>
-    <rect class="gate" x="96" y="55" width="8" height="40" rx="3" fill="#5b9dff"/>
-    <text x="146" y="78" text-anchor="middle" fill="#bcd6ff">내 서버</text>
-    <text x="100" y="146" text-anchor="middle" fill="#5b9dff" style="font-size:9.5px">출입구(ENI)</text>
-    <g fill="#5b9dff"><circle class="fi" cx="14" cy="65" r="4.5"/><circle class="fi" style="animation-delay:-1.5s" cx="14" cy="65" r="4.5"/></g>
-    <g fill="#ff6fb5"><circle class="fo" cx="94" cy="86" r="4.5"/><circle class="fo" style="animation-delay:-1.7s" cx="94" cy="86" r="4.5"/></g>
-    <rect x="212" y="20" width="108" height="110" rx="10" fill="#10143a" stroke="#9b8cff" stroke-opacity=".5"/>
-    <text x="266" y="38" text-anchor="middle" fill="#c7a9ff">기록부</text>
-    <g><rect class="rw" x="220" y="48" width="92" height="20" rx="6" fill="#4ee08f" stroke="#4ee08f"/><text x="228" y="62" fill="#c8ffe0">들어옴 · 허용</text>
-    <rect class="rw" style="animation-delay:-1.2s" x="220" y="74" width="92" height="20" rx="6" fill="#ff6fb5" stroke="#ff6fb5"/><text x="228" y="88" fill="#ffd0e6">들어옴 · 거부</text>
-    <rect class="rw" style="animation-delay:-2.4s" x="220" y="100" width="92" height="20" rx="6" fill="#5b9dff" stroke="#5b9dff"/><text x="228" y="114" fill="#cfe2ff">나감 · 허용</text></g>
+    <text x="12" y="20" class="dim">밖</text>
+    <rect x="108" y="26" width="84" height="100" rx="8" fill="#c3e4fa"/>
+    <rect class="gate" x="102" y="56" width="10" height="40" rx="3" fill="#fff0a0"/>
+    <text x="154" y="80" text-anchor="middle">내 서버</text>
+    <text x="104" y="144" text-anchor="middle" class="dim">출입구(ENI)</text>
+    <g fill="#7fb8ee"><circle class="fi" cx="14" cy="66" r="5"/><circle class="fi" style="animation-delay:-1.5s" cx="14" cy="66" r="5"/></g>
+    <g fill="#f58aa8"><circle class="fo" cx="98" cy="90" r="5"/><circle class="fo" style="animation-delay:-1.7s" cx="98" cy="90" r="5"/></g>
+    <rect x="206" y="24" width="116" height="104" rx="8" fill="#fffdf7"/>
+    <text x="264" y="44" text-anchor="middle">기록부</text>
+    <rect class="rw" x="214" y="52" width="100" height="22" rx="6" fill="#d2efb6"/><text x="222" y="68" style="font-size:12px">들어옴 · 허용</text>
+    <rect class="rw" style="animation-delay:-1.2s" x="214" y="78" width="100" height="22" rx="6" fill="#ffd0e0"/><text x="222" y="94" style="font-size:12px">들어옴 · 거부</text>
+    <rect class="rw" style="animation-delay:-2.4s" x="214" y="104" width="100" height="20" rx="6" fill="#c3e4fa"/><text x="222" y="119" style="font-size:12px">나감 · 허용</text>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#ff6fb5;--d:5.2s;--o:-2s">
-  <div class="hd"><span class="no mono">02</span><h2>AWS Config</h2><span class="pl">설정 변경 이력 · 점검</span></div>
+ <section class="c" style="--g:var(--pk)">
+  <div class="hd"><span class="no">2</span><h2><span class="hl">AWS Config</span></h2><span class="pl">설정 변경 이력 · 점검</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">리소스 설정이 어떻게 바뀌어 왔는지 기록하고, 정해 둔 규칙에 맞는지 평가해요.</p>
-  <p class="an">비유: 설정 <b>변경 이력 + 규정 점검표</b>. CloudTrail은 '누가 했나', Config는 '무엇이 어떻게 바뀌었나'예요</p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an">설정 <b>변경 이력 + 규정 점검표</b>. CloudTrail은 '누가 했나', Config는 '무엇이 어떻게 바뀌었나'예요</p>
   <div class="st" role="img" aria-label="설정이 버전별로 바뀌는 타임라인과 규칙에 적합, 부적합이 번갈아 표시되는 점검표 그림">
    <svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
-    <text x="14" y="18" class="dim">설정 이력</text>
-    <g fill="#1a1346" stroke="#ff6fb5">
-     <rect class="vb" x="14" y="28" width="56" height="52" rx="9"/><rect class="vb" style="animation-delay:-1.6s" x="84" y="28" width="56" height="52" rx="9"/><rect class="vb" style="animation-delay:-3.2s" x="154" y="28" width="56" height="52" rx="9"/></g>
-    <g stroke="#ffb3d6" stroke-width="3" stroke-linecap="round"><path d="M24 44h30M24 56h22M24 68h30"/><path d="M94 44h20M94 56h30M94 68h18"/><path d="M164 44h30M164 56h14M164 68h26"/></g>
-    <text x="42" y="98" text-anchor="middle" fill="#ff9bcf">v1</text><text x="112" y="98" text-anchor="middle" fill="#ff9bcf">v2</text><text x="182" y="98" text-anchor="middle" fill="#ff9bcf">v3</text>
-    <path d="M14 112H210" stroke="#ff6fb5" stroke-opacity=".5" stroke-width="2"/>
-    <g class="tl"><circle cx="42" cy="112" r="6" fill="#fff"/><circle cx="42" cy="112" r="10" fill="none" stroke="#ff6fb5"/></g>
-    <text x="14" y="140" class="dim">바뀐 내용이 시간순으로 쌓여요</text>
-    <rect x="226" y="20" width="94" height="110" rx="10" fill="#10143a" stroke="#ff6fb5" stroke-opacity=".5"/>
-    <text x="273" y="38" text-anchor="middle" fill="#ffb3d6">규칙 점검</text>
-    <text x="273" y="58" text-anchor="middle" fill="#dcd6ff" style="font-size:9.5px">암호화 켜 둘 것</text>
-    <rect x="248" y="68" width="50" height="22" rx="11" fill="#2a1840" stroke="#ff6fb5"/><g class="kn"><circle cx="259" cy="79" r="7" fill="#fff"/></g>
-    <g class="sw1"><rect x="236" y="100" width="74" height="20" rx="10" fill="#4ee08f" fill-opacity=".2" stroke="#4ee08f"/><text x="273" y="114" text-anchor="middle" fill="#c8ffe0">부적합 → 적합</text></g>
-    <g class="sw2"><rect x="236" y="100" width="74" height="20" rx="10" fill="#ff6fb5" fill-opacity=".2" stroke="#ff6fb5"/><text x="273" y="114" text-anchor="middle" fill="#ffd0e6">적합 → 부적합</text></g>
+    <text x="10" y="18" class="dim">설정 이력</text>
+    <g fill="#ffd0e0"><rect class="vb" x="10" y="26" width="50" height="50" rx="8"/><rect class="vb" style="animation-delay:-1.6s" x="70" y="26" width="50" height="50" rx="8"/><rect class="vb" style="animation-delay:-3.2s" x="130" y="26" width="50" height="50" rx="8"/></g>
+    <g stroke-width="2.6"><path d="M20 42h28M20 52h18M20 62h26"/><path d="M80 42h16M80 52h28M80 62h14"/><path d="M140 42h28M140 52h12M140 62h24"/></g>
+    <text x="35" y="96" text-anchor="middle">v1</text><text x="95" y="96" text-anchor="middle">v2</text><text x="155" y="96" text-anchor="middle">v3</text>
+    <path d="M10 112H184" stroke-dasharray="2 7"/>
+    <g class="tl"><circle cx="35" cy="112" r="7" fill="#fff0a0"/></g>
+    <text x="10" y="140" style="font-size:12px">바뀐 내용이 시간순으로 쌓여요</text>
+    <rect x="198" y="20" width="124" height="114" rx="10" fill="#fffdf7"/>
+    <text x="260" y="40" text-anchor="middle">규칙 점검</text>
+    <text x="260" y="60" text-anchor="middle" style="font-size:12px">암호화 켜 둘 것</text>
+    <rect x="232" y="68" width="56" height="26" rx="13" fill="#e4e4e4"/><g class="kn"><circle cx="245" cy="81" r="8" fill="#fff"/></g>
+    <g class="sw1"><rect x="210" y="102" width="100" height="24" rx="12" fill="#d2efb6"/><text x="260" y="119" text-anchor="middle" style="font-size:12px">부적합 → 적합</text></g>
+    <g class="sw2"><rect x="210" y="102" width="100" height="24" rx="12" fill="#ffd0e0"/><text x="260" y="119" text-anchor="middle" style="font-size:12px">적합 → 부적합</text></g>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#9b8cff;--d:5.4s;--o:-1.2s">
-  <div class="hd"><span class="no mono">03</span><h2>CloudWatch Logs Insights</h2><span class="pl">로그 질의</span></div>
+ <section class="c" style="--g:var(--lv)">
+  <div class="hd"><span class="no">3</span><h2><span class="hl">CloudWatch Logs Insights</span></h2><span class="pl">로그 질의</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">쌓인 로그를 질의로 검색하고 집계해요. 원하는 줄만 골라 세어 볼 수 있어요.</p>
-  <p class="an">비유: 두꺼운 일기장에서 <b>원하는 날만 바로 찾기</b>, 일기장 검색</p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an">두꺼운 일기장에서 <b>원하는 날만 바로 찾기</b>, 일기장 검색</p>
   <div class="st" role="img" aria-label="위로 흘러가는 로그 줄에서 질의로 일부만 골라 오른쪽 막대 결과로 모으는 그림">
    <svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
-    <defs><clipPath id="lg"><rect x="12" y="28" width="150" height="108" rx="8"/></clipPath></defs>
-    <text x="14" y="18" class="dim">쌓인 로그</text>
-    <rect x="12" y="28" width="150" height="108" rx="8" fill="#10143a" stroke="#9b8cff" stroke-opacity=".45"/>
+    <defs><clipPath id="lg"><rect x="10" y="28" width="148" height="108" rx="8"/></clipPath></defs>
+    <text x="10" y="18" class="dim">쌓인 로그</text>
+    <rect x="10" y="28" width="148" height="108" rx="8" fill="#fffdf7"/>
     <g clip-path="url(#lg)"><g class="sc">
-     <g stroke-width="5" stroke-linecap="round">
-      <path d="M22 42h90" stroke="#4a4585"/><path class="hl" d="M22 54h120" stroke="#ff6fb5"/><path d="M22 66h70" stroke="#4a4585"/><path d="M22 78h104" stroke="#4a4585"/><path class="hl" style="animation-delay:-1s" d="M22 90h96" stroke="#ff6fb5"/>
-      <path d="M22 102h60" stroke="#4a4585"/>
-      <path d="M22 102h0" stroke="#4a4585"/>
-      <path d="M22 114h0" stroke="#4a4585"/>
-      <path d="M22 102h60" stroke="#4a4585" transform="translate(0 0)"/>
-      <path d="M22 102h60" stroke="none"/>
+     <g stroke-width="5">
+      <path d="M22 42h90" stroke="#c9c9d6"/><path d="M22 54h116" stroke="#f58aa8"/><path d="M22 66h70" stroke="#c9c9d6"/><path d="M22 78h104" stroke="#c9c9d6"/><path d="M22 90h96" stroke="#f58aa8"/>
      </g>
-     <g stroke-width="5" stroke-linecap="round" transform="translate(0 60)">
-      <path d="M22 42h90" stroke="#4a4585"/><path class="hl" d="M22 54h120" stroke="#ff6fb5"/><path d="M22 66h70" stroke="#4a4585"/><path d="M22 78h104" stroke="#4a4585"/><path class="hl" style="animation-delay:-1s" d="M22 90h96" stroke="#ff6fb5"/>
-      <path d="M22 102h60" stroke="#4a4585"/>
+     <g stroke-width="5" transform="translate(0 60)">
+      <path d="M22 42h90" stroke="#c9c9d6"/><path d="M22 54h116" stroke="#f58aa8"/><path d="M22 66h70" stroke="#c9c9d6"/><path d="M22 78h104" stroke="#c9c9d6"/><path d="M22 90h96" stroke="#f58aa8"/>
      </g>
-     <g stroke-width="5" stroke-linecap="round" transform="translate(0 120)">
-      <path d="M22 42h90" stroke="#4a4585"/><path class="hl" d="M22 54h120" stroke="#ff6fb5"/><path d="M22 66h70" stroke="#4a4585"/><path d="M22 78h104" stroke="#4a4585"/><path class="hl" style="animation-delay:-1s" d="M22 90h96" stroke="#ff6fb5"/>
-      <path d="M22 102h60" stroke="#4a4585"/>
+     <g stroke-width="5" transform="translate(0 120)">
+      <path d="M22 42h90" stroke="#c9c9d6"/><path d="M22 54h116" stroke="#f58aa8"/><path d="M22 66h70" stroke="#c9c9d6"/><path d="M22 78h104" stroke="#c9c9d6"/><path d="M22 90h96" stroke="#f58aa8"/>
      </g>
     </g></g>
-    <path d="M168 82H190" stroke="#9b8cff" stroke-width="2" stroke-dasharray="3 4"/>
-    <rect x="194" y="28" width="126" height="34" rx="10" fill="#1a1346" stroke="#9b8cff"/>
-    <text x="204" y="49" fill="#d9d0ff">질의: 분홍 줄만 세기</text><rect class="cur" x="306" y="40" width="3" height="14" fill="#fff"/>
-    <text x="194" y="82" class="dim">집계 결과</text>
-    <g fill="#9b8cff"><rect class="bar" x="204" y="92" width="22" height="42" rx="4"/><rect class="bar" style="animation-delay:-1s" x="238" y="92" width="22" height="42" rx="4" fill="#ff6fb5"/><rect class="bar" style="animation-delay:-2s" x="272" y="92" width="22" height="42" rx="4" fill="#5b9dff"/></g>
+    <path d="M164 80H184" stroke-dasharray="3 5"/>
+    <rect x="190" y="22" width="132" height="48" rx="10" fill="#dcd0f5"/>
+    <text x="200" y="41" style="font-size:12px">질의:</text><text x="200" y="59" style="font-size:12.5px">분홍 줄만 세기</text><rect class="cur" x="304" y="46" width="3" height="14" fill="#1f2a5a" stroke="none"/>
+    <text x="190" y="92" class="dim">집계 결과</text>
+    <rect class="bar" x="200" y="100" width="24" height="36" rx="4" fill="#ffd0e0"/><rect class="bar" style="animation-delay:-1s" x="236" y="100" width="24" height="36" rx="4" fill="#c3e4fa"/><rect class="bar" style="animation-delay:-2s" x="272" y="100" width="24" height="36" rx="4" fill="#d2efb6"/>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#4ee08f;--d:4.8s;--o:-2.6s">
-  <div class="hd"><span class="no mono">04</span><h2>GuardDuty</h2><span class="pl">위협 탐지</span></div>
+ <section class="c" style="--g:var(--gr)">
+  <div class="hd"><span class="no">4</span><h2><span class="hl">GuardDuty</span></h2><span class="pl">위협 탐지</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">로그를 분석해서 수상한 활동을 찾아 알려 줘요. 내가 로그를 일일이 안 봐도 돼요.</p>
-  <p class="an">비유: 기록을 계속 훑어보는 <b>지능형 경비 분석가</b></p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an">기록을 계속 훑어보는 <b>지능형 경비 분석가</b></p>
   <div class="st" role="img" aria-label="레이더가 돌면서 평범한 점들 사이의 수상한 점을 찾아 경고 카드로 알리는 그림">
    <svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
-    <circle cx="78" cy="72" r="58" fill="#0d1a2a" stroke="#4ee08f" stroke-opacity=".5"/>
-    <circle cx="78" cy="72" r="34" fill="none" stroke="#4ee08f" stroke-opacity=".25"/>
-    <path d="M20 72H136M78 14V130" stroke="#4ee08f" stroke-opacity=".2"/>
-    <g class="rd"><path d="M78 72L136 72A58 58 0 0 0 119 31Z" fill="#4ee08f" fill-opacity=".22"/><path d="M78 72H136" stroke="#4ee08f" stroke-width="2"/></g>
-    <g fill="#5b9dff"><circle class="pu" cx="52" cy="48" r="4"/><circle class="pu" style="animation-delay:-.8s" cx="96" cy="100" r="4"/><circle class="pu" style="animation-delay:-1.6s" cx="60" cy="96" r="4"/><circle class="pu" style="animation-delay:-.4s" cx="108" cy="58" r="4"/></g>
-    <circle class="pu" cx="82" cy="40" r="6" fill="#ff6fb5"/>
-    <path d="M144 72H170" stroke="#4ee08f" stroke-width="2" stroke-dasharray="3 4"/>
-    <rect class="al" x="174" y="34" width="146" height="76" rx="12" fill="#ff6fb5" stroke="#ff6fb5"/>
-    <text x="247" y="58" text-anchor="middle" fill="#fff">수상한 활동 발견</text>
-    <text x="247" y="76" text-anchor="middle" fill="#ffe0ef" style="font-size:9.5px">평소와 다른 접근 패턴</text>
-    <text x="247" y="96" text-anchor="middle" fill="#ffe0ef" style="font-size:9.5px">알림으로 확인해요</text>
+    <circle cx="68" cy="76" r="56" fill="#eaf7dc"/>
+    <circle cx="68" cy="76" r="30" stroke-dasharray="3 6"/>
+    <path d="M12 76H124M68 20V132" stroke-dasharray="2 7"/>
+    <g class="rd"><path d="M68 76L124 76A56 56 0 0 0 108 36Z" fill="#9ed97a" fill-opacity=".55" stroke="none"/><path d="M68 76H124"/></g>
+    <g fill="#7fb8ee"><circle class="pu" cx="42" cy="52" r="5"/><circle class="pu" style="animation-delay:-.8s" cx="88" cy="104" r="5"/><circle class="pu" style="animation-delay:-1.6s" cx="50" cy="100" r="5"/><circle class="pu" style="animation-delay:-.4s" cx="100" cy="62" r="5"/></g>
+    <circle class="pu" cx="74" cy="44" r="7" fill="#f58aa8"/>
+    <path d="M130 76H158" stroke-dasharray="3 6"/>
+    <g class="al"><rect x="164" y="30" width="158" height="92" rx="12" fill="#ffd0e0"/>
+    <text x="243" y="62" text-anchor="middle" style="font-size:14px">수상한 활동 발견</text>
+    <text x="243" y="86" text-anchor="middle" style="font-size:12px">평소와 다른 접근 패턴</text>
+    <text x="243" y="106" text-anchor="middle" style="font-size:12px">알림으로 확인해요</text></g>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#ffd45e;--d:5s;--o:-3s">
-  <div class="hd"><span class="no mono">05</span><h2>Security Hub</h2><span class="pl">보안 결과 모음</span></div>
+ <section class="c" style="--g:var(--yl)">
+  <div class="hd"><span class="no">5</span><h2><span class="hl">Security Hub</span></h2><span class="pl">보안 결과 모음</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">여러 보안 서비스의 결과를 한 곳에 모아서 한 번에 점검하게 해 줘요.</p>
-  <p class="an">비유: 곳곳의 감시 화면을 모아 둔 <b>보안 상황판</b></p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an">곳곳의 감시 화면을 모아 둔 <b>보안 상황판</b></p>
   <div class="st" role="img" aria-label="여러 보안 서비스에서 나온 선이 하나의 상황판으로 모이는 그림">
    <svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
-    <g fill="#2a2410" stroke="#ffd45e" stroke-opacity=".7"><rect x="12" y="12" width="84" height="26" rx="8"/><rect x="12" y="46" width="84" height="26" rx="8"/><rect x="12" y="80" width="84" height="26" rx="8"/><rect x="12" y="114" width="84" height="26" rx="8"/></g>
-    <g fill="#ffe9a8" text-anchor="middle"><text x="54" y="29">위협 탐지</text><text x="54" y="63">설정 점검</text><text x="54" y="97">취약점</text><text x="54" y="131">규정 준수</text></g>
-    <g class="fl" fill="none" stroke="#ffd45e" stroke-width="2"><path d="M96 25C140 25 140 75 190 75"/><path d="M96 59C140 59 140 75 190 75"/><path style="animation-delay:-.4s" d="M96 93C140 93 140 75 190 75"/><path style="animation-delay:-.8s" d="M96 127C140 127 140 75 190 75"/></g>
-    <rect x="190" y="12" width="130" height="128" rx="12" fill="#17143a" stroke="#ffd45e"/>
-    <text x="255" y="32" text-anchor="middle" fill="#ffd45e">보안 상황판</text>
-    <g fill="#ffd45e"><rect class="hb" x="202" y="46" width="104" height="9" rx="4.5"/><rect class="hb" style="animation-delay:-.9s" x="202" y="66" width="104" height="9" rx="4.5" fill="#4ee08f"/><rect class="hb" style="animation-delay:-1.8s" x="202" y="86" width="104" height="9" rx="4.5" fill="#ff6fb5"/><rect class="hb" style="animation-delay:-2.7s" x="202" y="106" width="104" height="9" rx="4.5" fill="#5b9dff"/></g>
-    <text x="255" y="132" text-anchor="middle" class="dim" style="font-size:9px">한 화면에서 점검</text>
+    <g class="fl" fill="none"><path d="M94 25C140 25 140 75 186 75"/><path d="M94 59C140 59 140 75 186 75"/><path style="animation-delay:-.4s" d="M94 93C140 93 140 75 186 75"/><path style="animation-delay:-.8s" d="M94 127C140 127 140 75 186 75"/></g>
+    <rect x="10" y="12" width="84" height="26" rx="8" fill="#c3e4fa"/><rect x="10" y="46" width="84" height="26" rx="8" fill="#ffd0e0"/><rect x="10" y="80" width="84" height="26" rx="8" fill="#d2efb6"/><rect x="10" y="114" width="84" height="26" rx="8" fill="#dcd0f5"/>
+    <g text-anchor="middle" style="font-size:12.5px"><text x="52" y="30">위협 탐지</text><text x="52" y="64">설정 점검</text><text x="52" y="98">취약점</text><text x="52" y="132">규정 준수</text></g>
+    <rect x="186" y="10" width="136" height="130" rx="12" fill="#fffdf7"/>
+    <text x="254" y="32" text-anchor="middle">보안 상황판</text>
+    <rect class="hb" x="198" y="44" width="112" height="10" rx="5" fill="#fff0a0"/><rect class="hb" style="animation-delay:-.9s" x="198" y="64" width="112" height="10" rx="5" fill="#d2efb6"/><rect class="hb" style="animation-delay:-1.8s" x="198" y="84" width="112" height="10" rx="5" fill="#ffd0e0"/><rect class="hb" style="animation-delay:-2.7s" x="198" y="104" width="112" height="10" rx="5" fill="#c3e4fa"/>
+    <text x="254" y="133" text-anchor="middle" class="dim">한 화면에서 점검</text>
    </svg>
   </div>
  </section>
 
- <section class="c" style="--g:#ff9b5b;--d:5.6s;--o:-1.6s">
-  <div class="hd"><span class="no mono">06</span><h2>X-Ray</h2><span class="pl">요청 경로 추적</span></div>
+ <section class="c" style="--g:var(--or)">
+  <div class="hd"><span class="no">6</span><h2><span class="hl">X-Ray</span></h2><span class="pl">요청 경로 추적</span></div>
+  <span class="lb k">핵심 포인트</span>
   <p class="ds">요청 하나가 여러 서비스를 거치는 경로를 따라가며, 어디에서 느려지는지 찾아요.</p>
-  <p class="an">비유: 택배가 거쳐 간 곳을 보여 주는 <b>택배 추적</b></p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an">택배가 거쳐 간 곳을 보여 주는 <b>택배 추적</b></p>
   <div class="st" role="img" aria-label="요청 상자가 사용자, 앱, 서비스, 데이터베이스를 거쳐 가다 마지막 구간에서 오래 머무르는 그림과 구간별 시간 막대">
    <svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMid meet">
-    <path d="M30 40H270" stroke="#ff9b5b" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/>
-    <g fill="#2a1a10" stroke="#ff9b5b" stroke-width="1.5"><circle cx="30" cy="40" r="16"/><circle cx="110" cy="40" r="16"/><circle cx="190" cy="40" r="16"/><circle class="sl" cx="270" cy="40" r="16" stroke="#ff6fb5" stroke-width="2.5"/></g>
-    <g fill="#ffd9c0" text-anchor="middle"><text x="30" y="44" style="font-size:9.5px">사용자</text><text x="110" y="44" style="font-size:9.5px">앱</text><text x="190" y="44" style="font-size:9.5px">서비스</text><text x="270" y="44" style="font-size:9.5px">DB</text></g>
-    <g class="pk"><rect x="22" y="8" width="16" height="13" rx="3" fill="#ffd45e"/><path d="M30 8v13" stroke="#a8761a" stroke-width="1.5"/></g>
-    <text x="14" y="82" class="dim">구간별 걸린 시간</text>
-    <g fill="#ff9b5b"><rect class="wf" x="14" y="92" width="60" height="9" rx="4.5"/><rect class="wf" style="animation-delay:-.6s" x="74" y="106" width="70" height="9" rx="4.5"/><rect class="wf" style="animation-delay:-1.2s" x="144" y="120" width="40" height="9" rx="4.5"/><rect class="wf" style="animation-delay:-1.8s" x="184" y="134" width="132" height="9" rx="4.5" fill="#ff6fb5"/></g>
-    <text x="316" y="128" text-anchor="end" fill="#ffb3d6" style="font-size:9.5px">여기가 느려요</text>
+    <path d="M34 46H286" stroke-dasharray="3 7"/>
+    <circle cx="34" cy="46" r="22" fill="#c3e4fa"/><circle cx="118" cy="46" r="22" fill="#d2efb6"/><circle cx="202" cy="46" r="22" fill="#dcd0f5"/><circle class="sl" cx="286" cy="46" r="22" fill="#ffd0e0"/>
+    <g text-anchor="middle" style="font-size:12px"><text x="34" y="50">사용자</text><text x="118" y="50">앱</text><text x="202" y="50">서비스</text><text x="286" y="50">DB</text></g>
+    <g class="pkg"><rect x="24" y="3" width="20" height="14" rx="3" fill="#fff0a0"/><path d="M34 3v14"/></g>
+    <text x="10" y="92" class="dim">구간별 걸린 시간</text>
+    <rect class="wf" x="10" y="99" width="60" height="9" rx="4.5" fill="#ffdcbc"/><rect class="wf" style="animation-delay:-.6s" x="70" y="111" width="70" height="9" rx="4.5" fill="#ffdcbc"/><rect class="wf" style="animation-delay:-1.2s" x="140" y="123" width="40" height="9" rx="4.5" fill="#ffdcbc"/><rect class="wf" style="animation-delay:-1.8s" x="180" y="135" width="140" height="9" rx="4.5" fill="#ffd0e0"/>
+    <text x="320" y="130" text-anchor="end" style="font-size:12px">여기가 느려요</text>
    </svg>
   </div>
  </section>
 
- <section class="c wide" style="--g:#5be0e0;--d:5.8s;--o:-.4s">
-  <div class="hd"><span class="no mono">07</span><h2>S3 + Athena</h2><span class="pl">쌓고 → 조회하기</span></div>
-  <p class="ds" style="min-height:0">로그를 S3에 차곡차곡 쌓아 두고, 필요할 때 Athena로 SQL을 써서 조회해요. 따로 서버를 띄우지 않아도 돼요.</p>
-  <p class="an" style="min-height:0">비유: S3는 <b>창고</b>, Athena는 창고 안을 <b>SQL로 검색</b>해 주는 직원이에요</p>
+ <section class="c wide" style="--g:var(--tl)">
+  <div class="hd"><span class="no">7</span><h2><span class="hl">S3 + Athena</span></h2><span class="pl">쌓고 → 조회하기</span></div>
+  <span class="lb k">핵심 포인트</span>
+  <p class="ds">로그를 S3에 차곡차곡 쌓아 두고, 필요할 때 Athena로 SQL을 써서 조회해요. 따로 서버를 띄우지 않아도 돼요.</p>
+  <hr class="sep">
+  <span class="lb u">쉬운 비유</span>
+  <p class="an">S3는 <b>창고</b>, Athena는 창고 안을 <b>SQL로 검색</b>해 주는 직원이에요</p>
   <div class="st w7" role="img" aria-label="로그가 S3 창고에 쌓이고, Athena가 SQL로 조회해서 결과 표를 내는 순서 그림">
    <svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
-    <path class="dr" d="M52 54H280" stroke="#5be0e0" stroke-opacity=".6" stroke-width="2"/>
-    <g class="nd" style="--i:0"><rect x="14" y="30" width="48" height="48" rx="10" fill="#0d2a2e" stroke="#5be0e0"/><path d="M26 46h24M26 56h18M26 66h22" stroke="#9ff0f0" stroke-width="3" stroke-linecap="round"/><text x="38" y="98" text-anchor="middle" fill="#bffcfc">① 로그</text></g>
-    <g class="nd" style="--i:1"><rect x="94" y="30" width="56" height="48" rx="10" fill="#0d2a2e" stroke="#5be0e0"/><path d="M102 44h40v30h-40z" fill="#14424a" stroke="#5be0e0"/><path d="M102 44l20-10 20 10" fill="none" stroke="#5be0e0"/><path d="M112 58h20M112 66h20" stroke="#9ff0f0" stroke-width="2"/><text x="122" y="98" text-anchor="middle" fill="#bffcfc">② S3 창고</text></g>
-    <g class="nd" style="--i:2"><rect x="178" y="30" width="62" height="48" rx="10" fill="#0d2a2e" stroke="#5be0e0"/><text x="209" y="50" text-anchor="middle" fill="#fff">SQL</text><rect x="190" y="58" width="38" height="8" rx="4" fill="#5be0e0" fill-opacity=".4"/><text x="209" y="98" text-anchor="middle" fill="#bffcfc">③ Athena</text><rect x="168" y="108" width="82" height="18" rx="9" fill="#0d2a2e" stroke="#4ee08f"/><text x="209" y="121" text-anchor="middle" fill="#c8ffe0" style="font-size:9.5px">서버 없이</text></g>
-    <g class="nd" style="--i:3"><rect x="268" y="30" width="48" height="48" rx="10" fill="#0d2a2e" stroke="#5be0e0"/><path d="M276 44h32M276 54h32M276 64h32M292 40v34" stroke="#9ff0f0" stroke-width="1.5" fill="none"/><text x="292" y="98" text-anchor="middle" fill="#bffcfc">④ 결과 표</text></g>
-    <circle class="mv" cx="40" cy="54" r="5.5" fill="#fff"/>
+    <path class="dr" d="M40 47H292"/>
+    <g class="nd" style="--i:0"><rect x="10" y="22" width="52" height="50" rx="10" fill="#c3e4fa"/><path d="M22 38h28M22 48h20M22 58h24"/><text x="36" y="92" text-anchor="middle" style="font-size:12px">① 로그</text></g>
+    <g class="nd" style="--i:1"><rect x="92" y="22" width="58" height="50" rx="10" fill="#fffdf7"/><path d="M102 36h38v30h-38z" fill="#bfeee6"/><path d="M102 36l19-10 19 10" fill="none"/><path d="M112 50h18M112 58h18"/><text x="121" y="92" text-anchor="middle" style="font-size:12px">② S3 창고</text></g>
+    <g class="nd" style="--i:2"><rect x="176" y="22" width="64" height="50" rx="10" fill="#dcd0f5"/><text x="208" y="42" text-anchor="middle">SQL</text><rect x="188" y="52" width="40" height="9" rx="4.5" fill="#fff"/><text x="208" y="92" text-anchor="middle" style="font-size:12px">③ Athena</text><rect x="168" y="102" width="80" height="22" rx="11" fill="#d2efb6"/><text x="208" y="117" text-anchor="middle" style="font-size:12px">서버 없이</text></g>
+    <g class="nd" style="--i:3"><rect x="266" y="22" width="52" height="50" rx="10" fill="#fff0a0"/><path d="M274 36h36M274 46h36M274 56h36M292 32v36" stroke-width="1.8"/><text x="292" y="92" text-anchor="middle" style="font-size:12px">④ 결과 표</text></g>
+    <circle class="mv" cx="40" cy="47" r="6" fill="#f58aa8"/>
    </svg>
   </div>
  </section>
 
- <section class="c wide" style="--g:#c7a9ff;--d:6s;--o:-2.2s">
-  <div class="hd"><span class="no mono">08</span><h2>무엇을 보고 싶을 때?</h2><span class="pl">한 장 정리</span></div>
-  <p class="ds" style="min-height:0">궁금한 것에서 출발하면 서비스가 바로 골라져요.</p>
+ <section class="c wide" style="--g:var(--lv)">
+  <div class="hd"><span class="no">8</span><h2><span class="hl">무엇을 보고 싶을 때?</span></h2><span class="pl">한 장 정리</span></div>
+  <span class="lb k">핵심 포인트</span>
+  <p class="ds">궁금한 것에서 출발하면 서비스가 바로 골라져요.</p>
   <div class="sm">
-   <div class="rw2" style="--g:#5b9dff;--d:4.2s;--o:-.3s"><span>누가 했나? <i>(계정·호출 기록)</i></span><em class="pill">CloudTrail</em></div>
-   <div class="rw2" style="--g:#ff6fb5;--d:4.8s;--o:-1.1s"><span>지금 상태는? <i>(지표·로그·알람)</i></span><em class="pill">CloudWatch</em></div>
-   <div class="rw2" style="--g:#9b8cff;--d:5.1s;--o:-2s"><span>설정이 어떻게 바뀌었나?</span><em class="pill">Config</em></div>
-   <div class="rw2" style="--g:#4ee08f;--d:4.5s;--o:-2.8s"><span>네트워크 트래픽은?</span><em class="pill">Flow Logs</em></div>
-   <div class="rw2" style="--g:#ffd45e;--d:5.4s;--o:-3.5s"><span>수상한 활동이 있나? <i>(위협)</i></span><em class="pill">GuardDuty</em></div>
-   <div class="rw2" style="--g:#ff9b5b;--d:4.6s;--o:-.9s"><span>요청이 어디를 거쳐 갔나?</span><em class="pill">X-Ray</em></div>
-   <div class="rw2" style="--g:#5be0e0;--d:5.2s;--o:-1.7s"><span>쌓인 로그를 질의로 찾기</span><em class="pill">Logs Insights · Athena</em></div>
-   <div class="rw2" style="--g:#ffd45e;--d:4.9s;--o:-2.4s"><span>여러 보안 결과를 한곳에서?</span><em class="pill">Security Hub</em></div>
+   <div class="rw2" style="--b:var(--sk);--t:4.2s;--o:-.3s"><span>누가 했나? <i>(계정·호출 기록)</i></span><em>CloudTrail</em></div>
+   <div class="rw2" style="--b:var(--pk);--t:4.8s;--o:-1.1s"><span>지금 상태는? <i>(지표·로그·알람)</i></span><em>CloudWatch</em></div>
+   <div class="rw2" style="--b:var(--lv);--t:5.1s;--o:-2s"><span>설정이 어떻게 바뀌었나?</span><em>Config</em></div>
+   <div class="rw2" style="--b:var(--gr);--t:4.5s;--o:-2.8s"><span>네트워크 트래픽은?</span><em>Flow Logs</em></div>
+   <div class="rw2" style="--b:var(--yl);--t:5.4s;--o:-3.5s"><span>수상한 활동이 있나? <i>(위협)</i></span><em>GuardDuty</em></div>
+   <div class="rw2" style="--b:var(--or);--t:4.6s;--o:-.9s"><span>요청이 어디를 거쳐 갔나?</span><em>X-Ray</em></div>
+   <div class="rw2" style="--b:var(--tl);--t:5.2s;--o:-1.7s"><span>쌓인 로그를 질의로 찾기</span><em>Logs Insights · Athena</em></div>
+   <div class="rw2" style="--b:var(--yl);--t:4.9s;--o:-2.4s"><span>여러 보안 결과를 한곳에서?</span><em>Security Hub</em></div>
   </div>
  </section>
 </div>

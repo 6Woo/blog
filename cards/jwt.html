@@ -3,110 +3,120 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>JWT 란?</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--h:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--pe:#ffdcae;--g:#fff0a0;--mono:ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
-html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:820px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mono{font-family:var(--mono)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
-.sec{position:relative;border-radius:20px;padding:12px 12px 12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
-.sec.f{animation-duration:7.1s}
-@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
-.pill{display:inline-block;font:700 11.5px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;background:rgba(155,140,255,.14)}
-.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
-/* 구조 */
-.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.bx{--g:var(--h);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 10s ease-in-out var(--dl) infinite}
-.bx.p{--g:var(--pl);--dl:1.4s}.bx.s{--g:var(--s);--dl:2.8s}
-@keyframes bx{0%,20%,100%{box-shadow:0 0 0 transparent}6%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
-.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
-.bx pre{font:600 11.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:#efeaff;margin:7px 0 4px}
-.bx .an{font-size:12px;line-height:1.4;color:#b9b2e6;min-height:34px}
-.enc{position:relative;margin-top:7px;font:600 10.5px ui-monospace,Menlo,monospace;color:var(--g);border-top:1px dashed color-mix(in srgb,var(--g) 50%,transparent);padding-top:6px;word-break:break-all}
-.enc::before{content:"";position:absolute;left:50%;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:dn 10s linear var(--dl) infinite}
+.hero{display:flex;justify-content:center;margin-top:14px}
+.hero svg{width:min(260px,80%);height:auto;display:block}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+h1{font-size:clamp(30px,5.6vw,42px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:19px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.c{position:relative;min-width:0;margin-top:20px;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c+.c{border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(22px,3vw,25px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:15px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g)}
+/* 01 */
+.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bx{--g:var(--sk);--dl:0s;position:relative;padding:10px 11px 12px;background:#fff;border:2px solid var(--ink);border-radius:14px 6px 16px 7px/7px 16px 6px 14px;animation:bx 10s ease-in-out var(--dl) infinite}
+.bx:nth-child(2){--g:var(--pe);--dl:1.4s;border-radius:8px 16px 7px 14px/14px 7px 16px 8px}
+.bx:nth-child(3){--g:var(--gr);--dl:2.8s}
+@keyframes bx{0%,20%,100%{background:#fff;transform:none}6%{background:var(--g);transform:translateY(-3px) rotate(-.6deg)}}
+.tg{display:inline-block;font-size:16px;font-weight:800;padding:0 10px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;background:var(--g);transform:rotate(-2deg)}
+.bx pre{font:700 14px/1.45 var(--mono);white-space:pre-wrap;word-break:break-all;margin:9px 0 6px;color:var(--ink)}
+.bx .an{font-size:17px;font-weight:700;line-height:1.4;color:var(--sub);min-height:3.8em}
+.enc{position:relative;margin-top:8px;font:700 12.5px var(--mono);border-top:2px dotted rgba(31,42,90,.5);padding-top:8px;word-break:break-all}
+.enc::before{content:"";position:absolute;left:50%;top:-6px;width:9px;height:9px;border-radius:50%;background:#e8567a;border:1.5px solid var(--ink);animation:dn 10s linear var(--dl) infinite}
 @keyframes dn{0%,14%{opacity:0;transform:translateY(-7px)}4%{opacity:1}12%{opacity:1;transform:translateY(0)}14%{opacity:0}}
-.tk{margin-top:10px;border-radius:14px;padding:10px 12px;background:#0a0820;border:1px solid rgba(155,140,255,.4);font:600 12.5px/1.6 ui-monospace,Menlo,monospace;word-break:break-all;min-height:62px}
-.tk .lb{display:block;font-size:11px;color:var(--mono);margin-bottom:2px}
-.tk .sg{animation:sgi 10s ease-in-out var(--dl) infinite;display:inline}
-.tk .h{color:var(--h);--dl:2s}.tk .p{color:var(--pl);--dl:3.4s}.tk .s{color:var(--s);--dl:4.8s}.tk .d{color:#fff;--dl:2.7s}.tk .d2{--dl:4.1s}
-@keyframes sgi{0%,2%{opacity:0;filter:blur(3px)}12%{opacity:1;filter:none}88%{opacity:1}96%,100%{opacity:0}}
-.note{font-size:12px;color:var(--mono);margin-top:7px;text-align:center}
-/* 흐름 */
-.act{display:flex;justify-content:space-between}
-.act .pill{color:#fff;border-color:rgba(255,111,181,.6);background:rgba(255,111,181,.14)}
-.act .pill.sv{border-color:rgba(91,157,255,.7);background:rgba(91,157,255,.15)}
-.rows{display:flex;flex-direction:column;gap:2px;margin-top:6px}
-.rw{--dl:0s;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;padding:5px 6px;border-radius:12px;animation:rwg 16s linear var(--dl) infinite}
-@keyframes rwg{0%,16%,100%{background:transparent}2%,10%{background:rgba(155,140,255,.14)}}
-.no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px ui-monospace,Menlo,monospace;color:#fff;background:linear-gradient(135deg,#7a62ff,#ff6fb5)}
-.lbl{font-size:12.5px;font-weight:700;color:#efeaff;line-height:1.35}
-.lbl small{display:block;font-size:11.5px;font-weight:500;color:#b9b2e6}
-.ln{position:relative;height:2px;margin:7px 4px 3px;background:rgba(155,140,255,.4);border-radius:2px}
-.ln::after{content:"";position:absolute;top:-4px;width:0;height:0;border:5px solid transparent}
-.rw.r .ln::after{right:-4px;border-left:8px solid #9b8cff;border-right:0}
-.rw.l .ln::after{left:-4px;border-right:8px solid #9b8cff;border-left:0}
-.dt{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--k);opacity:0;animation:var(--fl) 16s linear var(--dl) infinite}
-.dt.j{width:34px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--h) 33%,var(--pl) 33% 66%,var(--s) 66%);box-shadow:0 0 10px rgba(255,255,255,.5)}
+.tk{margin-top:14px;padding:10px 12px;background:#fff;border:2px solid var(--ink);border-radius:14px 7px 16px 8px/8px 16px 7px 14px;font:700 14px/1.7 var(--mono);word-break:break-all;min-height:96px}
+.tk .lb{display:block;font:700 16px "HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--sub);margin-bottom:2px}
+.sg{display:inline;animation:sgi 10s ease-in-out var(--dl) infinite}
+@keyframes sgi{0%,2%{opacity:.12}12%{opacity:1}88%{opacity:1}96%,100%{opacity:.12}}
+.tk .h{background:var(--sk);--dl:2s}.tk .p{background:var(--pe);--dl:3.4s}.tk .s{background:var(--gr);--dl:4.8s}.tk .d{background:var(--yl);--dl:2.7s}.tk .d2{--dl:4.1s}
+.note{font-size:16px;font-weight:700;color:var(--sub);margin-top:10px;text-align:center}
+/* 02 */
+.act{display:flex;justify-content:space-between;margin-top:14px}
+.lb2{display:inline-block;font-size:17px;font-weight:800;padding:0 11px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;background:var(--pk);transform:rotate(-2deg)}
+.lb2.sv{background:var(--sk);transform:rotate(2deg)}
+.rows{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.rw{--dl:0s;position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:6px 8px;border:2px solid transparent;border-radius:12px 6px 13px 7px/7px 13px 6px 12px;animation:rwg 16s linear var(--dl) infinite}
+@keyframes rwg{0%,16%,100%{background:transparent;border-color:transparent}2%,10%{background:var(--yl);border-color:var(--ink)}}
+.rw .no{width:30px;height:30px;font-size:17px}
+.t{font-size:18px;font-weight:800;line-height:1.35}
+.t small{display:block;font-size:16px;font-weight:700;color:var(--sub);line-height:1.35}
+.ln{position:relative;height:14px;margin:6px 6px 2px}
+.ln::before{content:"";position:absolute;left:0;right:0;top:6px;border-top:3px solid var(--ink);border-radius:2px}
+.ln::after{content:"";position:absolute;top:1px;width:10px;height:10px;border:solid var(--ink);border-width:3px 3px 0 0;border-radius:2px}
+.rw.r .ln::after{right:2px;transform:rotate(45deg)}
+.rw.l .ln::after{left:2px;transform:rotate(-135deg)}
+.dt{position:absolute;top:1px;left:0;width:12px;height:12px;border-radius:50%;background:#e8567a;border:1.5px solid var(--ink);opacity:0;animation:var(--fl) 16s linear var(--dl) infinite}
+.dt.j{width:38px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--sk) 33%,var(--pe) 33% 66%,var(--gr) 66%)}
 .rw.r{--fl:fr}.rw.l{--fl:fl}
-@keyframes fr{0%{left:0;opacity:0}2%{opacity:1}12%{left:calc(100% - 10px);opacity:1}14%,100%{left:calc(100% - 10px);opacity:0}}
-@keyframes fl{0%{left:calc(100% - 10px);opacity:0}2%{opacity:1}12%{left:0;opacity:1}14%,100%{left:0;opacity:0}}
-.rw.r .dt.j{--w:34px}
+@keyframes fr{0%{left:0;opacity:0}2%{opacity:1}12%{left:calc(100% - 14px);opacity:1}14%,100%{left:calc(100% - 14px);opacity:0}}
+@keyframes fl{0%{left:calc(100% - 14px);opacity:0}2%{opacity:1}12%{left:0;opacity:1}14%,100%{left:0;opacity:0}}
 .rw.nt .ln{display:none}
-.rw.nt .lbl{border-left:3px solid var(--k);padding-left:8px}
-.rw.sv2 .lbl{border-left-color:var(--b)}
-.warn{margin-top:10px;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffd9ec;border-radius:12px;padding:8px 11px;background:rgba(255,111,181,.12);border:1px solid rgba(255,111,181,.5)}
-.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px;position:relative}
-.cap b{color:#fff}
-.fine{text-align:center;font-size:11.5px;color:var(--mono);margin-top:5px}
-@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.bxs{grid-template-columns:1fr}.bx .an{min-height:0}.tk{font-size:11.5px}.sec{padding:11px 10px}}
+.warn{margin-top:14px;font-size:18px;font-weight:800;line-height:1.5;padding:9px 13px;background:var(--pk);border:2px solid var(--ink);border-radius:12px 6px 13px 7px/7px 13px 6px 12px}
+.cap{text-align:center;font-size:20px;font-weight:800;line-height:1.5;margin-top:26px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+@media(max-width:620px){body{padding:48px 12px 28px}.bxs{grid-template-columns:minmax(0,1fr)}.bx .an{min-height:0}.lead{font-size:18px}.pl{margin-left:0}.cap{font-size:19px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>JWT</em> 란?</h1>
+
+<div class="hero" role="img" aria-label="팔찌 모양 증표 그림">
+<svg viewBox="0 0 260 90" fill="none" stroke="#1f2a5a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+ <g class="bob"><rect x="14" y="20" width="232" height="50" rx="25" fill="#c3e4fa"/><rect x="14" y="20" width="78" height="50" rx="25" fill="#c3e4fa"/><path d="M92 20v50" /><path d="M168 20v50"/><path d="M92 20h76v50H92z" fill="#ffdcae"/><path d="M168 20h53a25 25 0 0 1 0 50h-53z" fill="#d2efb6"/><path d="M110 40h40M110 52h26"/></g>
+</svg></div>
+<h1><span class="hl" style="--g:var(--lv)">JWT 란?</span></h1>
 <p class="lead">놀이공원 자유이용권 팔찌 같은 로그인 증표예요</p>
 
-<section class="sec" aria-label="JWT 구조">
-<div class="sh"><span class="pill">01 구조</span><span class="t">점(.) 두 개로 세 조각을 이어 붙여요</span></div>
-<div class="bxs">
-<div class="bx"><span class="pill">Header</span>
+<section class="c" style="--g:var(--sk)" aria-label="JWT 구조">
+ <div class="hd"><span class="no">1</span><h2><span class="hl">구조</span></h2><span class="pl">점(.) 두 개로 세 조각을 이어 붙여요</span></div>
+ <div class="bxs">
+  <div class="bx"><span class="tg">Header</span>
 <pre>{"alg":"HS256",
  "typ":"JWT"}</pre>
-<p class="an">어떤 방식으로 도장을 찍었는지 적은 표지예요</p>
-<div class="enc">eyJhbGciOiJIUzI1NiIs…</div></div>
-<div class="bx p"><span class="pill">Payload</span>
+  <p class="an">어떤 방식으로 도장을 찍었는지 적은 표지예요</p>
+  <div class="enc">eyJhbGciOiJIUzI1NiIs...</div></div>
+  <div class="bx"><span class="tg">Payload</span>
 <pre>{"sub":"1234",
  "name":"kim",
  "iat":1700000000}</pre>
-<p class="an">팔찌에 적힌 내 정보예요 (누구인지, 언제 발급했는지)</p>
-<div class="enc">eyJzdWIiOiIxMjM0Iiwi…</div></div>
-<div class="bx s"><span class="pill">Signature</span>
+  <p class="an">팔찌에 적힌 내 정보예요 (누구인지, 언제 발급했는지)</p>
+  <div class="enc">eyJzdWIiOiIxMjM0Iiwi...</div></div>
+  <div class="bx"><span class="tg">Signature</span>
 <pre>HMAC(헤더.페이로드,
      비밀키)</pre>
-<p class="an">위조 방지 도장이에요. 비밀키는 서버만 알아요</p>
-<div class="enc">k3Jf9QxP2mVb7TnLw0aY…</div></div>
-</div>
-<div class="tk" role="img" aria-label="헤더, 페이로드, 서명을 점으로 이은 토큰 예시"><span class="lb">각각 Base64URL 로 바꾼 뒤 이어 붙이면</span><span class="sg h">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span><span class="sg d">.</span><span class="sg p">eyJzdWIiOiIxMjM0IiwibmFtZSI6ImtpbSIsImlhdCI6MTcwMDAwMDAwMH0</span><span class="sg d d2">.</span><span class="sg s">k3Jf9QxP2mVb7TnLw0aYcD5eRzHs8uGiOqXyN1MtA4E</span></div>
-<p class="note">※ 값은 모두 설명용 가짜 예시예요</p>
+  <p class="an">위조 방지 도장이에요. 비밀키는 서버만 알아요</p>
+  <div class="enc">k3Jf9QxP2mVb7TnLw0aY...</div></div>
+ </div>
+ <div class="tk" role="img" aria-label="헤더, 페이로드, 서명을 점으로 이은 토큰 예시"><span class="lb">각각 Base64URL 로 바꾼 뒤 이어 붙이면</span><span class="sg h">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span><span class="sg d">.</span><span class="sg p">eyJzdWIiOiIxMjM0IiwibmFtZSI6ImtpbSIsImlhdCI6MTcwMDAwMDAwMH0</span><span class="sg d d2">.</span><span class="sg s">k3Jf9QxP2mVb7TnLw0aYcD5eRzHs8uGiOqXyN1MtA4E</span></div>
+ <p class="note">값은 모두 설명용 가짜 예시예요</p>
 </section>
 
-<section class="sec f" aria-label="JWT 동작 흐름">
-<div class="sh"><span class="pill">02 흐름</span><span class="t">로그인부터 응답까지 이렇게 흘러요</span></div>
-<div class="act"><span class="pill">사용자 (브라우저)</span><span class="pill sv">백엔드 서버</span></div>
-<div class="rows">
-<div class="rw r" style="--dl:0s"><span class="no">1</span><div><p class="lbl">로그인 요청 <small>아이디와 비밀번호를 보내요</small></p><div class="ln"><i class="dt"></i></div></div></div>
-<div class="rw l" style="--dl:2.4s"><span class="no">2</span><div><p class="lbl">확인 후 JWT 발급 <small>서버가 서명해서 팔찌를 채워 줘요</small></p><div class="ln"><i class="dt j"></i></div></div></div>
-<div class="rw nt" style="--dl:4.8s"><span class="no">3</span><p class="lbl">브라우저가 토큰 저장 <small>브라우저 저장소나 쿠키에 넣어 둬요</small></p></div>
-<div class="rw r" style="--dl:7.2s"><span class="no">4</span><div><p class="lbl">요청마다 토큰 보내기 <small>팔찌를 보여 주며 요청해요</small></p><div class="ln"><i class="dt j"></i></div></div></div>
-<div class="rw nt sv2" style="--dl:9.6s"><span class="no">5</span><p class="lbl">서버가 서명 검증 <small>도장이 진짜인지 비밀키로 확인해요</small></p></div>
-<div class="rw l" style="--dl:12s"><span class="no">6</span><div><p class="lbl">검증되면 응답 <small>요청한 내용을 돌려줘요</small></p><div class="ln"><i class="dt"></i></div></div></div>
-</div>
-<p class="warn">서명은 위조를 막을 뿐 암호화가 아니에요. Payload 는 누구나 읽을 수 있으니 비밀번호는 넣지 마세요.</p>
+<section class="c" style="--g:var(--pk)" aria-label="JWT 동작 흐름">
+ <div class="hd"><span class="no">2</span><h2><span class="hl">흐름</span></h2><span class="pl">로그인부터 응답까지 이렇게 흘러요</span></div>
+ <div class="act"><span class="lb2">사용자 (브라우저)</span><span class="lb2 sv">백엔드 서버</span></div>
+ <div class="rows">
+  <div class="rw r" style="--dl:0s"><span class="no">1</span><div><p class="t">로그인 요청 <small>아이디와 비밀번호를 보내요</small></p><div class="ln"><i class="dt"></i></div></div></div>
+  <div class="rw l" style="--dl:2.4s"><span class="no">2</span><div><p class="t">확인 후 JWT 발급 <small>서버가 서명해서 팔찌를 채워 줘요</small></p><div class="ln"><i class="dt j"></i></div></div></div>
+  <div class="rw nt" style="--dl:4.8s"><span class="no">3</span><p class="t">브라우저가 토큰 저장 <small>브라우저 저장소나 쿠키에 넣어 둬요</small></p></div>
+  <div class="rw r" style="--dl:7.2s"><span class="no">4</span><div><p class="t">요청마다 토큰 보내기 <small>팔찌를 보여 주며 요청해요</small></p><div class="ln"><i class="dt j"></i></div></div></div>
+  <div class="rw nt" style="--dl:9.6s"><span class="no">5</span><p class="t">서버가 서명 검증 <small>도장이 진짜인지 비밀키로 확인해요</small></p></div>
+  <div class="rw l" style="--dl:12s"><span class="no">6</span><div><p class="t">검증되면 응답 <small>요청한 내용을 돌려줘요</small></p><div class="ln"><i class="dt"></i></div></div></div>
+ </div>
+ <p class="warn">서명은 위조를 막을 뿐 암호화가 아니에요. Payload 는 누구나 읽을 수 있으니 비밀번호는 넣지 마세요.</p>
 </section>
 
 <p class="cap">내용은 보여도 <b>위조는 안 되는 팔찌</b>, 그게 JWT예요</p>
