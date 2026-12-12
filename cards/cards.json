@@ -400,6 +400,14 @@
   "keywords": "웹훅 폴링 웹소켓 콜백 실시간 통신 서명 검증"
  },
  {
+  "id": "api-10-restaurant",
+  "file": "api-10-restaurant.html",
+  "cat": "네트워크",
+  "title": "API 핵심 10개념, 식당으로 보기",
+  "desc": "엔드포인트부터 웹훅까지 API 핵심 열 가지를 식당 하나로 쉽게 풀어 봤어요.",
+  "keywords": "API 엔드포인트 요청 응답 상태 코드 API 키 속도 제한 페이지네이션 멱등성 버전 웹훅"
+ },
+ {
   "id": "sso-oauth-oidc-saml",
   "file": "sso-oauth-oidc-saml.html",
   "cat": "보안·인증",

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>API 핵심 10개념, 식당으로 보기</title>
+<style>
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--fill:#dcebf7;--g:#fff0a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+.hero{display:flex;justify-content:center;margin-top:14px}
+.hero svg{width:min(340px,94%);height:auto;display:block}
+h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:17px;font-weight:700;line-height:1.5}
+.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.st{position:relative;margin-top:12px;height:214px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+@media(min-width:641px){.ds{min-height:calc(1.5em*2)}.an{min-height:1.5em}}
+@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}}
+
+/* scene svg */
+.sc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc text{fill:var(--ink);stroke:none;font-weight:800;font-size:14px;text-anchor:middle}
+.sc .l{text-anchor:start}.sc .e{text-anchor:end}
+.sc .m{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;font-weight:700}
+.sc .sm{font-size:13px;fill:var(--sub)}
+.sc g,.sc rect,.sc path,.sc circle{transform-box:fill-box}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* 01 endpoint */
+.hi{fill:#fff0a0;opacity:0;animation:hi 9s ease-in-out infinite}
+@keyframes hi{0%,3%{opacity:0}8%,28%{opacity:1}34%,100%{opacity:0}}
+.pp{opacity:0;animation:pp 9s ease-in-out infinite}
+@keyframes pp{0%{opacity:0;transform:translateX(0)}4%{opacity:1}28%{opacity:1;transform:translateX(58px)}34%,100%{opacity:0;transform:translateX(58px)}}
+/* 02 request response */
+.sl2{animation:sl2 8s linear infinite;opacity:1;transform:translateX(100px)}
+@keyframes sl2{0%{opacity:0;transform:translateX(58px)}5%{opacity:1}40%{opacity:1;transform:translateX(188px)}46%,100%{opacity:0;transform:translateX(188px)}}
+.pr2{animation:pr2 8s linear infinite;opacity:1;transform:translateX(130px)}
+@keyframes pr2{0%,48%{opacity:0;transform:translateX(206px)}52%{opacity:1}90%{opacity:1;transform:translateX(74px)}96%,100%{opacity:0;transform:translateX(74px)}}
+/* 03 rows */
+.o4{height:100%;padding:10px 12px;display:grid;align-content:center;gap:7px}
+.rc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;min-height:36px;padding:3px 8px;border:2px dotted rgba(31,42,90,.5);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;animation:rg var(--t) ease-in-out infinite}
+@keyframes rg{0%,100%{background:transparent;border:2px dotted rgba(31,42,90,.5);transform:none}50%{background:var(--g);border:2px solid var(--ink);transform:rotate(-.7deg) translateX(3px)}}
+.box{border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;padding:1px 4px;font-size:14px;font-weight:800;text-align:center;white-space:nowrap}
+.rc .t{font-size:16px;font-weight:700;line-height:1.25}
+/* 04 status */
+.col{animation:act 9s ease-in-out infinite}
+@keyframes act{0%,30%{transform:translateY(-5px)}38%,100%{transform:none}}
+.cb{fill:var(--c);animation:cbk 9s ease-in-out infinite}
+@keyframes cbk{0%,30%{fill:var(--c)}38%,100%{fill:#fff}}
+.fk{transform-origin:50% 100%;animation:fk 1.6s ease-in-out infinite}
+@keyframes fk{0%,100%{transform:scale(1,1)}50%{transform:scale(.92,1.1)}}
+/* 05 key */
+.dr{transform-origin:0 50%}
+.l5a{animation:l5a 8s ease-in-out infinite}
+@keyframes l5a{0%{transform:translateX(0);opacity:1}30%{transform:translateX(110px)}44%{transform:translateX(180px);opacity:1}54%{transform:translateX(180px);opacity:1}60%{transform:translateX(180px);opacity:0}62%{transform:translateX(0);opacity:0}70%,100%{transform:translateX(0);opacity:1}}
+.d5a{animation:d5a 8s ease-in-out infinite}
+@keyframes d5a{0%,24%{transform:scaleX(1)}32%,50%{transform:scaleX(.12)}58%,100%{transform:scaleX(1)}}
+.l5b{animation:l5b 8s ease-in-out infinite}
+@keyframes l5b{0%{transform:translateX(0)}30%{transform:translateX(118px)}34%{transform:translateX(110px)}38%{transform:translateX(118px)}42%{transform:translateX(110px)}46%{transform:translateX(118px)}66%{transform:translateX(118px)}84%,100%{transform:translateX(0)}}
+.b5{animation:b5 8s ease-in-out infinite}
+@keyframes b5{0%,30%{opacity:0}34%,70%{opacity:1}76%,100%{opacity:0}}
+/* 06 limit */
+.s6{fill:#fff0a0}
+.s6.a0{animation:s0 10s infinite}.s6.a1{animation:s1 10s infinite}.s6.a2{animation:s2 10s infinite}.s6.a3{animation:s3 10s infinite}.s6.a4{animation:s4 10s infinite}
+@keyframes s0{0%,2%{fill:#fff}4%,84%{fill:#fff0a0}90%,100%{fill:#fff}}
+@keyframes s1{0%,10%{fill:#fff}12%,84%{fill:#fff0a0}90%,100%{fill:#fff}}
+@keyframes s2{0%,18%{fill:#fff}20%,84%{fill:#fff0a0}90%,100%{fill:#fff}}
+@keyframes s3{0%,26%{fill:#fff}28%,84%{fill:#fff0a0}90%,100%{fill:#fff}}
+@keyframes s4{0%,34%{fill:#fff}36%,84%{fill:#fff0a0}90%,100%{fill:#fff}}
+.tm{transform-origin:0 50%;animation:tm 10s linear infinite}
+@keyframes tm{0%{transform:scaleX(.02)}90%,100%{transform:scaleX(1)}}
+.sx{opacity:1;transform:translateX(80px);animation:sx 10s ease-in-out infinite}
+@keyframes sx{0%,40%{opacity:0;transform:translateX(0)}44%{opacity:1}56%{opacity:1;transform:translateX(80px)}60%{transform:translateX(70px)}64%{transform:translateX(80px)}78%{opacity:1;transform:translateX(30px)}86%,100%{opacity:0;transform:translateX(0)}}
+.bb6{animation:bb6 10s ease-in-out infinite}
+@keyframes bb6{0%,56%{opacity:0}60%,82%{opacity:1}88%,100%{opacity:0}}
+/* 07 pages */
+.pg{opacity:0;animation:pg 9s ease-in-out infinite}
+.pg.p1{opacity:1}
+@keyframes pg{0%,30%{opacity:1}34%,96%{opacity:0}100%{opacity:1}}
+/* 08 idempotent */
+.s8a{opacity:1;transform:translateX(90px);animation:s8a 10s linear infinite}
+@keyframes s8a{0%,2%{opacity:0;transform:translateX(60px)}4%{opacity:1}30%{opacity:1;transform:translateX(160px)}34%,100%{opacity:0;transform:translateX(160px)}}
+.s8b{opacity:1;transform:translateX(150px);animation:s8b 10s linear infinite}
+@keyframes s8b{0%,40%{opacity:0;transform:translateX(60px)}44%{opacity:1}70%{opacity:1;transform:translateX(160px)}74%,100%{opacity:0;transform:translateX(160px)}}
+.t8a{opacity:0;animation:t8a 10s linear infinite}
+@keyframes t8a{0%,2%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}
+.t8b{opacity:0;animation:t8b 10s linear infinite}
+@keyframes t8b{0%,40%{opacity:0}44%,70%{opacity:1}74%,100%{opacity:0}}
+.pz{opacity:1;animation:pz 10s ease-in-out infinite}
+@keyframes pz{0%,32%{opacity:0;transform:scale(.6)}38%{opacity:1;transform:scale(1.08)}42%,92%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(1)}}
+.bb8{animation:bb8 10s ease-in-out infinite}
+@keyframes bb8{0%,70%{opacity:0}74%,92%{opacity:1}96%,100%{opacity:0}}
+/* 09 version */
+.s9{opacity:1;transform:translateX(30px);animation:s9 var(--t) linear infinite}
+@keyframes s9{0%{opacity:0;transform:translateX(0)}5%{opacity:1}40%{opacity:1;transform:translateX(62px)}46%,100%{opacity:0;transform:translateX(62px)}}
+.hv{fill:#fff0a0;opacity:1;animation:hv var(--t) ease-in-out infinite}
+@keyframes hv{0%,36%{opacity:0}42%,70%{opacity:1}80%,100%{opacity:0}}
+/* 10 webhook */
+.wk{animation:wk 6s ease-in-out infinite}
+@keyframes wk{0%{transform:translateX(0)}45%,55%{transform:translateX(150px)}100%{transform:translateX(0)}}
+.dw{opacity:1;transform:translateX(-80px);animation:dw 6s linear infinite}
+@keyframes dw{0%,2%{opacity:0;transform:translateX(0)}6%{opacity:1}56%{opacity:1;transform:translateX(-170px)}60%,100%{opacity:0;transform:translateX(-170px)}}
+.bz{transform-origin:50% 100%;animation:bzk 6s ease-in-out infinite}
+@keyframes bzk{0%,57%{transform:none}60%{transform:rotate(-14deg)}64%{transform:rotate(14deg)}68%{transform:rotate(-12deg)}72%{transform:rotate(12deg)}76%{transform:rotate(-8deg)}80%,100%{transform:none}}
+.rn{animation:rn 6s ease-in-out infinite}
+@keyframes rn{0%,57%{opacity:0}60%,78%{opacity:1}84%,100%{opacity:0}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <symbol id="gu" viewBox="0 0 40 60"><circle cx="20" cy="14" r="11" fill="#ffd0e0"/><path d="M5 57c1-17 6-25 15-25s14 8 15 25z" fill="#c3e4fa"/><path d="M16 13h.01M24 13h.01" stroke-width="3.5"/><path d="M16 18q4 3 8 0" stroke-width="2"/></symbol>
+  <symbol id="wt" viewBox="0 0 40 60"><circle cx="20" cy="14" r="11" fill="#ffd0e0"/><path d="M9 10c1-10 21-10 22 0z" fill="#d2efb6"/><path d="M5 57c1-17 6-25 15-25s14 8 15 25z" fill="#fff"/><path d="M20 33l-6-4v8zM20 33l6-4v8z" fill="#ffd0e0" stroke-width="2"/><path d="M16 15h.01M24 15h.01" stroke-width="3.5"/></symbol>
+  <symbol id="kt" viewBox="0 -14 70 84"><rect x="46" y="2" width="10" height="16" fill="#dcebf7"/><path d="M51 -2c-5-4 5-8 0-12" stroke-width="2.5"/><rect x="10" y="30" width="50" height="36" fill="#fff0a0"/><path d="M4 30l31-22 31 22z" fill="#ffd0e0"/><rect x="18" y="40" width="16" height="12" fill="#fff"/><rect x="42" y="42" width="10" height="24" fill="#c3e4fa"/></symbol>
+ </defs>
+</svg>
+
+<div class="hero" role="img" aria-label="손님은 앱, 웨이터는 API, 주방은 서버로 그린 식당 그림">
+<svg viewBox="0 0 340 124" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <g class="bob"><use href="#gu" x="30" y="20" width="44" height="66"/></g>
+ <g class="bob" style="animation-delay:-1.3s"><use href="#wt" x="150" y="20" width="44" height="66"/></g>
+ <g class="bob" style="animation-delay:-2.6s"><use href="#kt" x="250" y="6" width="70" height="84"/></g>
+ <path d="M84 56h56M130 48l10 8-10 8" stroke-dasharray="2 8"/>
+ <path d="M204 56h38M232 48l10 8-10 8" stroke-dasharray="2 8"/>
+ <text class="sc-t" x="52" y="112">손님 = 앱</text>
+ <text class="sc-t" x="172" y="112">웨이터 = API</text>
+ <text class="sc-t" x="285" y="112">주방 = 서버</text>
+</svg></div>
+<style>.sc-t{fill:#1f2a5a;stroke:none;font-weight:800;font-size:16px;text-anchor:middle}</style>
+<h1><span class="hl">API 핵심 10개념, 식당으로 보기</span></h1>
+<p class="lead">식당 하나로 API 말 열 개를 이어서 봐요</p>
+
+<div class="grid">
+
+<section class="c" style="--g:var(--sk)">
+ <div class="hd"><span class="no">1</span><h2><span class="hl">엔드포인트</span></h2><span class="pl">주소 하나하나</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">엔드포인트는 API 안의 주소 하나하나예요. 요청은 정확히 그 주소로 보내야 해요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an">메뉴판에 <b>/menu /orders /bill</b> 이 따로 적혀 있어요</p>
+ <div class="st" role="img" aria-label="앱이 보낸 요청이 메뉴, 주문, 계산서 주소 중 하나로 정확히 가는 그림">
+  <svg class="sc" viewBox="0 0 300 200" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <g class="bob"><use href="#gu" x="6" y="60" width="40" height="60"/></g>
+   <text x="26" y="142">앱</text>
+   <rect x="120" y="18" width="172" height="38" rx="8" fill="#fff"/><rect class="hi" style="animation-delay:-1.5s;opacity:1" x="120" y="18" width="172" height="38" rx="8"/>
+   <rect x="120" y="70" width="172" height="38" rx="8" fill="#fff"/><rect class="hi" style="animation-delay:1.5s" x="120" y="70" width="172" height="38" rx="8"/>
+   <rect x="120" y="122" width="172" height="38" rx="8" fill="#fff"/><rect class="hi" style="animation-delay:4.5s" x="120" y="122" width="172" height="38" rx="8"/>
+   <text class="m l" x="132" y="43">/menu</text><text class="sm e" x="282" y="42">메뉴판</text>
+   <text class="m l" x="132" y="95">/orders</text><text class="sm e" x="282" y="94">주문</text>
+   <text class="m l" x="132" y="147">/bill</text><text class="sm e" x="282" y="146">계산서</text>
+   <g class="pp" style="animation-delay:-1.5s;opacity:1;transform:translateX(40px)"><rect x="56" y="29" width="16" height="16" rx="3" fill="#fff0a0"/><path d="M60 35h8M60 40h5" stroke-width="2"/></g>
+   <g class="pp" style="animation-delay:1.5s"><rect x="56" y="81" width="16" height="16" rx="3" fill="#fff0a0"/><path d="M60 87h8M60 92h5" stroke-width="2"/></g>
+   <g class="pp" style="animation-delay:4.5s"><rect x="56" y="133" width="16" height="16" rx="3" fill="#fff0a0"/><path d="M60 139h8M60 144h5" stroke-width="2"/></g>
+   <text x="150" y="190">주소가 정확해야 해요</text>
+  </svg>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--pk)">
+ <div class="hd"><span class="no">2</span><h2><span class="hl">요청과 응답</span></h2><span class="pl">나가고 돌아와요</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">앱이 요청을 보내면 서버가 응답을 돌려줘요. 응답은 상태 코드와 본문이 한 쌍이에요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an">주문서가 나가고 <b>접시가 돌아와요</b></p>
+ <div class="st" role="img" aria-label="주문서가 주방으로 가고 접시가 손님에게 돌아오는 그림">
+  <svg class="sc" viewBox="0 0 300 200" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <g class="bob"><use href="#gu" x="4" y="80" width="40" height="60"/></g>
+   <g class="bob" style="animation-delay:-2s"><use href="#kt" x="226" y="60" width="70" height="84"/></g>
+   <text x="24" y="162">앱</text><text x="262" y="162">서버</text>
+   <path d="M56 72h152M198 64l10 8-10 8" stroke-dasharray="2 9"/>
+   <path d="M216 148H64M74 140l-10 8 10 8" stroke-dasharray="2 9"/>
+   <text x="132" y="52">요청</text>
+   <text x="132" y="176">응답</text>
+   <g class="sl2" style="animation-delay:-2s"><rect x="0" y="60" width="22" height="24" rx="3" fill="#fff0a0"/><path d="M5 68h12M5 75h8" stroke-width="2"/></g>
+   <g class="pr2" style="animation-delay:-2s"><ellipse cx="0" cy="146" rx="20" ry="7" fill="#fff"/><circle cx="0" cy="136" r="9" fill="#ffd0e0"/><rect x="-17" y="102" width="34" height="18" rx="5" fill="#d2efb6"/><text class="m" x="0" y="116" style="font-size:12px">200</text></g>
+   <text x="150" y="191" style="font-size:12px">응답 = 상태 코드 + 본문</text>
+  </svg>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--lv)">
+ <div class="hd"><span class="no">3</span><h2><span class="hl">요청 방식</span></h2><span class="pl">메서드는 동사</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">메서드는 요청으로 무엇을 할지 알려 주는 동사예요. 네 가지가 가장 많이 쓰여요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an"><b>주문하기, 읽기, 일부 고치기, 취소</b>처럼 하려는 일이 달라요</p>
+ <div class="st" role="img" aria-label="POST 주문하기, GET 읽기, PATCH 일부 고치기, DELETE 취소가 번갈아 칠해지는 그림">
+  <div class="o4">
+   <div class="rc" style="--t:5.2s;animation-delay:-2.6s"><span class="box" style="background:var(--gr)">POST</span><span class="t">새 주문 넣기</span></div>
+   <div class="rc" style="--t:5.6s;animation-delay:-1.3s"><span class="box" style="background:var(--sk)">GET</span><span class="t">메뉴 읽어 오기</span></div>
+   <div class="rc" style="--t:6s;animation-delay:0s"><span class="box" style="background:var(--lv)">PATCH</span><span class="t">수량만 고치기</span></div>
+   <div class="rc" style="--t:5.4s;animation-delay:1.8s"><span class="box" style="background:var(--pk)">DELETE</span><span class="t">주문 취소</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--gr)">
+ <div class="hd"><span class="no">4</span><h2><span class="hl">상태 코드</span></h2><span class="pl">결과를 숫자로</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">응답에 붙는 결과 숫자예요. 2xx 는 성공, 4xx 는 내 요청 문제, 5xx 는 서버 문제예요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an"><b>됐어요, 내가 잘못 시켰어요, 주방에 문제가 생겼어요</b></p>
+ <div class="st" role="img" aria-label="2xx 접시, 4xx 틀린 주문서, 5xx 불난 주방이 차례로 들썩이는 그림">
+  <svg class="sc" viewBox="0 0 300 200" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <g class="col">
+    <ellipse cx="50" cy="90" rx="30" ry="9" fill="#fff"/><circle cx="50" cy="74" r="15" fill="#d2efb6"/><path d="M45 72h.01M55 72h.01" stroke-width="3.5"/><path d="M45 79q5 4 10 0" stroke-width="2"/><path d="M26 50l-5-6M74 50l5-6M50 42v-7"/>
+    <rect class="cb" style="--c:#d2efb6" x="18" y="112" width="64" height="28" rx="8"/><text class="m" x="50" y="132" style="font-size:17px">2xx</text><text x="50" y="164">됐어요</text>
+   </g>
+   <g class="col" style="animation-delay:3s">
+    <g transform="rotate(-6 150 66)"><rect x="128" y="34" width="44" height="62" rx="5" fill="#fff0a0"/><path d="M136 48h28M136 58h20" stroke-width="2.5"/></g>
+    <text x="152" y="88" style="font-size:24px">?</text>
+    <rect class="cb" style="--c:#fff0a0;animation-delay:3s" x="118" y="112" width="64" height="28" rx="8"/><text class="m" x="150" y="132" style="font-size:17px">4xx</text><text x="150" y="164">내 요청 잘못</text>
+   </g>
+   <g class="col" style="animation-delay:6s">
+    <path d="M224 72h52l-6 26h-40z" fill="#dcebf7"/><path d="M224 78h-9M276 78h9"/>
+    <path class="fk" d="M250 36c10 10 14 16 6 28-4 6-14 6-16 0-2-8 6-14 10-28z" fill="#ffd0e0"/>
+    <rect class="cb" style="--c:#ffd0e0;animation-delay:6s" x="218" y="112" width="64" height="28" rx="8"/><text class="m" x="250" y="132" style="font-size:17px">5xx</text><text x="250" y="164">주방 문제</text>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--yl)">
+ <div class="hd"><span class="no">5</span><h2><span class="hl">API 키</span></h2><span class="pl">출입 회원 카드</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">API 키는 내가 누구인지 보여 주는 증표예요. 없거나 틀리면 401 로 거절돼요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an"><b>회원 카드</b>가 없으면 문 앞에서 돌려보내요</p>
+ <div class="st" role="img" aria-label="카드를 든 손님은 문을 통과하고, 카드 없는 손님은 401 로 문 앞에서 돌아가는 그림">
+  <svg class="sc" viewBox="0 0 300 200" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <g class="bob" style="animation-delay:-1s"><use href="#kt" x="238" y="17" width="50" height="60"/></g>
+   <g class="bob" style="animation-delay:-2s"><use href="#kt" x="238" y="111" width="50" height="60"/></g>
+   <rect class="dr d5a" style="animation-delay:-1.5s" x="176" y="14" width="14" height="60" rx="3" fill="#c3e4fa"/>
+   <rect x="176" y="108" width="14" height="60" rx="3" fill="#c3e4fa"/>
+   <g class="l5a" style="animation-delay:-1.5s"><use href="#gu" x="8" y="32" width="28" height="42"/><rect x="32" y="52" width="16" height="11" rx="2" fill="#ffd0e0"/><path d="M35 57h10" stroke-width="2"/></g>
+   <g class="l5b" style="animation-delay:-1.5s"><use href="#gu" x="8" y="126" width="28" height="42"/></g>
+   <text class="l sm" x="4" y="90">카드 있어요</text>
+   <text class="l sm" x="4" y="188">카드 없어요</text>
+   <g class="b5" style="animation-delay:-1.5s"><rect x="128" y="80" width="112" height="24" rx="8" fill="#ffd0e0"/><text x="184" y="97">401 거절돼요</text></g>
+  </svg>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--sk)">
+ <div class="hd"><span class="no">6</span><h2><span class="hl">속도 제한</span></h2><span class="pl">몰리지 않게</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">정해진 시간 안에 보낼 수 있는 요청 수가 정해져 있어요. 넘으면 429 가 와요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an">예를 들어 테이블당 <b>1분에 주문 5개까지</b>, 넘으면 잠깐 기다려요</p>
+ <div class="st" role="img" aria-label="주문 칸 다섯 개가 차고 여섯 번째는 429 로 기다리라는 말을 듣는 그림">
+  <svg class="sc" viewBox="0 0 300 200" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--sd:-6.2s">
+   <text x="150" y="20" style="font-size:13px">예를 들어 테이블당 1분에 주문 5개까지</text>
+   <rect class="s6 a0" style="animation-delay:var(--sd)" x="22" y="32" width="44" height="34" rx="6"/>
+   <rect class="s6 a1" style="animation-delay:var(--sd)" x="74" y="32" width="44" height="34" rx="6"/>
+   <rect class="s6 a2" style="animation-delay:var(--sd)" x="126" y="32" width="44" height="34" rx="6"/>
+   <rect class="s6 a3" style="animation-delay:var(--sd)" x="178" y="32" width="44" height="34" rx="6"/>
+   <rect class="s6 a4" style="animation-delay:var(--sd)" x="230" y="32" width="44" height="34" rx="6"/>
+   <text x="44" y="56">1</text><text x="96" y="56">2</text><text x="148" y="56">3</text><text x="200" y="56">4</text><text x="252" y="56">5</text>
+   <rect x="22" y="82" width="252" height="14" rx="7" fill="#fff"/>
+   <rect class="tm" style="animation-delay:var(--sd)" x="22" y="82" width="252" height="14" rx="7" fill="#c3e4fa"/>
+   <text class="sm" x="150" y="118">1분이 지나면 다시 비워져요</text>
+   <g class="bob"><use href="#gu" x="8" y="128" width="28" height="42"/></g>
+   <g class="sx" style="animation-delay:var(--sd)"><rect x="44" y="140" width="22" height="18" rx="3" fill="#fff0a0"/><text x="55" y="154" style="font-size:13px">6</text></g>
+   <g class="bb6" style="animation-delay:var(--sd)"><rect x="156" y="130" width="132" height="46" rx="10" fill="#ffd0e0"/><text class="m" x="222" y="148" style="font-size:16px">429</text><text x="222" y="167">잠깐 기다려요</text></g>
+  </svg>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--pk)">
+ <div class="hd"><span class="no">7</span><h2><span class="hl">페이지 나누기</span></h2><span class="pl">쪽마다 조금씩</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">많은 결과를 나눠서 줘요. page 는 몇 번째 쪽, limit 는 한 쪽 개수예요. 이름은 API 마다 달라요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an">메뉴 1000개를 한 번에 말고 <b>5개씩</b> 보여 줘요</p>
+ <div class="st" role="img" aria-label="메뉴 1000개 더미에서 5개씩 쪽을 넘겨 가며 보여 주는 그림">
+  <svg class="sc" viewBox="0 0 300 200" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <rect x="14" y="20" width="72" height="22" rx="4" fill="#fff0a0"/><rect x="20" y="44" width="70" height="22" rx="4" fill="#dcd0f5"/><rect x="12" y="68" width="74" height="22" rx="4" fill="#d2efb6"/><rect x="18" y="92" width="72" height="22" rx="4" fill="#ffd0e0"/><rect x="14" y="116" width="74" height="22" rx="4" fill="#c3e4fa"/>
+   <text x="52" y="164">메뉴 1000개</text>
+   <path d="M94 80h22M108 72l8 8-8 8" stroke-dasharray="2 7"/>
+   <rect x="126" y="14" width="164" height="148" rx="10" fill="#fff"/>
+   <g class="pg p1" style="animation-delay:0s"><text class="m" x="208" y="35" style="font-size:13px">page=1&amp;limit=5</text>
+    <rect x="136" y="44" width="144" height="19" rx="5" fill="#dcebf7"/><rect x="136" y="67" width="144" height="19" rx="5" fill="#dcebf7"/><rect x="136" y="90" width="144" height="19" rx="5" fill="#dcebf7"/><rect x="136" y="113" width="144" height="19" rx="5" fill="#dcebf7"/><rect x="136" y="136" width="144" height="19" rx="5" fill="#dcebf7"/>
+    <text class="l" x="146" y="58" style="font-size:13px">메뉴 1</text><text class="l" x="146" y="81" style="font-size:13px">메뉴 2</text><text class="l" x="146" y="104" style="font-size:13px">메뉴 3</text><text class="l" x="146" y="127" style="font-size:13px">메뉴 4</text><text class="l" x="146" y="150" style="font-size:13px">메뉴 5</text></g>
+   <g class="pg" style="animation-delay:-6s"><text class="m" x="208" y="35" style="font-size:13px">page=2&amp;limit=5</text>
+    <rect x="136" y="44" width="144" height="19" rx="5" fill="#d2efb6"/><rect x="136" y="67" width="144" height="19" rx="5" fill="#d2efb6"/><rect x="136" y="90" width="144" height="19" rx="5" fill="#d2efb6"/><rect x="136" y="113" width="144" height="19" rx="5" fill="#d2efb6"/><rect x="136" y="136" width="144" height="19" rx="5" fill="#d2efb6"/>
+    <text class="l" x="146" y="58" style="font-size:13px">메뉴 6</text><text class="l" x="146" y="81" style="font-size:13px">메뉴 7</text><text class="l" x="146" y="104" style="font-size:13px">메뉴 8</text><text class="l" x="146" y="127" style="font-size:13px">메뉴 9</text><text class="l" x="146" y="150" style="font-size:13px">메뉴 10</text></g>
+   <g class="pg" style="animation-delay:-3s"><text class="m" x="208" y="35" style="font-size:13px">page=3&amp;limit=5</text>
+    <rect x="136" y="44" width="144" height="19" rx="5" fill="#fff0a0"/><rect x="136" y="67" width="144" height="19" rx="5" fill="#fff0a0"/><rect x="136" y="90" width="144" height="19" rx="5" fill="#fff0a0"/><rect x="136" y="113" width="144" height="19" rx="5" fill="#fff0a0"/><rect x="136" y="136" width="144" height="19" rx="5" fill="#fff0a0"/>
+    <text class="l" x="146" y="58" style="font-size:13px">메뉴 11</text><text class="l" x="146" y="81" style="font-size:13px">메뉴 12</text><text class="l" x="146" y="104" style="font-size:13px">메뉴 13</text><text class="l" x="146" y="127" style="font-size:13px">메뉴 14</text><text class="l" x="146" y="150" style="font-size:13px">메뉴 15</text></g>
+   <text x="150" y="190" style="font-size:13px">page 만 바꿔서 다음 쪽을 불러와요</text>
+  </svg>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--lv)">
+ <div class="hd"><span class="no">8</span><h2><span class="hl">멱등성</span></h2><span class="pl">다시 보내도 안전</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">같은 요청을 여러 번 보내도 결과가 한 번만 반영되는 성질이에요. 멱등 키를 붙이면 재시도해도 안전해요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an">같은 주문을 두 번 보내도 <b>피자는 한 번만</b> 나와요</p>
+ <div class="st" role="img" aria-label="같은 멱등 키 주문서를 두 번 보내도 피자는 한 판만 나오는 그림">
+  <svg class="sc" viewBox="0 0 300 200" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--sd:-5.2s">
+   <g class="bob"><use href="#gu" x="4" y="70" width="40" height="60"/></g>
+   <g class="bob" style="animation-delay:-2s"><use href="#kt" x="226" y="46" width="70" height="84"/></g>
+   <text x="24" y="150">앱</text><text x="262" y="150">서버</text>
+   <path d="M54 73h160" stroke-dasharray="2 9"/>
+   <text class="t8a" style="animation-delay:var(--sd)" x="138" y="50">첫 주문</text>
+   <text class="t8b" style="animation-delay:var(--sd)" x="138" y="50">같은 주문 다시 보내요</text>
+   <g class="s8a" style="animation-delay:var(--sd)"><rect x="0" y="62" width="36" height="22" rx="3" fill="#fff0a0"/><text class="m" x="18" y="77" style="font-size:11px">키 A</text></g>
+   <g class="s8b" style="animation-delay:var(--sd)"><rect x="0" y="62" width="36" height="22" rx="3" fill="#fff0a0"/><text class="m" x="18" y="77" style="font-size:11px">키 A</text></g>
+   <g class="pz" style="animation-delay:var(--sd);transform-box:view-box;transform-origin:150px 140px"><circle cx="150" cy="140" r="24" fill="#fff0a0"/><path d="M150 116v48M126 140h48" stroke-width="2"/><circle cx="140" cy="130" r="4" fill="#ffd0e0" stroke-width="2"/><circle cx="162" cy="134" r="4" fill="#ffd0e0" stroke-width="2"/><circle cx="144" cy="153" r="4" fill="#ffd0e0" stroke-width="2"/><circle cx="162" cy="153" r="4" fill="#ffd0e0" stroke-width="2"/></g>
+   <text x="150" y="190">피자 1판</text>
+   <g class="bb8" style="animation-delay:var(--sd)"><rect x="196" y="136" width="100" height="28" rx="9" fill="#ffd0e0"/><text x="246" y="155" style="font-size:13px">이미 받았어요</text></g>
+  </svg>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--gr)">
+ <div class="hd"><span class="no">9</span><h2><span class="hl">버전</span></h2><span class="pl">옛 주문이 안 깨져요</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">보통 주소 앞에 /v1, /v2 처럼 버전을 붙여요. API 가 바뀌어도 옛 앱이 깨지지 않게 해요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an">메뉴를 바꿔도 <b>옛날 주문서는 옛 메뉴판</b>으로 받아요</p>
+ <div class="st" role="img" aria-label="옛 앱은 v1 메뉴판으로, 새 앱은 v2 메뉴판으로 주문하는 그림">
+  <svg class="sc" viewBox="0 0 300 200" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <g class="bob"><use href="#gu" x="8" y="34" width="28" height="42"/></g>
+   <text x="22" y="92">옛 앱</text>
+   <rect x="152" y="12" width="140" height="64" rx="8" fill="#fff"/><rect class="hv" style="--t:7s;animation-delay:-2.4s" x="152" y="12" width="140" height="64" rx="8"/>
+   <text class="m" x="222" y="36" style="font-size:15px">/v1/menu</text><text x="222" y="62">이름만 줘요</text>
+   <g class="s9" style="--t:7s;animation-delay:-2.4s"><rect x="46" y="44" width="38" height="22" rx="3" fill="#fff0a0"/><text class="m" x="65" y="59" style="font-size:12px">/v1</text></g>
+   <g class="bob" style="animation-delay:-1.5s"><use href="#gu" x="8" y="118" width="28" height="42"/></g>
+   <text x="22" y="180">새 앱</text>
+   <rect x="152" y="96" width="140" height="64" rx="8" fill="#fff"/><rect class="hv" style="--t:9s;animation-delay:-3.2s" x="152" y="96" width="140" height="64" rx="8"/>
+   <text class="m" x="222" y="120" style="font-size:15px">/v2/menu</text><text x="222" y="146">이름 + 설명</text>
+   <g class="s9" style="--t:9s;animation-delay:-3.2s"><rect x="46" y="128" width="38" height="22" rx="3" fill="#fff0a0"/><text class="m" x="65" y="143" style="font-size:12px">/v2</text></g>
+   <text x="170" y="192" style="font-size:13px">버전이 달라도 둘 다 잘 받아요</text>
+  </svg>
+ </div>
+</section>
+
+<section class="c" style="--g:var(--yl)">
+ <div class="hd"><span class="no">10</span><h2><span class="hl">웹훅</span></h2><span class="pl">서버가 먼저 알려요</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">일이 끝나면 서버가 내가 미리 알려 둔 주소로 먼저 알려 줘요. 계속 물어보러 가지 않아도 돼요.</p>
+ <hr class="sep">
+ <span class="lb u">식당으로 보면</span>
+ <p class="an">음식이 나오면 <b>진동벨</b>이 울려요</p>
+ <div class="st" role="img" aria-label="위는 손님이 계속 주방에 물어보러 가는 모습, 아래는 앉아 있다가 진동벨이 울리는 모습">
+  <svg class="sc" viewBox="0 0 300 200" fill="none" stroke="#1f2a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <text class="l" x="4" y="14">계속 물어보러 가면 힘들어요</text>
+   <g class="bob" style="animation-delay:-1s"><use href="#kt" x="240" y="17" width="50" height="60"/></g>
+   <g class="wk" style="animation-delay:-1.2s"><text class="l sm" x="8" y="26">됐나요?</text><use href="#gu" x="8" y="32" width="28" height="42"/></g>
+   <path d="M4 86h292" stroke-width="2" stroke-dasharray="2 8"/>
+   <text class="l" x="4" y="104">웹훅은 서버가 먼저 알려 줘요</text>
+   <g class="bob" style="animation-delay:-2s"><use href="#kt" x="240" y="106" width="50" height="60"/></g>
+   <use href="#gu" x="8" y="124" width="28" height="42"/>
+   <path d="M232 146H70" stroke-dasharray="2 9"/>
+   <g class="bz"><rect x="40" y="142" width="16" height="22" rx="4" fill="#ffd0e0"/><circle cx="48" cy="149" r="2.5" fill="#fff" stroke-width="2"/></g>
+   <g class="rn"><path d="M62 140q6 8 0 16" stroke-width="2.5"/><path d="M68 134q10 14 0 28" stroke-width="2.5"/></g>
+   <circle class="dw" style="animation-delay:-3s" cx="232" cy="146" r="5" fill="#e8567a"/>
+   <text class="l sm" x="4" y="190">나는 앉아서 기다리기만 해요</text>
+  </svg>
+ </div>
+</section>
+
+</div>
+
+<p class="cap">손님은 앱, 웨이터는 API, 주방은 서버예요. <b>식당 하나</b>로 열 가지 말이 다 이어져요</p>
+
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
