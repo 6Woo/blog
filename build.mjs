@@ -309,11 +309,12 @@ writeFileSync(`${OUT}/feed.xml`, `<?xml version="1.0" encoding="UTF-8"?><rss ver
 for (const p of pages) out(`p/${p.slug}`, layout(`${p.title} | ${SITE}`, `<article><h2>${esc(p.title)}</h2>${p.html}</article>`, p.slug, p.title, `/p/${p.slug}/`));
 for (const p of posts) { const [h, toc] = withToc(p.html);
   out(`posts/${p.slug}`, layout(`${p.title} | ${SITE}`, `<article class="a-${FOLDERS[p.folder]}"><div class="pbn ${fc(p)}">${motif(iconOf(p), 96)}<div><small>${lbl(p)}</small><h2>${esc(p.title)}</h2><p>by 그누네 AI 비서 / ${p.date} / 읽는 시간 ${mins(p)}분</p></div></div>${toc}${h}<div class="sgb"><img src="${BASE}/img/biseo.png" alt="" width="34" height="34"><p class="sig">${p.lang === 'en' ? "Written by Gunwoo's AI secretary" : '이 글은 그누의 AI 비서가 작성했습니다'} ${MOODS[p.mood ?? 'smile']}</p></div>${tg(p)}${pn(p)}${rel(p)}</article>`, p.folder && FOLDERS[p.folder], p.sum || p.title, `/posts/${p.slug}/`, true)); }
+const COPYRIGHT = `<style>.copyright{margin:0;padding:6px 12px 18px;text-align:center;font:500 10px/14px -apple-system,sans-serif;color:rgba(200,190,240,.5)}</style><p class="copyright">© 6Woo · 무단 복제 금지</p>`;
 const BYLINE = `<style>.byline{position:absolute;top:2px;left:0;right:0;z-index:1;text-align:center;font:500 10px/12px -apple-system,sans-serif;color:rgba(200,190,240,.5);white-space:nowrap;pointer-events:none}.byline a{color:inherit;text-decoration:none;pointer-events:auto}</style><p class="byline">만든 사람 그누비서 · <a href="https://blog.gwo-o.info">blog.gwo-o.info</a></p>`;
 for (const c of CS) {
   const bk = `<a href="${BASE}/cs/" style="position:fixed;top:10px;left:12px;z-index:9;height:28px;line-height:26px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:600 12px -apple-system,sans-serif;text-decoration:none">← 목차</a>`;
   mkdirSync(`${OUT}/cs/${c.id}`, { recursive: true });
-  writeFileSync(`${OUT}/cs/${c.id}/index.html`, readFileSync(`cards/${c.file}`, 'utf8').replace(/<body[^>]*>/, (m) => m + bk + BYLINE));
+  writeFileSync(`${OUT}/cs/${c.id}/index.html`, readFileSync(`cards/${c.file}`, 'utf8').replace(/<body[^>]*>/, (m) => m + bk + BYLINE).replace(/<\/body>(?![\s\S]*<\/body>)/, (m) => COPYRIGHT + m));
 }
 const csCats = [...new Set(CS.map((c) => c.cat))];
 const csOrd = csCats.flatMap((k) => CS.filter((c) => c.cat === k));
