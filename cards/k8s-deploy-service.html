@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>쿠버네티스로 앱 굴리기</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.st{position:relative;height:140px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{display:block;width:100%;height:100%}
+.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+
+.fx{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;padding:10px 12px;flex-direction:column}
+.row{display:flex;gap:8px;width:100%;min-width:0;justify-content:center}
+.pd{position:relative;flex:1;max-width:96px;height:42px;border-radius:10px;border:1.5px solid var(--c,#5b9dff);background:color-mix(in srgb,var(--c,#5b9dff) 16%,#0f0d31);display:flex;align-items:center;justify-content:center;font:700 11px ui-monospace,Menlo,monospace;color:#fff}
+.sm{font:700 11px ui-monospace,Menlo,monospace;color:var(--sub);text-align:center;position:relative;height:16px;width:100%}
+.sm span{position:absolute;left:0;right:0}
+/* 01 */
+.d3{--c:#4ee08f;animation:dp 5s ease-in-out infinite}
+@keyframes dp{0%,30%{transform:scale(1);opacity:1}36%,50%{opacity:.3;transform:scale(.85);filter:grayscale(1)}56%{opacity:1;transform:scale(1.14);filter:none}64%,100%{transform:scale(1);opacity:1;filter:none}}
+.da{animation:da 5s infinite}.db{animation:db 5s infinite;opacity:0;color:var(--y)}
+@keyframes da{0%,32%{opacity:1}36%,54%{opacity:0}58%,100%{opacity:1}}
+@keyframes db{0%,32%{opacity:0}36%,54%{opacity:1}58%,100%{opacity:0}}
+.want{animation:rp 4s ease-in-out infinite}
+@keyframes rp{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 14px color-mix(in srgb,var(--g) 55%,transparent)}}
+/* 02 */
+.rp i{position:absolute;inset:-1.5px;border-radius:10px;border:1.5px solid #ff6fb5;background:#3a1840;display:flex;align-items:center;justify-content:center;font-style:normal;opacity:0}
+.rp .n1{animation:r1 7s infinite}.rp .n2{animation:r2 7s infinite}.rp .n3{animation:r3 7s infinite}
+@keyframes r1{0%,10%{opacity:0}18%,88%{opacity:1}96%,100%{opacity:0}}
+@keyframes r2{0%,30%{opacity:0}38%,88%{opacity:1}96%,100%{opacity:0}}
+@keyframes r3{0%,50%{opacity:0}58%,88%{opacity:1}96%,100%{opacity:0}}
+.lg{display:flex;gap:8px;justify-content:center}
+.rq{position:relative;height:3px;width:80%;background:repeating-linear-gradient(90deg,var(--g) 0 4px,transparent 4px 9px);border-radius:2px}
+.rq i{position:absolute;top:-3px;left:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);animation:mv 1.6s linear infinite}
+@keyframes mv{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 9px);opacity:0}}
+.rq i+i{animation-delay:-.8s}
+/* 03 / 04 / 05 grids */
+.g3{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:6px;height:100%;padding:10px 12px}
+.bx{border-radius:12px;border:1.5px solid var(--c,var(--g));background:color-mix(in srgb,var(--c,var(--g)) 14%,#100e38);padding:8px 6px;text-align:center;font-size:12px;font-weight:800;line-height:1.35;min-width:0}
+.bx small{display:block;font:600 10.5px ui-monospace,Menlo,monospace;color:#b9b2e6;margin-top:2px}
+.ar{position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--c,var(--g)) 0 4px,transparent 4px 8px)}
+.ar i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--c,var(--g));animation:mv2 1.8s linear infinite;animation-delay:var(--dl,0s)}
+@keyframes mv2{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.col3{display:grid;gap:6px;min-width:0}
+.col3 .pd{max-width:none;height:30px;--c:#4ee08f;font-size:10.5px}
+.ip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ip.a{animation:da 6s infinite}.ip.b{animation:db 6s infinite;color:var(--y)}
+.p3{animation:fl 6s infinite}
+@keyframes fl{0%,32%,60%,100%{box-shadow:0 0 0 transparent}38%,52%{box-shadow:0 0 12px #ffd45e;border-color:#ffd45e}}
+.g5{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1.1fr) 18px minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;gap:8px 4px;height:100%;padding:10px 12px}
+.g5 .span{grid-row:1/3;grid-column:3;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.g5 .bx{padding:6px 2px;font:700 11px ui-monospace,Menlo,monospace}
+.dk{--c:#9b8cff;animation:rp 3.6s ease-in-out infinite}
+/* 05 */
+.g2{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;gap:8px 6px;height:100%;padding:10px 12px}
+.g2 .span{grid-row:1/3;grid-column:3;align-self:stretch;display:flex;flex-direction:column;justify-content:center;--c:#4ee08f}
+.mask{letter-spacing:2px;color:#ff9bcf}
+/* 06 */
+.mt6{position:relative;height:8px;width:100%;border-radius:4px;background:#14123e;overflow:hidden}
+.mt6 s{position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,#5b9dff,#ffd45e,#ff6fb5);transform-origin:left;animation:ld 6s ease-in-out infinite}
+@keyframes ld{0%,6%{transform:scaleX(.18)}40%,56%{transform:scaleX(.95)}90%,100%{transform:scaleX(.18)}}
+.rg{--c:#ffd45e;height:34px;max-width:none}
+.rg.x{opacity:.15;transform:scale(.8);animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:ease-out}
+.rg.x2{animation-name:g2}.rg.x3{animation-name:g3}.rg.x4{animation-name:g4}
+@keyframes g2{0%,14%{opacity:.15;transform:scale(.8)}22%,78%{opacity:1;transform:scale(1)}88%,100%{opacity:.15;transform:scale(.8)}}
+@keyframes g3{0%,26%{opacity:.15;transform:scale(.8)}34%,66%{opacity:1;transform:scale(1)}76%,100%{opacity:.15;transform:scale(.8)}}
+@keyframes g4{0%,38%{opacity:.15;transform:scale(.8)}46%,54%{opacity:1;transform:scale(1)}64%,100%{opacity:.15;transform:scale(.8)}}
+.code{font:700 11px ui-monospace,Menlo,monospace;color:#d9d0ff;background:#14123e;border:1px solid rgba(155,140,255,.4);border-radius:8px;padding:3px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}.ds,.an{min-height:0}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>쿠버네티스로 앱 굴리기</em></h1>
+<p class="lead">디플로이먼트 · 서비스 · 인그레스를 쉬운 비유로 봐요</p>
+<div class="grid">
+
+<section class="c" style="--g:#4ee08f;--d:4.4s;--o:-.8s">
+ <div class="hd"><span class="no mono">01</span><h2>디플로이먼트</h2><span class="pl">원하는 상태 선언</span></div>
+ <p class="ds">"이 파드를 3개 유지해 줘"라고 선언하면, 하나가 죽어도 다시 3개로 맞춰 줘요.</p>
+ <p class="an">비유: 원하는 온도만 정하면 알아서 맞추는 <b>온도 조절기</b></p>
+ <div class="st" role="img" aria-label="파드 3개를 원한다고 선언했고, 하나가 사라지면 새 파드가 다시 만들어져 3개로 돌아오는 그림">
+  <div class="fx">
+   <span class="pill want">원하는 상태 : 파드 3개</span>
+   <div class="row"><div class="pd" style="--c:#4ee08f">파드</div><div class="pd" style="--c:#4ee08f">파드</div><div class="pd d3">파드</div></div>
+   <div class="sm"><span class="da">지금 3개 · 선언과 같아요</span><span class="db">2개로 줄었어요 · 다시 채우는 중</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="c" style="--g:#ff6fb5;--d:5.2s;--o:-2s">
+ <div class="hd"><span class="no mono">02</span><h2>롤링 업데이트</h2><span class="pl">무중단 교체</span></div>
+ <p class="ds">새 버전은 파드를 하나씩 차례로 바꿔 끼워서, 서비스가 멈추지 않아요.</p>
+ <p class="an">비유: 영업 중에 <b>직원을 한 명씩 교대</b>하는 것</p>
+ <div class="st" role="img" aria-label="파드 3개가 옛 버전에서 새 버전으로 하나씩 차례로 바뀌고, 그동안 요청은 계속 흐르는 그림">
+  <div class="fx">
+   <div class="lg"><span class="pill" style="--g:#5b9dff">옛 버전</span><span class="pill">새 버전</span></div>
+   <div class="row">
+    <div class="pd rp"><span>옛</span><i class="n1">새</i></div>
+    <div class="pd rp"><span>옛</span><i class="n2">새</i></div>
+    <div class="pd rp"><span>옛</span><i class="n3">새</i></div>
+   </div>
+   <div class="rq"><i></i><i></i></div>
+   <div class="sm" style="height:14px">요청은 계속 들어와요</div>
+  </div>
+ </div>
+</section>
+
+<section class="c" style="--g:#5b9dff;--d:5.4s;--o:-1.2s">
+ <div class="hd"><span class="no mono">03</span><h2>서비스</h2><span class="pl">변하지 않는 주소</span></div>
+ <p class="ds">파드의 IP는 자주 바뀌어도, 서비스 주소 하나로 늘 같은 곳에 연결돼요.</p>
+ <p class="an">비유: 담당자가 바뀌어도 그대로인 <b>대표 전화번호</b></p>
+ <div class="st" role="img" aria-label="서비스라는 고정 주소가 뒤쪽 파드들로 연결되고, 한 파드의 IP가 바뀌어도 서비스는 그대로인 그림">
+  <div class="g3">
+   <div class="bx" style="--c:#5b9dff">서비스<small>대표 번호</small></div>
+   <div class="ar" style="--c:#5b9dff"><i></i></div>
+   <div class="col3">
+    <div class="pd"><span class="ip">10.0.1.7</span></div>
+    <div class="pd"><span class="ip">10.0.2.4</span></div>
+    <div class="pd p3"><span class="ip a">10.0.3.9</span><span class="ip b">10.0.5.2</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="c" style="--g:#9b8cff;--d:4.8s;--o:-2.6s">
+ <div class="hd"><span class="no mono">04</span><h2>인그레스</h2><span class="pl">바깥 → 안쪽 안내</span></div>
+ <p class="ds">밖에서 온 요청을 주소와 경로를 보고 알맞은 서비스로 안내해 줘요.</p>
+ <p class="an">비유: 건물 입구의 <b>안내 데스크</b>, 어느 층으로 갈지 알려 줘요</p>
+ <div class="st" role="img" aria-label="/shop 요청은 shop 서비스로, /blog 요청은 blog 서비스로 인그레스가 나눠 보내는 그림">
+  <div class="g5">
+   <div class="bx" style="--c:#ff6fb5;grid-row:1;grid-column:1">/shop</div>
+   <div class="ar" style="--c:#ff6fb5;grid-row:1;grid-column:2"><i></i></div>
+   <div class="bx dk span">인그레스<small>안내 데스크</small></div>
+   <div class="ar" style="--c:#ff6fb5;grid-row:1;grid-column:4"><i style="--dl:-.6s"></i></div>
+   <div class="bx" style="--c:#ff6fb5;grid-row:1;grid-column:5">shop</div>
+   <div class="bx" style="--c:#5b9dff;grid-row:2;grid-column:1">/blog</div>
+   <div class="ar" style="--c:#5b9dff;grid-row:2;grid-column:2"><i style="--dl:-.9s"></i></div>
+   <div class="ar" style="--c:#5b9dff;grid-row:2;grid-column:4"><i style="--dl:-1.5s"></i></div>
+   <div class="bx" style="--c:#5b9dff;grid-row:2;grid-column:5">blog</div>
+  </div>
+ </div>
+</section>
+
+<section class="c" style="--g:#ffd45e;--d:5s;--o:-3s">
+ <div class="hd"><span class="no mono">05</span><h2>컨피그맵·시크릿</h2><span class="pl">밖에 두기</span></div>
+ <p class="ds">설정과 비밀번호는 컨테이너 안에 굳히지 않고, 밖에 두고 가져다 써요.</p>
+ <p class="an">비유: 서류는 <b>게시판과 금고</b>에 두고, 직원은 꺼내 쓰기만</p>
+ <div class="st" role="img" aria-label="컨피그맵의 설정과 시크릿의 비밀값이 컨테이너 밖에 있고, 컨테이너로 전달되는 그림">
+  <div class="g2">
+   <div class="bx" style="--c:#5b9dff">컨피그맵<small>설정값</small></div>
+   <div class="ar" style="--c:#5b9dff;grid-row:1;grid-column:2"><i></i></div>
+   <div class="bx" style="--c:#ff6fb5;grid-row:2;grid-column:1">시크릿<small class="mask">●●●●●●</small></div>
+   <div class="ar" style="--c:#ff6fb5;grid-row:2;grid-column:2"><i style="--dl:-.9s"></i></div>
+   <div class="bx span">컨테이너<small>코드만 담아요</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="c" style="--g:#ff6fb5;--d:5.6s;--o:-1.6s">
+ <div class="hd"><span class="no mono">06</span><h2>파드 늘리고 줄이기</h2><span class="pl">HPA</span></div>
+ <p class="ds">부하가 커지면 파드를 늘리고, 한가해지면 다시 줄여 줘요.</p>
+ <p class="an">비유: 손님이 몰리면 <b>계산대를 더 여는</b> 가게</p>
+ <div class="st" role="img" aria-label="부하 막대가 차오르면 계산대인 파드가 하나씩 늘어나고, 부하가 줄면 다시 줄어드는 그림">
+  <div class="fx" style="gap:7px">
+   <div style="width:100%;display:grid;gap:3px"><div class="sm" style="height:14px;text-align:left">손님(부하)</div><div class="mt6"><s></s></div></div>
+   <div class="row"><div class="pd rg">계산대</div><div class="pd rg x x2">계산대</div><div class="pd rg x x3">계산대</div><div class="pd rg x x4">계산대</div></div>
+   <span class="code">kubectl autoscale deployment web</span>
+  </div>
+ </div>
+</section>
+
+</div>
+<p class="cap">원하는 모습을 <b>선언</b>하면, 쿠버네티스가 알아서 맞춰 줘요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
