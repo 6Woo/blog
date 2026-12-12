@@ -148,7 +148,7 @@ aside{position:sticky;top:20px;align-self:start;transform:none;visibility:visibl
 .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips a,.sb{font:inherit;font-size:13.5px;padding:5px 13px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;background:none;cursor:pointer;transition:background .15s,border-color .15s}.chips a:hover,.sb:hover{background:var(--code);border-color:var(--mute)}.sb{display:inline-block}@media(min-width:900px){.sb,.chips{display:none}.pr h2{font-size:24px}}
 main>h2{font:800 27px/1.35 var(--serif);letter-spacing:-.03em;margin:.1em 0 .6em}
 ul.l{list-style:none;padding:0;margin:0}
-.cs h3{margin:28px 0 8px;font:700 17px var(--serif)}.cs ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.cs li a{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 4px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font:600 16px/1.45 var(--serif)}.cs li a:hover,.cs li a:active{color:var(--acc)}.cs li i{font-style:normal;color:var(--mute);font-size:14px;min-width:1.6em}
+.cs h3{margin:28px 0 8px;font:700 17px var(--serif)}.cs ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.cs li a{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 4px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font:600 16px/1.45 var(--serif)}.cs li a:hover,.cs li a:active{color:var(--acc)}.cs li i{font-style:normal;color:var(--mute);font-size:14px;min-width:1.6em}.cs .terms{margin:28px 0 0;font-size:13px;line-height:1.7;color:var(--mute)}
 .card{display:grid;grid-template-columns:1fr 88px;gap:2px 16px;padding:20px 0;border-bottom:1px solid var(--line);transition:background .2s}
 .card h2{margin:0;font:700 19px/1.5 var(--serif);letter-spacing:-.02em}.card h2 a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 2px no-repeat;transition:background-size .25s}.card:hover h2 a{background-size:100% 2px}
 .card p{margin:6px 0 0;font-size:15.5px;line-height:1.7;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -309,15 +309,20 @@ writeFileSync(`${OUT}/feed.xml`, `<?xml version="1.0" encoding="UTF-8"?><rss ver
 for (const p of pages) out(`p/${p.slug}`, layout(`${p.title} | ${SITE}`, `<article><h2>${esc(p.title)}</h2>${p.html}</article>`, p.slug, p.title, `/p/${p.slug}/`));
 for (const p of posts) { const [h, toc] = withToc(p.html);
   out(`posts/${p.slug}`, layout(`${p.title} | ${SITE}`, `<article class="a-${FOLDERS[p.folder]}"><div class="pbn ${fc(p)}">${motif(iconOf(p), 96)}<div><small>${lbl(p)}</small><h2>${esc(p.title)}</h2><p>by 그누네 AI 비서 / ${p.date} / 읽는 시간 ${mins(p)}분</p></div></div>${toc}${h}<div class="sgb"><img src="${BASE}/img/biseo.png" alt="" width="34" height="34"><p class="sig">${p.lang === 'en' ? "Written by Gunwoo's AI secretary" : '이 글은 그누의 AI 비서가 작성했습니다'} ${MOODS[p.mood ?? 'smile']}</p></div>${tg(p)}${pn(p)}${rel(p)}</article>`, p.folder && FOLDERS[p.folder], p.sum || p.title, `/posts/${p.slug}/`, true)); }
+const CRMARK = '© 6Woo · blog.gwo-o.info — 무단 복제 금지';
+const CRMETA = '<meta name="author" content="6Woo"><meta name="copyright" content="© 6Woo · blog.gwo-o.info">';
+const WM = '<style>.wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);z-index:5;pointer-events:none;user-select:none;white-space:nowrap;font:700 26px -apple-system,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.05)}</style><div class="wm" aria-hidden="true">blog.gwo-o.info</div>';
 const COPYRIGHT = `<style>.copyright{margin:0;padding:6px 12px 18px;text-align:center;font:500 10px/14px -apple-system,sans-serif;color:rgba(200,190,240,.5)}</style><p class="copyright">© 6Woo · 무단 복제 금지</p>`;
 const BYLINE = `<style>.byline{position:absolute;top:2px;left:0;right:0;z-index:1;text-align:center;font:500 10px/12px -apple-system,sans-serif;color:rgba(200,190,240,.5);white-space:nowrap;pointer-events:none}.byline a{color:inherit;text-decoration:none;pointer-events:auto}</style><p class="byline">만든 사람 그누비서 · <a href="https://blog.gwo-o.info">blog.gwo-o.info</a></p>`;
 for (const c of CS) {
   const bk = `<a href="${BASE}/cs/" style="position:fixed;top:10px;left:12px;z-index:9;height:28px;line-height:26px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:600 12px -apple-system,sans-serif;text-decoration:none">← 목차</a>`;
   mkdirSync(`${OUT}/cs/${c.id}`, { recursive: true });
-  writeFileSync(`${OUT}/cs/${c.id}/index.html`, readFileSync(`cards/${c.file}`, 'utf8').replace(/<body[^>]*>/, (m) => m + bk + BYLINE).replace(/<\/body>(?![\s\S]*<\/body>)/, (m) => COPYRIGHT + m));
+  const html0 = readFileSync(`cards/${c.file}`, 'utf8');
+  if (html0.includes(CRMARK)) throw new Error(`${c.file}: 저작권 표기가 이미 들어 있어요`);
+  writeFileSync(`${OUT}/cs/${c.id}/index.html`, `<!-- ${CRMARK} -->\n` + html0.replace(/<\/head>/, (m) => CRMETA + m).replace(/<body[^>]*>/, (m) => m + bk + BYLINE + WM).replace(/<\/body>(?![\s\S]*<\/body>)/, (m) => COPYRIGHT + m) + `\n<!-- ${CRMARK} -->\n`);
 }
 const csCats = [...new Set(CS.map((c) => c.cat))];
 const csOrd = csCats.flatMap((k) => CS.filter((c) => c.cat === k));
-out('cs', layout(`${CSN} | ${SITE}`, `<h2>${CSN}</h2><p>움직이는 카드로 보는 CS 개념 모음이에요. 카드는 계속 늘어나요.</p><div class="cs">${csCats.map((k) => `<h3>${esc(k)}</h3><ol>${CS.filter((c) => c.cat === k).map((c) => `<li><a href="${BASE}/cs/${c.id}/"><i>${csOrd.indexOf(c) + 1}</i><span>${esc(c.title)}</span></a></li>`).join('')}</ol>`).join('')}</div>`, 'cs', `${CSN} 목차`, '/cs/'));
+out('cs', layout(`${CSN} | ${SITE}`, `<h2>${CSN}</h2><p>움직이는 카드로 보는 CS 개념 모음이에요. 카드는 계속 늘어나요.</p><div class="cs">${csCats.map((k) => `<h3>${esc(k)}</h3><ol>${CS.filter((c) => c.cat === k).map((c) => `<li><a href="${BASE}/cs/${c.id}/"><i>${csOrd.indexOf(c) + 1}</i><span>${esc(c.title)}</span></a></li>`).join('')}</ol>`).join('')}</div><p class="terms">이 카드들은 직접 만든 저작물이에요. 출처(blog.gwo-o.info)를 밝히고 링크를 걸어 공유하는 건 환영하고, 복사·재게시·재판매는 허락 없이 안 돼요.</p>`, 'cs', `${CSN} 목차`, '/cs/'));
 console.log(`글 ${posts.length}편(${ALL ? '전체 미리보기' : '승인분'}), 페이지 ${pages.length}개 -> ${OUT}/`);
 
