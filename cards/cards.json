@@ -90,10 +90,10 @@
  {
   "id": "sharding-partition-replica",
   "file": "sharding-partition-replica.html",
-  "cat": "서버·인프라",
+  "cat": "데이터베이스",
   "title": "Partitioning vs Sharding vs Replication (파티셔닝 vs 샤딩 vs 복제)",
   "desc": "",
-  "keywords": "sharding 샤딩 partition 파티셔닝 replication replica 복제 DB 분산"
+  "keywords": "sharding 샤딩 partition 파티셔닝 replication replica 복제 DB 분산 데이터베이스 database"
  },
  {
   "id": "lb-algorithms",
@@ -298,10 +298,10 @@
  {
   "id": "db-index-transaction",
   "file": "db-index-transaction.html",
-  "cat": "서버·인프라",
+  "cat": "데이터베이스",
   "title": "DB 인덱스와 트랜잭션(ACID)",
   "desc": "",
-  "keywords": "DB database 데이터베이스 index 인덱스 transaction 트랜잭션 ACID SQL B-tree 락 lock"
+  "keywords": "DB database 데이터베이스 index 인덱스 transaction 트랜잭션 ACID SQL B-tree 락 lock 데이터베이스 database"
  },
  {
   "id": "k8s-cluster-node-pod",
@@ -382,5 +382,29 @@
   "title": "AWS 메시지·스트림 서비스 — SQS·SNS·Kinesis",
   "desc": "",
   "keywords": "AWS SQS SNS Kinesis 큐 queue 메시지 message 스트림 stream pub/sub 구독"
+ },
+ {
+  "id": "sql-basics",
+  "file": "sql-basics.html",
+  "cat": "데이터베이스",
+  "title": "SQL 핵심 명령어 10개 — 표를 다루는 말",
+  "desc": "",
+  "keywords": "SQL SELECT WHERE JOIN INSERT UPDATE DELETE GROUP BY HAVING 쿼리 질의 표 테이블"
+ },
+ {
+  "id": "db-types",
+  "file": "db-types.html",
+  "cat": "데이터베이스",
+  "title": "데이터베이스 종류 — 어떤 DB 를 언제 쓰나",
+  "desc": "",
+  "keywords": "DB RDBMS 관계형 NoSQL 키값 Redis DynamoDB 문서 MongoDB 그래프 Neo4j 시계열 Redshift 웨어하우스"
+ },
+ {
+  "id": "cicd-terms",
+  "file": "cicd-terms.html",
+  "cat": "서버·인프라",
+  "title": "CI/CD 용어 12가지 — 코드가 서비스가 되기까지",
+  "desc": "",
+  "keywords": "CI CD 파이프라인 빌드 아티팩트 브랜치 PR 스테이징 롤백 피처플래그 배포 자동화"
  }
 ]

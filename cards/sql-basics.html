@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SQL 핵심 명령어 10개: 표를 다루는 말</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e;--rd:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wide{grid-column:1/-1}
+.gh{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:6px}
+.gh:first-child{margin-top:0}
+.gh .pill{font-size:13px;padding:3px 14px}
+.gh span.t{font-size:12.5px;font-weight:600;color:#b9b2e6}
+.gh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--g) 55%,transparent),transparent)}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.an i{font-style:normal;font-weight:700;color:var(--rd)}
+.st{position:relative;height:178px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden;padding:10px 12px}
+.pill{display:inline-block;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.sql{position:absolute;left:12px;right:12px;bottom:10px;font:600 11px ui-monospace,Menlo,monospace;color:#d9d0ff;background:#06051a;border:1px solid rgba(155,140,255,.25);border-radius:8px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sql i{font-style:normal;color:var(--k)}.sql u{text-decoration:none;color:var(--b)}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+/* 표 */
+.tb{display:grid;gap:2px;font:600 11px ui-monospace,Menlo,monospace}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 28px 34px;gap:4px;align-items:center;height:18px;padding:0 7px;border-radius:5px;background:#14113f;color:#e4defb;white-space:nowrap;position:relative}
+.r.h{background:transparent;color:#8d86c4;font-size:10px;height:16px}
+.r span:nth-child(3){text-align:right}
+.r.two{grid-template-columns:minmax(0,1fr) 34px}
+.r.two span:nth-child(2){text-align:right}
+.kA{color:var(--b)}.kB{color:var(--k)}.kC{color:var(--y)}
+.m{background:color-mix(in srgb,var(--g) 24%,#14113f);box-shadow:0 0 0 1px color-mix(in srgb,var(--g) 65%,transparent);animation:pg 3.6s ease-in-out infinite}
+@keyframes pg{50%{box-shadow:0 0 0 1px var(--g),0 0 12px color-mix(in srgb,var(--g) 60%,transparent)}}
+.x{opacity:.35;animation:dim 5s ease-in-out infinite}
+@keyframes dim{0%,12%{opacity:1}28%,72%{opacity:.35}88%,100%{opacity:1}}
+/* 01 SELECT */
+.sel .r span:nth-child(2){opacity:.3;animation:dm2 5s ease-in-out infinite}
+.sel .r span:nth-child(1),.sel .r span:nth-child(3){color:var(--g);animation:tcl 5s ease-in-out infinite}
+@keyframes dm2{0%,12%{opacity:1}28%,72%{opacity:.3}88%,100%{opacity:1}}
+@keyframes tcl{0%,12%{text-shadow:none}28%,72%{text-shadow:0 0 8px var(--g)}88%,100%{text-shadow:none}}
+.sel .r.h span:nth-child(1),.sel .r.h span:nth-child(3){color:var(--g)}
+/* 03 ORDER */
+.ob{position:relative;height:100px}
+.ob .r{position:absolute;left:0;right:0;top:calc(var(--i)*20px);animation:mv 6s ease-in-out infinite}
+@keyframes mv{0%,14%{transform:none}38%,72%{transform:translateY(calc(var(--dy)*20px))}96%,100%{transform:none}}
+.ob .r.s{background:color-mix(in srgb,var(--g) 18%,#14113f)}
+.arr{position:absolute;right:12px;top:10px;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--g)}
+/* 04 LIMIT */
+.cut{position:absolute;left:0;right:0;top:calc(3*20px - 2px);height:0;border-top:2px dashed var(--rd);animation:ct 4s ease-in-out infinite}
+@keyframes ct{0%,100%{opacity:.35}50%{opacity:1}}
+.lm{position:relative}
+.lm .x{animation:dim4 4s ease-in-out infinite}
+@keyframes dim4{0%,10%{opacity:1}30%,75%{opacity:.3}90%,100%{opacity:1}}
+.lmt{position:absolute;right:12px;top:10px}
+/* 05 INSERT */
+.nr{background:color-mix(in srgb,var(--ok) 28%,#14113f);box-shadow:0 0 0 1px var(--ok);animation:nrin 5s ease-in-out -2.5s infinite}
+@keyframes nrin{0%{opacity:0;transform:translateX(40px)}16%{opacity:1;transform:none}80%{opacity:1;box-shadow:0 0 0 1px var(--ok),0 0 12px var(--ok)}96%,100%{opacity:0;transform:none}}
+.slot{height:18px;border-radius:5px;border:1.5px dashed color-mix(in srgb,var(--ok) 55%,transparent);margin-top:2px;font:600 10px/15px ui-monospace,Menlo,monospace;color:#8d86c4;padding:0 7px}
+.cnt{position:absolute;right:12px;top:10px;font:700 11px ui-monospace,Menlo,monospace;color:var(--ok)}
+.cnt span{position:absolute;right:0;top:0;white-space:nowrap}
+.cnt .c3{animation:va 5s infinite}.cnt .c4{opacity:0;animation:vb 5s infinite}
+/* 06 07 */
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pn{display:grid;gap:4px;align-content:start}
+.pn .pill{justify-self:start}
+.wt{font-size:11px;font-weight:700;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v{position:relative;display:block;height:18px;line-height:18px;text-align:right}
+.v em{font-style:normal;position:absolute;right:0;top:0}
+.v .a{animation:va 4s infinite}.v .b{opacity:0;animation:vb 4s infinite}
+@keyframes va{0%,40%{opacity:1}46%,92%{opacity:0}98%,100%{opacity:1}}
+@keyframes vb{0%,40%{opacity:0}46%,92%{opacity:1}98%,100%{opacity:0}}
+.ru{animation:rg 4s ease-in-out infinite}
+@keyframes rg{0%,40%{background:#14113f;box-shadow:none}50%,90%{background:color-mix(in srgb,var(--g) 28%,#14113f);box-shadow:0 0 0 1px var(--g),0 0 10px color-mix(in srgb,var(--g) 55%,transparent)}100%{background:#14113f;box-shadow:none}}
+.rd{position:relative;animation:rdl 4.4s ease-in-out infinite}
+.rd::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:2px;margin-top:-1px;background:var(--rd);transform-origin:left;transform:scaleX(0);animation:stk 4.4s ease-in-out infinite}
+@keyframes rdl{0%,36%{opacity:1}48%,90%{opacity:.3}100%{opacity:1}}
+@keyframes stk{0%,36%{transform:scaleX(0)}48%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+/* 08 GROUP BY */
+.gb{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.15fr);gap:6px;align-items:start}
+.mid{align-self:center;text-align:center;color:var(--g);font-size:13px;margin-top:16px}
+.bars{display:grid;gap:6px;margin-top:20px;font:700 11px ui-monospace,Menlo,monospace}
+.br{display:grid;grid-template-columns:20px minmax(0,1fr) 28px;gap:6px;align-items:center;height:20px}
+.br b{font-weight:800}
+.tk{position:relative;height:14px;border-radius:7px;background:#151244;border:1px solid rgba(155,140,255,.25);overflow:hidden}
+.tk i{display:block;height:100%;width:var(--w);border-radius:7px;background:var(--cc);animation:fw 5s ease-in-out infinite;animation-delay:var(--dl,-1.8s)}
+@keyframes fw{0%{width:14%}35%,82%{width:var(--w)}100%{width:14%}}
+.br em{font-style:normal;color:#d9d0ff;text-align:right}
+.gl3{animation:l3 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes l3{0%,30%{background:color-mix(in srgb,var(--cc) 30%,#14113f);box-shadow:0 0 0 1px var(--cc),0 0 10px color-mix(in srgb,var(--cc) 55%,transparent)}40%,100%{background:#14113f;box-shadow:none}}
+/* 09 HAVING */
+.fl{display:flex;align-items:center;gap:4px;font:700 10.5px ui-monospace,Menlo,monospace;color:#8d86c4;flex-wrap:nowrap;white-space:nowrap}
+.fl s{text-decoration:none;color:#6b63b8}
+.ch{border-radius:6px;border:1px solid rgba(155,140,255,.3);padding:2px 6px;background:#14113f}
+.ch.w{border-color:var(--y);color:var(--y);animation:cw 6s ease-in-out infinite}
+.ch.h2{border-color:var(--g);color:var(--g);animation:cw 6s ease-in-out -3s infinite}
+@keyframes cw{0%,45%{box-shadow:0 0 0 transparent;background:#14113f}15%,35%{box-shadow:0 0 12px currentColor;background:color-mix(in srgb,currentColor 22%,#14113f)}}
+.hv{position:relative;display:grid;gap:5px;margin-top:10px;font:700 11px ui-monospace,Menlo,monospace}
+.hv .br{grid-template-columns:20px minmax(0,1fr) 40px}
+.th{position:absolute;left:calc(26px + 80% * (100% - 26px - 46px) / 100%);top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--y)}
+.hv .tk{overflow:visible}
+.hv .tk i{overflow:hidden}
+.thl{position:absolute;top:0;bottom:0;left:80%;border-left:2px dashed var(--y);z-index:2}
+.thl span{position:absolute;top:-17px;left:-24px;font-size:9.5px;color:var(--y);white-space:nowrap}
+.drop i{animation:fwd 6s ease-in-out -2s infinite}
+@keyframes fwd{0%{width:14%;opacity:1}30%,48%{width:var(--w);opacity:1}62%,90%{width:var(--w);opacity:.3}100%{width:14%;opacity:1}}
+.vd{text-align:right;color:var(--ok)}.vd.no2{color:var(--rd)}
+/* 10 JOIN */
+.jn{max-width:640px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:0;align-items:start}
+.jn .pill{margin-bottom:4px}
+.jn .r.bk{grid-template-columns:20px minmax(0,1fr)}
+.jn .r.od{grid-template-columns:54px minmax(0,1fr)}
+.jn .r.od span:nth-child(2),.jn .r.bk span:nth-child(2){text-align:left}
+.jn .r.h span:nth-child(2){text-align:left}
+.lk{width:100%;height:60px;margin-top:44px;display:block;overflow:visible}
+.lk path{fill:none;stroke-width:2;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;opacity:.4;animation:lkp 6s ease-in-out infinite,dsh 1.2s linear infinite;animation-delay:var(--dl,0s),0s}
+@keyframes lkp{0%,35%{opacity:1}45%,100%{opacity:.35}}
+@keyframes dsh{to{stroke-dashoffset:-8}}
+.pr{animation:l3 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}
+.ds,.an{min-height:0}.st{padding:10px}.sql{font-size:10.5px;left:10px;right:10px;bottom:8px}.cnt,.arr,.lmt{right:10px}.gh span.t{font-size:11.5px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>SQL 핵심 명령어 10개</em></h1>
+<p class="lead">표(테이블)를 다루는 말, 읽기·쓰기·묶기로 나눠서 봐요</p>
+<div class="grid">
+
+ <div class="gh" style="--g:#5b9dff"><span class="pill" style="--g:#5b9dff">읽기</span><span class="t">표에서 원하는 것만 꺼내 봐요</span></div>
+
+ <section class="c" style="--g:#5b9dff;--d:4.4s;--o:0s">
+  <div class="hd"><span class="no mono">01</span><h2>SELECT</h2><span class="pl">열 고르기</span></div>
+  <p class="ds">표에서 필요한 열(칸)만 골라서 꺼내요.</p>
+  <p class="an">비유: 엑셀에서 <b>필요한 열만 남기고 나머지는 가려 두는</b> 것.</p>
+  <div class="st sel" style="--g:#5b9dff" role="img" aria-label="이름과 점수 열만 밝게 강조되고 반 열은 흐려지는 표 그림">
+   <div class="tb"><div class="r h"><span>name</span><span>cls</span><span>pt</span></div>
+    <div class="r"><span>하나</span><span class="kA">A</span><span>92</span></div>
+    <div class="r"><span>민준</span><span class="kB">B</span><span>78</span></div>
+    <div class="r"><span>서연</span><span class="kA">A</span><span>85</span></div>
+    <div class="r"><span>도윤</span><span class="kC">C</span><span>64</span></div>
+    <div class="r"><span>지우</span><span class="kB">B</span><span>88</span></div></div>
+   <div class="sql"><i>SELECT</i> name, pt <u>FROM</u> grades;</div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#9b8cff;--d:5s;--o:-1.4s">
+  <div class="hd"><span class="no mono">02</span><h2>WHERE</h2><span class="pl">줄 거르기</span></div>
+  <p class="ds">조건에 맞는 줄만 남겨요.</p>
+  <p class="an">비유: 출석부에서 <b>85점 이상인 사람만 체크</b>해서 보기.</p>
+  <div class="st" style="--g:#9b8cff" role="img" aria-label="점수 85 이상인 세 줄은 밝게 남고 나머지 두 줄은 흐려지는 표 그림">
+   <div class="tb"><div class="r h"><span>name</span><span>cls</span><span>pt</span></div>
+    <div class="r m"><span>하나</span><span class="kA">A</span><span>92</span></div>
+    <div class="r x" style="animation-delay:-.4s"><span>민준</span><span class="kB">B</span><span>78</span></div>
+    <div class="r m"><span>서연</span><span class="kA">A</span><span>85</span></div>
+    <div class="r x" style="animation-delay:-.4s"><span>도윤</span><span class="kC">C</span><span>64</span></div>
+    <div class="r m"><span>지우</span><span class="kB">B</span><span>88</span></div></div>
+   <div class="sql"><i>SELECT</i> * <u>FROM</u> grades <i>WHERE</i> pt &gt;= 85;</div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#4ee08f;--d:4.8s;--o:-2.2s">
+  <div class="hd"><span class="no mono">03</span><h2>ORDER BY</h2><span class="pl">줄 세우기</span></div>
+  <p class="ds">정한 기준대로 줄을 세워서 보여줘요.</p>
+  <p class="an">비유: 성적표를 <b>점수 높은 순</b>으로 다시 세우기. 큰 순은 DESC, 작은 순은 ASC 예요.</p>
+  <div class="st" style="--g:#4ee08f" role="img" aria-label="다섯 줄이 점수 높은 순서로 자리를 바꾸는 표 그림">
+   <div class="tb"><div class="r h"><span>name</span><span>cls</span><span style="color:var(--g)">pt▼</span></div>
+    <div class="ob">
+     <div class="r s" style="--i:0;--dy:0"><span>하나</span><span class="kA">A</span><span>92</span></div>
+     <div class="r" style="--i:1;--dy:2"><span>민준</span><span class="kB">B</span><span>78</span></div>
+     <div class="r s" style="--i:2;--dy:0"><span>서연</span><span class="kA">A</span><span>85</span></div>
+     <div class="r" style="--i:3;--dy:1"><span>도윤</span><span class="kC">C</span><span>64</span></div>
+     <div class="r s" style="--i:4;--dy:-3"><span>지우</span><span class="kB">B</span><span>88</span></div>
+    </div></div>
+   <div class="sql"><i>SELECT</i> * <u>FROM</u> grades <i>ORDER BY</i> pt <i>DESC</i>;</div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#ffd45e;--d:5.2s;--o:-0.8s">
+  <div class="hd"><span class="no mono">04</span><h2>LIMIT</h2><span class="pl">개수 자르기</span></div>
+  <p class="ds">위에서부터 몇 줄만 가져와요.</p>
+  <p class="an">비유: 순위표에서 <b>상위 3명만</b> 보기. 나머지는 잘라 내요.</p>
+  <div class="st" style="--g:#ffd45e" role="img" aria-label="위쪽 세 줄은 남고 아래 두 줄은 점선 아래로 흐려지는 표 그림">
+   <div class="tb"><div class="r h"><span>name</span><span>cls</span><span>pt</span></div>
+    <div class="lm">
+     <div class="tb">
+      <div class="r m"><span>하나</span><span class="kA">A</span><span>92</span></div>
+      <div class="r m"><span>지우</span><span class="kB">B</span><span>88</span></div>
+      <div class="r m"><span>서연</span><span class="kA">A</span><span>85</span></div>
+      <div class="r x"><span>민준</span><span class="kB">B</span><span>78</span></div>
+      <div class="r x"><span>도윤</span><span class="kC">C</span><span>64</span></div></div>
+     <div class="cut"></div></div></div>
+   <div class="sql"><i>SELECT</i> * <u>FROM</u> grades <i>LIMIT</i> 3;</div>
+  </div>
+ </section>
+
+ <div class="gh" style="--g:#ff6fb5"><span class="pill" style="--g:#ff6fb5">쓰기</span><span class="t">표의 내용을 바꿔요. 되돌리기 어려워요</span></div>
+
+ <section class="c wide" style="--g:#4ee08f;--d:4.6s;--o:-3s">
+  <div class="hd"><span class="no mono">05</span><h2>INSERT</h2><span class="pl">줄 넣기</span></div>
+  <p class="ds" style="min-height:0">표 맨 아래에 새 줄을 하나 넣어요.</p>
+  <p class="an" style="min-height:0">비유: 출석부 맨 끝에 <b>새 친구 이름을 적는</b> 것.</p>
+  <div class="st" style="--g:#4ee08f" role="img" aria-label="세 줄짜리 표 아래에 새 줄 하나가 들어와 네 줄이 되는 그림">
+   <div style="max-width:520px;margin:0 auto"><div class="tb"><div class="r h"><span>name</span><span>cls</span><span>pt</span></div>
+    <div class="r"><span>하나</span><span class="kA">A</span><span>92</span></div>
+    <div class="r"><span>민준</span><span class="kB">B</span><span>78</span></div>
+    <div class="r"><span>서연</span><span class="kA">A</span><span>85</span></div>
+    <div class="r nr"><span>로아 (새 줄)</span><span class="kA">A</span><span>90</span></div></div>
+   <div class="slot" style="margin-top:3px">새 줄 자리 (맨 아래에 붙어요)</div></div>
+   <div class="sql"><i>INSERT INTO</i> grades <u>VALUES</u> ('로아','A',90);</div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#ffd45e;--d:5s;--o:-1.2s">
+  <div class="hd"><span class="no mono">06</span><h2>UPDATE</h2><span class="pl">값 고치기</span></div>
+  <p class="ds">이미 있는 줄의 값을 바꿔요.</p>
+  <p class="an">비유: 출석부에서 <b>한 명의 점수만 지우개로 고치기</b>. <i>WHERE 가 없으면 전부 바뀌어요!</i></p>
+  <div class="st" style="--g:#ffd45e" role="img" aria-label="WHERE 가 있으면 도윤 한 줄만 70으로 바뀌고, WHERE 가 없으면 모든 줄이 70으로 바뀌는 경고 그림">
+   <div class="two2">
+    <div class="pn" style="--g:#4ee08f"><span class="pill">WHERE 있음</span>
+     <div class="tb">
+      <div class="r two"><span>하나</span><span>92</span></div>
+      <div class="r two"><span>민준</span><span>78</span></div>
+      <div class="r two ru" style="--g:#4ee08f"><span>도윤</span><span class="v"><em class="a">64</em><em class="b" style="color:#4ee08f">70</em></span></div></div>
+     <p class="wt" style="--g:#4ee08f">도윤 한 줄만 바뀌어요</p></div>
+    <div class="pn" style="--g:#ff5d6c"><span class="pill">WHERE 없음</span>
+     <div class="tb">
+      <div class="r two ru" style="--g:#ff5d6c"><span>하나</span><span class="v"><em class="a">92</em><em class="b" style="color:#ff5d6c">70</em></span></div>
+      <div class="r two ru" style="--g:#ff5d6c"><span>민준</span><span class="v"><em class="a">78</em><em class="b" style="color:#ff5d6c">70</em></span></div>
+      <div class="r two ru" style="--g:#ff5d6c"><span>도윤</span><span class="v"><em class="a">64</em><em class="b" style="color:#ff5d6c">70</em></span></div></div>
+     <p class="wt" style="--g:#ff5d6c">전부 70점이 돼요!</p></div>
+   </div>
+   <div class="sql"><i>UPDATE</i> grades <u>SET</u> pt=70 <i>WHERE</i> name='도윤';</div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#ff5d6c;--d:5.4s;--o:-2.6s">
+  <div class="hd"><span class="no mono">07</span><h2>DELETE</h2><span class="pl">줄 지우기</span></div>
+  <p class="ds">조건에 맞는 줄을 표에서 지워요.</p>
+  <p class="an">비유: 출석부에서 <b>전학 간 친구 한 줄만 지우기</b>. <i>WHERE 가 없으면 전부 지워져요!</i></p>
+  <div class="st" style="--g:#ff5d6c" role="img" aria-label="WHERE 가 있으면 도윤 한 줄만 지워지고, WHERE 가 없으면 모든 줄이 지워지는 경고 그림">
+   <div class="two2">
+    <div class="pn" style="--g:#4ee08f"><span class="pill">WHERE 있음</span>
+     <div class="tb">
+      <div class="r two"><span>하나</span><span>92</span></div>
+      <div class="r two"><span>민준</span><span>78</span></div>
+      <div class="r two rd"><span>도윤</span><span>64</span></div></div>
+     <p class="wt" style="--g:#4ee08f">도윤 한 줄만 지워져요</p></div>
+    <div class="pn" style="--g:#ff5d6c"><span class="pill">WHERE 없음</span>
+     <div class="tb">
+      <div class="r two rd"><span>하나</span><span>92</span></div>
+      <div class="r two rd"><span>민준</span><span>78</span></div>
+      <div class="r two rd"><span>도윤</span><span>64</span></div></div>
+     <p class="wt" style="--g:#ff5d6c">표가 텅 비어요!</p></div>
+   </div>
+   <div class="sql"><i>DELETE FROM</i> grades <i>WHERE</i> name='도윤';</div>
+  </div>
+ </section>
+
+ <div class="gh" style="--g:#4ee08f"><span class="pill" style="--g:#4ee08f">묶기</span><span class="t">여러 줄·여러 표를 묶어서 봐요</span></div>
+
+ <section class="c" style="--g:#ff6fb5;--d:4.4s;--o:-0.6s">
+  <div class="hd"><span class="no mono">08</span><h2>GROUP BY</h2><span class="pl">같은 값끼리</span></div>
+  <p class="ds">같은 값끼리 묶어서 개수나 평균을 내요.</p>
+  <p class="an">비유: 출석부를 <b>반별로 모아서</b> 반마다 몇 명인지 세기.</p>
+  <div class="st" style="--g:#ff6fb5" role="img" aria-label="다섯 학생이 A, B, C 반으로 묶여 A 반 2명, B 반 2명, C 반 1명으로 막대가 채워지는 그림">
+   <div class="gb">
+    <div class="tb"><div class="r h two"><span>name</span><span>cls</span></div>
+     <div class="r two gl3" style="--cc:#5b9dff;--dl:0s"><span>하나</span><span class="kA">A</span></div>
+     <div class="r two gl3" style="--cc:#ff6fb5;--dl:-2s"><span>민준</span><span class="kB">B</span></div>
+     <div class="r two gl3" style="--cc:#5b9dff;--dl:0s"><span>서연</span><span class="kA">A</span></div>
+     <div class="r two gl3" style="--cc:#ffd45e;--dl:-4s"><span>도윤</span><span class="kC">C</span></div>
+     <div class="r two gl3" style="--cc:#ff6fb5;--dl:-2s"><span>지우</span><span class="kB">B</span></div></div>
+    <div class="mid">▶</div>
+    <div class="bars">
+     <div class="br"><b class="kA">A</b><div class="tk"><i style="--w:100%;--cc:#5b9dff"></i></div><em>2명</em></div>
+     <div class="br"><b class="kB">B</b><div class="tk"><i style="--w:100%;--cc:#ff6fb5;--dl:-2.3s"></i></div><em>2명</em></div>
+     <div class="br"><b class="kC">C</b><div class="tk"><i style="--w:50%;--cc:#ffd45e;--dl:-2.8s"></i></div><em>1명</em></div>
+    </div>
+   </div>
+   <div class="sql"><i>SELECT</i> cls, <i>COUNT</i>(*) <u>FROM</u> grades <i>GROUP BY</i> cls;</div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#9b8cff;--d:5s;--o:-1.8s">
+  <div class="hd"><span class="no mono">09</span><h2>HAVING</h2><span class="pl">묶은 뒤 거르기</span></div>
+  <p class="ds">묶어서 계산한 결과를 다시 걸러요.</p>
+  <p class="an">WHERE 는 <b>묶기 전</b> 줄을, HAVING 은 <b>묶은 뒤</b> 결과를 걸러요. 비유: 반 평균이 80점 넘는 반만 남기기.</p>
+  <div class="st" style="--g:#9b8cff" role="img" aria-label="줄을 WHERE 로 거르고 묶은 뒤 HAVING 으로 다시 거르는 순서와, 평균 80점 기준선에 못 미치는 C 반 막대가 흐려지는 그림">
+   <div class="fl"><span class="ch">줄들</span><s>▶</s><span class="ch w">WHERE</span><s>▶</s><span class="ch">묶기</span><s>▶</s><span class="ch h2">HAVING</span><s>▶</s><span class="ch">결과</span></div>
+   <div class="hv" style="margin-top:22px">
+    <div class="br"><b class="kA">A</b><div class="tk"><i style="--w:88%;--cc:#5b9dff"></i><div class="thl"><span>평균 80</span></div></div><em class="vd">88 ✓</em></div>
+    <div class="br"><b class="kB">B</b><div class="tk"><i style="--w:83%;--cc:#ff6fb5;--dl:-2.3s"></i><div class="thl"></div></div><em class="vd">83 ✓</em></div>
+    <div class="br drop"><b class="kC">C</b><div class="tk"><i style="--w:64%;--cc:#ffd45e"></i><div class="thl"></div></div><em class="vd no2">64 ✕</em></div>
+   </div>
+   <div class="sql"><i>GROUP BY</i> cls <i>HAVING</i> AVG(pt) &gt;= 80;</div>
+  </div>
+ </section>
+
+ <section class="c wide" style="--g:#5b9dff;--d:5.6s;--o:-3.4s">
+  <div class="hd"><span class="no mono">10</span><h2>JOIN</h2><span class="pl">표 이어 붙이기</span></div>
+  <p class="ds" style="min-height:0">두 표를 같은 값(번호)으로 짝지어서 한 표처럼 봐요.</p>
+  <p class="an" style="min-height:0">비유: 주문서에 적힌 <b>책 번호</b>로 책 목록에서 제목을 찾아 붙이기.</p>
+  <div class="st" style="--g:#5b9dff" role="img" aria-label="책 표와 주문 표가 같은 책 번호끼리 선으로 이어지는 그림">
+   <div class="jn">
+    <div><span class="pill" style="--g:#5b9dff">books</span>
+     <div class="tb"><div class="r h bk"><span>id</span><span>title</span></div>
+      <div class="r bk pr" style="--cc:#5b9dff;--dl:0s"><span>1</span><span>달빛 시집</span></div>
+      <div class="r bk pr" style="--cc:#ff6fb5;--dl:-2s"><span>2</span><span>집밥 요리</span></div>
+      <div class="r bk pr" style="--cc:#ffd45e;--dl:-4s"><span>3</span><span>우주 만화</span></div></div></div>
+    <svg class="lk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true">
+     <path d="M0 9 L40 29" stroke="#5b9dff" style="--dl:0s"/>
+     <path d="M0 29 L40 9" stroke="#ff6fb5" style="--dl:-2s"/>
+     <path d="M0 49 L40 49" stroke="#ffd45e" style="--dl:-4s"/></svg>
+    <div><span class="pill" style="--g:#ff6fb5">orders</span>
+     <div class="tb"><div class="r h od"><span>book_id</span><span>qty</span></div>
+      <div class="r od pr" style="--cc:#ff6fb5;--dl:-2s"><span>2</span><span>5권</span></div>
+      <div class="r od pr" style="--cc:#5b9dff;--dl:0s"><span>1</span><span>3권</span></div>
+      <div class="r od pr" style="--cc:#ffd45e;--dl:-4s"><span>3</span><span>7권</span></div></div></div>
+   </div>
+   <div class="sql"><i>SELECT</i> * <u>FROM</u> orders <i>JOIN</i> books <i>ON</i> book_id=id;</div>
+  </div>
+ </section>
+
+</div>
+<p class="cap"><b>WHERE</b> 를 빼먹지 마세요 — 지우기·고치기는 특히요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
