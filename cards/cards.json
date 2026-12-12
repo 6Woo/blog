@@ -40,5 +40,8 @@
   {"id":"k8s-cluster-node-pod","file":"k8s-cluster-node-pod.html","cat":"서버·인프라","title":"쿠버네티스 구조 — 클러스터·노드·파드","desc":""},
   {"id":"k8s-deploy-service","file":"k8s-deploy-service.html","cat":"서버·인프라","title":"쿠버네티스로 앱 굴리기 — 디플로이먼트·서비스·인그레스","desc":""},
   {"id":"ecs-eks-fargate","file":"ecs-eks-fargate.html","cat":"AWS","title":"AWS 컨테이너 서비스 — ECS vs EKS, 그리고 Fargate","desc":""},
-  {"id":"waf","file":"waf.html","cat":"AWS","title":"WAF(웹 방화벽) — 웹 요청을 검문하는 경비","desc":""}
+  {"id":"waf","file":"waf.html","cat":"AWS","title":"WAF(웹 방화벽) — 웹 요청을 검문하는 경비","desc":""},
+  {"id":"tls-advanced","file":"tls-advanced.html","cat":"네트워크","title":"TLS 심화 — mTLS·TLS 종료·인증서 체인","desc":""},
+  {"id":"sso-oauth-oidc-saml","file":"sso-oauth-oidc-saml.html","cat":"보안·인증","title":"로그인의 큰 그림 — SSO·OAuth·OIDC·SAML","desc":""},
+  {"id":"sso-scim-mfa","file":"sso-scim-mfa.html","cat":"보안·인증","title":"계정 관리 자동화 — SCIM·MFA·RBAC","desc":""}
 ]

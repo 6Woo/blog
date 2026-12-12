@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>계정 관리 자동화 SCIM·MFA·RBAC</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.st{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{display:block;width:100%;height:100%}
+.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+.full{grid-column:1/-1}
+@keyframes rp{0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--g) 40%,transparent))}50%{filter:drop-shadow(0 0 9px var(--g))}}
+.ar{position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--g) 0 4px,transparent 4px 8px)}
+.ar i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);animation:mv 1.8s linear infinite}
+@keyframes mv{0%{left:0;opacity:.2}15%,85%{opacity:1}100%{left:calc(100% - 8px);opacity:.2}}
+.ok{color:var(--ok)}.wn{color:var(--y)}.pk{color:var(--k)}
+/* rotating word stack */
+.vb{position:relative;display:inline-block;height:16px;min-width:48px;font:800 11px/16px ui-monospace,Menlo,monospace;white-space:nowrap}
+.vb span{position:absolute;left:0;top:0;opacity:0;animation:vb3 6s linear infinite;animation-delay:calc(var(--i)*-2s)}
+.vb span:first-child{opacity:1}
+@keyframes vb3{0%,31%{opacity:1}34%,100%{opacity:0}}
+.vb.two span{animation-name:vb2;animation-duration:6s;animation-delay:calc(var(--i)*-3s)}
+@keyframes vb2{0%,47%{opacity:1}50%,100%{opacity:0}}
+html[data-mo=off] .vb span:not(:first-child){display:none}
+/* 01 */
+.s1{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:8px;height:100%;padding:10px 12px;align-items:center}
+.idp{border-radius:12px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 13%,#100e38);padding:8px 4px;text-align:center;font:800 11px ui-monospace,Menlo,monospace;color:var(--g);display:grid;gap:5px;justify-items:center;animation:rp 4s ease-in-out infinite}
+.idp svg{width:34px;height:34px}
+.idp small{font:600 10px ui-monospace,Menlo,monospace;color:#d9d0ff}
+.rows{display:grid;gap:8px;min-width:0}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 62px 50px;align-items:center;gap:6px}
+.rw .ar{width:100%}
+.rw .ar i{animation-delay:calc(var(--i)*-.6s)}
+.rw .ar{--g:#9b8cff}.rw .pill{font-size:10.5px;text-align:center;padding:2px 4px;--g:#5b9dff}
+.rw .vb span:nth-child(1){color:var(--ok)}.rw .vb span:nth-child(2){color:var(--y)}.rw .vb span:nth-child(3){color:var(--k)}
+.rw:nth-child(2) .vb span{animation-delay:calc(var(--i)*-2s - 1s)}
+.rw:nth-child(3) .vb span{animation-delay:calc(var(--i)*-2s - 2s)}
+/* 02 */
+.s2{display:grid;grid-template-rows:1fr 1fr 24px;gap:6px;height:100%;padding:8px 10px}
+.fl{display:grid;grid-template-columns:36px repeat(3,minmax(0,1fr));gap:4px;align-items:center}
+.fl .pill{font-size:10px;padding:2px 0;text-align:center}
+.sp2{position:relative;display:block;border-radius:8px;border:1px solid rgba(155,140,255,.3);background:#100e38;padding:5px 2px;text-align:center;font-size:11px;font-weight:700;color:#a49fd6;animation:lit 10s ease-in-out infinite;animation-delay:calc(var(--i)*.9s + var(--o,0s))}
+.sp2:not(:last-child)::after{content:"›";position:absolute;right:-5px;top:50%;transform:translateY(-52%);color:var(--g);font-weight:900;z-index:1}
+@keyframes lit{0%,2%{color:#a49fd6;border-color:rgba(155,140,255,.3);background:#100e38}6%,40%{color:#fff;border-color:var(--g);background:color-mix(in srgb,var(--g) 28%,#100e38);box-shadow:0 0 10px color-mix(in srgb,var(--g) 50%,transparent)}46%,100%{color:#a49fd6;border-color:rgba(155,140,255,.3);background:#100e38;box-shadow:none}}
+.rk{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--k) 70%,transparent);font-size:11px;font-weight:700;color:#ffc4df;white-space:nowrap;overflow:hidden}
+.rk i{width:8px;height:8px;border-radius:50%;background:var(--k);box-shadow:0 0 8px var(--k);animation:bk 1.6s ease-in-out infinite;flex:none}
+@keyframes bk{0%,100%{opacity:.35}50%{opacity:1}}
+/* 03 */
+.st svg text{font-size:11px;font-weight:700}
+.orb{transform-box:fill-box;transform-origin:center;animation:rot 3.6s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.key{animation:kmv 4.2s ease-in-out infinite}
+@keyframes kmv{0%{transform:translateX(0)}30%,36%{transform:translateX(34px)}66%,72%{transform:translateX(68px)}100%{transform:translateX(0)}}
+.dr{animation:dr 4.2s ease-in-out infinite;animation-delay:calc(var(--i)*1.3s - .6s)}
+@keyframes dr{0%,18%{fill:#14123e}30%,40%{fill:#ffd45e}55%,100%{fill:#14123e}}
+/* 04 */
+.s4{display:grid;grid-template-rows:repeat(3,1fr);gap:6px;height:100%;padding:10px 12px}
+.kr{display:flex;align-items:center;gap:8px;border-radius:10px;border:1px solid color-mix(in srgb,var(--g) 40%,transparent);background:#100e38;padding:0 10px;font-size:12px;font-weight:700;min-width:0}
+.kr .pill{font-size:10px;padding:0 7px;flex:none}
+.kr .tk{margin-left:auto;font-weight:900;animation:tk 6s ease-in-out infinite;animation-delay:var(--o)}
+@keyframes tk{0%,8%{opacity:.15;transform:scale(.6)}16%,92%{opacity:1;transform:scale(1)}100%{opacity:.15;transform:scale(.6)}}
+.kr.gt{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,#100e38);animation:gt 6s ease-in-out infinite}
+@keyframes gt{0%,45%{border-color:rgba(255,111,181,.6);background:color-mix(in srgb,var(--k) 10%,#100e38)}60%,92%{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,#100e38)}100%{border-color:rgba(255,111,181,.6)}}
+.kr.gt .vb span:nth-child(1){color:var(--k)}.kr.gt .vb span:nth-child(2){color:var(--ok)}
+.kr.gt .vb span{animation-name:gv;animation-duration:6s;animation-delay:0s}
+.kr.gt .vb span:nth-child(2){animation-name:gv2}
+@keyframes gv{0%,48%{opacity:1}52%,100%{opacity:0}}
+@keyframes gv2{0%,48%{opacity:0}52%,92%{opacity:1}96%,100%{opacity:0}}
+/* 05 */
+.s5{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;height:100%;padding:10px 10px 34px}
+.ro{border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 9%,#100e38);padding:6px 4px;display:grid;gap:4px;align-content:start;text-align:center}
+.ro b{font:800 10.5px ui-monospace,Menlo,monospace;color:var(--c);white-space:nowrap}
+.ro s{display:block;height:6px;border-radius:3px;background:var(--c);opacity:.25;text-decoration:none}
+.ro s.on{opacity:1;box-shadow:0 0 6px var(--c)}
+.lane{position:absolute;left:10px;right:10px;bottom:8px;height:20px;border-radius:10px;background:repeating-linear-gradient(90deg,rgba(155,140,255,.25) 0 5px,transparent 5px 10px) center/100% 2px no-repeat}
+.me{position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--b));box-shadow:0 0 10px var(--b);animation:hop 7.5s ease-in-out infinite}
+@keyframes hop{0%,22%{left:calc(16.6% - 10px)}33%,55%{left:calc(50% - 10px)}66%,88%{left:calc(83.3% - 10px)}100%{left:calc(16.6% - 10px)}}
+/* 06 */
+.s6{display:grid;grid-template-rows:minmax(0,1fr) 40px;gap:8px;height:100%;padding:10px 12px}
+.cb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cab{position:relative;border-radius:10px;border:1px solid rgba(155,140,255,.3);background:#100e38;display:grid;place-items:center;font-size:11px;font-weight:700;color:#a49fd6;text-align:center;line-height:1.25;padding:4px 2px}
+.cab.me2{border-color:var(--ok);color:#fff;background:color-mix(in srgb,var(--ok) 14%,#100e38);animation:rp 3s ease-in-out infinite;--g:var(--ok)}
+.cab .lc{position:absolute;top:4px;right:5px;width:8px;height:8px;border-radius:2px;background:#a49fd6;opacity:.7}
+.cab.me2 .lc{background:var(--ok);opacity:1;animation:bk 1.6s ease-in-out infinite}
+.cab:not(.me2){animation:no 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*-1.5s)}
+@keyframes no{0%,70%,100%{transform:none}75%{transform:translateX(-2px)}80%{transform:translateX(2px)}85%{transform:none}}
+.iam{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--b) 70%,transparent);background:color-mix(in srgb,var(--b) 13%,#100e38);font-size:11px;font-weight:700;line-height:1.3;padding:0 10px;text-align:left}
+.iam i{width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 8px var(--b);animation:bk 2s ease-in-out infinite;flex:none}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}.ds,.an{min-height:0}.rw{grid-template-columns:minmax(0,1fr) 56px 46px}.iam{font-size:10px;gap:5px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>계정 관리 자동화 — SCIM·MFA·RBAC</em></h1>
+<p class="lead">계정이 만들어지고, 지켜지고, 정리되는 과정이에요</p>
+
+<div class="grid">
+ <section class="c full" style="--g:#9b8cff;--d:4.4s;--o:0s">
+  <div class="hd"><span class="no mono">01</span><h2>SCIM</h2><span class="pl">계정 자동 동기화</span></div>
+  <p class="ds">직원 계정을 IdP에서 한 번만 만들면, 연결된 여러 서비스에 계정을 알아서 만들고·고치고·지워 주는 약속(규약)이에요.</p>
+  <p class="an">비유: 인사팀이 입사 처리를 하면 <b>사원증·메일·각종 계정이 한꺼번에</b> 생겨요</p>
+  <div class="st" role="img" aria-label="IdP에서 만든 직원 정보가 메일, 메신저, 문서 서비스로 전달되어 계정이 만들기, 고치기, 지우기로 자동 반영되는 그림">
+   <div class="s1">
+    <div class="idp"><svg viewBox="0 0 34 34"><circle cx="17" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 31c1-8 6-11 12-11s11 3 12 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>IdP<small>직원 정보 1곳</small></div>
+    <div class="rows">
+     <div class="rw"><div class="ar" style="--i:0"><i></i></div><span class="pill">메일</span><span class="vb"><span style="--i:0">만들기</span><span style="--i:1">고치기</span><span style="--i:2">지우기</span></span></div>
+     <div class="rw"><div class="ar" style="--i:1"><i></i></div><span class="pill">메신저</span><span class="vb"><span style="--i:0">만들기</span><span style="--i:1">고치기</span><span style="--i:2">지우기</span></span></div>
+     <div class="rw"><div class="ar" style="--i:2"><i></i></div><span class="pill">문서</span><span class="vb"><span style="--i:0">만들기</span><span style="--i:1">고치기</span><span style="--i:2">지우기</span></span></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="c full" style="--g:#4ee08f;--d:5.2s;--o:-2s">
+  <div class="hd"><span class="no mono">02</span><h2>입사·퇴사 자동화</h2><span class="pl">프로비저닝 / 디프로비저닝</span></div>
+  <p class="ds">입사하면 계정이 한꺼번에 생기고(프로비저닝), 퇴사하면 한꺼번에 회수돼요(디프로비저닝).</p>
+  <p class="an">퇴사자 계정이 <b>그대로 남아 있으면</b> 주인 없이 열려 있는 문이 되어 위험해요</p>
+  <div class="st" role="img" aria-label="입사 처리에서 계정 생성, 업무 시작으로 이어지고, 퇴사 처리에서 계정 회수, 모두 잠금으로 이어지는 순서 그림과 계정이 남으면 위험하다는 표시">
+   <div class="s2">
+    <div class="fl" style="--g:#4ee08f"><span class="pill">입사</span><span class="sp2" style="--i:0">입사 처리</span><span class="sp2" style="--i:1">계정 생성</span><span class="sp2" style="--i:2">바로 업무</span></div>
+    <div class="fl" style="--g:#ff6fb5"><span class="pill">퇴사</span><span class="sp2" style="--i:0;--o:5s">퇴사 처리</span><span class="sp2" style="--i:1;--o:5s">계정 회수</span><span class="sp2" style="--i:2;--o:5s">모두 잠금</span></div>
+    <div class="rk"><i></i>회수 안 된 계정 = 주인 없는 열린 문</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#5b9dff;--d:4.8s;--o:-1s">
+  <div class="hd"><span class="no mono">03</span><h2>SSO vs SCIM</h2><span class="pl">둘이 짝</span></div>
+  <p class="ds">SSO는 로그인을 한 번에, SCIM은 계정의 생애를 자동으로 맡아요.</p>
+  <p class="an">출입문은 <b>한 번에 통과</b>(SSO), 사원증 발급·회수는 <b>자동</b>(SCIM)</p>
+  <div class="st" role="img" aria-label="왼쪽은 열쇠 하나로 문 세 개를 지나는 SSO, 오른쪽은 계정을 만들고 고치고 지우는 순환인 SCIM 그림">
+   <svg viewBox="0 0 330 132" preserveAspectRatio="xMidYMid meet">
+    <rect x="8" y="10" width="148" height="112" rx="12" fill="#12103a" stroke="#5b9dff" stroke-opacity=".5"/>
+    <text x="82" y="30" text-anchor="middle" fill="#8ec0ff">SSO</text>
+    <text x="82" y="46" text-anchor="middle" fill="#c7bfee" style="font-size:10px">로그인 한 번에</text>
+    <g><rect class="dr" style="--i:0" x="24" y="64" width="26" height="34" rx="4" stroke="#5b9dff" fill="#14123e"/><rect class="dr" style="--i:1" x="58" y="64" width="26" height="34" rx="4" stroke="#5b9dff" fill="#14123e"/><rect class="dr" style="--i:2" x="92" y="64" width="26" height="34" rx="4" stroke="#5b9dff" fill="#14123e"/></g>
+    <g class="key"><circle cx="31" cy="112" r="5" fill="#fff"/><path d="M36 112h14M44 112v4M49 112v3" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></g>
+    <text x="165" y="70" text-anchor="middle" fill="#ffd45e" style="font-size:16px">+</text>
+    <rect x="174" y="10" width="148" height="112" rx="12" fill="#12103a" stroke="#9b8cff" stroke-opacity=".5"/>
+    <text x="248" y="30" text-anchor="middle" fill="#c7a9ff">SCIM</text>
+    <text x="248" y="46" text-anchor="middle" fill="#c7bfee" style="font-size:10px">계정 자동 관리</text>
+    <circle cx="248" cy="78" r="22" fill="none" stroke="#9b8cff" stroke-opacity=".4" stroke-width="2"/>
+    <g class="orb"><circle cx="248" cy="56" r="4" fill="#4ee08f"/><circle cx="267" cy="89" r="4" fill="#ffd45e"/><circle cx="229" cy="89" r="4" fill="#ff6fb5"/></g>
+    <text x="248" y="82" text-anchor="middle" fill="#fff" style="font-size:10px">계정</text>
+    <text x="248" y="116" text-anchor="middle" fill="#c7bfee" style="font-size:10px">생성 · 수정 · 삭제</text>
+   </svg>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#ffd45e;--d:5.6s;--o:-2.4s">
+  <div class="hd"><span class="no mono">04</span><h2>MFA</h2><span class="pl">열쇠 두 개</span></div>
+  <p class="ds">비밀번호에 더해 내 폰·보안키 같은 두 번째 열쇠로 한 번 더 확인해요.</p>
+  <p class="an">비유: <b>현관 열쇠 + 도어락 번호</b>를 둘 다 알아야 들어와요</p>
+  <div class="st" role="img" aria-label="비밀번호 확인, 앱 코드나 보안키나 생체 같은 두 번째 열쇠 확인이 모두 끝나면 잠김이 열림으로 바뀌는 그림">
+   <div class="s4" style="--g:#ffd45e">
+    <div class="kr"><span class="pill">1</span>비밀번호 <span class="mono">••••••</span><span class="tk ok" style="--o:0s">✓</span></div>
+    <div class="kr"><span class="pill">2</span><span class="vb" style="min-width:56px"><span style="--i:0">앱 코드</span><span style="--i:1">보안키</span><span style="--i:2">생체</span></span><span class="tk ok" style="--o:1.5s">✓</span></div>
+    <div class="kr gt"><span class="pill" style="--g:#4ee08f">문</span><span class="vb"><span>잠김</span><span>열림</span></span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#ff6fb5;--d:5s;--o:-3s">
+  <div class="hd"><span class="no mono">05</span><h2>RBAC</h2><span class="pl">역할별 권한</span></div>
+  <p class="ds">사람마다 권한을 따로 주지 않고, 역할에 권한을 묶은 뒤 사람을 역할에 넣어요.</p>
+  <p class="an">비유: <b>직책별 출입증</b> — 관리자·편집자·보기전용</p>
+  <div class="st" role="img" aria-label="관리자, 편집자, 보기전용 세 역할의 권한 막대와 역할 사이를 옮겨 다니는 사람 표시 그림">
+   <div class="s5">
+    <div class="ro" style="--c:#ff6fb5"><b>관리자</b><s class="on"></s><s class="on"></s><s class="on"></s></div>
+    <div class="ro" style="--c:#ffd45e"><b>편집자</b><s class="on"></s><s class="on"></s><s></s></div>
+    <div class="ro" style="--c:#5b9dff"><b>보기전용</b><s class="on"></s><s></s><s></s></div>
+    <div class="lane"><span class="me"></span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="c" style="--g:#4ee08f;--d:5.4s;--o:-1.4s">
+  <div class="hd"><span class="no mono">06</span><h2>최소 권한 원칙</h2><span class="pl">필요한 만큼만</span></div>
+  <p class="ds">맡은 일에 꼭 필요한 권한만 주면, 계정이 뚫려도 피해가 작아요.</p>
+  <p class="an">비유: 청소 담당에게는 <b>청소 도구함 열쇠만</b> 줘요</p>
+  <div class="st" role="img" aria-label="세 개의 보관함 중 청소 도구함만 열쇠가 맞고 나머지는 잠겨 있는 그림, 아래에 AWS IAM Identity Center 안내">
+   <div class="s6">
+    <div class="cb"><div class="cab me2"><i class="lc"></i>청소 도구함<br>열림</div><div class="cab" style="--i:1"><i class="lc"></i>서류함<br>잠김</div><div class="cab" style="--i:2"><i class="lc"></i>금고<br>잠김</div></div>
+    <div class="iam"><i></i>AWS IAM Identity Center 같은 서비스가 로그인·계정·권한을 한곳에서 묶어 줘요</div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<p class="cap">계정은 <b>자동으로 만들고 · 두 겹으로 잠그고 · 역할로 나눠요</b></p>
+
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
