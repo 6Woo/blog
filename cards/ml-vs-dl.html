@@ -70,9 +70,22 @@ svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
 .el{fill:color-mix(in srgb,var(--c) 12%,transparent);stroke:var(--c);stroke-width:1.6;stroke-dasharray:4 4;animation:fl 1.6s linear infinite}
 .nw{fill:#fff;stroke:var(--c);stroke-width:2.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:nw 3.6s ease-out infinite;animation-delay:var(--dl)}
 @keyframes nw{0%,8%{opacity:0;transform:scale(0)}18%{opacity:1;transform:scale(1.8)}30%,80%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(1)}}
+.fw{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr) 72px minmax(0,1fr);align-items:center;margin-top:12px;padding:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22)}
+.fw+.fw{margin-top:10px}
+.bx{min-width:0;border-radius:14px;padding:9px 10px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 13%,#100e38);text-align:center;animation:rp var(--d) ease-in-out infinite}
+.bx b{display:block;font-size:13px;font-weight:800;color:#fff}
+.bx small{display:block;font:600 10.5px ui-monospace,Menlo,monospace;color:var(--g);margin-top:2px}
+.bx.two{display:grid;gap:6px;padding:0;border:0;background:none;animation:none}
+.bx.two i{font-style:normal;border-radius:12px;padding:6px 8px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 13%,#100e38);font-size:12px;font-weight:800;color:#fff}
+.ar{position:relative;height:22px}
+.ar::before{content:"";position:absolute;left:2px;right:8px;top:10px;border-top:2px dashed color-mix(in srgb,var(--g) 60%,transparent)}
+.ar::after{content:"";position:absolute;right:2px;top:5px;border:6px solid transparent;border-left:9px solid var(--g);border-right:0}
+.ar i{position:absolute;top:6px;left:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);opacity:0;animation:fo var(--t) linear infinite;animation-delay:calc(var(--k)*var(--t)/-3)}
+@keyframes fo{0%{left:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{left:calc(100% - 12px);opacity:0}}
+@keyframes fov{0%{top:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{top:calc(100% - 9px);opacity:0}}
 .cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
 .cap b{color:#fff}
-@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.row2{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}}
+@media(max-width:640px){.fw{grid-template-columns:minmax(0,1fr)}.ar{height:30px}.ar::before{left:50%;right:auto;top:2px;bottom:9px;border-top:0;border-left:2px dashed color-mix(in srgb,var(--g) 60%,transparent)}.ar::after{right:auto;left:calc(50% - 6px);top:auto;bottom:1px;border:6px solid transparent;border-top:9px solid var(--g);border-bottom:0}.ar i{left:calc(50% - 4.5px);top:0;animation-name:fov}body{padding:46px 10px 26px}h1{margin-top:0}.row2{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
 <h1><em>AI · 머신러닝 · 딥러닝</em></h1>
@@ -169,6 +182,26 @@ svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
   <svg id="ge" viewBox="0 0 300 150" role="img" aria-label="타원 두 개 안에 새 점이 하나씩 생겨나는 그림"><ellipse class="el" style="--c:#4ee08f" cx="80" cy="75" rx="62" ry="48"/><ellipse class="el" style="--c:#ffd45e" cx="220" cy="75" rx="62" ry="48"/><circle class="nw" style="--c:#4ee08f;--dl:0s" cx="92" cy="68" r="5"/><circle class="nw" style="--c:#ffd45e;--dl:1.2s" cx="208" cy="84" r="5"/></svg>
  </section>
 </div>
+
+<section class="c" style="--g:#9b8cff;--d:5.2s;--o:-1.5s;margin-top:14px">
+ <div class="hd"><span class="no mono">07</span><h2>입력 → 출력</h2><span class="pl">예측 vs 생성</span></div>
+ <p class="ds">같은 신경망 계열이어도, 무엇을 넣고 무엇을 내놓는지가 달라요.</p>
+ <p class="an">비유: 위는 <b>채점관</b>이 답을 맞히는 길, 아래는 <b>작가</b>가 새 글을 짓는 길</p>
+ <div class="fw" role="group" aria-label="예측 모델 흐름: 데이터와 라벨을 넣으면 관계를 배워 라벨을 출력해요">
+  <div class="bx two" style="--g:#5b9dff"><i>데이터</i><i>라벨(정답표)</i></div>
+  <div class="ar" style="--t:2.6s;--g:#5b9dff"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+  <div class="bx" style="--g:#5b9dff;--d:4.6s"><b>예측 머신러닝 모델</b><small>둘의 관계를 배워요</small></div>
+  <div class="ar" style="--t:3.4s;--g:#5b9dff"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+  <div class="bx" style="--g:#5b9dff;--d:5.4s"><b>라벨(정답)</b><small>예: 스팸 / 정상</small></div>
+ </div>
+ <div class="fw" role="group" aria-label="생성 모델 흐름: 비정형 콘텐츠를 넣으면 패턴을 배워 새 콘텐츠를 만들어요">
+  <div class="bx" style="--g:#ff6fb5;--d:4.9s"><b>비정형 콘텐츠</b><small>글 · 그림 · 소리</small></div>
+  <div class="ar" style="--t:3.1s;--g:#ff6fb5"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+  <div class="bx" style="--g:#ff6fb5;--d:5.7s"><b>생성 AI 모델</b><small>안의 패턴을 배워요</small></div>
+  <div class="ar" style="--t:2.3s;--g:#ff6fb5"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+  <div class="bx" style="--g:#ff6fb5;--d:4.3s"><b>새 콘텐츠</b><small>예: 새 문장 · 새 그림</small></div>
+ </div>
+</section>
 
 <p class="cap">한 줄 요약: <b>AI</b>는 목표, <b>머신러닝</b>은 데이터로 배우는 방법, <b>딥러닝</b>은 그중 신경망을 깊게 쌓은 방법이에요</p>
 
