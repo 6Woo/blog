@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>파티셔닝 vs 샤딩 vs 복제</title>
+<title>Partitioning vs Sharding vs Replication</title>
 <style>
 :root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -53,28 +53,28 @@ html[data-mo=off] .mb{opacity:1!important}
 @media(max-width:520px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.band{padding:11px 10px}.an{font-size:12.5px}.res{font-size:12px}.tag{font-size:10.5px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><em>파티셔닝 vs 샤딩 vs 복제</em></h1>
+<h1><em>Partitioning vs Sharding vs Replication</em></h1>
 <p class="lead">데이터가 커질 때 쓰는 세 가지 방법이에요</p>
 <main id="g"></main>
-<p class="cap">쪼개는 건 <b>파티셔닝·샤딩</b>, 여러 벌 두는 건 <b>복제</b>예요</p>
+<p class="cap">쪼개는 건 <b>Partitioning·Sharding</b>, 여러 벌 두는 건 <b>Replication</b>이에요</p>
 <script>
 const L=["A-F","G-L","M-R","S-Z"];
 const ch=(i,c,x0,y0,x1,y1,d,o,t,cls="")=>`<b class="ch ${cls}" style="--x0:${x0}%;--y0:${y0}px;--x1:${x1}%;--y1:${y1}px;--d:${d}s;--o:${(o+i*c).toFixed(2)}s">${t}</b>`;
 const tbl=(d,o,c)=>`<div class="tb"><i class="tn mono">users</i>${L.map((r,i)=>`<span class="rw mono" style="top:${26+i*32}px;--d:${d}s;--o:${(o+i*c).toFixed(2)}s">${r}</span>`).join("")}</div>`;
 const Y0=i=>39+i*32;
 const B=[
-{k:"",n:"파티셔닝",tag:"PARTITIONING · 서버 1대 안에서 분할",an:"한 서랍을 칸막이로 나누기",res:"작은 테이블, 빠른 조회",d:7.4,o:-2.1,c:.4,gd:5.2,go:-1,
+{k:"",n:"Partitioning",tag:"서버 1대 안에서 분할",an:"한 서랍을 칸막이로 나누기",res:"작은 테이블, 빠른 조회",d:7.4,o:-2.1,c:.4,gd:5.2,go:-1,
  st(d,o,c){const X=[63,85,63,85],Y=[56,56,120,120];
   return tbl(d,o,c)+`<svg class="ln" viewBox="0 0 100 156" preserveAspectRatio="none" aria-hidden="true"><path d="M26 78H50"/></svg>
   <div class="bx sv" style="left:50%;width:48%;top:0;height:156px"><i>서버 1대 · DB</i></div>`+
   X.map((x,i)=>`<div class="bx ce" style="left:${x-10.5}%;width:21%;top:${Y[i]-28}px;height:56px"><i>파티션 ${i+1}</i></div>`).join("")+
   L.map((r,i)=>ch(i,c,13,Y0(i),X[i],Y[i]+6,d,o,r)).join("")}},
-{k:"o",n:"샤딩",tag:"SHARDING · 서버 여러 대로 분산",an:"서랍을 여러 방에 나눠 두기",res:"쓰기와 저장 용량을 늘려요",d:9.1,o:-5.5,c:.55,gd:6.1,go:-3,
+{k:"o",n:"Sharding",tag:"서버 여러 대로 분산",an:"서랍을 여러 방에 나눠 두기",res:"쓰기와 저장 용량을 늘려요",d:9.1,o:-5.5,c:.55,gd:6.1,go:-3,
  st(d,o,c){const X=[63,87,63,87],Y=[46,46,124,124],T=[6,6,84,84];
   return tbl(d,o,c)+`<svg class="ln" viewBox="0 0 100 156" preserveAspectRatio="none" aria-hidden="true"><path d="M26 78H87M63 72V84M87 72V84"/></svg>`+
   X.map((x,i)=>`<div class="bx sv" style="left:${x-11}%;width:22%;top:${T[i]}px;height:66px"><i>서버 ${i+1}</i></div>`).join("")+
   L.map((r,i)=>ch(i,c,13,Y0(i),X[i],Y[i]+4,d,o,r)).join("")}},
-{k:"u",n:"복제",tag:"REPLICATION · 같은 데이터를 여러 벌",an:"서류를 복사해 여러 곳에 보관",res:"서버가 죽어도 살아남고 읽기를 나눠요",d:11.3,o:-1.2,c:.3,gd:7,go:-5,
+{k:"u",n:"Replication",tag:"같은 데이터를 여러 벌",an:"서류를 복사해 여러 곳에 보관",res:"서버가 죽어도 살아남고 읽기를 나눠요",d:11.3,o:-1.2,c:.3,gd:7,go:-5,
  st(d,o,c){const RY=[26,78,130];
   return tbl(d,o,c)+`<svg class="ln" viewBox="0 0 100 156" preserveAspectRatio="none" aria-hidden="true"><path d="M26 79H33M57 79H62M62 26V130M62 26H68M62 78H68M62 130H68"/></svg>
   <div class="bx sv" style="left:33%;width:24%;top:22px;height:112px"><i>primary</i></div>`+
