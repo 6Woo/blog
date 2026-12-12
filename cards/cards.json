@@ -192,6 +192,46 @@
   "keywords": "generative AI 생성형 AI code 코드 코파일럿 copilot 에이전트 agent 코딩 도구"
  },
  {
+  "id": "mcp-protocol",
+  "file": "mcp-protocol.html",
+  "cat": "AI 도구",
+  "title": "MCP 가 뭐예요? AI 앱을 도구에 꽂는 공통 규격",
+  "desc": "AI 앱이 도구와 자료에 같은 규격으로 연결하게 해 주는 약속을 쉬운 비유로 풀었어요.",
+  "keywords": "MCP Model Context Protocol AI 연결 규격 호스트 클라이언트 서버 tools resources prompts stdio 원격 서버"
+ },
+ {
+  "id": "api-basics",
+  "file": "api-basics.html",
+  "cat": "AI 도구",
+  "title": "API 가 뭐예요? 프로그램끼리 쓰는 주문 창구",
+  "desc": "요청과 응답, GET/POST, JSON, 상태 코드, API 키, 속도 제한까지 식당 비유로 풀었어요.",
+  "keywords": "API 요청 응답 엔드포인트 GET POST JSON 상태 코드 API 키 REST 속도 제한"
+ },
+ {
+  "id": "llm-tokens-context",
+  "file": "llm-tokens-context.html",
+  "cat": "AI 도구",
+  "title": "토큰과 컨텍스트 창",
+  "desc": "AI 가 글을 읽는 조각(토큰)과 한 번에 올려 두는 책상(컨텍스트 창)을 생활 비유로 풀었어요.",
+  "keywords": "토큰 컨텍스트 창 컨텍스트 윈도우 temperature 온도 LLM 대화 요약"
+ },
+ {
+  "id": "ai-agent-tool-calling",
+  "file": "ai-agent-tool-calling.html",
+  "cat": "AI 도구",
+  "title": "AI 에이전트와 도구 호출",
+  "desc": "말만 하던 AI 가 도구를 써서 일하는 방식과 사람 승인, 리더와 작업자 구조를 비서 비유로 풀었어요.",
+  "keywords": "AI 에이전트 도구 호출 function calling 에이전트 루프 사람 승인 멀티 에이전트"
+ },
+ {
+  "id": "embedding-vector-db",
+  "file": "embedding-vector-db.html",
+  "cat": "AI 도구",
+  "title": "임베딩과 벡터 DB, 글을 좌표로 바꿔 뜻으로 찾기",
+  "desc": "글을 숫자 좌표로 바꾸면 뜻이 비슷한 것끼리 모이고, 벡터 DB 가 가까운 이웃을 빨리 찾아 줘요.",
+  "keywords": "임베딩 벡터 DB 벡터 검색 의미 검색 RAG 유사도"
+ },
+ {
   "id": "process-thread-deadlock",
   "file": "process-thread-deadlock.html",
   "cat": "운영체제",
@@ -350,6 +390,14 @@
   "title": "TLS 심화 — mTLS·TLS 종료·인증서 체인",
   "desc": "",
   "keywords": "TLS mTLS 상호 인증 TLS termination 종료 certificate chain 인증서 체인 CA 루트"
+ },
+ {
+  "id": "webhook-websocket",
+  "file": "webhook-websocket.html",
+  "cat": "네트워크",
+  "title": "웹훅, 폴링, 웹소켓, 새 소식을 받는 세 가지 방법",
+  "desc": "계속 물어보기, 연락 받기, 연결 켜 두기. 채팅과 결제 알림에 무엇을 쓰는지 쉬운 비유로 풀었어요.",
+  "keywords": "웹훅 폴링 웹소켓 콜백 실시간 통신 서명 검증"
  },
  {
   "id": "sso-oauth-oidc-saml",
