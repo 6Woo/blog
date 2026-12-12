@@ -3,90 +3,85 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>로드밸런싱 알고리즘 6가지</title>
 <style>
-:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--or:#ffdcb8;--g:#fff0a0;--rd:#e8567a}
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
- linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
- radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
- radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{min-height:100vh;max-width:1100px;margin:0 auto;padding:30px 18px 38px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
-.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
-.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
-.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
-.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
-.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
-.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
-.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
-.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
-.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
-.ds{font-size:17px;font-weight:700;line-height:1.5}
-.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub)}
-.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
-.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
-.fig{position:relative;margin-top:12px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
-.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
-.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
-body{max-width:1100px}
-#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.ds,.an{min-height:calc(1.5em*2)}
-.fig svg{display:block;width:100%;height:auto}
-svg text{font-family:inherit}
-.lbx{fill:var(--g);stroke:var(--ink);stroke-width:2.6}
-.lbp{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.lbt{font-size:15px;font-weight:800;fill:var(--ink);text-anchor:middle}
-.ln{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round;animation:fl 1.6s linear infinite}
-@keyframes fl{to{stroke-dashoffset:-9}}
-.sr{fill:var(--g);fill-opacity:.3;stroke:var(--ink);stroke-width:2}
-.sc{fill:#fff;stroke:var(--ink);stroke-width:2}
-.sl{font-size:14px;font-weight:800;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-.si{font-size:13.5px;font-weight:700;fill:var(--ink);dominant-baseline:central}
-.si.lo{fill:#c2335a;font-weight:800}
-.rg{fill:none;stroke:var(--ink);stroke-opacity:.5;stroke-width:2;stroke-dasharray:4 6}
-.st{font-size:13px;font-weight:700;fill:var(--sub);text-anchor:middle}
-.dot{fill:var(--rd);stroke:var(--ink);stroke-width:1.5}
-@media(max-width:640px){body{padding:48px 12px 28px}#g{grid-template-columns:minmax(0,1fr)}.ds,.an{min-height:0}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}}
-.ds{font-size:20px}.an{font-size:18px}.lb{font-size:15px}.pl{font-size:15px}
+h1{font-size:clamp(26px,5vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 20px}
+#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.c{--g:#5b9dff;--d:4s;--o:0s;position:relative;overflow:hidden;border-radius:22px;padding:14px 14px 14px;display:flex;flex-direction:column;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+.c:nth-child(2){--g:#3ddc8a}.c:nth-child(3){--g:#ffa04d}.c:nth-child(4){--g:#3cd2ff}.c:nth-child(5){--g:#b48cff}.c:nth-child(6){--g:#ffd84d}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 40%,transparent)}}
+.c::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--g) 14%,transparent),transparent);transform:skewX(-18deg);animation:sh calc(var(--d)*2.4) ease-in-out calc(var(--o)*1.6) infinite}
+@keyframes sh{0%,55%{left:-60%}100%{left:130%}}
+.hd{display:flex;align-items:center;gap:9px;position:relative}
+.nm{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:800 14px ui-monospace,Menlo,monospace;color:#10102e;background:var(--g)}
+h2{font:800 clamp(16px,2.2vw,20px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--mono);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:99px;padding:2px 10px;white-space:nowrap}
+svg.d{display:block;width:100%;height:auto;margin:6px 0 4px;overflow:visible}
+svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.lbx{fill:color-mix(in srgb,var(--g) 14%,#12104a);stroke:var(--g);stroke-width:1.6}
+.lbp{fill:none;stroke:var(--g);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lbt{font-size:10px;font-weight:800;fill:var(--mono);text-anchor:middle}
+.ln{fill:none;stroke:color-mix(in srgb,var(--g) 60%,transparent);stroke-width:1.3;stroke-dasharray:3 5;animation:fl 1.3s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-8}}
+.sr{fill:var(--g);fill-opacity:.12;stroke:color-mix(in srgb,var(--g) 70%,transparent);stroke-width:1.3}
+.sc{fill:color-mix(in srgb,var(--g) 30%,#12104a);stroke:var(--g);stroke-width:1.2}
+.sl{font-size:11px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.si{font-size:10.5px;font-weight:700;fill:#efeaff;dominant-baseline:central}
+.si.lo{fill:var(--g)}
+.rg{fill:none;stroke:color-mix(in srgb,var(--g) 40%,transparent);stroke-width:1.4}
+.st{font-size:9.5px;font-weight:700;fill:var(--g);text-anchor:middle}
+.dot{fill:#fff;filter:drop-shadow(0 0 4px var(--g))}
+.ds{font-size:14px;font-weight:700;line-height:1.45;color:#efeaff;position:relative}
+.an{font-size:13px;font-weight:500;line-height:1.45;color:#b9b2e6;margin-top:3px;position:relative}
+.an b{color:var(--g);font-weight:700}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:20px}
+.cap b{color:#fff}
+@media(max-width:640px){body{padding:46px 12px 28px}h1{margin-top:0}#g{grid-template-columns:minmax(0,1fr)}.ds{font-size:13.5px}.an{font-size:12.5px}.lead{font-size:13.5px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><span class="hl" style="--g:var(--sk)">로드밸런싱 알고리즘 6가지</span></h1>
+<h1><em>로드밸런싱 알고리즘 6가지</em></h1>
 <p class="lead">요청을 어느 서버로 보낼지 정하는 방법이에요</p>
 <main id="g"></main>
 <p class="cap">알고리즘마다 <b>요청을 나누는 기준</b>이 달라요</p>
 <script>
 const SY=[24,75,126],SN=["A","B","C"],NS="http://www.w3.org/2000/svg";
-const PAL=["var(--sk)","var(--gr)","var(--pk)","var(--yl)","var(--lv)","var(--or)"];
 const C=[
 ["Round Robin","순환","요청을 서버 A → B → C 순서로 차례대로 보내요","계산대 직원이 <b>돌아가며</b> 손님을 안내해요"],
-["Weighted Round Robin","가중치","가중치(A x3, B x2, C x1)만큼 더 많이 받아요","일 잘하는 직원에게 <b>더 많이</b> 맡겨요"],
+["Weighted Round Robin","가중치","가중치(A×3 B×2 C×1)만큼 더 많이 받아요","일 잘하는 직원에게 <b>더 많이</b> 맡겨요"],
 ["Least Connections","연결 수","현재 연결이 가장 적은 서버로 보내요","<b>줄이 가장 짧은</b> 계산대로 안내해요"],
 ["Least Response Time","응답 속도","응답이 가장 빠른 서버로 보내요","<b>가장 빨리 답하는</b> 직원에게 물어봐요"],
 ["IP Hash","고정 매핑","클라이언트 IP를 해시해 항상 같은 서버로 보내요","<b>단골은 늘 같은</b> 직원이 맡아요"],
 ["Consistent Hashing","해시 링","키를 해시 링에 올려 시계 방향 가장 가까운 서버로 보내요","서버가 바뀌어도 <b>일부 키만</b> 자리를 옮겨요"]];
-const lb='<g transform="translate(12,45)"><rect class="lbx" width="56" height="60" rx="14"/><path class="lbp" d="M10 30h13M23 30l10-14h13M23 30h23M23 30l10 14h13"/></g><text class="lbt" x="40" y="124">LB</text>';
-const srv=()=>SY.map(y=>`<path class="ln" d="M68 75C140 75 150 ${y} 220 ${y}"/>`).join("")+SY.map((y,i)=>`<g><rect class="sr" x="220" y="${y-17}" width="94" height="34" rx="10"/><circle class="sc" cx="238" cy="${y}" r="10"/><text class="sl" x="238" y="${y}">${SN[i]}</text><text class="si" x="253" y="${y}"></text></g>`).join("");
+const lb='<g transform="translate(12,45)"><rect class="lbx" width="56" height="60" rx="14"/><path class="lbp" d="M10 30h13M23 30l10-14h13M23 30h23M23 30l10 14h13"/></g><text class="lbt" x="40" y="119">LB</text>';
+const srv=()=>SY.map(y=>`<path class="ln" d="M68 75C140 75 150 ${y} 220 ${y}"/>`).join("")+SY.map((y,i)=>`<g><rect class="sr" x="220" y="${y-17}" width="92" height="34" rx="10"/><circle class="sc" cx="238" cy="${y}" r="10"/><text class="sl" x="238" y="${y}">${SN[i]}</text><text class="si" x="253" y="${y}"></text></g>`).join("");
 const ring='<circle class="rg" cx="215" cy="75" r="52"/>';
 const g=document.getElementById("g");
 g.innerHTML=C.map(([n,p,d,a],i)=>{
- return `<section class="c" style="--g:${PAL[i]}"><div class="hd"><span class="no">${i+1}</span><h2><span class="hl">${n}</span></h2><span class="pl">${p}</span></div><span class="lb k">핵심 포인트</span><p class="ds">${d}</p><hr class="sep"><span class="lb u">쉬운 비유</span><p class="an">${a}</p><div class="fig"><svg viewBox="0 0 320 158" role="img" aria-label="${n} 동작 애니메이션">${lb}${i==5?ring:srv()}${i==4?'<text class="st" x="40" y="32"></text>':''}${i==5?'<text class="st" x="40" y="138"></text><text class="st" x="40" y="150"></text>':''}<g class="dots"></g></svg></div></section>`}).join("");
+ const du=(3.9+i*.55).toFixed(2),o=(-[0,1.7,.6,2.5,1.1,3][i]).toFixed(2);
+ return `<section class="c" style="--d:${du}s;--o:${o}s"><div class="hd"><span class="nm">${i+1}</span><h2>${n}</h2><span class="pl">${p}</span></div><svg class="d" viewBox="0 0 320 150" role="img" aria-label="${n} 동작 애니메이션">${lb}${i==5?ring:srv()}${i==4?'<text class="st" x="40" y="32"></text>':''}${i==5?'<text class="st" x="40" y="134"></text><text class="st" x="40" y="146"></text>':''}<g class="dots"></g></svg><p class="ds">${d}</p><p class="an">${a}</p></section>`}).join("");
 const R=document.documentElement,rnd=n=>Math.floor(Math.random()*n);
 let on=true;
 const cards=[...g.children].map(el=>({el,svg:el.querySelector("svg"),dots:el.querySelector(".dots"),inf:[...el.querySelectorAll(".si")],rects:[...el.querySelectorAll(".sr")],st:[...el.querySelectorAll(".st")],tm:[],raf:0}));
 const later=(c,f,ms)=>{c.tm.push(setTimeout(f,ms))};
 const stopC=c=>{c.tm.forEach(clearTimeout);c.tm=[];cancelAnimationFrame(c.raf);c.raf=0;c.dots.replaceChildren();c.rects.forEach(r=>r.getAnimations().forEach(a=>a.cancel()))};
-const fly=(c,tx,ty,ms,cb)=>{const d=document.createElementNS(NS,"circle");d.setAttribute("class","dot");d.setAttribute("r",5.5);d.setAttribute("cx",72);d.setAttribute("cy",75);c.dots.append(d);
+const fly=(c,tx,ty,ms,cb)=>{const d=document.createElementNS(NS,"circle");d.setAttribute("class","dot");d.setAttribute("r",4.5);d.setAttribute("cx",72);d.setAttribute("cy",75);c.dots.append(d);
  const a=d.animate([{transform:"translate(0,0)",opacity:.3},{opacity:1,offset:.2},{transform:`translate(${tx-72}px,${ty-75}px)`,opacity:1}],{duration:ms,easing:"cubic-bezier(.5,0,.7,1)"});
  a.onfinish=()=>{d.remove();cb&&cb()}};
-const hit=(c,i)=>c.rects[i]&&c.rects[i].animate([{fillOpacity:.95},{fillOpacity:.3}],{duration:700});
+const hit=(c,i)=>c.rects[i]&&c.rects[i].animate([{fillOpacity:.7},{fillOpacity:.12}],{duration:700});
+// 서버 카드 1~5: 각자 주기·지연이 다른 독립 루프
 const loop=(c,per,delay,tick,fin)=>{const go=()=>{const i=tick();fly(c,220,SY[i],650,()=>{fin(i);hit(c,i)});later(c,go,per)};later(c,go,delay)};
 const sims=[
 c=>{let n=[0,0,0],k=0;const s=()=>c.inf.forEach((e,i)=>e.textContent=n[i]+"건");s();return[s,()=>loop(c,1900,500,()=>k++%3,i=>{n[i]++;s()})]},
-c=>{let n=[0,0,0],k=0;const w=[3,2,1],q=[0,0,0,1,1,2];const s=()=>c.inf.forEach((e,i)=>e.textContent="x"+w[i]+" / "+n[i]);s();return[s,()=>loop(c,1500,1200,()=>q[k++%6],i=>{n[i]++;s()})]},
+c=>{let n=[0,0,0],k=0;const w=[3,2,1],q=[0,0,0,1,1,2];const s=()=>c.inf.forEach((e,i)=>e.textContent="×"+w[i]+" · "+n[i]);s();return[s,()=>loop(c,1500,1200,()=>q[k++%6],i=>{n[i]++;s()})]},
 c=>{let n=[3,1,2];const s=()=>c.inf.forEach((e,i)=>{e.textContent="연결 "+n[i];e.classList.toggle("lo",n[i]==Math.min(...n))});s();
  return[s,()=>loop(c,2300,300,()=>{const j=rnd(3);if(n[j]>0&&Math.random()<.8)n[j]--;if(Math.random()<.4){const m=rnd(3);if(n[m]>0)n[m]--}s();return n.indexOf(Math.min(...n))},i=>{n[i]++;s()})]},
 c=>{let m=[120,85,140];const s=()=>c.inf.forEach((e,i)=>{e.textContent=m[i]+"ms";e.classList.toggle("lo",m[i]==Math.min(...m))});s();
@@ -94,25 +89,25 @@ c=>{let m=[120,85,140];const s=()=>c.inf.forEach((e,i)=>{e.textContent=m[i]+"ms"
 c=>{const H=ip=>ip.split(".").reduce((a,b)=>(a*31+ +b)>>>0,0)%3,Q=[7,2,7,9,2,9,7,2].map(x=>"10.0.0."+x);let k=0,last=["","",""];
  const s=()=>c.inf.forEach((e,i)=>e.textContent=last[i]);const ch=c.st[0];s();
  ch.textContent="10.0.0.7";return[()=>{s();ch.textContent="10.0.0.7"},()=>{const go=()=>{const ip=Q[k++%8],i=H(ip);ch.textContent=ip;fly(c,220,SY[i],650,()=>{last[i]=ip;s();hit(c,i);});later(c,go,2700)};later(c,go,900)}]},
-c=>{
- const cx=215,cy=75,r=52,SA=[30,150,270],COL=["#e8567a","#4a90d9","#5fb86a"],KA=[70,100,200,230,320,350];
+c=>{ // 6: 해시 링 — 키가 링에 올라가 시계 방향 첫 서버로 붙고, 서버 C 제거·복귀 때 일부만 이동
+ const cx=215,cy=75,r=52,SA=[30,150,270],COL=["#ff6fb5","#9b8cff","#5b9dff"],KA=[70,100,200,230,320,350];
  const P=a=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
  const mk=(t,at)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);c.svg.insertBefore(e,c.dots);return e};
  const sv=SA.map((a,i)=>{const[x,y]=P(a),gp=document.createElementNS(NS,"g");c.svg.insertBefore(gp,c.dots);
-  const ci=mk("circle",{cx:x,cy:y,r:12,fill:"#fff",stroke:COL[i],"stroke-width":3.4});gp.append(ci);
+  const ci=mk("circle",{cx:x,cy:y,r:11,fill:"#171350",stroke:COL[i],"stroke-width":1.6});gp.append(ci);
   const t=mk("text",{x,y,class:"sl"});t.textContent=SN[i];gp.append(t);return gp});
- const ks=KA.map((h,j)=>({h,a:h,el:mk("circle",{r:5.5,fill:"#fff",stroke:"#1f2a5a","stroke-width":1.5}),own:0}));
+ const ks=KA.map((h,j)=>({h,a:h,el:mk("circle",{r:4.5,fill:"#fff"}),own:0}));
  let alive=[1,1,1];
  const owner=h=>{const j=SA.findIndex((a,i)=>alive[i]&&a>=h);return j<0?SA.findIndex((a,i)=>alive[i]):j};
  const dist=(k,s)=>(SA[s]-k.h+360)%360;
- const target=()=>{const by=[[],[],[]];ks.forEach(k=>by[owner(k.h)].push(k));return ks.map(k=>{const s=owner(k.h),rk=by[s].sort((x,y)=>dist(x,s)-dist(y,s)).indexOf(k);return{k,s,a:SA[s]-17-11*rk}})};
+ const target=()=>{const by=[[],[],[]];ks.forEach(k=>by[owner(k.h)].push(k));return ks.map(k=>{const s=owner(k.h),rk=by[s].sort((x,y)=>dist(x,s)-dist(y,s)).indexOf(k);return{k,s,a:SA[s]-15-9*rk}})};
  const draw=k=>{const[x,y]=P(k.a);k.el.setAttribute("cx",x);k.el.setAttribute("cy",y);k.el.setAttribute("fill",COL[k.own])};
  const say=(a,b)=>{c.st[0].textContent=a;c.st[1].textContent=b};
  const tween=(ms,done)=>{const T=target(),from=T.map(o=>o.k.a),t0=performance.now();
   const st=now=>{const u=Math.min(1,(now-t0)/ms),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;T.forEach((o,i)=>{let d=o.a-from[i];if(d<0)d+=360;o.k.a=(from[i]+d*e)%360;draw(o.k)});
    if(u<1)c.raf=requestAnimationFrame(st);else{T.forEach(o=>{o.k.a=o.a;o.k.own=o.s;draw(o.k)});done&&done()}};c.raf=requestAnimationFrame(st)};
- const setAlive=i=>{sv[i].style.transition="opacity .5s";sv[i].style.opacity=alive[i]?1:.2};
- const place=()=>{alive=[1,1,1];sv.forEach((_,i)=>setAlive(i));target().forEach(o=>{o.k.own=o.s;o.k.a=o.a;o.k.el.style.opacity=1;draw(o.k)});say("서버 A, B, C","키 6개")};
+ const setAlive=i=>{sv[i].style.transition="opacity .5s";sv[i].style.opacity=alive[i]?1:.15};
+ const place=()=>{alive=[1,1,1];sv.forEach((_,i)=>setAlive(i));target().forEach(o=>{o.k.own=o.s;o.k.a=o.a;o.k.el.style.opacity=1;draw(o.k)});say("서버 A·B·C","키 6개")};
  place();
  return[place,()=>{const cyc=()=>{
   alive=[1,1,1];sv.forEach((_,i)=>setAlive(i));ks.forEach(k=>{k.el.style.opacity=0;k.a=k.h});say("키 도착","해시 위치");

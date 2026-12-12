@@ -1,254 +1,187 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>IP 주소, 서브넷, NAT 공유기</title>
+<title>IP 주소·서브넷·NAT 공유기</title>
 <style>
-:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--g:#fff0a0}
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
- linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
- radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
- radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-.hero{display:flex;justify-content:center;margin-top:14px}
-.hero svg{width:min(300px,86%);height:auto;display:block}
-h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
-.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.c{position:relative;min-width:0;display:flex;flex-direction:column;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
-.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
-.c.full{margin-top:20px}
-.grid>.c.full{margin-top:0}
-.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
-.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
-.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
-.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
-.lb{align-self:flex-start;display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
-.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
-.ds{font-size:17px;font-weight:700;line-height:1.5}
-.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub)}
-.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
-.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
-.st{position:relative;margin-top:auto;height:200px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
-.an+.st,.ds+.st{margin-top:12px}
-.c .an{margin-bottom:12px}
-.pad{height:100%;padding:12px;display:grid;align-content:center}
-.st svg,.sv svg{display:block;width:100%;height:100%;stroke:#1f2a5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-svg text{stroke:none;fill:#1f2a5a;font-size:16px;font-weight:800}
-svg .m{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700}
-svg .sm{font-size:13px}
-svg .dm{font-size:14px;font-weight:700;fill:#4a5585}
-.fs{fill:var(--sk)}.fp{fill:var(--pk)}.fg{fill:var(--gr)}.fy{fill:var(--yl)}.fl{fill:var(--lv)}.fw{fill:#fff}.fn{fill:none}
-.rd{fill:#e8567a}
-.ln2{stroke:rgba(31,42,90,.55);stroke-dasharray:4 5}
-.tr{transform-box:fill-box;transform-origin:center}
-.bob{animation:bob 4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
-.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
-.tg2{display:flex;gap:8px;flex-wrap:wrap}
-.tg2 span{font-size:14px;font-weight:800;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 10px;background:var(--g)}
-.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
-.pn{min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px;border:2px solid var(--ink);border-radius:18px 8px 16px 8px/8px 16px 8px 18px;background:#fff}
-.pn h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:19px;font-weight:800}
-.pn h3 em{font-style:normal;font-size:14px;font-weight:800;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px;padding:0 8px;background:var(--g)}
-.pn p{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub)}
-.pn p b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
-.sv{aspect-ratio:300/150;border:2px solid var(--ink);border-radius:14px 7px 16px 7px/7px 16px 7px 14px;background:#fffdf7;overflow:hidden}
-@media(max-width:640px){body{padding:48px 12px 28px}.grid,.cmp{grid-template-columns:minmax(0,1fr)}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.st{position:relative;height:158px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{display:block;width:100%;height:100%}
+.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
 
-/* 01 */
-.wn{animation:wn 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.6s)}
-@keyframes wn{0%,100%{fill:#fff}50%{fill:#ffe066}}
-.mv{animation:mv 2.2s ease-in-out infinite}
-@keyframes mv{0%,100%{transform:translateX(0)}50%{transform:translateX(36px)}}
-/* 02 */
-.pu{animation:pu 4.6s ease-in-out infinite;animation-delay:calc(var(--i)*-1.1s)}
-@keyframes pu{0%,100%{fill:var(--sk)}50%{fill:var(--yl)}}
-.wb{animation:wb 3.4s ease-in-out infinite}
-@keyframes wb{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
-.r1{animation:r1 6s ease-in-out infinite}.r2{animation:r2 6s ease-in-out infinite}
-@keyframes r1{0%,8%{fill:#fff}16%,46%{fill:var(--gr)}56%,100%{fill:#fff}}
-@keyframes r2{0%,50%{fill:#fff}58%,90%{fill:var(--pk)}98%,100%{fill:#fff}}
-/* 03 */
-.p1{animation:pa 3s ease-in-out infinite}
-@keyframes pa{0%,100%{transform:translateY(0)}50%{transform:translateY(46px)}}
-.p2{animation:pb 4.2s ease-in-out infinite}
-@keyframes pb{0%,100%{transform:translateX(0)}50%{transform:translateX(76px)}}
-.gt{animation:gt 3s ease-in-out infinite}
-@keyframes gt{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-/* 04 */
-.d4{animation:d4 4.5s ease-in-out infinite;animation-delay:var(--dl)}
-@keyframes d4{0%{transform:translateX(0);fill:#e8567a;opacity:0}6%{opacity:1}35%{transform:translateX(50px);fill:#e8567a}45%{transform:translateX(72px);fill:#5aa9e6}90%{transform:translateX(142px);fill:#5aa9e6;opacity:1}100%{transform:translateX(142px);opacity:0}}
-.dk{animation:gt 3.4s ease-in-out infinite}
-/* 05 */
-.b1{animation:b1 8s ease-in-out infinite}.b2{animation:b2 8s ease-in-out infinite}.b3{animation:b3 8s ease-in-out infinite}
-@keyframes b1{0%,88%{opacity:1}96%,100%{opacity:0}}
-@keyframes b2{0%,26%{opacity:0;transform:translateY(8px)}34%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-@keyframes b3{0%,48%{opacity:0;transform:translateY(8px)}56%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-.rn{animation:rn 8s ease-in-out infinite}
-@keyframes rn{0%,52%{fill:#fff}60%,88%{fill:var(--yl)}96%,100%{fill:#fff}}
-/* 06 */
-.o6{gap:8px;padding:12px;align-content:center}
-.rg{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;background:var(--c);animation:rf 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-1.6s)}
-.rg b{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;white-space:nowrap}
-.rg span{margin-left:auto;font-size:15px;font-weight:700;white-space:nowrap}
-@keyframes rf{0%,100%{transform:none}50%{transform:translateX(3px) rotate(-.6deg)}}
-.pb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.pr{border:2px dashed var(--ink);border-radius:12px 6px 12px 6px;padding:6px 8px;font-size:15px;font-weight:700;line-height:1.35;background:#fffdf7}
-.pr h4{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:800;margin-bottom:2px}
-.pr h4 i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;background:var(--pk);font-size:14px;animation:sk .9s ease-in-out infinite}
+.row{display:flex;align-items:center;gap:6px;min-width:0}
+@keyframes ch2{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 55%,transparent);border-color:var(--g)}}
+.s1{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:4px;align-items:center;height:100%;padding:10px}
+.bx1{border-radius:12px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,#100e38);height:100%;padding:8px 6px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:5px;animation:ch2 4.6s ease-in-out infinite}
+.bx1 .ip{font:800 12.5px ui-monospace,Menlo,monospace;color:#fff}
+.bx1 small{font-size:11px;font-weight:600;color:#c9c2ee;line-height:1.35}
+.win{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.win i{height:16px;border-radius:3px;background:#2a2670;animation:wn 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.6s)}
+@keyframes wn{0%,100%{background:#2a2670}50%{background:#ffd45e;box-shadow:0 0 8px #ffd45e}}
+.mid{position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--g) 0 4px,transparent 4px 8px)}
+.mid i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);animation:mv 1.8s linear infinite}
+@keyframes mv{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.s2{display:grid;gap:7px;height:100%;padding:10px 12px;align-content:center}
+.oc{display:grid;grid-template-columns:repeat(3,1fr) 1fr auto;gap:5px;align-items:center}
+.oc b{font:800 14px ui-monospace,Menlo,monospace;text-align:center;border-radius:8px;padding:6px 0;border:1.5px solid var(--b);background:#12204f;color:#cfe0ff;animation:ch2 4s ease-in-out infinite;--g:var(--b)}
+.oc b.h{border-color:var(--k);background:#3a1440;color:#ffd0e6;--g:var(--k);animation-delay:-2s}
+.oc u{font:800 14px ui-monospace,Menlo,monospace;color:var(--y);text-decoration:none;padding-left:2px}
+.br2{display:grid;grid-template-columns:3fr 1fr;gap:5px;font:700 10.5px ui-monospace,Menlo,monospace;text-align:center}
+.br2 span{border-top:2px solid var(--b);color:#9cc2ff;padding-top:2px}
+.br2 span+span{border-color:var(--k);color:#ffb3d6}
+.chk{display:grid;gap:4px}
+.chk div{display:flex;justify-content:space-between;gap:6px;border-radius:8px;padding:4px 8px;font:700 11px ui-monospace,Menlo,monospace;border:1px solid rgba(155,140,255,.25);color:#9a93cf;animation:lt 6s ease-in-out infinite}
+.chk div+div{animation-delay:-3s}
+@keyframes lt{0%,8%{border-color:rgba(155,140,255,.25);color:#9a93cf;background:transparent}16%,46%{border-color:var(--g);color:#fff;background:color-mix(in srgb,var(--g) 20%,transparent)}56%,100%{border-color:rgba(155,140,255,.25);color:#9a93cf;background:transparent}}
+.s3 text,.s4 text{font-size:10.5px;font-weight:700}
+.p1{animation:pa 2.6s ease-in-out infinite}
+@keyframes pa{0%{transform:translateY(0);opacity:0}15%,85%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.p2{animation:pb 3.2s linear infinite}
+@keyframes pb{0%{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(168px);opacity:0}}
+.gt{transform-box:fill-box;transform-origin:center;animation:bb 2.8s ease-in-out infinite}
+@keyframes bb{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.d4{animation:pc 3.4s linear infinite;animation-delay:var(--dl)}
+@keyframes pc{0%{transform:translateX(0);opacity:0;fill:#ff6fb5}8%{opacity:1}44%{fill:#ff6fb5}54%{fill:#5b9dff}92%{opacity:1}100%{transform:translateX(134px);opacity:0;fill:#5b9dff}}
+.dk{transform-box:fill-box;transform-origin:center;animation:bb 3s ease-in-out infinite}
+.s5{display:grid;grid-template-rows:20px repeat(3,26px) 28px;gap:6px;height:100%;padding:10px 12px}
+.hh{display:flex;justify-content:space-between;font:800 11px ui-monospace,Menlo,monospace}
+.hh span:first-child{color:var(--b)}.hh span:last-child{color:var(--g)}
+.bb{position:relative;min-width:0}
+.bb span{position:absolute;top:0;max-width:78%;border-radius:12px;padding:4px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;opacity:0}
+.bb.l span{left:0;background:#12204f;border:1px solid var(--b);animation:bl1 8s ease-in-out infinite}
+.bb.r span{right:0;background:#15351f;border:1px solid var(--g);animation:bl2 8s ease-in-out infinite}
+.bb.l.x2 span{animation-name:bl3}
+@keyframes bl1{0%,4%{opacity:0;transform:translateY(6px)}12%,86%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes bl2{0%,24%{opacity:0;transform:translateY(6px)}34%,86%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes bl3{0%,46%{opacity:0;transform:translateY(6px)}56%,86%{opacity:1;transform:none}96%,100%{opacity:0}}
+.rm{display:flex;gap:6px;align-items:center;font:700 10.5px ui-monospace,Menlo,monospace}
+.rm i{font-style:normal;flex:1;text-align:center;border-radius:7px;padding:4px 0;border:1px solid rgba(155,140,255,.3);color:#a79fda}
+.rm i.on{border-color:var(--g);color:#fff;background:color-mix(in srgb,var(--g) 18%,transparent)}
+.rm i.nw{animation:rn 8s ease-in-out infinite}
+@keyframes rn{0%,50%{border-color:rgba(155,140,255,.3);color:#a79fda;background:transparent;box-shadow:none}60%,86%{border-color:var(--g);color:#fff;background:color-mix(in srgb,var(--g) 30%,transparent);box-shadow:0 0 10px var(--g)}96%,100%{border-color:rgba(155,140,255,.3);color:#a79fda;background:transparent;box-shadow:none}}
+.s6{display:grid;grid-template-rows:repeat(3,25px) 1fr;gap:6px;height:100%;padding:9px 10px}
+.rg{display:flex;align-items:center;gap:8px;border-radius:9px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,#100e38);padding:0 8px;animation:ch2 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-1.6s);--g:var(--c);min-width:0}
+.rg b{font:800 11.5px ui-monospace,Menlo,monospace;color:var(--c);flex:0 0 auto}
+.rg span{font-size:11px;font-weight:600;color:#cfc8f3;margin-left:auto;white-space:nowrap}
+.pb{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0}
+.pr{border-radius:9px;border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);padding:4px 6px;font-size:10.5px;font-weight:700;line-height:1.3;color:#e8e2ff;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.pr b{font:800 11px ui-monospace,Menlo,monospace;color:var(--c);display:flex;align-items:center;gap:5px}
+.pr b i{font-style:normal;display:inline-block;animation:sk .9s ease-in-out infinite}
 @keyframes sk{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}.ds,.an{min-height:0}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-
-<div class="hero" role="img" aria-label="집에서 공유기를 거쳐 인터넷으로 이어지는 그림">
-<svg viewBox="0 0 300 96" fill="none" stroke="#1f2a5a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
- <g class="bob"><path d="M16 50l34-26 34 26v34H16z" fill="#ffd0e0"/><rect x="40" y="62" width="20" height="22" rx="3" fill="#fff"/></g>
- <path d="M92 66h34M116 56l12 10-12 10" stroke-dasharray="2 8"/>
- <g class="bob" style="animation-delay:-1.3s"><rect x="136" y="58" width="60" height="26" rx="8" fill="#c3e4fa"/><path d="M152 58V40M180 58V40M154 40a14 14 0 0 1 24 0"/></g>
- <path d="M204 66h26M222 56l12 10-12 10" stroke-dasharray="2 8"/>
- <g class="bob" style="animation-delay:-2.6s"><circle cx="266" cy="52" r="26" fill="#d2efb6"/><path d="M240 52h52M266 26c-16 16-16 36 0 52M266 26c16 16 16 36 0 52"/></g>
-</svg></div>
-<h1><span class="hl">IP 주소, 서브넷, NAT 공유기</span></h1>
+<h1><em>IP 주소·서브넷·NAT 공유기</em></h1>
 <p class="lead">내 기기가 인터넷까지 가는 길을 동네에 빗대어 봐요</p>
-
 <div class="grid">
-
-<section class="c" style="--g:var(--sk)">
- <div class="hd"><span class="no">1</span><h2><span class="hl">IP 주소</span></h2><span class="pl">공인 vs 사설</span></div>
- <span class="lb k">핵심 포인트</span>
+<section class="c" style="--g:#5b9dff;--d:4.4s;--o:-0.8s">
+ <div class="hd"><span class="no mono">01</span><h2>IP 주소</h2><span class="pl">공인 vs 사설</span></div>
  <p class="ds">IP 주소는 인터넷 속 내 집 주소예요. 바깥에서 보이는 주소와 집 안에서만 쓰는 주소가 달라요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an"><b>도로명 주소</b>(공인)와 아파트 안 <b>호수</b>(사설)</p>
- <div class="st" role="img" aria-label="공인 IP는 인터넷 전체에서 하나뿐인 주소, 사설 IP는 집 안에서만 쓰는 주소를 보여 주는 그림"><svg viewBox="0 0 330 196">
-  <rect class="fs" x="4" y="12" width="140" height="172" rx="14"/>
-  <rect class="fp" x="186" y="12" width="140" height="172" rx="14"/>
-  <path class="ln2" d="M148 98H182"/>
-  <circle class="rd mv" cx="146" cy="98" r="6"/>
-  <rect class="fw" x="34" y="26" width="80" height="28" rx="9"/><text x="74" y="46" text-anchor="middle">공인 IP</text>
-  <text class="m" x="74" y="92" text-anchor="middle">203.0.113.7</text>
-  <text x="74" y="126" text-anchor="middle">세상에서 하나뿐인</text><text x="74" y="148" text-anchor="middle">도로명 주소</text>
-  <rect class="fw" x="216" y="26" width="80" height="28" rx="9"/><text x="256" y="46" text-anchor="middle">사설 IP</text>
-  <g><rect class="wn fw" style="--i:0" x="206" y="66" width="26" height="20" rx="4"/><rect class="wn fw" style="--i:1" x="243" y="66" width="26" height="20" rx="4"/><rect class="wn fw" style="--i:2" x="280" y="66" width="26" height="20" rx="4"/>
-  <rect class="wn fw" style="--i:3" x="206" y="94" width="26" height="20" rx="4"/><rect class="wn fw" style="--i:4" x="243" y="94" width="26" height="20" rx="4"/><rect class="wn fw" style="--i:5" x="280" y="94" width="26" height="20" rx="4"/></g>
-  <text x="256" y="138" text-anchor="middle">집 안에서만 쓰는</text><text class="m sm" x="256" y="160" text-anchor="middle">192.168.0.x 호수</text>
- </svg></div>
+ <p class="an">비유: <b>도로명 주소</b>(공인)와 아파트 안 <b>호수</b>(사설)</p>
+ <div class="st" role="img" aria-label="공인 IP는 인터넷 전체에서 하나뿐인 주소, 사설 IP는 집 안에서만 쓰는 주소를 보여 주는 그림"><div class="s1">
+ <div class="bx1" style="--c:#5b9dff"><span class="pill" style="--g:#5b9dff;align-self:center">공인 IP</span><span class="ip">203.0.113.7</span><small>세상에서 하나뿐인<br>도로명 주소</small></div>
+ <div class="mid" style="--g:#5b9dff"><i></i></div>
+ <div class="bx1" style="--c:#ff6fb5;animation-delay:-2.3s"><span class="pill" style="--g:#ff6fb5;align-self:center">사설 IP</span><div class="win"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div><small>우리 집 안에서만 쓰는<br>192.168.0.x 호수</small></div>
+</div></div>
 </section>
-
-<section class="c" style="--g:var(--pk)">
- <div class="hd"><span class="no">2</span><h2><span class="hl">서브넷 마스크</span></h2><span class="pl">/24 = 24비트</span></div>
- <span class="lb k">핵심 포인트</span>
+<section class="c" style="--g:#9b8cff;--d:5.2s;--o:-2s">
+ <div class="hd"><span class="no mono">02</span><h2>서브넷 마스크</h2><span class="pl">/24 = 24비트</span></div>
  <p class="ds">/24 는 주소 앞 24비트가 같으면 같은 동네라는 뜻이에요. 남은 8비트가 호수예요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an"><b>동네 이름은 같고 호수만 다른</b> 이웃들</p>
- <div class="st" style="height:204px" role="img" aria-label="192.168.0.0/24 에서 앞 세 칸이 동네, 마지막 칸이 호수이며 같은 동네 판별 예시를 번갈아 보여 주는 그림"><svg viewBox="0 0 330 200">
-  <rect class="pu fs" style="--i:0" x="4" y="10" width="60" height="40" rx="9"/><rect class="pu fs" style="--i:1" x="72" y="10" width="60" height="40" rx="9"/><rect class="pu fs" style="--i:2" x="140" y="10" width="60" height="40" rx="9"/>
-  <rect class="fp tr wb" x="208" y="10" width="60" height="40" rx="9"/>
-  <g class="m" font-size="18"><text class="m" style="font-size:18px" x="34" y="37" text-anchor="middle">192</text><text class="m" style="font-size:18px" x="102" y="37" text-anchor="middle">168</text><text class="m" style="font-size:18px" x="170" y="37" text-anchor="middle">0</text><text class="m" style="font-size:18px" x="238" y="37" text-anchor="middle">0</text></g>
-  <rect class="fy" x="276" y="14" width="50" height="32" rx="10"/><text class="m" style="font-size:18px" x="301" y="37" text-anchor="middle">/24</text>
-  <path class="fn" d="M6 58v8h194v-8M210 58v8h56v-8"/>
-  <text x="103" y="90" text-anchor="middle">동네 (앞 24비트 고정)</text><text x="238" y="90" text-anchor="middle">호수 8비트</text>
-  <rect class="r1 fw" x="4" y="108" width="322" height="38" rx="10"/>
-  <text class="m" x="14" y="133">192.168.0.25</text>
-  <path class="fn" d="M232 128l6 7 12-15"/><text x="316" y="133" text-anchor="end">같은 동네</text>
-  <rect class="r2 fw" x="4" y="152" width="322" height="38" rx="10"/>
-  <text class="m" x="14" y="177">192.168.1.5</text>
-  <path class="fn" d="M232 166l14 14M246 166l-14 14"/><text x="316" y="177" text-anchor="end">다른 동네</text>
- </svg></div>
+ <p class="an">비유: <b>동네 이름은 같고 호수만 다른</b> 이웃들</p>
+ <div class="st" role="img" aria-label="192.168.0.0/24 에서 앞 세 칸이 동네, 마지막 칸이 호수이며 같은 동네 판별 예시를 번갈아 보여 주는 그림"><div class="s2" style="--g:#4ee08f">
+ <div class="oc"><b>192</b><b>168</b><b>0</b><b class="h">0</b><u>/24</u></div>
+ <div class="br2"><span>동네 (앞 24비트 고정)</span><span>호수 8비트</span></div>
+ <div class="chk"><div><span>192.168.0.25</span><span>같은 동네 ✓</span></div><div style="--g:#ff6fb5"><span>192.168.1.5</span><span>다른 동네 ✗</span></div></div>
+</div></div>
 </section>
-
-<section class="c" style="--g:var(--gr)">
- <div class="hd"><span class="no">3</span><h2><span class="hl">게이트웨이</span></h2><span class="pl">동네 밖으로 나가는 대문</span></div>
- <span class="lb k">핵심 포인트</span>
+<section class="c" style="--g:#ffd45e;--d:4.8s;--o:-2.6s">
+ <div class="hd"><span class="no mono">03</span><h2>게이트웨이</h2><span class="pl">동네 밖으로 나가는 대문</span></div>
  <p class="ds">같은 동네끼리는 바로 만나고, 동네 밖으로 나갈 땐 꼭 대문(게이트웨이)을 거쳐요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an"><b>단지 정문</b>. 보통 공유기 주소 192.168.0.1</p>
- <div class="st" role="img" aria-label="단지 안에서는 바로 오가고 밖으로 나가는 신호는 게이트웨이를 지나 인터넷으로 가는 그림"><svg viewBox="0 0 330 196">
-  <text x="8" y="17">우리 동네 <tspan class="m sm">192.168.0.0/24</tspan></text>
-  <rect class="fw" x="6" y="26" width="198" height="134" rx="14" style="stroke-dasharray:6 5"/>
-  <rect class="fs" x="20" y="38" width="52" height="30" rx="8"/><text x="46" y="58" text-anchor="middle">PC</text>
-  <rect class="fs" x="20" y="122" width="52" height="30" rx="8"/><text x="46" y="142" text-anchor="middle">폰</text>
-  <rect class="fs" x="104" y="80" width="52" height="30" rx="8"/><text x="130" y="100" text-anchor="middle">TV</text>
-  <path class="ln2" d="M46 72V118"/><circle class="rd p1" cx="46" cy="76" r="6"/><text class="dm" x="58" y="100">바로</text>
-  <path class="ln2" d="M160 95H252"/><circle class="p2" cx="166" cy="95" r="6" style="fill:#ffd23f"/>
-  <g class="tr gt"><rect class="fy" x="196" y="70" width="18" height="50" rx="5"/><path d="M200 82h10M200 95h10M200 108h10"/></g>
-  <text x="205" y="184" text-anchor="middle">대문 .1</text>
-  <ellipse class="fp" cx="292" cy="95" rx="34" ry="26"/><text x="292" y="100" text-anchor="middle">인터넷</text>
- </svg></div>
+ <p class="an">비유: <b>단지 정문</b>. 보통 공유기 주소 192.168.0.1</p>
+ <div class="st" role="img" aria-label="단지 안에서는 바로 오가고 밖으로 나가는 신호는 게이트웨이를 지나 인터넷으로 가는 그림"><svg class="s3" viewBox="0 0 330 158" preserveAspectRatio="xMidYMid meet">
+ <rect x="8" y="22" width="196" height="126" rx="14" fill="#14123e" stroke="#ffd45e" stroke-opacity=".6" stroke-dasharray="5 4"/>
+ <text x="16" y="15" fill="#ffd45e">우리 동네 192.168.0.0/24</text>
+ <g fill="#1d2a66" stroke="#5b9dff"><rect x="26" y="36" width="46" height="24" rx="7"/><rect x="26" y="112" width="46" height="24" rx="7"/><rect x="98" y="74" width="46" height="24" rx="7"/></g>
+ <g fill="#dfe8ff" text-anchor="middle"><text x="49" y="52">PC</text><text x="49" y="128">폰</text><text x="121" y="90">TV</text></g>
+ <line x1="49" y1="62" x2="49" y2="110" stroke="#5b9dff" stroke-dasharray="3 4"/>
+ <circle class="p1" cx="49" cy="64" r="4.5" fill="#fff"/>
+ <text x="58" y="90" fill="#9cc2ff">바로</text>
+ <line x1="146" y1="86" x2="316" y2="86" stroke="#ff6fb5" stroke-opacity=".7" stroke-dasharray="3 4"/>
+ <circle class="p2" cx="148" cy="86" r="4.5" fill="#ffd45e"/>
+ <g class="gt"><rect x="196" y="62" width="16" height="48" rx="4" fill="#3a2a10" stroke="#ffd45e" stroke-width="2"/><path d="M200 74h8M200 86h8M200 98h8" stroke="#ffd45e"/></g>
+ <text x="204" y="128" text-anchor="middle" fill="#ffd45e">대문 .1</text>
+ <ellipse cx="282" cy="86" rx="38" ry="26" fill="#1b1750" stroke="#ff6fb5"/><text x="282" y="90" text-anchor="middle" fill="#ffd0e6">인터넷</text>
+</svg></div>
 </section>
-
-<section class="c" style="--g:var(--yl)">
- <div class="hd"><span class="no">4</span><h2><span class="hl">NAT 공유기</span></h2><span class="pl">주소 바꿔 주기</span></div>
- <span class="lb k">핵심 포인트</span>
+<section class="c" style="--g:#ff6fb5;--d:5s;--o:-1.4s">
+ <div class="hd"><span class="no mono">04</span><h2>NAT 공유기</h2><span class="pl">주소 바꿔 주기</span></div>
  <p class="ds">집 기기들이 사설 주소로 말해도, 공유기가 공인 주소 하나로 바꿔서 내보내요. 돌아올 땐 포트 번호로 주인을 찾아요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an">건물 <b>안내 데스크</b>가 방 번호를 가리고 대신 전달</p>
- <div class="st" role="img" aria-label="폰, PC, TV의 사설 주소가 공유기에서 공인 주소 하나와 서로 다른 포트로 바뀌어 인터넷으로 나가는 그림"><svg viewBox="0 0 330 196">
-  <path class="ln2" d="M80 46H234M80 104H234M80 162H234"/>
-  <rect class="fs" x="4" y="30" width="74" height="32" rx="9"/><text x="41" y="51" text-anchor="middle">폰 <tspan class="m sm">:5001</tspan></text>
-  <rect class="fs" x="4" y="88" width="74" height="32" rx="9"/><text x="41" y="109" text-anchor="middle">PC <tspan class="m sm">:5002</tspan></text>
-  <rect class="fs" x="4" y="146" width="74" height="32" rx="9"/><text x="41" y="167" text-anchor="middle">TV <tspan class="m sm">:5003</tspan></text>
-  <circle class="d4 rd" style="--dl:0s" cx="86" cy="46" r="6"/><circle class="d4 rd" style="--dl:-1.5s" cx="86" cy="104" r="6"/><circle class="d4 rd" style="--dl:-3s" cx="86" cy="162" r="6"/>
-  <g class="tr dk"><rect class="fp" x="112" y="10" width="96" height="176" rx="14"/></g>
-  <text x="160" y="76" text-anchor="middle">공유기</text><rect class="fy" x="126" y="88" width="68" height="28" rx="8"/><text x="160" y="108" text-anchor="middle">NAT 표</text><text class="dm" x="160" y="140" text-anchor="middle">안내 데스크</text>
-  <rect class="fs" x="236" y="10" width="90" height="176" rx="12"/>
-  <text class="m sm" style="font-size:12px" x="281" y="28" text-anchor="middle">203.0.113.7</text>
-  <text class="m" x="281" y="51" text-anchor="middle">:40001</text><text class="m" x="281" y="109" text-anchor="middle">:40002</text><text class="m" x="281" y="167" text-anchor="middle">:40003</text>
- </svg></div>
+ <p class="an">비유: 건물 <b>안내 데스크</b>가 방 번호를 가리고 대신 전달</p>
+ <div class="st" role="img" aria-label="폰, PC, TV의 사설 주소가 공유기에서 공인 주소 하나와 서로 다른 포트로 바뀌어 인터넷으로 나가는 그림"><svg class="s4" viewBox="0 0 330 158" preserveAspectRatio="xMidYMid meet">
+ <g fill="#1d2a66" stroke="#5b9dff"><rect x="6" y="22" width="72" height="26" rx="8"/><rect x="6" y="66" width="72" height="26" rx="8"/><rect x="6" y="110" width="72" height="26" rx="8"/></g>
+ <g fill="#dfe8ff" text-anchor="middle"><text x="42" y="39">폰 :5001</text><text x="42" y="83">PC :5002</text><text x="42" y="127">TV :5003</text></g>
+ <g stroke="#9b8cff" stroke-opacity=".5" stroke-dasharray="3 4"><line x1="80" y1="35" x2="258" y2="35"/><line x1="80" y1="79" x2="258" y2="79"/><line x1="80" y1="123" x2="258" y2="123"/></g>
+ <circle class="d4" style="--dl:0s" cx="84" cy="35" r="4.5"/><circle class="d4" style="--dl:-1.1s" cx="84" cy="79" r="4.5"/><circle class="d4" style="--dl:-2.2s" cx="84" cy="123" r="4.5"/>
+ <g class="dk"><rect x="118" y="14" width="72" height="130" rx="12" fill="#3a1440" stroke="#ff6fb5" stroke-width="2"/></g>
+ <g text-anchor="middle" fill="#ffd0e6"><text x="154" y="62">공유기</text><text x="154" y="80">안내 데스크</text><text x="154" y="100" fill="#ffd45e">NAT 표</text></g>
+ <rect x="258" y="14" width="68" height="130" rx="12" fill="#14123e" stroke="#5b9dff"/>
+ <g text-anchor="middle" fill="#9cc2ff"><text x="292" y="25" font-size="8">203.0.113.7</text></g>
+ <g text-anchor="middle" fill="#dfe8ff"><text x="292" y="45">:40001</text><text x="292" y="89">:40002</text><text x="292" y="133">:40003</text></g>
+</svg></div>
 </section>
-
-<section class="c" style="--g:var(--lv)">
- <div class="hd"><span class="no">5</span><h2><span class="hl">DHCP</span></h2><span class="pl">자동 방 배정</span></div>
- <span class="lb k">핵심 포인트</span>
+<section class="c" style="--g:#4ee08f;--d:4.6s;--o:-3s">
+ <div class="hd"><span class="no mono">05</span><h2>DHCP</h2><span class="pl">자동 방 배정</span></div>
  <p class="ds">새 기기가 오면 공유기가 비어 있는 주소를 알아서 골라 빌려 줘요. 직접 입력할 필요가 없어요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an">입주할 때 <b>관리실이 빈 호수를 배정</b>해 주는 것</p>
- <div class="st" role="img" aria-label="새 기기가 방을 달라고 요청하면 공유기가 빈 주소 23번을 배정해 주는 대화 그림"><svg viewBox="0 0 330 196">
-  <text x="8" y="20">새 기기</text><text x="322" y="20" text-anchor="end">공유기(DHCP)</text>
-  <g class="b1 tr"><rect class="fs" x="6" y="30" width="172" height="34" rx="13"/><text x="18" y="52">방 하나 주세요!</text></g>
-  <g class="b2 tr"><rect class="fg" x="146" y="74" width="178" height="34" rx="13"/><text x="158" y="96">.23 쓰세요 (임대)</text></g>
-  <g class="b3 tr"><rect class="fs" x="6" y="118" width="150" height="34" rx="13"/><text x="18" y="140">네, 쓸게요!</text></g>
-  <rect class="fg" x="6" y="162" width="72" height="30" rx="8"/><rect class="fg" x="84" y="162" width="72" height="30" rx="8"/><rect class="rn fw" x="162" y="162" width="72" height="30" rx="8"/><rect class="fw" x="240" y="162" width="72" height="30" rx="8"/>
-  <text class="m" x="42" y="183" text-anchor="middle">.21</text><text class="m" x="120" y="183" text-anchor="middle">.22</text><text class="m" x="198" y="183" text-anchor="middle">.23</text><text class="m" x="276" y="183" text-anchor="middle">.24</text>
- </svg></div>
+ <p class="an">비유: 입주할 때 <b>관리실이 빈 호수를 배정</b>해 주는 것</p>
+ <div class="st" role="img" aria-label="새 기기가 방을 달라고 요청하면 공유기가 빈 주소 23번을 배정해 주는 대화 그림"><div class="s5" style="--g:#4ee08f">
+ <div class="hh"><span>새 기기</span><span>공유기(DHCP)</span></div>
+ <div class="bb l"><span>방 하나 주세요!</span></div>
+ <div class="bb r"><span>.23 쓰세요 (임대)</span></div>
+ <div class="bb l x2"><span>네, 쓸게요!</span></div>
+ <div class="rm"><i class="on">.21</i><i class="on">.22</i><i class="nw">.23</i><i>.24</i></div>
+</div></div>
 </section>
-
-<section class="c" style="--g:var(--sk)">
- <div class="hd"><span class="no">6</span><h2><span class="hl">사설 대역, 흔한 문제</span></h2><span class="pl">집 안 전용 3가지</span></div>
- <span class="lb k">핵심 포인트</span>
+<section class="c" style="--g:#9b8cff;--d:5.4s;--o:-1.8s">
+ <div class="hd"><span class="no mono">06</span><h2>사설 대역 · 흔한 문제</h2><span class="pl">집 안 전용 3가지</span></div>
  <p class="ds">집 안에서만 쓰는 주소는 딱 세 구역이 정해져 있어요. 문제는 대부분 주소가 겹치거나 대문 번호가 틀릴 때 생겨요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an"><b>동 번호는 3가지뿐</b>, 호수가 겹치면 우편이 엉켜요</p>
- <div class="st" style="height:250px" role="img" aria-label="사설 IP 대역 세 가지와 IP 충돌, 게이트웨이 오설정 두 가지 문제를 보여 주는 그림"><div class="pad o6">
-  <div class="rg" style="--c:var(--sk);--i:0"><b>10.0.0.0/8</b><span>10.x.x.x 회사, 큰 망</span></div>
-  <div class="rg" style="--c:var(--yl);--i:1"><b>172.16.0.0/12</b><span>172.16~31.x.x</span></div>
-  <div class="rg" style="--c:var(--pk);--i:2"><b>192.168.0.0/16</b><span>192.168.x.x 집</span></div>
-  <div class="pb">
-   <div class="pr"><h4><i>!</i>IP 충돌</h4>두 기기가 같은 주소를 쓰면 둘 다 끊겨요</div>
-   <div class="pr"><h4><i>!</i>대문 틀림</h4>게이트웨이가 틀리면 밖으로 못 나가요</div>
-  </div>
- </div></div>
+ <p class="an">비유: <b>동 번호는 3가지뿐</b>, 호수가 겹치면 우편이 엉켜요</p>
+ <div class="st" role="img" aria-label="사설 IP 대역 세 가지와 IP 충돌, 게이트웨이 오설정 두 가지 문제를 보여 주는 그림"><div class="s6">
+ <div class="rg" style="--c:#5b9dff;--i:0"><b>10.0.0.0/8</b><span>10.x.x.x · 회사·큰 망</span></div>
+ <div class="rg" style="--c:#ffd45e;--i:1"><b>172.16.0.0/12</b><span>172.16–31.x.x</span></div>
+ <div class="rg" style="--c:#ff6fb5;--i:2"><b>192.168.0.0/16</b><span>192.168.x.x · 집</span></div>
+ <div class="pb">
+  <div class="pr" style="--c:#ff6fb5"><b><i>!</i>IP 충돌</b>두 기기가 같은 주소를 쓰면 둘 다 끊겨요</div>
+  <div class="pr" style="--c:#ffd45e"><b><i>!</i>대문 틀림</b>게이트웨이가 틀리면 밖으로 못 나가요</div>
+ </div>
+</div></div>
 </section>
 </div>
-
 <p class="cap">주소로 <b>누구인지</b>, 서브넷으로 <b>어느 동네인지</b>, NAT로 <b>어떻게 밖에 나가는지</b> 정해져요</p>
-
 <script>
 (()=>{const b=document.getElementById("mt"),H=document.documentElement;
 const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
 b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
 </script>
 </body></html>
-

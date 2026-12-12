@@ -3,58 +3,60 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>자료구조 Big-O 치트시트</title>
 <style>
-:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--gy:#e4e4e4;--g:#fff0a0}
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#5ee6b0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1040px;margin:0 auto;padding:34px 16px 30px;background:
- linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
- radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
- radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
-.p{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
-html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.35;text-align:center;padding:0 80px}
-.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{text-align:center;font-size:19px;font-weight:700;color:var(--sub);margin:6px 0 16px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 210px repeat(4,80px);gap:12px;align-items:center;height:108px;padding:0 16px;margin-bottom:12px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
-.row:nth-of-type(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
-.row.hd{height:auto;padding:0 16px;margin:0 0 6px;background:none;border:0;box-shadow:none;font-size:16px;font-weight:800;color:var(--sub);text-align:center;border-radius:0}
+body{background:radial-gradient(90% 50% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *{animation:none!important;transition:none!important}
+
+body{max-width:1040px;margin:0 auto;padding:22px 18px 18px}
+h1{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;padding:0 80px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 60%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin:6px 0 12px}
+.row{--g:#9b7bff;display:grid;grid-template-columns:minmax(0,1fr) 210px repeat(4,80px);gap:12px;align-items:center;height:90px;padding:0 16px;margin-bottom:6px;border-radius:20px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--g) 20%,transparent)}
+.row:nth-of-type(3n+2){--g:#ff6fb5}.row:nth-of-type(3n){--g:#5b9dff}
+.hd{height:auto;padding:0 16px;margin:0 0 4px;background:none;border:0;box-shadow:none;font-size:11px;color:var(--mono);text-align:center}
 .hd span{display:block}
 .nm{min-width:0}
-.nm h2{font-size:23px;font-weight:800;line-height:1.25;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:15px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
-.tag{font-size:13px;font-weight:800;background:var(--yl);border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:0 9px;white-space:nowrap}
-.ds{font-size:18px;font-weight:700;margin-top:3px;line-height:1.3}
-.an{font-size:17px;font-weight:600;color:var(--sub);margin-top:2px;line-height:1.3}
+.nm h2{font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.2;display:flex;align-items:center;gap:8px}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 7px}
+.tag{font-size:10.5px;font-weight:600;color:#ffc58a;border:1px solid rgba(255,162,77,.5);border-radius:999px;padding:1px 7px}
+.ds{font-size:13px;font-weight:600;margin-top:3px;line-height:1.3}
+.an{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.3}
 svg.v{width:210px;height:58px;display:block;overflow:visible}
-.p{font-size:14px;font-weight:800;text-align:center;padding:5px 0;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;white-space:nowrap}
-.p::before{display:none;content:attr(data-k);font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;font-size:15px;font-weight:700;color:var(--sub);margin-bottom:1px}
-.o1{background:var(--gr)}.ol{background:var(--sk)}.on{background:var(--yl)}.ox{background:var(--gy);color:var(--sub)}
-.cap{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin-top:16px;line-height:1.5}
+.p{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:700;text-align:center;padding:5px 0;border-radius:999px;border:1px solid;white-space:nowrap}
+.p::before{display:none;content:attr(data-k);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:10px;font-weight:600;opacity:.75;margin-bottom:2px}
+.o1{color:#5ee6b0;background:rgba(94,230,176,.12);border-color:rgba(94,230,176,.55)}
+.ol{color:#35d6ee;background:rgba(53,214,238,.12);border-color:rgba(53,214,238,.55)}
+.on{color:#ffa24d;background:rgba(255,162,77,.12);border-color:rgba(255,162,77,.55)}
+.ox{color:#7b76a8;background:transparent;border-color:rgba(123,118,168,.4)}
+.cap{text-align:center;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:10px;line-height:1.5}
+
 /* svg parts */
-svg text{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif}
-.bx{fill:#fff;stroke:#1f2a5a;stroke-width:2}
-.bt{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;font-weight:800;fill:#1f2a5a;text-anchor:middle;dominant-baseline:central}
-svg text.bt{font-family:ui-monospace,"SF Mono",Menlo,monospace}
-.lb{font-size:13px;font-weight:700;fill:#4a5585;dominant-baseline:central}
-.ar{stroke:#1f2a5a;stroke-width:2.2;fill:none;stroke-linecap:round}
-.pk{fill:#ffd0e0;stroke:#1f2a5a;stroke-width:2}
-.ed{stroke:#1f2a5a;stroke-opacity:.6;stroke-width:2;stroke-linecap:round}
-.nd{fill:#c3e4fa;stroke:#1f2a5a;stroke-width:2}
+.bx{fill:#1d1a5c;stroke:#9b8cff;stroke-width:1.5}
+.bt{font-size:10px;font-weight:700;fill:#f3efff;text-anchor:middle;dominant-baseline:central}
+.lb{font-size:8.5px;fill:#9a93d6;dominant-baseline:central}
+.ar{stroke:#9b8cff;stroke-opacity:.7;stroke-width:1.5;fill:none}
+.pk{fill:#4a1d52;stroke:#ff6fb5;stroke-width:1.5}
+.ed{stroke:#9b8cff;stroke-opacity:.5;stroke-width:1.3}
+.nd{fill:#1d1a5c;stroke:#9b8cff;stroke-width:1.5}
 .tb{transform-box:fill-box;transform-origin:center;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+
 /* 1 array */
 .a-tail{animation:tail 4.6s -.4s infinite ease-in-out}
-.a-new{opacity:0;animation:nb 4.6s -.4s infinite ease-in-out}
+.a-new{animation:nb 4.6s -.4s infinite ease-in-out}
 @keyframes tail{0%,16%{transform:translateX(0);opacity:1}34%,86%{transform:translateX(32px);opacity:1}92%{transform:translateX(32px);opacity:0}93%{transform:translateX(0);opacity:0}100%{transform:translateX(0);opacity:1}}
 @keyframes nb{0%,16%{opacity:0;transform:translateY(-16px)}34%,86%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-16px)}}
 /* 2 linked list + 6 bst spotlight */
 .lit{animation:lit var(--T) calc(var(--k)*var(--T)/var(--n) - var(--o)) infinite ease-in-out}
-@keyframes lit{0%,24%{fill:#fff0a0}34%,100%{fill:#c3e4fa}}
+@keyframes lit{0%,24%{fill:#5a2a78;stroke:#ff6fb5;filter:drop-shadow(0 0 4px #ff6fb5)}34%,100%{fill:#1d1a5c;stroke:#9b8cff;filter:none}}
 /* 3 stack */
 .s-top{animation:push 3.8s -1.1s infinite ease-in-out}
-.s-l2{opacity:0}
 @keyframes push{0%{opacity:0;transform:translateY(-18px)}14%,48%{opacity:1;transform:none}62%{opacity:0;transform:translateY(-18px)}100%{opacity:0;transform:translateY(-18px)}}
 .s-l1{animation:tl 3.8s -1.1s infinite steps(1)}
 .s-l2{animation:tl2 3.8s -1.1s infinite steps(1)}
@@ -63,7 +65,7 @@ svg text.bt{font-family:ui-monospace,"SF Mono",Menlo,monospace}
 /* 4 queue */
 .q-g{animation:qg 4.2s -2.3s infinite ease-in-out}
 .q-f{animation:qf 4.2s -2.3s infinite ease-in-out}
-.q-n{opacity:0;animation:qn 4.2s -2.3s infinite ease-in-out}
+.q-n{animation:qn 4.2s -2.3s infinite ease-in-out}
 @keyframes qg{0%,20%{transform:translateX(0)}42%,99%{transform:translateX(-36px)}100%{transform:translateX(0)}}
 @keyframes qf{0%,20%{opacity:1}42%,99%{opacity:0}100%{opacity:1}}
 @keyframes qn{0%,20%{opacity:0}42%,99%{opacity:1}100%{opacity:0}}
@@ -73,33 +75,34 @@ svg text.bt{font-family:ui-monospace,"SF Mono",Menlo,monospace}
 .h-r{animation:rs 5.6s -3.2s infinite ease-in-out}
 @keyframes k1{0%{opacity:0;transform:translate(-120px,24px)}4%{opacity:1;transform:translate(-120px,24px)}24%,88%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
 @keyframes k2{0%,36%{opacity:0;transform:translate(-140px,-4px)}40%{opacity:1;transform:translate(-140px,-4px)}60%,88%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
-@keyframes rs{0%,56%{fill:#c3e4fa}62%,72%{fill:#ffd0e0}80%,100%{fill:#c3e4fa}}
+@keyframes rs{0%,56%{stroke:#9b8cff;fill:#1d1a5c}62%,72%{stroke:#ff6fb5;fill:#5a2a78}80%,100%{stroke:#9b8cff;fill:#1d1a5c}}
 /* 7 heap */
 .m-n,.m-a,.m-b{animation-duration:4.9s;animation-delay:-2s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
 .m-n{animation-name:hn}.m-a{animation-name:ha}.m-b{animation-name:hb}
-@keyframes hn{0%{opacity:0;transform:none}8%,38%{opacity:1;transform:none}50%,60%{opacity:1;transform:translate(-20px,-19px)}72%,90%{opacity:1;transform:translate(20px,-38px)}96%,100%{opacity:0;transform:translate(20px,-38px)}}
+@keyframes hn{0%{opacity:0;transform:none}8%,38%{opacity:1;transform:none}50%,60%{opacity:1;transform:translate(-20px,-19px)}72%,90%{opacity:1;transform:translate(0,-38px)}96%,100%{opacity:0;transform:translate(0,-38px)}}
 @keyframes hb{0%{opacity:0;transform:none}8%,38%{opacity:1;transform:none}50%,90%{opacity:1;transform:translate(20px,19px)}96%,100%{opacity:0;transform:translate(20px,19px)}}
 @keyframes ha{0%{opacity:0;transform:none}8%,60%{opacity:1;transform:none}72%,90%{opacity:1;transform:translate(-40px,19px)}96%,100%{opacity:0;transform:translate(-40px,19px)}}
-@media(max-width:900px){
-body{padding:50px 10px 24px}
-h1{padding:0;margin-top:0}
-.row.hd{display:none}
-.row{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"n n n n" "v v v v";height:auto;row-gap:10px;padding:14px 12px}
+
+@media(max-width:640px){
+body{padding:16px 10px 14px}
+h1{padding:0;margin-top:30px}
+.hd{display:none}
+.row{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"n n n n" "v v v v";height:auto;row-gap:8px;padding:12px 12px 12px;border-radius:18px}
 .nm{grid-area:n}
 .v{grid-area:v;justify-self:center}
 .p::before{display:block}
-.p{font-size:13px;padding:3px 0 5px}
-.cap{font-size:17px}
+.p{font-size:11.5px;padding:3px 0 5px}
+.cap{font-size:12px}
 }
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><span class="hl">자료구조</span> Big-O 치트시트</h1>
+<h1><em>자료구조</em> Big-O 치트시트</h1>
 <p class="lead">평균 기준 · 한 줄 비유로 감 잡기</p>
 
-<div class="row hd" aria-hidden="true"><span></span><span></span><span>접근</span><span>탐색</span><span>삽입</span><span>삭제</span></div>
+<div class="row hd mono" aria-hidden="true"><span></span><span></span><span>접근</span><span>탐색</span><span>삽입</span><span>삭제</span></div>
 
 <div class="row">
-<div class="nm"><h2><span class="no">01</span>Array 배열</h2><p class="ds">칸이 나란히, 번호로 바로 열어요</p><p class="an">번호 붙은 사물함 줄이에요</p></div>
+<div class="nm"><h2><span class="no mono">01</span>Array 배열</h2><p class="ds">칸이 나란히, 번호로 바로 열어요</p><p class="an">번호 붙은 사물함 줄이에요</p></div>
 <svg class="v" viewBox="0 0 210 58" aria-hidden="true">
 <g><rect class="bx" x="4" y="17" width="28" height="26" rx="6"/><text class="bt" x="18" y="30">a</text>
 <rect class="bx" x="36" y="17" width="28" height="26" rx="6"/><text class="bt" x="50" y="30">b</text></g>
@@ -112,75 +115,75 @@ h1{padding:0;margin-top:0}
 </div>
 
 <div class="row">
-<div class="nm"><h2><span class="no">02</span>Linked List 연결 리스트</h2><p class="ds">노드가 다음 노드를 가리켜요</p><p class="an">쪽지 따라가는 보물찾기예요</p></div>
+<div class="nm"><h2><span class="no mono">02</span>Linked List 연결 리스트</h2><p class="ds">노드가 다음 노드를 가리켜요</p><p class="an">쪽지 따라가는 보물찾기예요</p></div>
 <svg class="v" viewBox="0 0 210 58" aria-hidden="true" style="--T:5.2s;--n:4;--o:.9s">
 <g class="ar"><path d="M42 29h14M96 29h14M150 29h14M204 29h2"/></g>
 <g><rect class="nd lit" style="--k:0" x="4" y="17" width="38" height="24" rx="7"/><text class="bt" x="23" y="29">A</text>
 <rect class="nd lit" style="--k:1" x="58" y="17" width="38" height="24" rx="7"/><text class="bt" x="77" y="29">B</text>
 <rect class="nd lit" style="--k:2" x="112" y="17" width="38" height="24" rx="7"/><text class="bt" x="131" y="29">C</text>
 <rect class="nd lit" style="--k:3" x="166" y="17" width="38" height="24" rx="7"/><text class="bt" x="185" y="29">D</text></g>
-<text class="lb" x="47" y="52">next</text>
+<text class="lb" x="47" y="50" fill="#9a93d6">next</text>
 </svg>
 <span class="p on" data-k="접근">O(n)</span><span class="p on" data-k="탐색">O(n)</span><span class="p o1" data-k="삽입">O(1)*</span><span class="p o1" data-k="삭제">O(1)*</span>
 </div>
 
 <div class="row">
-<div class="nm"><h2><span class="no">03</span>Stack 스택</h2><p class="ds">마지막에 넣은 걸 먼저 꺼내요</p><p class="an">차곡차곡 쌓인 접시예요</p></div>
+<div class="nm"><h2><span class="no mono">03</span>Stack 스택</h2><p class="ds">마지막에 넣은 걸 먼저 꺼내요</p><p class="an">차곡차곡 쌓인 접시예요</p></div>
 <svg class="v" viewBox="0 0 210 58" aria-hidden="true">
 <rect class="bx" x="70" y="44" width="70" height="12" rx="4"/><rect class="bx" x="70" y="30" width="70" height="12" rx="4"/><rect class="bx" x="70" y="16" width="70" height="12" rx="4"/>
 <rect class="pk s-top tb" x="70" y="2" width="70" height="12" rx="4"/>
-<text class="lb s-l1" x="148" y="8" style="fill:#d8456b">push</text><text class="lb s-l2" x="148" y="8" style="fill:#d8456b">pop</text>
-<text class="lb" x="22" y="50">top ↑</text>
+<text class="lb s-l1" x="148" y="8" style="fill:#ff6fb5">push</text><text class="lb s-l2" x="148" y="8" style="fill:#ff6fb5">pop</text>
+<text class="lb" x="30" y="50">top ↑</text>
 </svg>
 <span class="p on" data-k="접근">O(n)</span><span class="p on" data-k="탐색">O(n)</span><span class="p o1" data-k="삽입">O(1)</span><span class="p o1" data-k="삭제">O(1)</span>
 </div>
 
 <div class="row">
-<div class="nm"><h2><span class="no">04</span>Queue 큐</h2><p class="ds">먼저 온 순서대로 나가요</p><p class="an">줄 선 손님이에요</p></div>
+<div class="nm"><h2><span class="no mono">04</span>Queue 큐</h2><p class="ds">먼저 온 순서대로 나가요</p><p class="an">줄 선 손님이에요</p></div>
 <svg class="v" viewBox="0 0 210 58" aria-hidden="true">
-<text class="lb" x="0" y="52">out</text><text class="lb" x="190" y="52">in</text>
-<g class="q-g tb"><rect class="bx q-f tb" x="14" y="12" width="30" height="26" rx="6"/><rect class="bx" x="50" y="12" width="30" height="26" rx="6"/><rect class="bx" x="86" y="12" width="30" height="26" rx="6"/><rect class="bx" x="122" y="12" width="30" height="26" rx="6"/>
-<rect class="pk q-n tb" x="158" y="12" width="30" height="26" rx="6"/></g>
+<text class="lb" x="0" y="48">out</text><text class="lb" x="186" y="48">in</text>
+<g class="q-g tb"><rect class="bx q-f tb" x="14" y="16" width="30" height="26" rx="6"/><rect class="bx" x="50" y="16" width="30" height="26" rx="6"/><rect class="bx" x="86" y="16" width="30" height="26" rx="6"/><rect class="bx" x="122" y="16" width="30" height="26" rx="6"/>
+<rect class="pk q-n tb" x="158" y="16" width="30" height="26" rx="6"/></g>
 </svg>
 <span class="p on" data-k="접근">O(n)</span><span class="p on" data-k="탐색">O(n)</span><span class="p o1" data-k="삽입">O(1)</span><span class="p o1" data-k="삭제">O(1)</span>
 </div>
 
 <div class="row">
-<div class="nm"><h2><span class="no">05</span>Hash Map 해시맵 <span class="tag">최악 O(n)</span></h2><p class="ds">키를 계산해 바로 칸을 찾아요</p><p class="an">청구기호로 찾는 서가예요</p></div>
+<div class="nm"><h2><span class="no mono">05</span>Hash Map 해시맵 <span class="tag mono">최악 O(n)</span></h2><p class="ds">키를 계산해 바로 칸을 찾아요</p><p class="an">청구기호로 찾는 서가예요</p></div>
 <svg class="v" viewBox="0 0 210 58" aria-hidden="true">
-<text class="lb" x="52" y="29" style="font-family:ui-monospace,Menlo,monospace">h(k)→</text>
-<g><rect class="bx" x="100" y="2" width="40" height="13" rx="3"/><rect class="bx" x="100" y="16" width="40" height="13" rx="3"/><rect class="bx" x="100" y="30" width="40" height="13" rx="3"/><rect class="bx" x="100" y="44" width="40" height="13" rx="3"/></g>
-<text class="lb" x="106" y="9" style="font-size:10px">0</text><text class="lb" x="106" y="23" style="font-size:10px">1</text><text class="lb" x="106" y="37" style="font-size:10px">2</text><text class="lb" x="106" y="51" style="font-size:10px">3</text>
-<rect class="nd h-r" x="144" y="31" width="18" height="11" rx="3"/>
-<rect class="pk h-1 tb" x="144" y="3" width="18" height="11" rx="3"/>
-<rect class="pk h-2 tb" x="166" y="31" width="18" height="11" rx="3"/>
+<text class="lb" x="60" y="29" style="fill:#c7a9ff">h(k)→</text>
+<g><rect class="bx" x="100" y="3" width="40" height="12" rx="3"/><rect class="bx" x="100" y="17" width="40" height="12" rx="3"/><rect class="bx" x="100" y="31" width="40" height="12" rx="3"/><rect class="bx" x="100" y="45" width="40" height="12" rx="3"/></g>
+<text class="lb" x="106" y="9">0</text><text class="lb" x="106" y="23">1</text><text class="lb" x="106" y="37">2</text><text class="lb" x="106" y="51">3</text>
+<rect class="nd h-r" x="144" y="32" width="18" height="10" rx="3"/>
+<rect class="pk h-1 tb" x="144" y="4" width="18" height="10" rx="3"/>
+<rect class="pk h-2 tb" x="166" y="32" width="18" height="10" rx="3"/>
 </svg>
-<span class="p ox" data-k="접근">-</span><span class="p o1" data-k="탐색">O(1)</span><span class="p o1" data-k="삽입">O(1)</span><span class="p o1" data-k="삭제">O(1)</span>
+<span class="p ox" data-k="접근">—</span><span class="p o1" data-k="탐색">O(1)</span><span class="p o1" data-k="삽입">O(1)</span><span class="p o1" data-k="삭제">O(1)</span>
 </div>
 
 <div class="row">
-<div class="nm"><h2><span class="no">06</span>BST 이진 탐색 트리 <span class="tag" style="background:var(--sk)">균형</span></h2><p class="ds">작으면 왼쪽, 크면 오른쪽으로 가요</p><p class="an">업다운 숫자 맞추기예요</p></div>
+<div class="nm"><h2><span class="no mono">06</span>BST 이진 탐색 트리 <span class="tag mono" style="color:#8fe3f2;border-color:rgba(53,214,238,.5)">균형</span></h2><p class="ds">작으면 왼쪽, 크면 오른쪽으로 가요</p><p class="an">업다운 숫자 맞추기예요</p></div>
 <svg class="v" viewBox="0 0 210 58" aria-hidden="true" style="--T:6.4s;--n:4;--o:2.6s">
 <g class="ed"><path d="M105 10L65 28M105 10L145 28M65 28L45 46M65 28L85 46M145 28L125 46M145 28L165 46"/></g>
 <g>
-<circle class="nd lit" style="--k:0" cx="105" cy="9" r="9"/><circle class="nd" cx="65" cy="28" r="9"/><circle class="nd lit" style="--k:1" cx="145" cy="28" r="9"/>
-<circle class="nd" cx="45" cy="47" r="9"/><circle class="nd" cx="85" cy="47" r="9"/><circle class="nd lit" style="--k:2" cx="125" cy="47" r="9"/><circle class="nd" cx="165" cy="47" r="9"/></g>
-<g><text class="bt" x="105" y="9" style="font-size:9.5px">50</text><text class="bt" x="65" y="28" style="font-size:9.5px">30</text><text class="bt" x="145" y="28" style="font-size:9.5px">70</text><text class="bt" x="45" y="47" style="font-size:9.5px">20</text><text class="bt" x="85" y="47" style="font-size:9.5px">40</text><text class="bt" x="125" y="47" style="font-size:9.5px">60</text><text class="bt" x="165" y="47" style="font-size:9.5px">80</text></g>
-<text class="lb" x="166" y="10">find 60</text>
+<circle class="nd lit" style="--k:0" cx="105" cy="9" r="8"/><circle class="nd" cx="65" cy="28" r="8"/><circle class="nd lit" style="--k:1" cx="145" cy="28" r="8"/>
+<circle class="nd" cx="45" cy="47" r="8"/><circle class="nd" cx="85" cy="47" r="8"/><circle class="nd lit" style="--k:2" cx="125" cy="47" r="8"/><circle class="nd" cx="165" cy="47" r="8"/></g>
+<g class="bt" style="font-size:8px"><text class="bt" x="105" y="9" style="font-size:8px">50</text><text class="bt" x="65" y="28" style="font-size:8px">30</text><text class="bt" x="145" y="28" style="font-size:8px">70</text><text class="bt" x="45" y="47" style="font-size:8px">20</text><text class="bt" x="85" y="47" style="font-size:8px">40</text><text class="bt" x="125" y="47" style="font-size:8px">60</text><text class="bt" x="165" y="47" style="font-size:8px">80</text></g>
+<text class="lb" x="178" y="12" style="fill:#c7a9ff">find 60</text>
 </svg>
 <span class="p ol" data-k="접근">O(log n)</span><span class="p ol" data-k="탐색">O(log n)</span><span class="p ol" data-k="삽입">O(log n)</span><span class="p ol" data-k="삭제">O(log n)</span>
 </div>
 
 <div class="row">
-<div class="nm"><h2><span class="no">07</span>Heap 힙 <span class="tag" style="background:var(--sk)">min</span></h2><p class="ds">가장 작은 값이 항상 맨 위예요</p><p class="an">급한 순서로 올라가는 응급실이에요</p></div>
+<div class="nm"><h2><span class="no mono">07</span>Heap 힙 <span class="tag mono" style="color:#8fe3f2;border-color:rgba(53,214,238,.5)">min</span></h2><p class="ds">가장 작은 값이 항상 맨 위예요</p><p class="an">급한 순서로 올라가는 응급실이에요</p></div>
 <svg class="v" viewBox="0 0 210 58" aria-hidden="true">
 <g class="ed"><path d="M105 10L65 28M105 10L145 28M65 28L45 47M65 28L85 47"/></g>
-<circle class="nd" cx="145" cy="28" r="9"/><circle class="nd" cx="45" cy="47" r="9"/>
-<text class="bt" x="145" y="28" style="font-size:10px">7</text><text class="bt" x="45" y="47" style="font-size:10px">9</text>
-<g class="m-a"><circle class="nd" cx="105" cy="9" r="9"/><text class="bt" x="105" y="9" style="font-size:10px">2</text></g>
-<g class="m-b"><circle class="nd" cx="65" cy="28" r="9"/><text class="bt" x="65" y="28" style="font-size:10px">5</text></g>
-<g class="m-n"><circle class="pk" cx="85" cy="47" r="9"/><text class="bt" x="85" y="47" style="font-size:10px">1</text></g>
-<text class="lb" x="124" y="53">bubble-up</text>
+<circle class="nd" cx="145" cy="28" r="8"/><circle class="nd" cx="45" cy="47" r="8"/>
+<text class="bt" x="145" y="28" style="font-size:8px">7</text><text class="bt" x="45" y="47" style="font-size:8px">9</text>
+<g class="m-a"><circle class="nd" cx="105" cy="9" r="8"/><text class="bt" x="105" y="9" style="font-size:8px">2</text></g>
+<g class="m-b"><circle class="nd" cx="65" cy="28" r="8"/><text class="bt" x="65" y="28" style="font-size:8px">5</text></g>
+<g class="m-n"><circle class="pk" cx="85" cy="47" r="8"/><text class="bt" x="85" y="47" style="font-size:8px">1</text></g>
+<text class="lb" x="120" y="52" style="fill:#c7a9ff">bubble-up</text>
 </svg>
 <span class="p o1" data-k="접근">O(1)*</span><span class="p on" data-k="탐색">O(n)</span><span class="p ol" data-k="삽입">O(log n)</span><span class="p ol" data-k="삭제">O(log n)</span>
 </div>

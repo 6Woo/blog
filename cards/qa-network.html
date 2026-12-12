@@ -1,293 +1,184 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>QA 할 때 자주 만나는 네트워크 용어 12개</title>
-<style>
-:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--g:#fff0a0}
+<title>네트워크 용어 12개 · QA용</title><meta name="color-scheme" content="dark">
+<style>:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#5ee6b0;--fm:ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1100px;margin:0 auto;padding:34px 16px 36px;background:
- linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
- radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
- radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
-html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(28px,5.2vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:10px}
-.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.c{position:relative;min-width:0;display:flex;flex-direction:column;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
-.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
-.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
-.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
-.hd h2{font-size:clamp(22px,2.6vw,25px);font-weight:800;line-height:1.3}
-.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
-.lb{align-self:flex-start;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
-.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
-.an,.tp{font-size:17px;font-weight:700;line-height:1.5}
-.an{color:var(--sub)}
-.an b,.tp b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
-.st{margin-top:auto;padding-top:12px}
-.st>div{height:156px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden;padding:4px}
-svg{display:block;width:100%;height:100%}body>svg{width:0;height:0}
-.b{fill:#fff;stroke:var(--ink);stroke-width:2.2}
-.fs{fill:var(--sk)}.fg{fill:var(--gr)}.fp{fill:var(--pk)}.fy{fill:var(--yl)}.fl{fill:var(--lv)}
-.ln{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.dsh{stroke-dasharray:5 6}
-svg text{fill:var(--ink)}
-.t{font-size:15px;font-weight:800;text-anchor:middle;dominant-baseline:central}
-.s{font-size:13px;font-weight:700;fill:var(--sub);text-anchor:middle;dominant-baseline:central}
-svg text.s{fill:var(--sub)}
-.m{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-.ms{text-anchor:start}
-.dot{fill:#e8567a;stroke:var(--ink);stroke-width:1.5}
-.mv{animation:mv var(--T,2.4s) linear var(--dl,0s) infinite}
-@keyframes mv{0%{transform:translate(0,0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(var(--dx,0px),var(--dy,0px));opacity:0}}
-.mw{animation:mw var(--T,4s) linear var(--dl,0s) infinite}
-@keyframes mw{0%{transform:translate(0,0);opacity:0}5%{opacity:1}45%{opacity:1;transform:translate(var(--dx,0px),0)}50%,100%{opacity:0;transform:translate(var(--dx,0px),0)}}
-.pop{transform-box:fill-box;transform-origin:center;animation:pop 3s ease-in-out var(--dl,0s) infinite}
-@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.shk{transform-box:fill-box;transform-origin:center;animation:shk 2.6s ease-in-out infinite}
-@keyframes shk{0%,55%,100%{transform:none}65%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}85%{transform:rotate(-2deg)}}
-.lit{opacity:0;animation:lit var(--T,9s) linear calc(var(--i)*var(--T)/3 - var(--T)) infinite}
-.lit.f{opacity:1}
-@keyframes lit{0%,30%{opacity:1}34%,100%{opacity:0}}
-.w{opacity:0;animation:w3 var(--T,6s) linear calc(var(--i)*var(--T)/var(--n) - var(--T)) infinite}
-.w.f{opacity:1}
-.w.n4{--n:4;animation-name:w4}.w.n3{--n:3;animation-name:w3}.w.n2{--n:2;animation-name:w2}
-@keyframes w2{0%,48%{opacity:1}50%,100%{opacity:0}}
-@keyframes w3{0%,32%{opacity:1}33.4%,100%{opacity:0}}
-@keyframes w4{0%,24%{opacity:1}25%,100%{opacity:0}}
-.rot{transform-box:view-box;transform-origin:40px 38px;animation:rot 8s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
-.bar{transform-box:fill-box;transform-origin:0 50%;animation:bar var(--T,4s) ease-in-out infinite}
-@keyframes bar{0%{transform:scaleX(.03)}85%,100%{transform:scaleX(1)}}
-.cap{text-align:center;font-size:16px;font-weight:700;color:var(--sub);margin-top:24px}
-@media(max-width:700px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:17px}.pl{margin-left:0}}
+body{background:radial-gradient(90% 50% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1100px;margin:0 auto;padding:14px 12px 18px}
+svg text{font-family:inherit}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;backdrop-filter:blur(6px)}
+.mt:focus-visible,.c:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:2px 96px 8px 4px}
+.tag{font:700 12px var(--fm);color:#b9adff;border:1px solid rgba(155,140,255,.6);border-radius:6px;padding:3px 9px;background:rgba(155,140,255,.1)}
+h1{font-size:20px;font-weight:900;letter-spacing:-.03em}
+.hint{font-size:12px;color:var(--mono);font-weight:600}
+#g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:202px;gap:10px;padding:6px}
+.c{--g:#9b7bff;position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:20px;padding:9px 12px 8px;text-align:center;box-shadow:0 0 14px color-mix(in srgb,var(--g) 14%,transparent);opacity:.7;filter:blur(.4px) saturate(.85);transition:opacity .45s,filter .45s,transform .45s,box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent;min-width:0}
+.c:nth-child(3n+2){--g:#ff6fb5}.c:nth-child(3n){--g:#5b9dff}
+.c:hover{filter:none;opacity:.88}
+.c.on{opacity:1;filter:none;border-color:var(--g);box-shadow:0 0 38px color-mix(in srgb,var(--g) 48%,transparent),0 0 0 1px color-mix(in srgb,var(--g) 40%,transparent)}
+.c h2{font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.c .sb{font:600 11px var(--fm);color:var(--sub);margin-top:1px}
+svg.d{display:block;width:100%;height:auto;max-height:98px;margin:3px auto 0;flex:none;overflow:visible}
+.an{margin-top:auto;font-size:12.5px;font-weight:600;color:#d3cdf3;line-height:1.35}
+.an span{font:700 10.5px var(--fm);color:#0d0b24;background:var(--g);border-radius:99px;padding:1px 8px;margin-right:5px}
+.tp{min-height:32px;margin-top:4px;font-size:11.5px;line-height:1.38;color:#e9e4ff;font-weight:600;background:color-mix(in srgb,var(--g) 16%,#0d0b24);border:1px solid color-mix(in srgb,var(--g) 45%,transparent);border-radius:10px;padding:4px 8px;opacity:0;transform:translateY(-5px);transition:opacity .4s,transform .4s;display:flex;align-items:center;justify-content:center}
+.c.on .tp{opacity:1;transform:none}
+.tp b{font:800 10px var(--fm);color:#0d0b24;background:var(--g);border-radius:99px;padding:1px 6px;margin-right:6px;flex:none}
+.fn{text-align:center;font-size:12px;color:#8f89bf;margin-top:8px}
+html[data-mo=off] .c{transition:none}
+.bx{fill:#171350;stroke:var(--p);stroke-opacity:.6;stroke-width:1.4}
+.bb{fill:#1d1a5c;stroke:var(--b);stroke-width:1.5}
+.bo{fill:#1d1a5c;stroke:var(--k);stroke-width:1.4}
+.bg{fill:#0f0d31;stroke:var(--mono);stroke-opacity:.6;stroke-width:1.4}
+.bd{fill:#0f0d31;stroke:var(--mono);stroke-width:1.4;stroke-dasharray:4 3}
+.t{font-size:11.5px;font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}
+.tb{fill:var(--b)}.to{fill:var(--k)}
+.s1{font-size:10px;font-weight:600;fill:var(--mono);text-anchor:middle;dominant-baseline:central}
+.mo{font-family:var(--fm);font-size:10.5px;font-weight:600;fill:#e9e4ff;text-anchor:middle;dominant-baseline:central}
+.tm{fill:var(--bg);stroke:var(--p);stroke-opacity:.5;stroke-width:1.2}
+.tl{font-family:var(--fm);font-size:10.5px;fill:#e9e4ff;dominant-baseline:central}
+.tl .a{fill:var(--b)}.tl .r{fill:var(--k)}
+.ln{stroke:var(--p);stroke-opacity:.6;stroke-width:1.6;fill:none}
+.hd{fill:var(--p);fill-opacity:.8}
+.lb{stroke:var(--b)}
+.ld{stroke:var(--mono);stroke-opacity:.7;stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.dot{fill:var(--b);filter:drop-shadow(0 0 4px var(--b))}
+.dr{fill:var(--k);filter:drop-shadow(0 0 4px var(--k))}
+.m{opacity:0}
+[style*="--kf"]{transform-box:fill-box;transform-origin:center}
+.bar{transform-origin:0 50%}
+.on [style*="--kf"]{animation:var(--kf) var(--T,3.4s) linear var(--d,0s) infinite both}
+html[data-mo=off] .on [style*="--kf"]{animation:none}
+@media(max-width:900px){#g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}}
+@media(max-width:600px){#g{grid-template-columns:minmax(0,1fr);gap:12px}body{padding:12px 8px 20px}header{padding:36px 4px 6px}h1{font-size:19px}svg.d{max-height:none}.c .sb{font-size:11.5px}}
 </style></head><body>
-<button id="mt" class="mt" type="button">움직임 끄기</button>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#1f2a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
-
-<h1><span class="hl" style="--g:var(--yl)">QA 할 때 자주 만나는 네트워크 용어 12개</span></h1>
-<p class="lead">NETWORK TERMS FOR QA</p>
-
-<main class="grid">
-
-<section class="c" style="--g:var(--sk)">
- <div class="hd"><span class="no">1</span><h2><span class="hl">IP 주소</span></h2><span class="pl">IP Address</span></div>
- <span class="lb u">쉬운 비유</span><p class="an">기기마다 붙는 <b>집 주소</b></p>
- <span class="lb k">QA 팁</span><p class="tp">앱이 서버에 안 붙으면 먼저 폰이 인터넷에 연결돼 있는지 본다.</p>
- <div class="st"><div role="img" aria-label="폰이 서버의 IP 주소로 요청을 보내는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b fs" x="6" y="6" width="70" height="40" rx="9"/><text class="t" x="41" y="27">폰</text>
-  <rect class="b fg" x="244" y="6" width="70" height="40" rx="9"/><text class="t" x="279" y="27">서버</text>
-  <path class="ln" d="M80 26H238" marker-end="url(#ah)"/>
-  <g class="mv" style="--dx:40px;--T:3.6s"><rect class="b fy" x="84" y="14" width="112" height="24" rx="12"/><text class="m" x="140" y="27">→ 203.0.113.10</text></g>
-  <rect class="b" x="6" y="58" width="308" height="56" rx="10" style="fill:#fffdf0"/>
-  <text class="m ms" x="18" y="77">phone  192.168.0.12</text>
-  <text class="m ms" x="18" y="98">server 203.0.113.10</text>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--pk)">
- <div class="hd"><span class="no">2</span><h2><span class="hl">DNS</span></h2><span class="pl">Domain Name System</span></div>
- <span class="lb u">쉬운 비유</span><p class="an">이름으로 번호를 찾는 <b>전화번호부</b></p>
- <span class="lb k">QA 팁</span><p class="tp">'서버를 찾을 수 없어요'가 뜨면 주소 철자와 인터넷 연결부터 본다.</p>
- <div class="st"><div role="img" aria-label="도메인 이름이 DNS 를 거쳐 IP 주소로 바뀌는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b" x="6" y="8" width="84" height="48" rx="9"/><text class="t" x="48" y="24">도메인</text><text class="m" x="48" y="44" style="font-size:10px">shop.example</text>
-  <rect class="b fs" x="118" y="8" width="84" height="48" rx="9"/><text class="t" x="160" y="24">DNS</text><text class="s" x="160" y="43">전화번호부</text>
-  <rect class="b fg" x="230" y="8" width="84" height="48" rx="9"/><text class="t" x="272" y="24">IP 주소</text><text class="s" x="272" y="43">숫자 주소</text>
-  <path class="ln" d="M92 32H112" marker-end="url(#ah)"/><path class="ln" d="M204 32H224" marker-end="url(#ah)"/>
-  <circle class="dot mv" r="5" cx="94" cy="32" style="--dx:18px;--T:1.8s"/>
-  <circle class="dot mv" r="5" cx="206" cy="32" style="--dx:18px;--T:1.8s;--dl:-.9s"/>
-  <g class="pop"><rect class="b fy" x="30" y="76" width="260" height="32" rx="14"/><text class="m" x="160" y="92">shop.example → 203.0.113.10</text></g>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--gr)">
- <div class="hd"><span class="no">3</span><h2><span class="hl">HTTPS</span></h2><span class="pl">HTTP Secure</span></div>
- <span class="lb u">쉬운 비유</span><p class="an">내용이 안 보이게 <b>봉인한 편지봉투</b></p>
- <span class="lb k">QA 팁</span><p class="tp">주소가 https:// 로 시작하는지 먼저 본다.</p>
- <div class="st"><div role="img" aria-label="HTTP 는 비밀번호가 그대로 보이고 HTTPS 는 암호로 바뀌어 보이지 않는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b fp" x="6" y="4" width="148" height="108" rx="12"/><text class="t" x="68" y="20">HTTP</text>
-  <rect class="b" x="18" y="34" width="124" height="28" rx="7"/><g class="shk"><text class="m" x="80" y="49">pw: 1234</text></g>
-  <text class="s" x="80" y="80">중간에서</text><text class="s" x="80" y="98">엿볼 수 있어요</text>
-  <g transform="translate(134 18)"><circle class="b fp" r="8" style="stroke-width:2"/><path class="ln" d="M-3.5-3.5l7 7M3.5-3.5l-7 7" style="stroke-width:2.2"/></g>
-  <rect class="b fs" x="166" y="4" width="148" height="108" rx="12"/><text class="t" x="232" y="20">HTTPS</text>
-  <rect class="b" x="178" y="34" width="124" height="28" rx="7"/>
-  <text class="m w n2 f" x="232" y="49" style="--T:4s;--i:0">pw: 1234</text><text class="m w n2" x="232" y="49" style="--T:4s;--i:1">x9#Qe!2$</text>
-  <g transform="translate(288 40)"><rect class="b fp" x="-7" y="0" width="14" height="11" rx="2" style="stroke-width:2"/><path class="ln" d="M-4 0v-4a4 4 0 0 1 8 0v4" style="stroke-width:2"/></g>
-  <text class="s" x="240" y="80">암호화돼서</text><text class="s" x="240" y="98">안 보여요</text>
-  <g transform="translate(294 18)"><circle class="b fg" r="8" style="stroke-width:2"/><path class="ln" d="M-4 0l3 3.5 5.5-7" style="stroke-width:2.2"/></g>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--yl)">
- <div class="hd"><span class="no">4</span><h2><span class="hl">포트</span></h2><span class="pl">Port</span></div>
- <span class="lb u">쉬운 비유</span><p class="an">한 건물 안의 <b>호수(방 번호)</b></p>
- <span class="lb k">QA 팁</span><p class="tp">주소 뒤의 ':8080' 같은 번호가 맞는지 본다. 틀리면 연결이 안 돼요.</p>
- <div class="st"><div role="img" aria-label="서버의 80, 443, 8080 번 방이 차례로 켜지는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b fg" x="6" y="8" width="84" height="104" rx="10"/><text class="t" x="48" y="50">서버</text><text class="m" x="48" y="72" style="font-size:10px">203.0.113.10</text>
-  <g><path class="ln" d="M92 25H128"/><rect class="b" x="130" y="8" width="184" height="34" rx="12"/><text class="m" x="160" y="26">80</text><text class="t" x="245" y="26">HTTP</text></g>
-  <g><path class="ln" d="M92 59H128"/><rect class="b" x="130" y="43" width="184" height="34" rx="12"/><text class="m" x="160" y="60">443</text><text class="t" x="245" y="60">HTTPS</text></g>
-  <g><path class="ln" d="M92 93H128"/><rect class="b" x="130" y="78" width="184" height="34" rx="12"/><text class="m" x="160" y="95">8080</text><text class="t" x="245" y="95">개발용 서버</text></g>
-  <g class="lit f" style="--i:0;--T:9s"><rect class="b fy" x="130" y="8" width="184" height="34" rx="12"/><text class="m" x="160" y="26">80</text><text class="t" x="245" y="26">HTTP</text><circle class="dot mv" r="5" cx="94" cy="25" style="--dx:30px;--T:1.4s"/></g>
-  <g class="lit" style="--i:1;--T:9s"><rect class="b fy" x="130" y="43" width="184" height="34" rx="12"/><text class="m" x="160" y="60">443</text><text class="t" x="245" y="60">HTTPS</text><circle class="dot mv" r="5" cx="94" cy="59" style="--dx:30px;--T:1.4s"/></g>
-  <g class="lit" style="--i:2;--T:9s"><rect class="b fy" x="130" y="78" width="184" height="34" rx="12"/><text class="m" x="160" y="95">8080</text><text class="t" x="245" y="95">개발용 서버</text><circle class="dot mv" r="5" cx="94" cy="93" style="--dx:30px;--T:1.4s"/></g>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--lv)">
- <div class="hd"><span class="no">5</span><h2><span class="hl">요청 · 응답</span></h2><span class="pl">Request &amp; Response</span></div>
- <span class="lb u">쉬운 비유</span><p class="an"><b>물어보고</b> 대답 듣기</p>
- <span class="lb k">QA 팁</span><p class="tp">안 뜨는 화면은 요청이 나갔는지, 응답이 왔는지 나눠서 본다.</p>
- <div class="st"><div role="img" aria-label="앱이 GET 요청을 보내고 서버가 200 OK 로 답하는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b fs" x="6" y="6" width="58" height="34" rx="9"/><text class="t" x="35" y="23">앱</text>
-  <rect class="b fg" x="256" y="6" width="58" height="34" rx="9"/><text class="t" x="285" y="23">서버</text>
-  <path class="ln dsh" d="M68 23H252"/>
-  <g class="mw" style="--dx:60px;--T:4s"><rect class="b fy" x="74" y="12" width="112" height="22" rx="11"/><text class="m" x="130" y="23.5">GET /api/cart</text></g>
-  <g class="mw" style="--dx:-92px;--T:4s;--dl:-2s"><rect class="b fp" x="170" y="12" width="78" height="22" rx="11"/><text class="m" x="209" y="23.5">200 OK</text></g>
-  <rect class="b" x="6" y="52" width="308" height="62" rx="10" style="fill:#fffdf0"/>
-  <text class="m ms" x="16" y="68">→ GET /api/cart</text>
-  <text class="m ms" x="16" y="86">← 200 OK</text>
-  <text class="m ms" x="30" y="104">{"count": 2}</text>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--sk)">
- <div class="hd"><span class="no">6</span><h2><span class="hl">상태 코드</span></h2><span class="pl">Status Code</span></div>
- <span class="lb u">쉬운 비유</span><p class="an">처리 결과를 알려주는 <b>번호표</b></p>
- <span class="lb k">QA 팁</span><p class="tp">앱에서 '불러오지 못했어요'가 뜨면 먼저 상태 코드를 본다.</p>
- <div class="st"><div role="img" aria-label="200, 404, 500 상태 코드가 차례로 켜지며 뜻이 바뀌는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b fs" x="6" y="8" width="148" height="30" rx="14"/><text class="t" x="80" y="23">200 성공</text>
-  <rect class="b" x="6" y="45" width="148" height="30" rx="14"/><text class="t" x="80" y="60">404 없음</text>
-  <rect class="b fp" x="6" y="82" width="148" height="30" rx="14"/><text class="t" x="80" y="97">500 서버 오류</text>
-  <rect class="b" x="166" y="8" width="148" height="104" rx="12"/>
-  <g class="lit f" style="--i:0;--T:9s"><rect class="ln" x="2" y="4" width="156" height="38" rx="17" style="stroke-width:3.4"/><text class="m" x="240" y="32" style="font-size:24px;fill:#1f6fb0">200</text><text class="t" x="240" y="64">화면이 잘 떠요</text><text class="s" x="240" y="88">요청이 성공했어요</text></g>
-  <g class="lit" style="--i:1;--T:9s"><rect class="ln" x="2" y="41" width="156" height="38" rx="17" style="stroke-width:3.4"/><text class="m" x="240" y="32" style="font-size:24px">404</text><text class="t" x="240" y="64">찾는 게 없어요</text><text class="s" x="240" y="88">주소에 맞는 자료 없음</text></g>
-  <g class="lit" style="--i:2;--T:9s"><rect class="ln" x="2" y="78" width="156" height="38" rx="17" style="stroke-width:3.4"/><text class="m" x="240" y="32" style="font-size:24px;fill:#d03a66">500</text><text class="t" x="240" y="64" style="fill:#d03a66">서버 쪽 오류예요</text><text class="s" x="240" y="88">5xx 는 서버 쪽 문제</text></g>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--pk)">
- <div class="hd"><span class="no">7</span><h2><span class="hl">쿠키 · 세션</span></h2><span class="pl">Cookie &amp; Session</span></div>
- <span class="lb u">쉬운 비유</span><p class="an">입장 팔찌, <b>한 번 받으면 계속 통과</b></p>
- <span class="lb k">QA 팁</span><p class="tp">로그인이 자꾸 풀리면 쿠키·세션이 사라졌거나 만료됐는지 본다.</p>
- <div class="st"><div role="img" aria-label="로그인 후 세션과 쿠키가 만들어지고 다음 요청에 쿠키가 실려 로그인이 유지되는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b" x="6" y="6" width="84" height="48" rx="9"/><text class="t" x="48" y="22">로그인</text><text class="s" x="48" y="42" style="font-size:12px">kim / 비밀번호</text>
-  <rect class="b fs" x="118" y="6" width="84" height="48" rx="9"/><text class="t" x="160" y="22">세션 발급</text><text class="m" x="160" y="42" style="font-size:11.5px">sid=ab12</text>
-  <rect class="b fs" x="230" y="6" width="84" height="48" rx="9"/><text class="t" x="272" y="22">쿠키 저장</text><text class="m" x="272" y="42" style="font-size:11.5px">sid=ab12</text>
-  <path class="ln" d="M92 30H112" marker-end="url(#ah)"/><path class="ln" d="M204 30H224" marker-end="url(#ah)"/>
-  <circle class="dot mv" r="5" cx="94" cy="30" style="--dx:18px;--T:1.8s"/><circle class="dot mv" r="5" cx="206" cy="30" style="--dx:18px;--T:1.8s;--dl:-.9s"/>
-  <text class="s ms" x="8" y="70" style="text-anchor:start">다음 요청</text>
-  <g class="pop"><rect class="b fy" x="6" y="80" width="172" height="30" rx="14"/><text class="m" x="92" y="95">요청 + 쿠키 sid=ab12</text></g>
-  <g class="pop" style="--dl:-1.5s"><rect class="b fg" x="190" y="80" width="124" height="30" rx="14"/><text class="t" x="240" y="95">로그인 유지</text><g transform="translate(296 95)"><path class="ln" d="M-5 0l3.5 4 6.5-8.5"/></g></g>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--gr)">
- <div class="hd"><span class="no">8</span><h2><span class="hl">프록시</span></h2><span class="pl">Proxy</span></div>
- <span class="lb u">쉬운 비유</span><p class="an">대신 심부름해 주는 <b>중간 대리인</b></p>
- <span class="lb k">QA 팁</span><p class="tp">앱이 보낸 요청을 중간에서 들여다볼 때(예: Charles) 프록시를 쓴다.</p>
- <div class="st"><div role="img" aria-label="앱의 요청이 프록시를 거쳐 서버로 가고 서버에는 프록시 주소가 보이는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b" x="6" y="22" width="64" height="40" rx="9"/><text class="t" x="38" y="42">앱</text>
-  <rect class="b fs" x="128" y="22" width="64" height="40" rx="9"/><text class="t" x="160" y="42">프록시</text>
-  <rect class="b fg" x="250" y="22" width="64" height="40" rx="9"/><text class="t" x="282" y="42">서버</text>
-  <path class="ln" d="M72 42H122" marker-end="url(#ah)"/><path class="ln" d="M194 42H244" marker-end="url(#ah)"/>
-  <text class="s" x="99" y="10">요청</text><text class="s" x="221" y="10">요청</text>
-  <circle class="dot mv" r="5" cx="76" cy="42" style="--dx:42px;--T:2.2s"/><circle class="dot mv" r="5" cx="198" cy="42" style="--dx:42px;--T:2.2s;--dl:-1.1s"/>
-  <g class="pop"><rect class="b fy" x="10" y="72" width="300" height="44" rx="14"/><text class="t" x="160" y="86">서버에는 프록시 주소</text><text class="m" x="160" y="104" style="font-size:12px">(예: 198.51.100.7)가 보여요</text></g>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--yl)">
- <div class="hd"><span class="no">9</span><h2><span class="hl">CDN</span></h2><span class="pl">Content Delivery Network</span></div>
- <span class="lb u">쉬운 비유</span><p class="an">동네마다 둔 <b>지점 창고</b></p>
- <span class="lb k">QA 팁</span><p class="tp">이미지가 늦게 뜨거나 옛날 그림이 보이면 CDN 쪽을 의심해 본다.</p>
- <div class="st"><div role="img" aria-label="폰이 가까운 CDN 에서는 빠르게, 먼 원본 서버에서는 느리게 받는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b" x="6" y="30" width="50" height="50" rx="10"/><text class="t" x="31" y="55">폰</text>
-  <path class="ln" d="M58 46L118 24"/><path class="ln dsh" d="M58 66L212 86"/>
-  <rect class="b fs" x="120" y="4" width="100" height="42" rx="9"/><text class="t" x="170" y="19">가까운 CDN</text><text class="s" x="170" y="36" style="font-size:12px">예: 약 40ms</text>
-  <rect class="b fp" x="214" y="68" width="100" height="46" rx="9"/><text class="t" x="264" y="85">먼 원본 서버</text><text class="s" x="264" y="103" style="font-size:12px">예: 약 800ms</text>
-  <circle class="dot mv" r="5" cx="60" cy="45" style="--dx:56px;--dy:-21px;--T:1.4s"/>
-  <circle class="dot mv" r="5" cx="60" cy="66" style="--dx:148px;--dy:19px;--T:5s"/>
-  <rect class="b fg" x="228" y="12" width="86" height="26" rx="13"/><text class="t" x="271" y="25.5" style="font-size:14px">빠르게 도착</text>
-  <rect class="b fy" x="72" y="92" width="112" height="26" rx="13"/><text class="t" x="128" y="105.5" style="font-size:14px">한참 걸려요</text>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--lv)">
- <div class="hd"><span class="no">10</span><h2><span class="hl">타임아웃</span></h2><span class="pl">Timeout</span></div>
- <span class="lb u">쉬운 비유</span><p class="an"><b>기다림의 한계</b> 시간</p>
- <span class="lb k">QA 팁</span><p class="tp">무한 로딩이면 일정 시간 뒤 '시간 초과' 안내가 뜨는지 본다.</p>
- <div class="st"><div role="img" aria-label="시계 바늘이 돌아 30초가 지나면 시간 초과 안내가 뜨는 그림">
- <svg viewBox="0 0 320 120">
-  <circle class="b" cx="40" cy="38" r="28"/>
-  <path class="ln" d="M40 14v5M64 38h-5M40 62v-5M16 38h5" style="stroke-width:2"/>
-  <g class="rot"><path class="ln" d="M40 38V19" style="stroke:#e8567a;stroke-width:3"/></g>
-  <circle cx="40" cy="38" r="3.5" fill="#e8567a"/>
-  <text class="m w n4 f" x="40" y="86" style="--T:8s;--i:0">0초</text><text class="m w n4" x="40" y="86" style="--T:8s;--i:1">10초</text><text class="m w n4" x="40" y="86" style="--T:8s;--i:2">20초</text><text class="m w n4" x="40" y="86" style="--T:8s;--i:3;font-weight:900">30초</text>
-  <rect class="b ln dsh" x="100" y="8" width="214" height="32" rx="10" style="fill:#fff;stroke-width:2"/><text class="t" x="207" y="24" style="font-size:14px">서버 응답이 30초 동안 없어요</text>
-  <path class="ln" d="M207 43V54" marker-end="url(#ah)"/>
-  <g class="pop"><rect class="b fg" x="100" y="68" width="214" height="36" rx="12"/><text class="t" x="196" y="86">'시간 초과' 안내가 떠요</text><g transform="translate(294 86)"><path class="ln" d="M-6 0l4 4.5 8-10"/></g></g>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--sk)">
- <div class="hd"><span class="no">11</span><h2><span class="hl">레이턴시</span></h2><span class="pl">Latency</span></div>
- <span class="lb u">쉬운 비유</span><p class="an"><b>메아리가 돌아오는</b> 데 걸린 시간</p>
- <span class="lb k">QA 팁</span><p class="tp">와이파이가 약하거나 느린 망에서 화면이 늦게 뜨는지 시험한다.</p>
- <div class="st"><div role="img" aria-label="폰과 서버가 신호를 주고받고 걸린 시간이 막대로 차오르는 그림">
- <svg viewBox="0 0 320 120">
-  <rect class="b fs" x="6" y="6" width="60" height="34" rx="9"/><text class="t" x="36" y="23">폰</text>
-  <rect class="b fg" x="254" y="6" width="60" height="34" rx="9"/><text class="t" x="284" y="23">서버</text>
-  <path class="ln dsh" d="M70 23H250"/>
-  <circle class="dot mv" r="5" cx="76" cy="17" style="--dx:162px;--T:3s"/>
-  <circle class="dot mv" r="5" cx="246" cy="29" style="--dx:-162px;--T:3s;--dl:-1.5s;fill:#7ec3ee"/>
-  <rect class="b" x="6" y="54" width="226" height="18" rx="9"/>
-  <rect class="b fy bar" x="6" y="54" width="226" height="18" rx="9" style="--T:4s"/>
-  <text class="m w n4 f" x="274" y="63" style="--T:4s;--i:0">0ms</text><text class="m w n4" x="274" y="63" style="--T:4s;--i:1">40ms</text><text class="m w n4" x="274" y="63" style="--T:4s;--i:2">80ms</text><text class="m w n4" x="274" y="63" style="--T:4s;--i:3">120ms</text>
-  <text class="s" x="120" y="100">보내고 받기까지 걸린 시간 (예시)</text>
- </svg></div></div>
-</section>
-
-<section class="c" style="--g:var(--pk)">
- <div class="hd"><span class="no">12</span><h2><span class="hl">웹소켓</span></h2><span class="pl">WebSocket</span></div>
- <span class="lb u">쉬운 비유</span><p class="an">끊지 않고 이어 둔 <b>전화 통화</b></p>
- <span class="lb k">QA 팁</span><p class="tp">채팅·알림 화면이 새로고침 없이 바뀌는지 본다.</p>
- <div class="st"><div role="img" aria-label="일반 요청은 물어볼 때만 오가고 웹소켓은 연결을 계속 열어 두고 새 메시지가 도착하는 그림">
- <svg viewBox="0 0 320 120">
-  <text class="s" x="160" y="9">일반 요청, 물어볼 때만 연결</text>
-  <rect class="b" x="6" y="18" width="46" height="28" rx="8"/><text class="t" x="29" y="32">폰</text>
-  <rect class="b" x="268" y="18" width="46" height="28" rx="8"/><text class="t" x="291" y="32">서버</text>
-  <path class="ln dsh" d="M56 32H264"/>
-  <circle class="dot mv" r="5" cx="62" cy="28" style="--dx:190px;--T:2.8s"/>
-  <circle class="dot mv" r="5" cx="258" cy="36" style="--dx:-190px;--T:2.8s;--dl:-1.4s;fill:#7ec3ee"/>
-  <text class="s" x="160" y="64">웹소켓, 연결을 계속 열어 둬요</text>
-  <rect class="b" x="6" y="74" width="46" height="34" rx="8"/><text class="t" x="29" y="91">폰</text>
-  <rect class="b fs" x="268" y="74" width="46" height="34" rx="8"/><text class="t" x="291" y="91">서버</text>
-  <rect class="b fs" x="56" y="88" width="208" height="7" rx="3.5"/>
-  <g class="mv" style="--dx:-130px;--T:3.4s"><rect class="b fy" x="196" y="80" width="66" height="20" rx="10"/><text class="t" x="229" y="90.5" style="font-size:13px">새 메시지</text></g>
-  <g class="mv" style="--dx:-130px;--T:3.4s;--dl:-1.7s"><rect class="b fy" x="196" y="80" width="66" height="20" rx="10"/><text class="t" x="229" y="90.5" style="font-size:13px">새 메시지</text></g>
- </svg></div></div>
-</section>
-
-</main>
-<p class="cap">그림 속 숫자와 주소는 이해를 돕기 위한 예시예요.</p>
-
+<button class="mt" id="mt" type="button" aria-pressed="false">움직임 끄기</button>
+<header><span class="tag">NETWORK TERMS FOR QA</span><h1>QA 할 때 자주 만나는 네트워크 용어 12개</h1></header>
+<main id="g"></main>
+<p class="fn">그림 속 숫자와 주소는 이해를 돕기 위한 예시예요.</p>
+<style id="kf"></style>
 <script>
-(()=>{const b=document.getElementById("mt"),H=document.documentElement;
-const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
-b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
-</script>
-</body></html>
+const KF={};
+const K=(ty,a,b,dx,dy)=>{b=b||0;dx=dx||0;dy=dy||0;const id=`k${ty}${a}_${b}_${dx}_${dy}`.replace(/-/g,"n");
+if(!KF[id]){let s;
+if(ty=="in")s=`0%,${a-4}%{opacity:0;transform:scale(.9)}${a}%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}`;
+else if(ty=="win")s=`0%,${a-3}%{opacity:0}${a}%,${b}%{opacity:1}${b+3}%,100%{opacity:0}`;
+else if(ty=="mv")s=`0%,${a}%{opacity:0;transform:translate(0,0)}${a+2}%{opacity:1;transform:translate(0,0)}${b}%{opacity:1;transform:translate(${dx}px,${dy}px)}${b+3}%,100%{opacity:0;transform:translate(${dx}px,${dy}px)}`;
+else if(ty=="bar")s=`0%,${a}%{opacity:1;transform:scaleX(0)}${b}%,94%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}`;
+else if(ty=="rot")s=`0%,${a}%{transform:rotate(0)}${b}%,100%{transform:rotate(${dx}deg)}`;
+KF[id]=`@keyframes ${id}{${s}}`}return id};
+const G=(c,kf,inner,xs)=>`<g class="${c}" style="--kf:${kf};${xs||""}">${inner}</g>`;
+const T=(x,y,s,c,fs)=>`<text class="${c||"t"}" x="${x}" y="${y}"${fs?` style="font-size:${fs}px"`:""}>${s}</text>`;
+const R=(x,y,w,h,c,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r==null?9:r}"/>`;
+const B=(x,y,w,h,s,c,sub)=>R(x,y,w,h,c||"bx")+(sub?T(x+w/2,y+h/2-6,s)+T(x+w/2,y+h/2+8,sub,"s1"):T(x+w/2,y+h/2,s));
+const AR=(x1,x2,y)=>`<path class="ln" d="M${x1} ${y}H${x2-6}"/><path class="hd" d="M${x2} ${y}l-7-4v8z"/>`;
+const CK=(x,y,ok)=>`<g transform="translate(${x} ${y})"><circle r="7.5" fill="${ok?"#5ee6b0":"#ff6fb5"}"/><path d="${ok?"M-3.4 .2l2.5 2.7 4.3-5.4":"M-2.8 -2.8l5.6 5.6M2.8 -2.8l-5.6 5.6"}" stroke="#0d0b24" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const PL=(x,y,w,s,c)=>R(x,y,w,22,c,11)+T(x+w/2,y+11.5,s,"t "+(c=="bo"?"to":"tb"));
+const TERM=(x,y,w,h)=>R(x,y,w,h,"tm",8);
+const DOT=(x,y,c)=>`<circle class="${c||"dot"}" cx="${x}" cy="${y}" r="5.5"/>`;
+const LOCK=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-6" y="0" width="12" height="9" rx="2" fill="${c}"/><path d="M-3.5 0v-3a3.5 3.5 0 0 1 7 0v3" stroke="${c}" stroke-width="1.8" fill="none"/></g>`;
+
+const C=[
+{t:"IP 주소",s:"IP Address",an:"기기마다 붙는 집 주소",tp:"앱이 서버에 안 붙으면 먼저 폰이 인터넷에 연결돼 있는지 본다.",
+ v:()=>B(6,6,70,40,"폰")+B(244,6,70,40,"서버")+AR(80,240,26)+
+ G("m",K("mv",10,40,60,0),R(84,17,96,18,"bb",9)+T(132,26.5,"→ 203.0.113.10","mo tb"))+
+ TERM(6,54,308,38)+
+ G("s",K("in",8),`<text class="tl" x="18" y="68">phone <tspan class="a" dx="6">192.168.0.12</tspan></text>`)+
+ G("s",K("in",30),`<text class="tl" x="18" y="82">server <tspan class="a">203.0.113.10</tspan></text>`)},
+{t:"DNS",s:"Domain Name System",an:"이름으로 번호를 찾는 전화번호부",tp:"'서버를 찾을 수 없어요'가 뜨면 주소 철자와 인터넷 연결부터 본다.",
+ v:()=>B(6,8,92,42,"도메인","bx","shop.example")+B(114,8,92,42,"DNS","bb","전화번호부")+B(222,8,92,42,"IP 주소","bx"," ")+
+  AR(98,114,29)+AR(206,222,29)+
+ G("m",K("mv",12,34,12,0),DOT(98,29))+G("m",K("mv",40,64,12,0),DOT(206,29))+
+ G("m",K("win",8,68),T(268,38,"?","mo tb",12))+
+ G("s",K("in",68),T(268,38,"203.0.113.10","mo tb",9.5))+
+ G("s",K("in",76),PL(40,64,240,"shop.example → 203.0.113.10","bb"))},
+{t:"HTTPS",s:"HTTP Secure",an:"내용이 안 보이게 봉인한 편지봉투",tp:"주소가 https:// 로 시작하는지 먼저 본다.",
+ v:()=>R(6,4,148,88,"bo",12)+T(80,17,"HTTP")+
+ R(166,4,148,88,"bb",12)+T(240,17,"HTTPS")+
+ R(18,31,124,22,"bx",6)+R(178,31,124,22,"bx",6)+
+ G("s",K("in",10),T(80,42.5,"pw: 1234","mo"))+
+ G("m",K("win",10,38),T(240,42.5,"pw: 1234","mo"))+
+ G("s",K("in",42),T(240,42.5,"x9#Qe!2$","mo tb")+LOCK(290,48,"#5b9dff")+"")+
+ T(80,66,"중간에서 엿볼 수 있어요","s1")+T(240,66,"암호화돼서 안 보여요","s1")+
+ G("s",K("in",56),CK(80,81,0))+G("s",K("in",64),CK(240,81,1))},
+{t:"포트",s:"Port",an:"한 건물 안의 호수(방 번호)",tp:"주소 뒤의 ':8080' 같은 번호가 맞는지 본다. 틀리면 연결이 안 돼요.",
+ v:()=>B(6,6,92,84,"서버","bx","203.0.113.10")+
+ [[6,"80","HTTP",8,30],[36,"443","HTTPS",34,58],[66,"8080","개발용 서버",60,84]].map(([y,n,l,a,b])=>
+  `<path class="ln" d="M98 ${y+12}H130"/>`+R(130,y,184,24,"bx",12)+
+  T(160,y+12.5,n,"mo")+T(240,y+12.5,l)+
+  G("m",K("win",a,b),R(130,y,184,24,"bb",12)+T(160,y+12.5,n,"mo tb")+T(240,y+12.5,l,"t tb"))+
+  G("m",K("mv",a,a+10,26,0),DOT(100,y+12))).join("")},
+{t:"요청 · 응답",s:"Request & Response",an:"물어보고 대답 듣기",tp:"안 뜨는 화면은 요청이 나갔는지, 응답이 왔는지 나눠서 본다.",
+ v:()=>B(6,6,58,32,"앱")+B(256,6,58,32,"서버")+`<path class="ld" d="M68 22H252"/>`+
+ G("m",K("mv",8,34,78,0),R(74,13,96,18,"bb",9)+T(122,22.5,"GET /api/cart","mo tb"))+
+ G("m",K("mv",44,70,-84,0),R(172,13,76,18,"bo",9)+T(210,22.5,"200 OK","mo to"))+
+ TERM(6,46,308,48)+
+ G("s",K("in",10),`<text class="tl" x="16" y="59"><tspan class="a">→</tspan> GET /api/cart</text>`)+
+ G("s",K("in",44),`<text class="tl" x="16" y="72"><tspan class="r">←</tspan> 200 OK</text>`)+
+ G("s",K("in",70),`<text class="tl" x="30" y="85">{"count": 2}</text>`)},
+{t:"상태 코드",s:"Status Code",an:"처리 결과를 알려주는 번호표",tp:"앱에서 '불러오지 못했어요'가 뜨면 먼저 상태 코드를 본다.",
+ v:()=>[[6,"200 성공","bb","tb",8,32],[36,"404 없음","bg","",34,58],[66,"500 서버 오류","bo","to",60,86]].map(([y,l,c,tc,a,b],i)=>
+  R(6,y,150,24,c,12)+T(81,y+12.5,l,"t "+tc)+
+  G(i?"m":"s",K("win",a,b),R(2,y-3,158,30,"bx",15).replace('class="bx"','fill="none" stroke="'+(i==2?"#ff6fb5":"#5b9dff")+'" stroke-width="2.2"'))).join("")+
+ R(176,6,138,84,"bx",12)+
+ G("s",K("win",8,32),T(245,24,"200","mo tb",18)+T(245,50,"화면이 잘 떠요","t")+T(245,68,"요청이 성공했어요","s1"))+
+ G("m",K("win",34,58),T(245,24,"404","mo",18)+T(245,50,"찾는 게 없어요","t")+T(245,68,"주소에 맞는 자료 없음","s1"))+
+ G("m",K("win",60,86),T(245,24,"500","mo to",18)+T(245,50,"서버 쪽 오류예요","t to")+T(245,68,"5xx 는 서버 쪽 문제","s1"))},
+{t:"쿠키 · 세션",s:"Cookie & Session",an:"입장 팔찌, 한 번 받으면 계속 통과",tp:"로그인이 자꾸 풀리면 쿠키·세션이 사라졌거나 만료됐는지 본다.",
+ v:()=>B(6,6,84,40,"로그인","bx","kim / 비밀번호")+B(118,6,84,40,"세션 발급","bb","sid=ab12")+B(230,6,84,40,"쿠키 저장","bb","sid=ab12")+
+ AR(90,118,26)+AR(202,230,26)+
+ G("m",K("mv",8,22,24,0),DOT(92,26))+G("m",K("mv",26,42,24,0),DOT(204,26))+
+ T(30,61,"다음 요청","s1")+
+ G("s",K("in",48),R(6,70,166,22,"bb",11)+T(89,81.5,"요청 + 쿠키 sid=ab12","mo tb"))+
+ G("s",K("in",72),R(190,70,124,22,"bb",11)+T(238,81.5,"로그인 유지","t tb")+CK(298,81,1))},
+{t:"프록시",s:"Proxy",an:"대신 심부름해 주는 중간 대리인",tp:"앱이 보낸 요청을 중간에서 들여다볼 때(예: Charles) 프록시를 쓴다.",
+ v:()=>B(6,8,64,40,"앱")+B(128,8,64,40,"프록시","bb")+B(250,8,64,40,"서버")+
+ AR(70,128,28)+AR(192,250,28)+T(99,16,"요청","s1")+T(221,16,"요청","s1")+
+ G("m",K("mv",8,24,42,0),DOT(74,28))+G("m",K("mv",30,46,42,0),DOT(196,28))+
+ G("m",K("mv",52,68,-42,0),DOT(246,28,"dr"))+
+ G("s",K("in",60),R(10,62,300,26,"bb",13)+T(160,75.5,"서버에는 프록시 주소(예: 198.51.100.7)가 보여요","t tb",10.5))},
+{t:"CDN",s:"Content Delivery Network",an:"동네마다 둔 지점 창고",tp:"이미지가 늦게 뜨거나 옛날 그림이 보이면 CDN 쪽을 의심해 본다.",
+ v:()=>B(6,22,52,52,"폰")+
+ `<path class="lb" stroke-width="2" d="M58 36L122 22"/><path class="ld" d="M58 62L222 72"/>`+
+ B(124,4,92,40,"가까운 CDN","bb","예: 약 40ms")+B(222,52,92,40,"먼 원본 서버","bo","예: 약 800ms")+
+ G("m",K("mv",8,22,62,-13),DOT(60,36))+G("m",K("mv",26,34,-62,13),DOT(122,22))+
+ G("m",K("mv",8,78,162,10),DOT(60,62,"dr"))+
+ G("s",K("in",38),PL(226,12,88,"빠르게 도착","bb"))+
+ G("s",K("in",84),PL(100,70,100,"한참 걸려요","bo"))},
+{t:"타임아웃",s:"Timeout",an:"기다림의 한계 시간",tp:"무한 로딩이면 일정 시간 뒤 '시간 초과' 안내가 뜨는지 본다.",
+ v:()=>`<circle cx="40" cy="38" r="28" class="bx" stroke-width="2"/>`+[[40,14,40,19],[64,38,59,38],[40,62,40,57],[16,38,21,38]].map(p=>`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#9a93d6" stroke-width="2"/>`).join("")+
+ G("s",K("rot",8,70,360),`<path d="M40 38V19" stroke="#ff6fb5" stroke-width="2.6" stroke-linecap="round"/>`,"transform-box:view-box;transform-origin:40px 38px")+
+ `<circle cx="40" cy="38" r="3" fill="#ff6fb5"/>`+
+ G("m",K("win",8,26),T(40,82,"0초","mo"))+G("m",K("win",26,46),T(40,82,"10초","mo"))+G("m",K("win",46,66),T(40,82,"20초","mo"))+G("s",K("in",66),T(40,82,"30초","mo tb"))+
+ R(100,8,214,30,"bd",8)+T(207,23.5,"서버 응답이 30초 동안 없어요")+
+ `<path class="ln" d="M207 41V52"/><path class="hd" d="M207 58l-4-7h8z"/>`+
+ G("s",K("in",66),R(100,58,214,30,"bb",8)+T(197,73.5,"'시간 초과' 안내가 떠요","t tb")+CK(292,73,1))},
+{t:"레이턴시",s:"Latency",an:"메아리가 돌아오는 데 걸린 시간",tp:"와이파이가 약하거나 느린 망에서 화면이 늦게 뜨는지 시험한다.",
+ v:()=>B(6,6,60,34,"폰")+B(254,6,60,34,"서버")+`<path class="ld" d="M70 23H250"/>`+
+ G("m",K("mv",8,30,170,0),DOT(76,17))+G("m",K("mv",34,58,-170,0),DOT(246,29,"dr"))+
+ R(6,56,226,14,"bg",7)+
+ G("s bar",K("bar",8,60),R(6,56,226,14,"bb",7),"")+
+ G("m",K("win",8,24),T(272,63,"0ms","mo"))+G("m",K("win",33,40),T(272,63,"40ms","mo"))+G("m",K("win",49,56),T(272,63,"80ms","mo"))+G("s",K("in",66),T(272,63,"120ms","mo tb"))+
+ T(120,86,"보내고 받기까지 걸린 시간 (예시)","s1")},
+{t:"웹소켓",s:"WebSocket",an:"끊지 않고 이어 둔 전화 통화",tp:"채팅·알림 화면이 새로고침 없이 바뀌는지 본다.",
+ v:()=>T(160,13,"일반 요청 · 물어볼 때만 연결","s1")+B(6,18,46,30,"폰")+B(268,18,46,30,"서버")+`<path class="ld" d="M56 33H264"/>`+
+ G("m",K("mv",8,20,150,0),DOT(70,33))+G("m",K("mv",24,36,-150,0),DOT(250,33,"dr"))+
+ T(160,62,"웹소켓 · 연결을 계속 열어 둬요","s1")+B(6,68,46,26,"폰")+B(268,68,46,26,"서버","bb")+
+ G("s bar",K("bar",40,52),R(56,79,208,4,"bb",2),"")+
+ G("m",K("mv",56,72,-150,0),R(200,71,56,18,"bb",9)+T(228,80.5,"새 메시지","s1"))+
+ G("m",K("mv",76,92,-150,0),R(200,71,56,18,"bb",9)+T(228,80.5,"새 메시지","s1"))}
+];
+const g=document.getElementById("g");
+g.innerHTML=C.map((c,i)=>`<div class="c on" style="--T:${(3.2+(i*7%5)*.35).toFixed(2)}s;--d:-${(i*1.37%3.2).toFixed(2)}s" aria-label="${c.t} ${c.s}. 비유: ${c.an}. QA 팁: ${c.tp}"><h2>${c.t}</h2><p class="sb">${c.s}</p><svg class="d" viewBox="0 0 320 96" aria-hidden="true">${c.v()}</svg><p class="an"><span>비유</span>${c.an}</p><p class="tp"><b>QA</b><span>${c.tp}</span></p></div>`).join("");
+document.getElementById("kf").textContent=Object.values(KF).join("");
+const H=document.documentElement,mt=document.getElementById("mt");
+const off=()=>H.dataset.mo=="off";
+const setMo=v=>{H.dataset.mo=v?"on":"off";mt.textContent=v?"움직임 끄기":"움직임 켜기";mt.setAttribute("aria-pressed",String(!v));try{localStorage.setItem("qanet-motion",v?"on":"off")}catch(e){}};
+let sv;try{sv=localStorage.getItem("qanet-motion")}catch(e){}
+setMo(sv!="off");
+mt.onclick=()=>setMo(off());
+</script></body></html>
