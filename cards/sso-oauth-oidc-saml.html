@@ -1,178 +1,144 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>로그인의 큰 그림 - SSO·OAuth·OIDC·SAML</title>
+<title>로그인의 큰 그림 — SSO·OAuth·OIDC·SAML</title>
 <style>
-
-:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--g:#fff0a0}
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
- linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
- radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
- radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-.hero{display:flex;justify-content:center;margin-top:14px}
-.hero svg{width:min(300px,86%);height:auto;display:block}
-h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
-.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
-.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
-.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
-.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
-.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
-.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
-.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
-.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
-.ds{font-size:17px;font-weight:700;line-height:1.5;min-height:calc(1.5em*2)}
-.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub);min-height:calc(1.5em*2)}
-.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
-.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
-.st{position:relative;margin-top:12px;height:214px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
-.st.s1{height:150px}.st.s2{height:190px}.st.s3{height:236px}.st.s5{height:176px}
-.pad{height:100%;padding:12px;display:grid;align-content:center}
-.box{flex:none;border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;padding:3px 6px;font-size:14px;font-weight:800;text-align:center;white-space:nowrap;background:var(--sk)}
-.tk{position:relative;height:30px;min-width:0}
-.tk::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(31,42,90,.55)}
-.stp{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:800;background:#fff;border:1.5px solid var(--ink);border-radius:8px 4px 8px 5px;padding:0 6px;white-space:nowrap}
-.dot{position:absolute;top:50%;left:0;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#e8567a;border:1.5px solid var(--ink);z-index:2}
-.rs{text-align:center;font-size:15px;font-weight:800}
-.bob{animation:bob 4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.st{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{display:block;width:100%;height:100%}
+.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
 
-.st{height:196px}
-.st svg{display:block;width:100%;height:100%;stroke:#1f2a5a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.st svg text{stroke:none;fill:#1f2a5a;font-family:inherit;font-size:15px;font-weight:800}
-.st svg .s{font-size:13px;font-weight:700;fill:#4a5585}
-.st svg .tt{font-size:14px;text-anchor:middle}
-.fl{stroke-dasharray:4 7;animation:fl 1.6s linear infinite}
-@keyframes fl{to{stroke-dashoffset:-22}}
+.st svg text{font-size:10px;font-weight:700;fill:#d9d0ff}
+.st svg .s{font-size:9px;font-weight:600;fill:#b9b2e6}
 .pz{animation:pz 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.9s)}
-@keyframes pz{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes pz{0%,100%{opacity:.55}50%{opacity:1}}
 .sc{animation:sc 2.4s ease-in-out infinite alternate}
-@keyframes sc{from{transform:translateY(0)}to{transform:translateY(46px)}}
-.rg{transform-box:fill-box;transform-origin:center;animation:rg 8s linear infinite}
+@keyframes sc{from{transform:translateY(0)}to{transform:translateY(40px)}}
+.fl{stroke-dasharray:4 5;animation:fl 1.6s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-18}}
+.rg{transform-box:fill-box;transform-origin:center;animation:rg 6s linear infinite}
 @keyframes rg{to{transform:rotate(360deg)}}
-.act{opacity:.4;animation:act 8s ease-in-out infinite;animation-delay:calc(var(--k)*2s)}
-@keyframes act{0%,22%{opacity:1}30%,100%{opacity:.4}}
-.dt{animation:dt 8s ease-in-out infinite}
+.act{opacity:.35;animation:act 8s ease-in-out infinite;animation-delay:calc(var(--k)*2s)}
+@keyframes act{0%,22%{opacity:1}30%,100%{opacity:.35}}
+.dot{animation:dt 8s ease-in-out infinite}
 @keyframes dt{0%,4%{transform:translateX(0)}22%,50%{transform:translateX(108px)}72%,100%{transform:translateX(0)}}
-.stp2{transform-box:fill-box;transform-origin:center;animation:stp 2.8s ease-in-out infinite}
-@keyframes stp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.stp{transform-box:fill-box;transform-origin:center;animation:stp 2.8s ease-in-out infinite}
+@keyframes stp{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .ck{animation:ck 3.4s ease-in-out infinite alternate}
-@keyframes ck{from{transform:translate(0,0)}to{transform:translate(52px,34px)}}
-.cp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
-.cc{border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;padding:14px 12px;text-align:center;animation:cw 5s ease-in-out infinite;animation-delay:calc(var(--i)*-1.6s)}
-@keyframes cw{0%,100%{transform:none}50%{transform:rotate(-1deg) translateY(-2px)}}
-.cc h3{font-size:22px;font-weight:800}
-.cc .pill{display:inline-block;margin:6px 0 8px;font-size:14px;font-weight:800;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:0 10px;background:var(--g)}
-.cc p{font-size:16px;font-weight:700;line-height:1.5;color:var(--sub)}
-.cc p b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
-.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
-.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
-@media(min-width:641px){.full{grid-column:1/-1}.full .ds,.full .an{min-height:0}}
-@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.ds,.an{min-height:0}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}.cp3{grid-template-columns:minmax(0,1fr)}}
+@keyframes ck{from{transform:translate(0,0)}to{transform:translate(68px,34px)}}
+.cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.cc{border-radius:16px;border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);background:#0a0820;padding:12px 10px;text-align:center;animation:gl 4.6s ease-in-out infinite;animation-delay:calc(var(--i)*-1.5s)}
+.cc h3{font:800 15px ui-monospace,Menlo,monospace;color:var(--g)}
+.cc .pill{margin:8px 0}
+.cc p{font-size:12.5px;font-weight:500;line-height:1.45;color:#b9b2e6}
+.cc p b{color:#fff}
+@media(max-width:640px){.cp{grid-template-columns:minmax(0,1fr)}}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}.ds,.an{min-height:0}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><span class="hl">로그인의 큰 그림 - SSO·OAuth·OIDC·SAML</span></h1>
+<h1><em>로그인의 큰 그림 — SSO·OAuth·OIDC·SAML</em></h1>
 <p class="lead">누구인지 확인하는 일과 권한을 빌려주는 일을 나눠 보면 쉬워요</p>
 <div class="grid">
-<section class="c" style="--g:var(--sk)">
- <div class="hd"><span class="no">1</span><h2><span class="hl">인증 vs 인가</span></h2><span class="pl">누구? / 어디까지?</span></div>
- <span class="lb k">핵심 포인트</span>
- <p class="ds">인증은 &quot;누구세요?&quot;를 확인하고, 인가는 &quot;뭘 해도 되나요?&quot;를 정해요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an"><b>출입증 확인</b>(인증) 후 <b>층별 출입 권한</b>(인가)</p>
- <div class="st" role="img" aria-label="출입증으로 신원을 확인하는 인증과, 층별로 열림 잠김이 나뉘는 인가 그림"><svg viewBox="0 0 300 170"><text x="10" y="17">인증</text><text x="150" y="17">인가</text>
-<rect x="8" y="28" width="104" height="64" rx="8" fill="#c3e4fa"/><circle cx="32" cy="50" r="9" fill="#fff"/><path d="M52 46h46M52 58h32M20 76h80" /><path class="sc" d="M12 31h96" stroke="#e8567a" stroke-width="3"/>
-<text class="s" x="10" y="112">출입증 확인</text><text class="s" x="10" y="128">&quot;누구세요?&quot;</text>
-<path class="fl" d="M116 60H144"/>
-<g class="pz" style="--i:0"><rect x="150" y="28" width="140" height="28" rx="8" fill="#d2efb6"/><text x="158" y="48">1F 로비</text><text x="218" y="48">열림</text><circle cx="274" cy="42" r="9" fill="#d2efb6"/><path d="M270 42l3 3.5 5-7"/></g><g class="pz" style="--i:1"><rect x="150" y="62" width="140" height="28" rx="8" fill="#d2efb6"/><text x="158" y="82">2F 사무실</text><text x="218" y="82">열림</text><circle cx="274" cy="76" r="9" fill="#d2efb6"/><path d="M270 76l3 3.5 5-7"/></g><g class="pz" style="--i:2"><rect x="150" y="96" width="140" height="28" rx="8" fill="#ffd0e0"/><text x="158" y="116">3F 서버실</text><text x="218" y="116">잠김</text><circle cx="274" cy="110" r="9" fill="#ffd0e0"/><path d="M270 106l8 8M278 106l-8 8"/></g>
-<text class="s" x="150" y="156" text-anchor="middle">층별 출입 권한 &quot;어디까지?&quot;</text></svg></div>
-</section>
-<section class="c" style="--g:var(--pk)">
- <div class="hd"><span class="no">2</span><h2><span class="hl">SSO</span></h2><span class="pl">한 번 로그인</span></div>
- <span class="lb k">핵심 포인트</span>
- <p class="ds">한 번만 로그인하면 연결된 여러 서비스를 다시 로그인 없이 써요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an">놀이공원 <b>자유이용권 팔찌</b> 하나로 전부 입장</p>
- <div class="st" role="img" aria-label="팔찌 하나로 놀이기구 식당 포토존 기념품점에 모두 들어가는 그림"><svg viewBox="0 0 300 170"><path class="fl" d="M128 58L96 40M128 90L96 108M172 58L204 40M172 90L204 108"/>
-<circle cx="150" cy="74" r="26" fill="#ffd0e0"/><circle class="rg" cx="150" cy="74" r="26" stroke-width="4" stroke-dasharray="22 8"/><text class="tt" x="150" y="80">팔찌</text>
-<g class="pz" style="--i:0"><rect x="10" y="16" width="84" height="30" rx="15" fill="#c3e4fa"/><text class="tt" x="52" y="37">놀이기구</text></g><g class="pz" style="--i:1"><rect x="10" y="102" width="84" height="30" rx="15" fill="#d2efb6"/><text class="tt" x="52" y="123">식당</text></g><g class="pz" style="--i:2"><rect x="206" y="16" width="84" height="30" rx="15" fill="#fff0a0"/><text class="tt" x="248" y="37">포토존</text></g><g class="pz" style="--i:3"><rect x="206" y="102" width="84" height="30" rx="15" fill="#dcd0f5"/><text class="tt" x="248" y="123">기념품점</text></g>
-<text class="s" x="150" y="156" text-anchor="middle">로그인 1번이면 끝</text></svg></div>
-</section>
-<section class="c" style="--g:var(--lv)">
- <div class="hd"><span class="no">3</span><h2><span class="hl">IdP 와 SP</span></h2><span class="pl">로그인 대행</span></div>
- <span class="lb k">핵심 포인트</span>
- <p class="ds">서비스(SP)가 로그인을 신원 제공자(IdP)에게 맡기고, 확인서를 받아 들여보내요.</p>
- <hr class="sep">
- <span class="lb u">순서</span>
- <p class="an"><b>보냄 → 로그인 → 확인서 → 입장</b></p>
- <div class="st" role="img" aria-label="서비스가 사용자를 로그인 대행 IdP로 보내고, IdP에서 로그인한 뒤 확인서를 들고 돌아오는 순서 그림"><svg viewBox="0 0 300 170"><rect x="8" y="36" width="84" height="52" rx="10" fill="#c3e4fa"/><text class="tt" x="50" y="58">서비스</text><text class="s" x="50" y="76" text-anchor="middle">SP</text>
-<rect x="208" y="36" width="84" height="52" rx="10" fill="#ffd0e0"/><text class="tt" x="250" y="58">로그인 대행</text><text class="s" x="250" y="76" text-anchor="middle">IdP</text>
-<g class="act" style="--k:0"><path class="fl" d="M96 42H204"/><circle cx="150" cy="22" r="10" fill="#fff0a0"/><text class="tt" x="150" y="27" style="font-size:14px">1</text></g>
-<g class="act" style="--k:1"><circle cx="250" cy="108" r="10" fill="#fff0a0"/><text class="tt" x="250" y="113" style="font-size:14px">2</text></g>
-<g class="act" style="--k:2"><path class="fl" d="M204 80H96"/><circle cx="150" cy="100" r="10" fill="#d2efb6"/><text class="tt" x="150" y="105" style="font-size:14px">3</text></g>
-<g class="act" style="--k:3"><circle cx="50" cy="108" r="10" fill="#fff0a0"/><text class="tt" x="50" y="113" style="font-size:14px">4</text></g>
-<circle class="dt" cx="96" cy="61" r="6" fill="#e8567a"/>
-<text class="s" x="150" y="152" text-anchor="middle">1 보내요 · 2 로그인 · 3 확인서 · 4 입장</text></svg></div>
-</section>
-<section class="c" style="--g:var(--yl)">
- <div class="hd"><span class="no">4</span><h2><span class="hl">SAML</span></h2><span class="pl">기업용 SSO</span></div>
- <span class="lb k">핵심 포인트</span>
- <p class="ds">오래전부터 회사 SSO 에 쓰여 온 방식으로, XML 로 쓴 확인서를 주고받아요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an">IdP 가 도장 찍어 주는 <b>종이 확인서</b></p>
- <div class="st" role="img" aria-label="IdP가 서명한 XML 확인서가 서비스로 전달되는 그림"><svg viewBox="0 0 300 170"><rect x="4" y="48" width="46" height="44" rx="8" fill="#ffd0e0"/><text class="tt" x="27" y="75">IdP</text>
-<rect x="250" y="48" width="46" height="44" rx="8" fill="#c3e4fa"/><text class="tt" x="273" y="75" style="font-size:13px">서비스</text>
-<path class="fl" d="M52 70H60M240 70H248"/>
-<g class="bob"><rect x="62" y="10" width="176" height="124" rx="8" fill="#fffdf7"/>
-<text x="72" y="32" style="font-size:14px">&lt;확인서&gt;</text><text class="s" x="80" y="53" style="font-size:12.5px">&lt;사용자&gt;홍길동&lt;/사용자&gt;</text><text class="s" x="80" y="73" style="font-size:12.5px">&lt;기관&gt;우리 회사&lt;/기관&gt;</text><text class="s" x="80" y="93" style="font-size:12.5px">&lt;서명 /&gt;</text><text x="72" y="115" style="font-size:14px">&lt;/확인서&gt;</text>
-<circle class="stp2" cx="208" cy="104" r="17" fill="#ffd0e0"/><text class="tt" x="208" y="109" style="font-size:12px">서명</text></g>
-<text class="s" x="150" y="156" text-anchor="middle">XML 로 적은 확인서</text></svg></div>
-</section>
-<section class="c" style="--g:var(--gr)">
- <div class="hd"><span class="no">5</span><h2><span class="hl">OAuth 2.0</span></h2><span class="pl">권한 위임</span></div>
- <span class="lb k">핵심 포인트</span>
- <p class="ds">비밀번호는 넘기지 않고, 정해 준 범위의 권한만 다른 앱에 빌려줘요. 로그인이 아니라 인가용이에요.</p>
- <hr class="sep">
- <span class="lb u">쉬운 비유</span>
- <p class="an">호텔 <b>카드키로 특정 층만</b> 열기</p>
- <div class="st" role="img" aria-label="앱이 카드키를 받아 3층만 열리고 나머지 층은 잠긴 그림"><svg viewBox="0 0 300 170"><rect x="8" y="40" width="66" height="60" rx="10" fill="#c3e4fa"/><text class="tt" x="41" y="66">내 앱</text><text class="s" x="41" y="86" text-anchor="middle">빌리는 쪽</text>
-<g class="pz" style="--i:0"><rect x="170" y="14" width="122" height="28" rx="8" fill="#ffd0e0"/><text x="180" y="34">1F</text><text x="212" y="34">잠김</text><circle cx="274" cy="28" r="9" fill="#ffd0e0"/><path d="M270 24l8 8M278 24l-8 8"/></g><g class="pz" style="--i:1"><rect x="170" y="48" width="122" height="28" rx="8" fill="#ffd0e0"/><text x="180" y="68">2F</text><text x="212" y="68">잠김</text><circle cx="274" cy="62" r="9" fill="#ffd0e0"/><path d="M270 58l8 8M278 58l-8 8"/></g><g class="pz" style="--i:2"><rect x="170" y="82" width="122" height="28" rx="8" fill="#d2efb6"/><text x="180" y="102">3F</text><text x="212" y="102">열림</text><circle cx="274" cy="96" r="9" fill="#d2efb6"/><path d="M270 96l3 3.5 5-7"/></g>
-<g class="ck"><rect x="80" y="54" width="38" height="24" rx="4" fill="#fff0a0"/><path d="M84 62h14M84 70h26"/></g>
-<text class="s" x="8" y="136">마스터키(비밀번호)는 안 줘요</text><text class="s" x="8" y="156" style="fill:#c0305a">3층 카드키만 빌려줘요</text></svg></div>
-</section>
-<section class="c" style="--g:var(--pk)">
- <div class="hd"><span class="no">6</span><h2><span class="hl">OIDC</span></h2><span class="pl">로그인용 규약</span></div>
- <span class="lb k">핵심 포인트</span>
- <p class="ds">OAuth 위에 &quot;이 사람이 누구인지&quot;를 얹어서, 로그인에 쓸 수 있게 만든 규약이에요.</p>
- <hr class="sep">
- <span class="lb u">핵심</span>
- <p class="an">권한은 OAuth, 신원은 <b>ID 토큰</b></p>
- <div class="st" role="img" aria-label="OAuth 블록 위에 OIDC 블록이 올라가고 ID 토큰이 나오는 그림"><svg viewBox="0 0 300 170"><g class="bob"><rect x="10" y="12" width="176" height="46" rx="10" fill="#ffd0e0"/><text class="tt" x="98" y="32">OIDC</text><text class="s" x="98" y="49" text-anchor="middle">누구인지 + ID 토큰</text></g>
-<rect x="10" y="68" width="176" height="46" rx="10" fill="#c3e4fa"/><text class="tt" x="98" y="88">OAuth 2.0</text><text class="s" x="98" y="105" text-anchor="middle">권한 위임 + 액세스 토큰</text>
-<path class="fl" d="M190 36H204"/>
-<g class="stp2"><rect x="208" y="26" width="84" height="74" rx="10" fill="#fff0a0"/><circle cx="230" cy="50" r="9" fill="#fff"/><path d="M246 46h34M246 56h24"/><text class="tt" x="250" y="88">ID 토큰</text></g>
-<text class="s" x="150" y="150" text-anchor="middle">OAuth 위에 &quot;누구&quot; 한 겹 얹었어요</text></svg></div>
-</section>
-<section class="c full" style="--g:var(--lv)">
- <div class="hd"><span class="no">7</span><h2><span class="hl">셋 한눈 비교</span></h2><span class="pl">쓰는 자리가 달라요</span></div>
- <div class="cp3">
-  <div class="cc" style="--g:#fff0a0;--i:0"><h3>SAML</h3><span class="pill">기업 SSO</span><p>XML 확인서로 <b>회사 계정 하나</b>로 여러 서비스에 들어가요.</p></div>
-  <div class="cc" style="--g:#d2efb6;--i:1"><h3>OAuth</h3><span class="pill">권한 위임</span><p>비밀번호 없이 <b>이 앱에 뭘 허락할지</b> 정해요.</p></div>
-  <div class="cc" style="--g:#ffd0e0;--i:2"><h3>OIDC</h3><span class="pill">현대적 로그인</span><p>OAuth 위에서 <b>이 사람이 누구인지</b>까지 알려 줘요.</p></div>
+ <section class="c" style="--g:#5b9dff;--d:4.4s;--o:-0s">
+  <div class="hd"><span class="no mono">01</span><h2>인증 vs 인가</h2><span class="pl">누구? / 어디까지?</span></div>
+  <p class="ds">인증은 "누구세요?"를 확인하고, 인가는 "뭘 해도 되나요?"를 정해요.</p>
+  <p class="an">비유: <b>출입증 확인</b>(인증) 후 <b>층별 출입 권한</b>(인가)</p>
+  <div class="st" role="img" aria-label="출입증으로 신원을 확인하는 인증과, 층별로 열림 잠김이 나뉘는 인가 그림"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet"><text x="20" y="14" style="fill:#5b9dff">인증</text><text x="150" y="14" style="fill:#ff6fb5">인가</text>
+<rect x="14" y="26" width="84" height="52" rx="8" fill="#5b9dff" fill-opacity=".14" stroke="#5b9dff"/><circle cx="36" cy="46" r="8" fill="#5b9dff"/><rect x="50" y="42" width="38" height="4" rx="2" fill="#9ec3ff"/><rect x="50" y="52" width="28" height="4" rx="2" fill="#9ec3ff"/><rect x="24" y="62" width="64" height="4" rx="2" fill="#5b9dff" fill-opacity=".5"/>
+<rect class="sc" x="14" y="26" width="84" height="2" fill="#fff" style="transform:translateY(0)"/>
+<text class="s" x="14" y="96">출입증 확인</text><text class="s" x="14" y="108">"누구세요?"</text>
+<path class="fl" d="M102 52H146" stroke="#c7a9ff" stroke-width="2" fill="none"/>
+<g class="pz" style="--i:0"><rect x="150" y="24" width="140" height="26" rx="8" fill="#4ee08f" fill-opacity=".12" stroke="#4ee08f"/><text x="160" y="41">1F 로비</text><text x="250" y="41" style="fill:#4ee08f">열림</text></g><g class="pz" style="--i:1"><rect x="150" y="56" width="140" height="26" rx="8" fill="#4ee08f" fill-opacity=".12" stroke="#4ee08f"/><text x="160" y="73">2F 사무실</text><text x="250" y="73" style="fill:#4ee08f">열림</text></g><g class="pz" style="--i:2"><rect x="150" y="88" width="140" height="26" rx="8" fill="#ff6fb5" fill-opacity=".12" stroke="#ff6fb5"/><text x="160" y="105">3F 서버실</text><text x="250" y="105" style="fill:#ff6fb5">잠김</text></g>
+<text class="s" x="150" y="126">층별 출입 권한 "어디까지?"</text></svg></div>
+ </section>
+ <section class="c" style="--g:#ff6fb5;--d:5.2s;--o:-1.2s">
+  <div class="hd"><span class="no mono">02</span><h2>SSO</h2><span class="pl">한 번 로그인</span></div>
+  <p class="ds">한 번만 로그인하면 연결된 여러 서비스를 다시 로그인 없이 써요.</p>
+  <p class="an">비유: 놀이공원 <b>자유이용권 팔찌</b> 하나로 전부 입장</p>
+  <div class="st" role="img" aria-label="팔찌 하나로 놀이기구 식당 포토존 기념품점에 모두 들어가는 그림"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet"><circle class="rg" cx="150" cy="66" r="24" fill="none" stroke="#ff6fb5" stroke-width="6" stroke-dasharray="26 7"/><circle cx="150" cy="66" r="24" fill="#ff6fb5" fill-opacity=".1"/><text x="150" y="70" text-anchor="middle" style="fill:#fff">팔찌</text><text class="s" x="150" y="118" text-anchor="middle">로그인 1번이면 끝</text>
+<path class="fl" d="M126 52L94 36M126 80L94 98M174 52L206 36M174 80L206 98" stroke="#c7a9ff" stroke-width="1.6" fill="none"/>
+<g class="pz" style="--i:0"><rect x="10" y="22" width="84" height="28" rx="14" fill="#9b8cff" fill-opacity=".14" stroke="#9b8cff"/><text x="52" y="40" text-anchor="middle">놀이기구</text></g><g class="pz" style="--i:1"><rect x="10" y="84" width="84" height="28" rx="14" fill="#9b8cff" fill-opacity=".14" stroke="#9b8cff"/><text x="52" y="102" text-anchor="middle">식당</text></g><g class="pz" style="--i:2"><rect x="206" y="22" width="84" height="28" rx="14" fill="#9b8cff" fill-opacity=".14" stroke="#9b8cff"/><text x="248" y="40" text-anchor="middle">포토존</text></g><g class="pz" style="--i:3"><rect x="206" y="84" width="84" height="28" rx="14" fill="#9b8cff" fill-opacity=".14" stroke="#9b8cff"/><text x="248" y="102" text-anchor="middle">기념품점</text></g></svg></div>
+ </section>
+ <section class="c" style="--g:#9b8cff;--d:5.4s;--o:-2.6s">
+  <div class="hd"><span class="no mono">03</span><h2>IdP 와 SP</h2><span class="pl">로그인 대행</span></div>
+  <p class="ds">서비스(SP)가 로그인을 신원 제공자(IdP)에게 맡기고, 확인서를 받아 들여보내요.</p>
+  <p class="an">순서: <b>보냄 → 로그인 → 확인서 → 입장</b></p>
+  <div class="st" role="img" aria-label="서비스가 사용자를 로그인 대행 IdP로 보내고, IdP에서 로그인한 뒤 확인서를 들고 돌아오는 순서 그림"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet"><rect x="8" y="34" width="84" height="48" rx="10" fill="#5b9dff" fill-opacity=".14" stroke="#5b9dff"/><text x="50" y="55" text-anchor="middle">서비스</text><text class="s" x="50" y="68" text-anchor="middle">SP</text>
+<g class="act" style="--k:1"><rect x="208" y="34" width="84" height="48" rx="10" fill="#ff6fb5" fill-opacity=".14" stroke="#ff6fb5"/></g><rect x="208" y="34" width="84" height="48" rx="10" fill="none" stroke="#ff6fb5" stroke-opacity=".5"/><text x="250" y="55" text-anchor="middle">로그인 대행</text><text class="s" x="250" y="68" text-anchor="middle">IdP</text>
+<g class="act" style="--k:0"><path d="M96 48H204" stroke="#c7a9ff" stroke-width="2" class="fl" fill="none"/><circle cx="150" cy="40" r="7" fill="#c7a9ff"/><text x="150" y="43" text-anchor="middle" style="fill:#0d0b24;font-size:9px">1</text></g>
+<g class="act" style="--k:1"><circle cx="250" cy="96" r="7" fill="#ff6fb5"/><text x="250" y="99" text-anchor="middle" style="fill:#0d0b24;font-size:9px">2</text></g>
+<g class="act" style="--k:2"><path d="M204 70H96" stroke="#4ee08f" stroke-width="2" class="fl" fill="none"/><circle cx="150" cy="82" r="7" fill="#4ee08f"/><text x="150" y="85" text-anchor="middle" style="fill:#0d0b24;font-size:9px">3</text></g>
+<g class="act" style="--k:3"><circle cx="50" cy="96" r="7" fill="#ffd45e"/><text x="50" y="99" text-anchor="middle" style="fill:#0d0b24;font-size:9px">4</text></g>
+<circle class="dot" cx="96" cy="59" r="4" fill="#fff"/>
+<text class="s" x="150" y="120" text-anchor="middle">1 보내요 · 2 로그인 · 3 확인서 · 4 입장</text></svg></div>
+ </section>
+ <section class="c" style="--g:#ffd45e;--d:4.8s;--o:-3.4s">
+  <div class="hd"><span class="no mono">04</span><h2>SAML</h2><span class="pl">기업용 SSO</span></div>
+  <p class="ds">오래전부터 회사 SSO 에 쓰여 온 방식으로, XML 로 쓴 확인서를 주고받아요.</p>
+  <p class="an">비유: IdP 가 도장 찍어 주는 <b>종이 확인서</b></p>
+  <div class="st" role="img" aria-label="IdP가 서명한 XML 확인서가 서비스로 전달되는 그림"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet"><rect x="6" y="40" width="50" height="40" rx="8" fill="#5b9dff" fill-opacity=".14" stroke="#5b9dff"/><text x="31" y="64" text-anchor="middle">IdP</text>
+<rect x="244" y="40" width="50" height="40" rx="8" fill="#5b9dff" fill-opacity=".14" stroke="#5b9dff"/><text x="269" y="64" text-anchor="middle">서비스</text>
+<path class="fl" d="M58 60H84M216 60H242" stroke="#c7a9ff" stroke-width="2" fill="none"/>
+<g class="bob"><rect x="88" y="14" width="124" height="104" rx="8" fill="#14123e" stroke="#ffd45e"/>
+<text x="98" y="32" style="fill:#ffd45e">&lt;확인서&gt;</text><text class="s" x="106" y="48">&lt;사용자&gt;홍길동&lt;/사용자&gt;</text><text class="s" x="106" y="62">&lt;기관&gt;우리 회사&lt;/기관&gt;</text><text class="s" x="106" y="76">&lt;서명 /&gt;</text><text x="98" y="92" style="fill:#ffd45e">&lt;/확인서&gt;</text>
+<circle class="stp" cx="188" cy="94" r="12" fill="none" stroke="#ff6fb5" stroke-width="2.5"/><text x="188" y="97" text-anchor="middle" style="fill:#ff6fb5;font-size:9px">서명</text></g>
+<text class="s" x="150" y="128" text-anchor="middle">XML 로 적은 확인서</text></svg></div>
+ </section>
+ <section class="c" style="--g:#4ee08f;--d:5.6s;--o:-1.6s">
+  <div class="hd"><span class="no mono">05</span><h2>OAuth 2.0</h2><span class="pl">권한 위임</span></div>
+  <p class="ds">비밀번호는 넘기지 않고, 정해 준 범위의 권한만 다른 앱에 빌려줘요. 로그인이 아니라 인가용이에요.</p>
+  <p class="an">비유: 호텔 <b>카드키로 특정 층만</b> 열기</p>
+  <div class="st" role="img" aria-label="앱이 카드키를 받아 3층만 열리고 나머지 층은 잠긴 그림"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet"><rect x="8" y="34" width="62" height="56" rx="10" fill="#5b9dff" fill-opacity=".14" stroke="#5b9dff"/><text x="39" y="58" text-anchor="middle">내 앱</text><text class="s" x="39" y="72" text-anchor="middle">빌리는 쪽</text>
+<g class="pz" style="--i:0"><rect x="170" y="18" width="120" height="26" rx="8" fill="#ff6fb5" fill-opacity=".1" stroke="#ff6fb5"/><text x="180" y="35">1F</text><text x="244" y="35" style="fill:#ff6fb5">잠김</text></g>
+<g class="pz" style="--i:1"><rect x="170" y="50" width="120" height="26" rx="8" fill="#ff6fb5" fill-opacity=".1" stroke="#ff6fb5"/><text x="180" y="67">2F</text><text x="244" y="67" style="fill:#ff6fb5">잠김</text></g>
+<g class="pz" style="--i:2"><rect x="170" y="82" width="120" height="26" rx="8" fill="#4ee08f" fill-opacity=".14" stroke="#4ee08f"/><text x="180" y="99">3F</text><text x="244" y="99" style="fill:#4ee08f">열림</text></g>
+<g class="ck"><rect x="76" y="48" width="34" height="22" rx="4" fill="#ffd45e"/><rect x="80" y="54" width="14" height="4" fill="#0d0b24" fill-opacity=".4"/><rect x="76" y="62" width="34" height="3" fill="#0d0b24" fill-opacity=".35"/></g>
+<text class="s" x="8" y="108">마스터키(비밀번호)는 안 줘요</text><text class="s" x="8" y="122" style="fill:#ffd45e">3층 카드키만 빌려줘요</text></svg></div>
+ </section>
+ <section class="c" style="--g:#ff6fb5;--d:5s;--o:-3s">
+  <div class="hd"><span class="no mono">06</span><h2>OIDC</h2><span class="pl">로그인용 규약</span></div>
+  <p class="ds">OAuth 위에 "이 사람이 누구인지"를 얹어서, 로그인에 쓸 수 있게 만든 규약이에요.</p>
+  <p class="an">핵심: 권한은 OAuth, 신원은 <b>ID 토큰</b></p>
+  <div class="st" role="img" aria-label="OAuth 블록 위에 OIDC 블록이 올라가고 ID 토큰이 나오는 그림"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet"><g class="bob"><rect x="16" y="14" width="168" height="40" rx="10" fill="#ff6fb5" fill-opacity=".16" stroke="#ff6fb5"/><text x="100" y="32" text-anchor="middle" style="fill:#ff6fb5">OIDC</text><text class="s" x="100" y="45" text-anchor="middle">누구인지 + ID 토큰</text></g>
+<rect x="16" y="64" width="168" height="40" rx="10" fill="#5b9dff" fill-opacity=".16" stroke="#5b9dff"/><text x="100" y="82" text-anchor="middle" style="fill:#5b9dff">OAuth 2.0</text><text class="s" x="100" y="95" text-anchor="middle">권한 위임 + 액세스 토큰</text>
+<g class="stp"><rect x="208" y="30" width="78" height="62" rx="10" fill="#14123e" stroke="#ffd45e"/><circle cx="230" cy="52" r="8" fill="#ffd45e"/><rect x="244" y="48" width="34" height="4" rx="2" fill="#ffd45e" fill-opacity=".7"/><rect x="244" y="57" width="24" height="4" rx="2" fill="#ffd45e" fill-opacity=".7"/><text x="247" y="82" text-anchor="middle" style="fill:#ffd45e">ID 토큰</text></g>
+<path class="fl" d="M186 40H206" stroke="#c7a9ff" stroke-width="2" fill="none"/><text class="s" x="100" y="124" text-anchor="middle">OAuth 위에 "누구" 한 겹 얹었어요</text></svg></div>
+ </section>
+</div>
+<section class="c" style="--g:#9b8cff;--d:5.6s;--o:-2s;margin-top:14px">
+ <div class="hd"><span class="no mono">07</span><h2>셋 한눈 비교</h2><span class="pl">쓰는 자리가 달라요</span></div>
+ <div class="cp">
+  <div class="cc" style="--g:#ffd45e;--i:0"><h3>SAML</h3><span class="pill">기업 SSO</span><p>XML 확인서로 <b>회사 계정 하나</b>로 여러 서비스에 들어가요.</p></div>
+  <div class="cc" style="--g:#4ee08f;--i:1"><h3>OAuth</h3><span class="pill">권한 위임</span><p>비밀번호 없이 <b>이 앱에 뭘 허락할지</b> 정해요.</p></div>
+  <div class="cc" style="--g:#ff6fb5;--i:2"><h3>OIDC</h3><span class="pill">현대적 로그인</span><p>OAuth 위에서 <b>이 사람이 누구인지</b>까지 알려 줘요.</p></div>
  </div>
 </section>
-</div>
+
 <p class="cap">신분 확인은 <b>SAML·OIDC</b>, 권한 위임은 <b>OAuth</b> 가 맡아요</p>
 <script>
 (()=>{const b=document.getElementById("mt"),H=document.documentElement;

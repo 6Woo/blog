@@ -3,61 +3,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>배포 패턴 8가지</title>
 <style>
-:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5}
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--v1:#5b9dff;--v2:#5ee6a0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;min-height:100vh;background:linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 html[data-mo=off] .d{opacity:1}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:14px}
-.mk{padding:0 8px;background:linear-gradient(transparent 38%,var(--g,var(--yl)) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 14px}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 20px}
-.legend span{font-size:15px;font-weight:700;background:#fff;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 10px}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);border:1.5px solid var(--ink);margin-right:6px}
-#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.c{--g:var(--yl);--d:10s;--o:0s;position:relative;min-width:0;display:flex;flex-direction:column;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
-.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
-.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
-.nu{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
-.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
-.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
-.lb{align-self:flex-start;display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
-.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
-.ds{font-size:17px;font-weight:700;line-height:1.5}
-.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub);margin-bottom:12px}
-.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
-.sc{margin-top:auto;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 14px}
+.legend span{font:600 11px ui-monospace,Menlo,monospace;color:var(--mono);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:99px;padding:2px 9px}
+.legend span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:5px}
+#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.c{--g:#9b8cff;--d:10s;--o:0s}
+.in{height:100%;border-radius:18px;padding:10px 10px 11px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);animation:gl calc(var(--d)*.5) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 26px color-mix(in srgb,var(--g) 40%,transparent)}}
+.hd{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.nu{flex:none;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;font:800 11px ui-monospace,Menlo,monospace;color:#fff;background:color-mix(in srgb,var(--g) 35%,#12104a);border:1px solid color-mix(in srgb,var(--g) 70%,transparent)}
+.nm{font:800 13px ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.04em;white-space:nowrap}
+.sc{border-radius:12px;background:#0a0820;border:1px solid rgba(155,140,255,.2);overflow:hidden}
 svg{display:block;width:100%;height:auto;aspect-ratio:160/80}
-.sb{fill:none;stroke:#8e97bd;stroke-width:1;stroke-dasharray:2.5 2}
-.sa{fill:#c3e4fa;stroke:#1f2a5a;stroke-width:1.2}.ta{fill:#1f2a5a}
-.sv{fill:#d2efb6;stroke:#1f2a5a;stroke-width:1.2}.tv{fill:#1f2a5a}
-.ln{fill:none;stroke:#5a6491;stroke-width:1.1}
-.ul{fill:none;stroke:#5a6491;stroke-width:1.1}
-.ub{fill:#dcd0f5;stroke:#1f2a5a;stroke-width:1.4;stroke-linecap:round}
-.lb2{fill:#ffd0e0;stroke:#1f2a5a;stroke-width:1.6;animation:lg 3.4s ease-in-out infinite}
-@keyframes lg{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}
-.lt{fill:#1f2a5a;font-size:9.5px;font-weight:800}
-svg text{font-weight:700}
-.d{fill:#e8567a;stroke:#1f2a5a;stroke-opacity:.8;stroke-width:.9;opacity:0;transform:translate(calc(var(--x0) + (var(--x1) - var(--x0))*var(--f,.5)),calc(var(--y0) + (var(--y1) - var(--y0))*var(--f,.5)));animation:mv var(--t,1.4s) linear infinite;animation-delay:var(--dl,0s)}
-.d.u{fill:#dcd0f5}
-.d.s{fill:none;stroke:#5a6491;stroke-opacity:1;stroke-dasharray:1.6 1.2}
+svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700}
+.ds{font-size:12.5px;font-weight:700;line-height:1.4;margin-top:8px;color:#efeaff}
+.pill{display:inline-block;margin-right:5px;padding:0 7px;border-radius:99px;font:700 10.5px/17px ui-monospace,Menlo,monospace;color:var(--g);border:1px solid color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent);vertical-align:1px;white-space:nowrap}
+.an{font-size:12px;font-weight:500;line-height:1.4;margin-top:4px;color:#b9b2e6}
+.sb{fill:none;stroke:#4a4585;stroke-width:1;stroke-dasharray:2.5 2}
+.sa{fill:rgba(91,157,255,.2);stroke:#5b9dff;stroke-width:1.2}.ta{fill:#c4dcff}
+.sv{fill:rgba(94,230,160,.2);stroke:#5ee6a0;stroke-width:1.2}.tv{fill:#c8ffe3}
+.sa,.sv{filter:none}
+.ln{fill:none;stroke:#7a6fd0;stroke-width:1}
+.ul{fill:none;stroke:#5a52a8;stroke-width:1}
+.ub{fill:none;stroke:#b9a8ff;stroke-width:1.4;stroke-linecap:round}
+.lb{fill:rgba(255,111,181,.16);stroke:#ff6fb5;stroke-width:1.4;animation:lg 3.4s ease-in-out infinite}
+@keyframes lg{0%,100%{stroke-opacity:.55}50%{stroke-opacity:1}}
+.lt{fill:#ffc2de;font-size:8.5px}
+.d{fill:#fff;stroke:#ff6fb5;stroke-opacity:.6;stroke-width:1.2;opacity:0;transform:translate(calc(var(--x0) + (var(--x1) - var(--x0))*var(--f,.5)),calc(var(--y0) + (var(--y1) - var(--y0))*var(--f,.5)));animation:mv var(--t,1.4s) linear infinite;animation-delay:var(--dl,0s)}
+.d.u{stroke:#9b8cff}
+.d.s{fill:none;stroke:#b9a8ff;stroke-opacity:1;stroke-dasharray:1.6 1.2}
 @keyframes mv{0%{transform:translate(var(--x0),var(--y0));opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(var(--x1),var(--y1));opacity:0}}
-.px{font-size:8.5px;fill:#c23a74}
-.fl{fill:#e8567a;stroke:#1f2a5a;stroke-width:.8}
-.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
-.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
-@media(max-width:640px){body{padding:48px 12px 28px}#g{grid-template-columns:minmax(0,1fr)}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}}
+.px{font-size:7px;fill:#ff9ec9}
+.fl{fill:#ff6fb5}
+@media(max-width:520px){body{padding:44px 10px 26px}h1{margin-top:0}#g{gap:8px}.lead{font-size:13px}.in{padding:9px 8px 10px}.nm{font-size:11px;letter-spacing:-.05em}.ds{font-size:12px}.an{font-size:11.5px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><span class="mk" style="--g:var(--yl)">배포 패턴 8가지</span></h1>
+<h1><em>배포 패턴 8가지</em></h1>
 <p class="lead">새 버전을 서버에 내보내는 여덟 가지 방법이에요</p>
-<div class="legend"><span style="--g:#dcd0f5">사용자</span><span style="--g:#ffd0e0">로드밸런서(LB)</span><span style="--g:#c3e4fa">v1 서버</span><span style="--g:#d2efb6">v2 서버</span></div>
+<div class="legend"><span style="--g:#9b8cff">사용자</span><span style="--g:#ff6fb5">로드밸런서(LB)</span><span style="--g:#5b9dff">v1 서버</span><span style="--g:#5ee6a0">v2 서버</span></div>
 <main id="g"></main>
-<p class="cap">한 번에 올릴지 나눠서 올릴지 <b>미리 정해 두면 배포가 덜 무서워져요</b></p>
+<p class="cap" style="text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px">한 번에 올릴지 나눠서 올릴지 <b style="color:#fff">미리 정해 두면 배포가 덜 무서워져요</b></p>
 <script>
 // 타임라인: [[시각%, 상태, 레인수]]  상태 A=v1 a=v1(대기) B=v2 b=v2(대기) X=내려감. 레인수 0~4(트래픽 점 개수)
 const RAMP=1.5,LN=4,SX=106,SW=40,SH=17;
@@ -76,20 +74,20 @@ const person=y=>`<circle class="ub" cx="14" cy="${y-3.5}" r="3.2"/><path class="
 function scene(c,show){
  let s="";const U=c.users||[40];
  U.forEach(y=>{s+=`<path class="ul" d="M24 ${y}L46 40"/>`+person(y);for(let j=0;j<2;j++)s+=dot(24,y,46,40,j*2,"u",1.1)});
- s+=`<rect class="lb2" x="46" y="28" width="24" height="24" rx="7"/><text class="lt" x="58" y="43.2" text-anchor="middle">LB</text>`;
+ s+=`<rect class="lb" x="46" y="28" width="24" height="24" rx="7"/><text class="lt" x="58" y="43.2" text-anchor="middle">LB</text>`;
  c.srv.forEach(v=>{const y=v.y,[la,lb]=v.lab||["v1","v2"],sh=!!v.shadow,tl=v.tl;
   const sA=T(tl.map(([t,s])=>[t,s=="A"?1:s=="a"?.38:0]),op,show),sB=T(tl.map(([t,s])=>[t,s=="B"?1:s=="b"?.38:0]),op,show);
   s+=`<path class="ln" d="M70 40L${SX} ${y}" style="${T(tl.map(x=>[x[0],lvOf(x)[1]>0?.85:.15]),op,show)}"/><rect class="sb" x="${SX}" y="${y-SH/2}" width="${SW}" height="${SH}" rx="4.5"/>`;
   [["sa","ta",la,sA],["sv","tv",lb,sB]].forEach(([r,tc,lab,sty])=>{
    s+=`<g style="${sty}"><rect class="${r}" x="${SX}" y="${y-SH/2}" width="${SW}" height="${SH}" rx="4.5"/><text class="${tc}" x="${SX+SW/2}" y="${y+(v.bar?-.6:3.2)}" text-anchor="middle" font-size="${lab.length>4?7.5:9}">${lab}</text></g>`});
   for(let j=0;j<LN;j++)s+=`<g style="${T(tl.map(x=>[x[0],lvOf(x)[1]>j?1:0]),op,show)}">${dot(70,40,SX,y,j,sh?"s":"")}</g>`;
-  if(v.bar)s+=`<rect x="${SX+4}" y="${y+3.2}" width="${SW-8}" height="2.4" rx="1.2" fill="#e9e3d3"/><rect x="${SX+4}" y="${y+3.2}" width="${SW-8}" height="2.4" rx="1.2" fill="${v.bar[0]}" style="transform-box:fill-box;transform-origin:left;${T(v.bar[1],x=>`transform:scaleX(${x})`,show)}"/>`});
+  if(v.bar)s+=`<rect x="${SX+4}" y="${y+3.2}" width="${SW-8}" height="2.4" rx="1.2" fill="#2a2560"/><rect x="${SX+4}" y="${y+3.2}" width="${SW-8}" height="2.4" rx="1.2" fill="${v.bar[0]}" style="transform-box:fill-box;transform-origin:left;${T(v.bar[1],x=>`transform:scaleX(${x})`,show)}"/>`});
  return s+(c.ex?c.ex(show):"")}
 
 const C=[
 {n:"Recreate",pill:"다운타임",ds:"v1을 전부 내리고 v2를 올려요. 그동안은 잠깐 멈춰요.",an:"가게 문을 닫고 인테리어를 싹 바꾸는 느낌이에요",d:9.5,o:-3,show:48,
  srv:[14,40,66].map(y=>({y,tl:[[0,"A"],[36,"X"],[60,"B"]]})),
- ex:sh=>`<g style="${T([[0,0],[38,1],[58,0]],op,sh)}"><rect x="30" y="58" width="56" height="13" rx="6.5" fill="#ffd0e0" stroke="#1f2a5a"/><text class="px" x="58" y="67" text-anchor="middle" font-size="7.5">다운타임</text></g>`},
+ ex:sh=>`<g style="${T([[0,0],[38,1],[58,0]],op,sh)}"><rect x="30" y="58" width="56" height="13" rx="6.5" fill="rgba(255,111,181,.22)" stroke="#ff6fb5"/><text class="px" x="58" y="67" text-anchor="middle" font-size="7.5">다운타임</text></g>`},
 {n:"Rolling Update",pill:"무중단",ds:"서버를 한 대씩 v1에서 v2로 바꿔요.",an:"직원들이 한 명씩 새 유니폼으로 갈아입는 느낌이에요",d:12.5,o:-7,show:50,
  srv:[[14,12,20],[40,34,42],[66,56,64]].map(([y,a,b])=>({y,tl:[[0,"A"],[a,"X"],[b,"B"]]}))},
 {n:"Blue-Green",pill:"한 번에 전환",ds:"Blue(v1)와 Green(v2)를 따로 띄우고 트래픽을 한 번에 넘겨요.",an:"새 가게를 옆에 차려 놓고 간판만 바꿔 다는 느낌이에요",d:11,o:-2,show:70,
@@ -98,25 +96,25 @@ const C=[
  srv:[{y:14,tl:[[0,"A"]]},{y:40,tl:[[0,"A"]]},{y:66,tl:[[0,"b",0],[14,"B",1]]}]},
 {n:"Progressive Rollout",pill:"점진 확대",ds:"v2 비율을 10%, 50%, 100%로 조금씩 늘려요.",an:"수도꼭지를 조금씩 열어 물줄기를 키우는 느낌이에요",d:13,o:-9,show:50,
  srv:[{y:22,tl:[[0,"A",4],[34,"A",2],[64,"a",0]]},{y:48,tl:[[0,"B",1],[34,"B",2],[64,"B",4]]}],
- ex:sh=>`<rect x="12" y="70" width="96" height="4" rx="2" fill="#e9e3d3"/><rect x="12" y="70" width="96" height="4" rx="2" fill="#e8567a" style="transform-box:fill-box;transform-origin:left;${T([[0,.1],[34,.5],[64,1]],x=>`transform:scaleX(${x})`,sh)}"/>`+
+ ex:sh=>`<rect x="12" y="70" width="96" height="4" rx="2" fill="#2a2560"/><rect x="12" y="70" width="96" height="4" rx="2" fill="#ff6fb5" style="transform-box:fill-box;transform-origin:left;${T([[0,.1],[34,.5],[64,1]],x=>`transform:scaleX(${x})`,sh)}"/>`+
  [[0,"v2 10%"],[34,"v2 50%"],[64,"v2 100%"]].map(([t,l],i,a)=>`<text class="px" x="114" y="75.5" style="${T(a.map(([u],k)=>[u,k==i?1:0]),op,sh)}">${l}</text>`).join("")},
 {n:"A/B Testing",pill:"비교용",ds:"두 버전을 사용자 일부씩에게 보여 주고 결과를 비교해요.",an:"시식 코너에 두 가지 맛을 놓고 반응을 보는 느낌이에요",d:11.5,o:-4,show:75,users:[24,56],
- srv:[{y:24,bar:["#3b82d6",[[0,.1],[60,.5]]],tl:[[0,"A"]]},{y:56,bar:["#3fae6a",[[0,.1],[60,.85]]],tl:[[0,"B"]]}]},
+ srv:[{y:24,bar:["#5b9dff",[[0,.1],[60,.5]]],tl:[[0,"A"]]},{y:56,bar:["#5ee6a0",[[0,.1],[60,.85]]],tl:[[0,"B"]]}]},
 {n:"Shadow",pill:"테스트용",ds:"실제 트래픽을 v2로 복제해 보내고, 응답은 버려요.",an:"그림자 쌍둥이가 몰래 같은 주문을 받아 연습하는 느낌이에요",d:9,o:-1,show:40,
  srv:[{y:24,tl:[[0,"A"]]},{y:50,shadow:1,tl:[[0,"B",3]]}],
- ex:sh=>`<path d="M149 47l6 6m0-6l-6 6" stroke="#e8567a" stroke-width="1.2" stroke-linecap="round" fill="none"/><text class="px" x="${SX}" y="73">응답은 버려요</text>`+
+ ex:sh=>`<path d="M149 47l6 6m0-6l-6 6" stroke="#ff6fb5" stroke-width="1.2" stroke-linecap="round" fill="none"/><text class="px" x="${SX}" y="73">응답은 버려요</text>`+
  `<g style="${T([[0,1],[50,.3]],op,sh)}"><circle class="d s" r="1.6" style="--x0:146px;--y0:50px;--x1:151px;--y1:50px;--t:1s"/></g>`},
 {n:"Feature Flags",pill:"스위치",ds:"배포는 해 두고, 기능은 스위치로 켜고 꺼요.",an:"새 전등을 달아 두고 스위치로 켜고 끄는 느낌이에요",d:12,o:-6,show:45,
  srv:[{y:34,lab:["v2","v2"],tl:[[0,"B"]]}],
- ex:sh=>{const F=[[0,0],[28,1],[72,0]],on=T(F,op,sh);return `<rect x="${SX-1}" y="22" width="${SW+2}" height="${SH+2}" rx="5.5" fill="none" stroke="#e8567a" stroke-width="1.4" style="${on}"/>`+
- `<rect x="${SX+3}" y="54" width="24" height="11" rx="5.5" fill="#e9e3d3" stroke="#1f2a5a"/><rect x="${SX+3}" y="54" width="24" height="11" rx="5.5" fill="#ffd0e0" stroke="#e8567a" style="${on}"/>`+
+ ex:sh=>{const F=[[0,0],[28,1],[72,0]],on=T(F,op,sh);return `<rect x="${SX-1}" y="22" width="${SW+2}" height="${SH+2}" rx="5.5" fill="none" stroke="#ff6fb5" stroke-width="1.4" style="${on}"/>`+
+ `<rect x="${SX+3}" y="54" width="24" height="11" rx="5.5" fill="#2a2560" stroke="#6a62b8"/><rect x="${SX+3}" y="54" width="24" height="11" rx="5.5" fill="rgba(255,111,181,.45)" stroke="#ff6fb5" style="${on}"/>`+
  `<circle class="fl" cx="${SX+8.5}" cy="59.5" r="3.6" fill="#fff" style="${T(F,x=>`transform:translateX(${x*13}px)`,sh)}"/>`+
  `<text class="px" x="${SX+31}" y="62.5" style="${T([[0,1],[28,0],[72,1]],op,sh)}">OFF</text><text class="px" x="${SX+31}" y="62.5" style="${T(F,op,sh)}">ON</text>`}}];
 
-const COL=["#fff0a0","#ffd0e0","#c3e4fa","#d2efb6"];
+const COL=["#9b8cff","#ff6fb5","#5b9dff"];
 document.getElementById("g").innerHTML=C.map((c,i)=>{
  const body=scene(c,c.show);
- return `<section class="c" style="--g:${COL[i%4]};--d:${c.d}s;--o:${c.o}s"><div class="hd"><span class="nu">${i+1}</span><h2><span class="mk">${c.n}</span></h2><span class="pl">${c.pill}</span></div><span class="lb k">핵심 포인트</span><p class="ds">${c.ds}</p><hr class="sep"><span class="lb u">쉬운 비유</span><p class="an">${c.an}</p><div class="sc"><svg viewBox="0 0 160 80" role="img" aria-label="${c.n} 흐름도">${body}</svg></div></section>`}).join("");
+ return `<section class="c" style="--g:${COL[i%3]};--d:${c.d}s;--o:${c.o}s"><div class="in"><div class="hd"><span class="nu">${i+1}</span><span class="nm">${c.n}</span></div><div class="sc"><svg viewBox="0 0 160 80" role="img" aria-label="${c.n} 흐름도">${body}</svg></div><p class="ds"><span class="pill">${c.pill}</span>${c.ds}</p><p class="an">${c.an}</p></div></section>`}).join("");
 const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
 (()=>{const b=document.getElementById("mt"),R=document.documentElement;
 const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};

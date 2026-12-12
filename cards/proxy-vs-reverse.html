@@ -3,77 +3,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>프록시 vs 리버스 프록시</title>
 <style>
-:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--or:#ffdcb8;--g:#fff0a0;--rd:#e8567a}
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--o:#ffa04d}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
- linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
- radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
- radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 30px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
-.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
-.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
-.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
-.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
-.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
-.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
-.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
-.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
-.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
-.ds{font-size:17px;font-weight:700;line-height:1.5}
-.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub)}
-.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
-.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
-.fig{position:relative;margin-top:12px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
-.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
-.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
-body{max-width:780px}
-.c{margin-top:18px}
-.stage{position:relative;height:206px;margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:46px 0 62px}
-.zone{position:absolute;top:0;bottom:0;border:2px dashed rgba(31,42,90,.5);border-radius:16px 8px 18px 8px;background:color-mix(in srgb,var(--g) 30%,transparent)}
-.zone span{position:absolute;top:-12px;left:10px;font-size:14px;font-weight:800;color:var(--ink);background:#fff;border:1.5px solid var(--ink);padding:0 8px;border-radius:8px 4px 8px 4px;white-space:nowrap}
+h1{font-size:clamp(26px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:10px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin:6px 0 14px}
+.band{--g:var(--b);position:relative;margin-top:12px;padding:12px 12px 12px;border-radius:20px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl 4.6s ease-in-out infinite}
+.band.r{--g:var(--o);animation-duration:5.8s}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 40%,transparent)}}
+.bh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font:800 12px ui-monospace,Menlo,monospace;color:#0d0b24;background:var(--g);border-radius:99px;padding:3px 11px}
+.who{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--g);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:99px;padding:2px 9px}
+.stage{position:relative;height:140px;margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:30px}
+.zone{position:absolute;top:0;bottom:0;border:1.5px dashed color-mix(in srgb,var(--g) 70%,transparent);border-radius:16px;background:color-mix(in srgb,var(--g) 7%,transparent)}
+.zone span{position:absolute;top:-9px;left:10px;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--g);background:#120f38;padding:0 7px;border-radius:99px;white-space:nowrap}
 .f .zone{left:2px;width:calc(50% - 4px)}.r .zone{right:2px;width:calc(50% - 4px)}
-.nd{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%}
-.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px 6px 13px 7px/7px 13px 6px 12px;background:var(--c,var(--sk));border:2px solid var(--ink)}
-.ic svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.nd.px .ic{width:54px;height:54px;border-radius:50%;--c:var(--yl);animation:pg 3s ease-in-out infinite}
-@keyframes pg{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(-3deg)}}
+.nd{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;height:100%}
+.ic{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--c,var(--p)) 16%,#12104a);border:1.5px solid color-mix(in srgb,var(--c,var(--p)) 65%,transparent)}
+.ic svg{width:24px;height:24px;fill:none;stroke:var(--c,var(--p));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nd.px .ic{width:50px;height:50px;border-radius:50%;--c:var(--g);animation:pg 2.7s ease-in-out infinite}
+.r .nd.px .ic{animation-duration:3.4s}
+@keyframes pg{0%,100%{box-shadow:0 0 8px color-mix(in srgb,var(--g) 35%,transparent)}50%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 80%,transparent)}}
 .stack{display:flex;flex-direction:column;gap:4px;align-items:center}
-.stack .ic,.sv .ic{width:36px;height:26px;border-radius:9px 5px 9px 6px}.stack .ic svg,.sv .ic svg{width:18px;height:18px}
-.lbl{position:absolute;left:-6px;right:-6px;bottom:-54px;font-size:17px;font-weight:800;text-align:center;line-height:1.15}
-.nd.px .lbl{background:linear-gradient(transparent 45%,var(--yl) 45%)}
-.track{position:absolute;left:12.5%;width:75%;top:95px;height:0;border-top:2px dashed rgba(31,42,90,.55);z-index:1}
-.dot{position:absolute;top:-8px;left:0;width:15px;height:15px;margin:0 0 0 -7px;border-radius:50%;opacity:0;z-index:3;background:var(--rd);border:1.5px solid var(--ink)}
+.stack .ic{width:34px;height:26px;border-radius:9px}.stack .ic svg{width:17px;height:17px}
+.lb{position:absolute;left:0;right:0;bottom:-26px;font:700 11px ui-monospace,Menlo,monospace;color:#e8e2ff;text-align:center;line-height:1.25}
+.nd.px .lb{color:var(--g)}.nd.px .lb{white-space:nowrap}
+.track{position:absolute;left:12.5%;width:75%;top:55px;height:2px;background:repeating-linear-gradient(90deg,rgba(155,140,255,.4) 0 6px,transparent 6px 11px);z-index:1}
+
+.dot{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;opacity:0;z-index:3;background:var(--k);box-shadow:0 0 10px var(--k)}
 .f .dot{animation:df 6.4s linear infinite}
 .r .dot{animation:dr 8.6s linear infinite}
-@keyframes df{0%{left:0;opacity:0;background:#e8567a}4%{left:0;opacity:1}19%{left:33.3%;background:#e8567a}19.01%{background:#6fb0ee}50%{left:100%;opacity:1;background:#6fb0ee}54%{left:100%;opacity:1;background:#b79af0}77%{left:33.3%;background:#b79af0}77.01%{background:#6fb0ee}88%{left:0;opacity:1}90%{left:0;opacity:0}100%{left:0;opacity:0}}
-@keyframes dr{0%{left:0;opacity:0;background:#e8567a}4%{left:0;opacity:1}35%{left:66.6%;background:#e8567a}35.01%{background:#f5a04a}50%{left:100%;opacity:1;background:#f5a04a}54%{left:100%;opacity:1;background:#b79af0}65%{left:66.6%;background:#b79af0}65.01%{background:#f5a04a}88%{left:0;opacity:1}90%{left:0;opacity:0}100%{left:0;opacity:0}}
+@keyframes df{0%{left:0;opacity:0;background:#ff6fb5;box-shadow:0 0 10px #ff6fb5}4%{left:0;opacity:1}19%{left:33.3%;background:#ff6fb5;box-shadow:0 0 10px #ff6fb5}19.01%{background:#5b9dff;box-shadow:0 0 10px #5b9dff}50%{left:100%;opacity:1;background:#5b9dff}54%{left:100%;opacity:1;background:#c7a9ff;box-shadow:0 0 10px #c7a9ff}77%{left:33.3%;background:#c7a9ff;box-shadow:0 0 10px #c7a9ff}77.01%{background:#5b9dff;box-shadow:0 0 10px #5b9dff}88%{left:0;opacity:1}90%{left:0;opacity:0;background:#5b9dff}100%{left:0;opacity:0}}
+@keyframes dr{0%{left:0;opacity:0;background:#ff6fb5;box-shadow:0 0 10px #ff6fb5}4%{left:0;opacity:1}35%{left:66.6%;background:#ff6fb5;box-shadow:0 0 10px #ff6fb5}35.01%{background:#ffa04d;box-shadow:0 0 10px #ffa04d}50%{left:100%;opacity:1;background:#ffa04d}54%{left:100%;opacity:1;background:#c7a9ff;box-shadow:0 0 10px #c7a9ff}65%{left:66.6%;background:#c7a9ff;box-shadow:0 0 10px #c7a9ff}65.01%{background:#ffa04d;box-shadow:0 0 10px #ffa04d}88%{left:0;opacity:1}90%{left:0;opacity:0;background:#ffa04d}100%{left:0;opacity:0}}
 .sv{display:flex;flex-direction:column;gap:4px;align-items:center}
+.sv .ic{width:34px;height:26px;border-radius:9px;--c:#c7a9ff}.sv .ic svg{width:17px;height:17px}
 .r .sv .ic{animation:sl 25.8s ease-in-out infinite}
 .r .sv .ic:nth-child(2){animation-name:s2}.r .sv .ic:nth-child(3){animation-name:s3}
-@keyframes sl{0%,12%,27%,100%{background:var(--sk);transform:none}16%,23%{background:var(--yl);transform:rotate(-4deg)}}
-@keyframes s2{0%,45%,60%,100%{background:var(--sk);transform:none}49%,56%{background:var(--yl);transform:rotate(-4deg)}}
-@keyframes s3{0%,78%,93%,100%{background:var(--sk);transform:none}82%,89%{background:var(--yl);transform:rotate(-4deg)}}
-.bub{position:absolute;top:2px;z-index:4;max-width:50%;font-size:17px;font-weight:800;line-height:1.25;background:#fff;border:2px solid var(--ink);border-radius:12px 6px 12px 7px;padding:2px 8px;opacity:0}
+@keyframes sl{0%,12%,27%,100%{box-shadow:none}16%,23%{box-shadow:0 0 14px #ffa04d;border-color:#ffa04d}}
+@keyframes s2{0%,45%,60%,100%{box-shadow:none}49%,56%{box-shadow:0 0 14px #ffa04d;border-color:#ffa04d}}
+@keyframes s3{0%,78%,93%,100%{box-shadow:none}82%,89%{box-shadow:0 0 14px #ffa04d;border-color:#ffa04d}}
+.bub{position:absolute;top:8px;z-index:4;max-width:46%;font:700 11px/1.3 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff;background:#2a1f6e;border:1px solid var(--g);border-radius:10px;padding:4px 8px;opacity:0}
 .f .bub{right:6px;text-align:right;animation:bf 6.4s linear infinite}
 .r .bub{left:6px;animation:br 8.6s linear infinite}
 @keyframes bf{0%,48%{opacity:0;transform:translateY(4px)}52%,66%{opacity:1;transform:none}72%,100%{opacity:0}}
 @keyframes br{0%,86%{opacity:0;transform:translateY(4px)}89%,99%{opacity:1;transform:none}100%{opacity:0}}
-.bub b{background:linear-gradient(transparent 50%,var(--pk) 50%)}
-.row{display:flex;gap:10px;align-items:baseline;margin-top:12px}
-.row .lb{flex:none;margin:0}
-.row p{font-size:20px;font-weight:700;line-height:1.5}.row p b{background:linear-gradient(transparent 55%,var(--g) 55%)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:18px;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;padding:1px 10px}
+.bub b{color:var(--g)}
+.row{display:flex;gap:8px;align-items:baseline;margin-top:7px;font-size:12.5px;line-height:1.45}
+.row .t{flex:none;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--g);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:99px;padding:1px 8px}
+.row p{color:#d9d2ff;font-weight:500}.row p b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font:600 11px ui-monospace,Menlo,monospace;color:#efeaff;background:color-mix(in srgb,var(--g) 14%,#12104a);border:1px solid color-mix(in srgb,var(--g) 40%,transparent);border-radius:99px;padding:1px 9px}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:14px}
+.cap b{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 html[data-mo=off] .dot{opacity:1;left:50%}
 html[data-mo=off] .bub{opacity:1}
-@media(max-width:520px){body{padding:48px 10px 28px}.lead{font-size:17px}.cap{font-size:18px}.row{flex-wrap:wrap;gap:4px}.bub{font-size:14px;max-width:54%}.lbl{font-size:15px}.c{padding:14px 12px}}
-.nd.px .lbl{left:0;right:0}
+@media(max-width:520px){body{padding:44px 10px 24px}.lead{font-size:13px}.lb{font-size:10px}.ic{width:38px;height:38px}.nd.px .ic{width:44px;height:44px}.row{font-size:12px;flex-wrap:wrap;gap:4px}.bub{font-size:10.5px;max-width:52%}.zone span{font-size:9.5px;left:6px}.band{padding:11px 9px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -82,42 +74,42 @@ html[data-mo=off] .bub{opacity:1}
 <symbol id="cl" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 4.8 4.8 0 0 1 17 18z"/></symbol>
 <symbol id="sv" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol>
 </defs></svg>
-<h1><span class="hl" style="--g:var(--sk)">프록시 vs 리버스 프록시</span></h1>
+<h1><em>프록시 vs 리버스 프록시</em></h1>
 <p class="lead">둘 다 중간에서 대신 전달하는데, <b>누구 편이냐</b>가 달라요</p>
 
-<section class="c f" style="--g:var(--sk)" aria-label="포워드 프록시">
- <div class="hd"><span class="no">1</span><h2><span class="hl">포워드 프록시</span></h2><span class="pl">클라이언트 편</span></div>
- <div class="fig"><div class="stage" role="img" aria-label="여러 클라이언트의 요청이 프록시를 거쳐 인터넷의 서버로 가고, 서버에는 클라이언트가 아니라 프록시가 보이는 애니메이션">
+<section class="band f" aria-label="포워드 프록시">
+ <div class="bh"><span class="pill">포워드 프록시</span><span class="who">클라이언트 편</span></div>
+ <div class="stage" role="img" aria-label="여러 클라이언트의 요청이 프록시를 거쳐 인터넷의 서버로 가고, 서버에는 클라이언트가 아니라 프록시가 보이는 애니메이션">
   <div class="zone"><span>클라이언트 쪽</span></div>
   <div class="track"><i class="dot"></i></div>
-  <div class="nd"><div class="stack"><div class="ic" style="--c:var(--pk)"><svg><use href="#pc"/></svg></div><div class="ic" style="--c:var(--pk)"><svg><use href="#pc"/></svg></div><div class="ic" style="--c:var(--pk)"><svg><use href="#pc"/></svg></div></div><div class="lbl">클라이언트</div></div>
-  <div class="nd px"><div class="ic"><svg><use href="#sh"/></svg></div><div class="lbl">프록시</div></div>
-  <div class="nd"><div class="ic" style="--c:var(--gr)"><svg><use href="#cl"/></svg></div><div class="lbl">인터넷</div></div>
-  <div class="nd"><div class="ic" style="--c:var(--lv)"><svg><use href="#sv"/></svg></div><div class="lbl">서버</div></div>
+  <div class="nd"><div class="stack"><div class="ic" style="--c:#ff6fb5"><svg><use href="#pc"/></svg></div><div class="ic" style="--c:#ff6fb5"><svg><use href="#pc"/></svg></div><div class="ic" style="--c:#ff6fb5"><svg><use href="#pc"/></svg></div></div><div class="lb">클라이언트</div></div>
+  <div class="nd px"><div class="ic"><svg><use href="#sh"/></svg></div><div class="lb">프록시</div></div>
+  <div class="nd"><div class="ic" style="--c:#5ee6a0"><svg><use href="#cl"/></svg></div><div class="lb">인터넷</div></div>
+  <div class="nd"><div class="ic" style="--c:#c7a9ff"><svg><use href="#sv"/></svg></div><div class="lb">서버</div></div>
   <div class="bub">서버 눈엔 <b>프록시</b>만 보여요</div>
- </div></div>
- <div class="row"><span class="lb u">쉬운 비유</span><p>심부름꾼이 <b>대신 주문</b>해 줘요. 가게는 주문자 얼굴을 몰라요.</p></div>
- <div class="row"><span class="lb k">용도</span><div class="chips"><span>필터링</span><span>캐싱</span><span>접근 제어</span></div></div>
+ </div>
+ <div class="row"><span class="t">비유</span><p>심부름꾼이 <b>대신 주문</b>해 줘요. 가게는 주문자 얼굴을 몰라요.</p></div>
+ <div class="row"><span class="t">용도</span><div class="chips"><span>필터링</span><span>캐싱</span><span>접근 제어</span></div></div>
 </section>
 
-<section class="c r" style="--g:var(--or)" aria-label="리버스 프록시">
- <div class="hd"><span class="no">2</span><h2><span class="hl">리버스 프록시</span></h2><span class="pl">서버 편</span></div>
- <div class="fig"><div class="stage" role="img" aria-label="클라이언트의 요청이 인터넷을 지나 리버스 프록시에 닿고, 프록시가 서버 여러 대 중 하나로 보내며, 클라이언트에는 서버가 아니라 프록시가 보이는 애니메이션">
+<section class="band r" aria-label="리버스 프록시">
+ <div class="bh"><span class="pill">리버스 프록시</span><span class="who">서버 편</span></div>
+ <div class="stage" role="img" aria-label="클라이언트의 요청이 인터넷을 지나 리버스 프록시에 닿고, 프록시가 서버 여러 대 중 하나로 보내며, 클라이언트에는 서버가 아니라 프록시가 보이는 애니메이션">
   <div class="zone"><span>서버 쪽</span></div>
   <div class="track"><i class="dot"></i></div>
-  <div class="nd"><div class="ic" style="--c:var(--pk)"><svg><use href="#pc"/></svg></div><div class="lbl">클라이언트</div></div>
-  <div class="nd"><div class="ic" style="--c:var(--gr)"><svg><use href="#cl"/></svg></div><div class="lbl">인터넷</div></div>
-  <div class="nd px"><div class="ic"><svg><use href="#sh"/></svg></div><div class="lbl">리버스 프록시</div></div>
-  <div class="nd"><div class="sv"><div class="ic"><svg><use href="#sv"/></svg></div><div class="ic"><svg><use href="#sv"/></svg></div><div class="ic"><svg><use href="#sv"/></svg></div></div><div class="lbl">서버 풀</div></div>
+  <div class="nd"><div class="ic" style="--c:#ff6fb5"><svg><use href="#pc"/></svg></div><div class="lb">클라이언트</div></div>
+  <div class="nd"><div class="ic" style="--c:#5ee6a0"><svg><use href="#cl"/></svg></div><div class="lb">인터넷</div></div>
+  <div class="nd px"><div class="ic"><svg><use href="#sh"/></svg></div><div class="lb">리버스 프록시</div></div>
+  <div class="nd"><div class="sv"><div class="ic"><svg><use href="#sv"/></svg></div><div class="ic"><svg><use href="#sv"/></svg></div><div class="ic"><svg><use href="#sv"/></svg></div></div><div class="lb">서버 풀</div></div>
   <div class="bub">클라이언트 눈엔 <b>프록시</b>만 보여요</div>
- </div></div>
- <div class="row"><span class="lb u">쉬운 비유</span><p>식당 <b>안내 데스크</b>가 손님을 주방에 연결해 줘요. 손님은 주방을 못 봐요.</p></div>
- <div class="row"><span class="lb k">용도</span><div class="chips"><span>로드밸런싱</span><span>TLS 종료</span><span>캐싱</span><span>보안</span></div></div>
+ </div>
+ <div class="row"><span class="t">비유</span><p>식당 <b>안내 데스크</b>가 손님을 주방에 연결해 줘요. 손님은 주방을 못 봐요.</p></div>
+ <div class="row"><span class="t">용도</span><div class="chips"><span>로드밸런싱</span><span>TLS 종료</span><span>캐싱</span><span>보안</span></div></div>
 </section>
 <p class="cap">프록시가 <b>누구 앞에 서 있나</b>로 이름이 갈려요</p>
 <script>
-(()=>{const b=document.getElementById("mt"),H=document.documentElement;
-const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
-b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})()
 </script>
 </body></html>

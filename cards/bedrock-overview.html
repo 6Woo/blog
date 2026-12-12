@@ -3,173 +3,155 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Amazon Bedrock 한눈에</title>
 <style>
-:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
- linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
- radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
- radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g,var(--yl)) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:10px}
-.lead{text-align:center;font-size:20px;font-weight:700;color:var(--sub);margin:8px 0 22px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
-.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
-.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
-.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
-.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
-.pl{margin-left:auto;font-size:16px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
-.lb{display:inline-block;font-size:15px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
-.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
-.ds{font-size:20px;font-weight:700;line-height:1.45;min-height:calc(1.45em*2)}
-.an{font-size:19px;font-weight:600;line-height:1.45;color:var(--sub);min-height:calc(1.45em*2)}
-.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
-.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
-.st{position:relative;height:184px;margin-top:12px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
-.pill{display:inline-block;font-size:17px;font-weight:800;color:var(--ink);background:var(--g);border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:0 9px;white-space:nowrap}
-.pill.cd{font:700 13px var(--mono)}
-@keyframes rp{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) scale(1.04)}75%{transform:rotate(1.5deg)}}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c{--g:#9b8cff;--d:4.4s;--o:0s;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl var(--d) ease-in-out var(--o) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.st{position:relative;height:132px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{display:block;width:100%;height:100%}
+.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+
+.st{height:156px}
+.row{display:grid;align-items:center;gap:8px;min-width:0}
+.pill{font-size:10.5px}
+.dim{color:#8d86c4}
 /* 01 */
-.s1{display:grid;grid-template-columns:60px 26px 50px 26px minmax(0,1fr);align-items:center;gap:2px;height:100%;padding:10px}
-.nd{border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;background:var(--sk);padding:12px 2px;text-align:center;font-size:17px;font-weight:800;animation:rp 4s ease-in-out infinite}
-.nd.api{background:var(--pk);animation-delay:-1.3s}
-.ar{position:relative;height:22px}
-.ar::before{content:"";position:absolute;left:0;right:4px;top:50%;margin-top:-1.5px;border-top:3px solid var(--ink);border-radius:2px}
-.ar::after{content:"";position:absolute;right:2px;top:50%;width:10px;height:10px;margin-top:-6px;border:solid var(--ink);border-width:3px 3px 0 0;border-radius:2px;transform:rotate(45deg)}
-.ar i{position:absolute;top:50%;left:20%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#e8567a;border:1.5px solid var(--ink);animation:mv 2.2s linear infinite}
-@keyframes mv{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
-.ms{display:grid;gap:8px;min-width:0}
-.ms div{border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;padding:6px 8px;font-size:17px;font-weight:800;background:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:rp var(--t) ease-in-out infinite}
+.s1{display:grid;grid-template-columns:58px 22px 52px 22px minmax(0,1fr);align-items:center;gap:4px;height:100%;padding:12px}
+.nd{border-radius:12px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 13%,#100e38);padding:10px 4px;text-align:center;font:800 11.5px ui-monospace,Menlo,monospace;color:#fff;animation:rp 4s ease-in-out infinite}
+.nd.api{border-color:#ff6fb5;background:color-mix(in srgb,#ff6fb5 16%,#100e38);animation-delay:-1.3s}
+.ms{display:grid;gap:7px;min-width:0}
+.ms div{border-radius:10px;border:1.5px solid var(--c);padding:7px 8px;font:700 11px ui-monospace,Menlo,monospace;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#100e38);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:ch2 var(--t) ease-in-out infinite}
+@keyframes ch2{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent);color:#fff}}
 /* 02 */
 .s2{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;height:100%;padding:10px 12px}
-.row{display:grid;align-items:center;gap:8px;min-width:0}
-.s2 .row{grid-template-columns:104px minmax(0,1fr)}
+.s2 .row{grid-template-columns:96px minmax(0,1fr)}
 .bars{display:flex;gap:6px;align-items:center}
-.bars i{display:block;height:16px;border:2px solid var(--ink);border-radius:6px 3px 6px 4px;background:var(--c);animation:wg 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
-@keyframes wg{0%,100%{transform:scaleY(.7)}50%{transform:scaleY(1.25)}}
-.bars.eq i{width:30px;background:var(--sk)}
-.tok{display:flex;gap:6px;font-size:19px;font-weight:800}
-.tok span{opacity:.3;animation:tk 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*.5s)}
-@keyframes tk{0%{opacity:.15;transform:translateY(4px)}12%,75%{opacity:1;transform:none}90%,100%{opacity:.3}}
+.bars i{display:block;height:12px;border-radius:4px;background:var(--c);opacity:.85;animation:wg 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
+@keyframes wg{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1.2)}}
+.bars.eq i{width:30px;background:#5b9dff}
+.tok{display:flex;gap:5px;font:700 12px ui-monospace,Menlo,monospace;color:#e9fff3}
+.tok span{opacity:0;animation:tk 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*.5s)}
+@keyframes tk{0%{opacity:0;transform:translateY(4px)}8%,70%{opacity:1;transform:none}85%,100%{opacity:0}}
 /* 03 */
 .s3{display:grid;grid-template-rows:1fr 1fr;gap:8px;height:100%;padding:12px}
 .ln{display:grid;grid-template-rows:auto 1fr;gap:6px;min-width:0}
-.ln .tp{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
-.ln .tp small{font-size:17px;font-weight:700;color:var(--sub)}
-.road{position:relative;height:26px;border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;background:#fff;overflow:hidden}
-.road::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(31,42,90,.35)}
-.car{position:absolute;top:4px;left:30%;width:28px;height:14px;border:2px solid var(--ink);border-radius:6px 3px 6px 4px;background:var(--c);z-index:1;animation:cr var(--t) linear infinite;animation-delay:-1.2s}
-@keyframes cr{0%{left:-32px}100%{left:100%}}
-.rsv{position:absolute;inset:0;border:2px dashed var(--ink);border-radius:8px;background:var(--c);opacity:.7;animation:rsv 3s ease-in-out infinite}
-@keyframes rsv{0%,100%{opacity:.45}50%{opacity:.85}}
-.mtr{position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--c);opacity:.8;animation:mf 5s ease-in-out infinite alternate}
-@keyframes mf{0%{width:6%}100%{width:96%}}
+.ln .tp{display:flex;align-items:center;gap:8px;min-width:0}
+.ln .tp small{font-size:11px;font-weight:600;color:#b9b2e6;white-space:nowrap}
+.road{position:relative;height:18px;border-radius:9px;background:#14123e;border:1px solid rgba(155,140,255,.25);overflow:hidden}
+.road::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 6px,transparent 6px 12px)}
+.car{position:absolute;top:3px;left:0;width:26px;height:10px;border-radius:5px;background:var(--c);box-shadow:0 0 8px var(--c);z-index:1;animation:cr var(--t) linear infinite}
+@keyframes cr{0%{left:-30px}100%{left:100%}}
+.rsv{position:absolute;inset:0;border:1.5px dashed var(--c);border-radius:9px;background:color-mix(in srgb,var(--c) 14%,transparent);animation:rsv 3s ease-in-out infinite}
+@keyframes rsv{0%,100%{opacity:.6}50%{opacity:1}}
+.mtr{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 45%,transparent));animation:mf 5s ease-in-out infinite}
+@keyframes mf{0%{width:4%}35%{width:30%}60%{width:22%}100%{width:96%}}
 /* 04 */
 .s4{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;height:100%;padding:10px 12px}
-.s4 .row{grid-template-columns:112px 40px minmax(0,1fr)}
-.s4 p{font-size:17px;font-weight:700;line-height:1.25}
-.mb{position:relative;width:38px;height:30px;border:2px solid var(--ink);border-radius:9px 5px 10px 6px/6px 10px 5px 9px;background:var(--c);overflow:hidden}
-.mb.a::after{content:"";position:absolute;top:10px;left:8px;width:13px;height:8px;border:1.5px solid var(--ink);border-radius:2px;background:#fff;animation:sl 2.8s ease-in-out infinite}
-@keyframes sl{0%{left:-14px}60%,100%{left:40px}}
+.s4 .row{grid-template-columns:100px 40px minmax(0,1fr)}
+.s4 p{font-size:11.5px;font-weight:600;color:#d9d0ff;line-height:1.3}
+.mb{position:relative;width:36px;height:28px;border-radius:8px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 15%,#100e38);overflow:hidden}
+.mb.a::after{content:"";position:absolute;top:10px;left:-14px;width:12px;height:7px;border-radius:2px;background:#fff;animation:sl 2.8s ease-in-out infinite}
+@keyframes sl{0%{left:-14px;opacity:0}30%{opacity:1}60%,100%{left:40px;opacity:0}}
 .mb.b{animation:hu 4s ease-in-out infinite}
-@keyframes hu{0%,100%{background:var(--bg)}50%{background:var(--pk)}}
-.mb.c::before{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--gr);border-top:2px solid var(--ink);animation:gr 4.4s ease-in-out infinite alternate}
-@keyframes gr{0%{height:12%}100%{height:90%}}
+@keyframes hu{0%,100%{background:color-mix(in srgb,#ff6fb5 15%,#100e38);box-shadow:0 0 0 transparent}50%{background:color-mix(in srgb,#ff6fb5 70%,#100e38);box-shadow:0 0 12px #ff6fb5}}
+.mb.c::before{content:"";position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#4ee08f,#9be8c0);animation:gr 4.4s ease-in-out infinite}
+@keyframes gr{0%{height:12%}80%,100%{height:90%}}
 /* 05 */
-.s5{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:8px;height:100%;padding:8px 10px}
+.s5{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:10px;height:100%;padding:8px 12px}
 .orb{position:relative;width:132px;height:132px}
-.core{position:absolute;left:36px;top:36px;width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);background:var(--yl);display:grid;place-items:center;font-size:16px;font-weight:800;text-align:center;line-height:1.1;animation:rp 3.6s ease-in-out infinite}
-.ring{position:absolute;inset:4px;border-radius:50%;border:2px dashed rgba(31,42,90,.45);animation:rot 14s linear infinite}
-.ring b{position:absolute;left:50%;top:50%;margin:-12px 0 0 -22px;width:44px;height:24px;border:2px solid var(--ink);border-radius:9px 5px 10px 6px/6px 10px 5px 9px;display:grid;place-items:center;font-size:16px;font-weight:800;background:var(--c);transform:rotate(var(--a)) translateY(-58px) rotate(calc(var(--a)*-1));animation:ct 14s linear infinite}
+.core{position:absolute;left:36px;top:36px;width:60px;height:60px;border-radius:50%;border:1.5px solid var(--g);background:radial-gradient(circle,color-mix(in srgb,var(--g) 40%,#100e38),#100e38);display:grid;place-items:center;font:800 10.5px ui-monospace,Menlo,monospace;color:#fff;text-align:center;line-height:1.2;animation:rp 3.6s ease-in-out infinite}
+.ring{position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(155,140,255,.4);animation:rot 14s linear infinite}
+.ring b{position:absolute;left:50%;top:50%;margin:-11px 0 0 -21px;width:42px;height:22px;border-radius:11px;display:grid;place-items:center;font:700 10px ui-monospace,Menlo,monospace;background:#14123e;border:1.5px solid var(--c);color:var(--c);transform:rotate(var(--a)) translateY(-60px) rotate(calc(var(--a)*-1));animation:ct 14s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-@keyframes ct{to{transform:rotate(calc(var(--a) + 0deg)) translateY(-58px) rotate(calc(var(--a)*-1 - 360deg))}}
-.ex{display:grid;gap:8px;min-width:0}
-.ex div{font-size:17px;font-weight:700;line-height:1.25}
-.ex .pill{margin-right:5px;font-size:15px;padding:0 6px}
+@keyframes ct{to{transform:rotate(calc(var(--a) + 0deg)) translateY(-60px) rotate(calc(var(--a)*-1 - 360deg))}}
+.ex{display:grid;gap:9px;min-width:0}
+.ex div{font-size:11.5px;font-weight:600;color:#d9d0ff;line-height:1.3}
+.ex .pill{margin-right:5px;font-size:10px;padding:1px 7px}
 /* 06 */
-.s6{display:grid;grid-template-rows:auto auto 1fr;gap:10px;height:100%;padding:12px;align-content:center}
+.s6{display:grid;grid-template-rows:auto auto 1fr;gap:9px;height:100%;padding:12px;align-content:center}
 .rg{display:flex;gap:6px;flex-wrap:wrap}
-.sw{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800}
-.tg2{position:relative;width:48px;height:26px;border:2px solid var(--ink);border-radius:13px;background:#fff;animation:tgb 6s ease-in-out infinite}
-.tg2::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;background:#fff;animation:tgk 6s ease-in-out infinite}
+.sw{display:flex;align-items:center;gap:10px;font:700 11px ui-monospace,Menlo,monospace;color:var(--sub)}
+.tg2{position:relative;width:44px;height:22px;border-radius:11px;border:1.5px solid var(--g);background:#14123e;animation:tgb 6s ease-in-out infinite}
+.tg2::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;animation:tgk 6s ease-in-out infinite}
 @keyframes tgk{0%,18%{transform:translateX(0)}28%,88%{transform:translateX(22px)}100%{transform:translateX(0)}}
-@keyframes tgb{0%,18%{background:#fff}28%,88%{background:var(--gr)}100%{background:#fff}}
+@keyframes tgb{0%,18%{background:#14123e}28%,88%{background:color-mix(in srgb,var(--g) 55%,#14123e)}100%{background:#14123e}}
 .mc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.mc div{position:relative;height:44px;border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;overflow:hidden;font-size:17px;font-weight:800;text-align:center}
-.mc span{position:absolute;inset:0;display:grid;place-items:center;padding:0 2px;line-height:1.1}
-.mc .lo{color:var(--sub);background:#e4e4e4;animation:lo 6s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
-.mc .op{background:var(--gr);opacity:0;animation:op 6s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
+.mc div{position:relative;height:42px;border-radius:10px;border:1.5px solid var(--g);overflow:hidden;font:700 10.5px ui-monospace,Menlo,monospace;text-align:center}
+.mc span{position:absolute;inset:0;display:grid;place-items:center;padding:0 2px;line-height:1.2}
+.mc .lo{color:#8d86c4;background:#14123e;animation:lo 6s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
+.mc .op{color:#fff;background:color-mix(in srgb,var(--g) 30%,#100e38);opacity:0;animation:op 6s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
 @keyframes lo{0%,32%{opacity:1}38%,86%{opacity:0}94%,100%{opacity:1}}
 @keyframes op{0%,32%{opacity:0}38%,86%{opacity:1}94%,100%{opacity:0}}
-.cap{text-align:center;font-size:22px;font-weight:800;line-height:1.5;margin-top:24px}
-.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
-
-@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.ds,.an{min-height:0}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}
-.s1{grid-template-columns:54px 16px 44px 16px minmax(0,1fr);padding:8px}.nd{font-size:17px}.ms div{font-size:15px;padding:6px 5px}.s5{grid-template-columns:132px minmax(0,1fr)}}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}.ds,.an{min-height:0}
+.s1{grid-template-columns:54px 16px 46px 16px minmax(0,1fr);padding:10px}.nd{font-size:10.5px}.ms div{font-size:10.5px;padding:7px 6px}}
+@keyframes mvv{}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<h1><span class="hl">Amazon Bedrock 한눈에</span></h1>
+<h1><em>Amazon Bedrock 한눈에</em></h1>
 <p class="lead">모델을 API 하나로 빌려 쓰기</p>
 
 <div class="grid">
- <section class="c" style="--g:var(--sk);--d:4.4s;--o:-0.8s">
-  <div class="hd"><span class="no">1</span><h2><span class="hl">Bedrock 이란</span></h2><span class="pl">모델 뷔페</span></div>
-  <span class="lb k">핵심 포인트</span>
+ <section class="c" style="--g:#5b9dff;--d:4.4s;--o:-0.8s">
+  <div class="hd"><span class="no mono">01</span><h2>Bedrock 이란</h2><span class="pl">모델 뷔페</span></div>
   <p class="ds">여러 회사의 AI 모델을 내 서버 없이, AWS 가 관리하는 API 로 불러 써요.</p>
-  <hr class="sep"><span class="lb u">쉬운 비유</span>
-  <p class="an">한 곳에서 골라 먹는 <b>모델 뷔페</b>, 접시만 들고 가면 돼요</p>
+  <p class="an">비유: 한 곳에서 골라 먹는 <b>모델 뷔페</b>, 접시만 들고 가면 돼요</p>
   <div class="st" role="img" aria-label="내 앱이 Bedrock API 를 거쳐 여러 회사의 모델을 골라 쓰는 그림"><div class="s1"><div class="nd">내 앱</div><div class="ar"><i></i></div><div class="nd api">API</div><div class="ar"><i style="animation-delay:-.9s"></i></div>
- <div class="ms"><div style="--c:var(--sk);--t:3.1s">회사 A 의 모델</div><div style="--c:var(--pk);--t:3.9s">회사 B 의 모델</div><div style="--c:var(--yl);--t:3.5s">회사 C 의 모델</div></div></div></div>
+ <div class="ms"><div style="--c:#5b9dff;--t:3.1s">회사 A 의 모델</div><div style="--c:#ff6fb5;--t:3.9s">회사 B 의 모델</div><div style="--c:#ffd45e;--t:3.5s">회사 C 의 모델</div></div></div></div>
  </section>
- <section class="c" style="--g:var(--pk);--d:5.2s;--o:-2s">
-  <div class="hd"><span class="no">2</span><h2><span class="hl">호출 방식</span></h2><span class="pl">InvokeModel · Converse</span></div>
-  <span class="lb k">핵심 포인트</span>
+ <section class="c" style="--g:#ff6fb5;--d:5.2s;--o:-2s">
+  <div class="hd"><span class="no mono">02</span><h2>호출 방식</h2><span class="pl">InvokeModel · Converse</span></div>
   <p class="ds">InvokeModel 은 모델마다 요청 모양이 달라요. Converse 는 하나의 모양으로 여러 모델을 불러요.</p>
-  <hr class="sep"><span class="lb u">쉬운 비유</span>
-  <p class="an">나라마다 다른 콘센트 vs <b>멀티 어댑터</b> 하나</p>
-  <div class="st" role="img" aria-label="InvokeModel 은 들쭉날쭉한 요청 모양, Converse 는 같은 모양, 스트리밍은 글자가 조금씩 나오는 그림"><div class="s2"><div class="row"><span class="pill cd">InvokeModel</span><div class="bars" style="--c:var(--pk)"><i style="--i:0;width:44px"></i><i style="--i:1;width:20px"></i><i style="--i:2;width:36px"></i></div></div>
- <div class="row"><span class="pill cd" style="--g:var(--sk)">Converse</span><div class="bars eq"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div></div>
- <div class="row"><span class="pill" style="--g:var(--gr)">스트리밍</span><div class="tok"><span style="--i:0">조금씩</span><span style="--i:1">먼저</span><span style="--i:2">도착해요</span></div></div></div></div>
+  <p class="an">비유: 나라마다 다른 콘센트 vs <b>멀티 어댑터</b> 하나</p>
+  <div class="st" role="img" aria-label="InvokeModel 은 들쭉날쭉한 요청 모양, Converse 는 같은 모양, 스트리밍은 글자가 조금씩 나오는 그림"><div class="s2"><div class="row"><span class="pill">InvokeModel</span><div class="bars" style="--c:#ff6fb5"><i style="--i:0;width:44px"></i><i style="--i:1;width:20px"></i><i style="--i:2;width:36px"></i></div></div>
+ <div class="row"><span class="pill" style="--g:#5b9dff">Converse</span><div class="bars eq"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div></div>
+ <div class="row"><span class="pill" style="--g:#4ee08f">스트리밍</span><div class="tok"><span style="--i:0">조금씩</span><span style="--i:1">먼저</span><span style="--i:2">도착해요</span></div></div></div></div>
  </section>
- <section class="c" style="--g:var(--yl);--d:4.8s;--o:-3s">
-  <div class="hd"><span class="no">3</span><h2><span class="hl">과금 · 처리량</span></h2><span class="pl">쓴 만큼 vs 예약</span></div>
-  <span class="lb k">핵심 포인트</span>
+ <section class="c" style="--g:#ffd45e;--d:4.8s;--o:-3s">
+  <div class="hd"><span class="no mono">03</span><h2>과금 · 처리량</h2><span class="pl">쓴 만큼 vs 예약</span></div>
   <p class="ds">온디맨드는 쓴 만큼 내요. 프로비저닝 처리량은 처리 용량을 미리 예약해 둬요.</p>
-  <hr class="sep"><span class="lb u">쉬운 비유</span>
-  <p class="an">부를 때만 타는 <b>택시</b> vs 내 자리가 있는 <b>월정액 기사</b></p>
-  <div class="st" role="img" aria-label="택시처럼 쓴 만큼 미터가 오르는 줄과 월정액 기사처럼 예약된 자리가 있는 줄 그림"><div class="s3"><div class="ln" style="--c:var(--yl)"><div class="tp"><span class="pill">온디맨드</span><small>쓴 만큼 미터가 올라요</small></div><div class="road"><div class="mtr"></div><div class="car" style="--t:3.4s"></div></div></div>
- <div class="ln" style="--c:var(--gr)"><div class="tp"><span class="pill" style="--g:var(--gr)">프로비저닝</span><small>내 자리를 미리 잡아 둬요</small></div><div class="road"><div class="rsv"></div><div class="car" style="--t:2.6s"></div></div></div></div></div>
+  <p class="an">비유: 부를 때만 타는 <b>택시</b> vs 내 자리가 있는 <b>월정액 기사</b></p>
+  <div class="st" role="img" aria-label="택시처럼 쓴 만큼 미터가 오르는 줄과 월정액 기사처럼 예약된 자리가 있는 줄 그림"><div class="s3"><div class="ln" style="--c:#ffd45e"><div class="tp"><span class="pill">온디맨드</span><small>쓴 만큼 미터가 올라요</small></div><div class="road"><div class="mtr"></div><div class="car" style="--t:3.4s"></div></div></div>
+ <div class="ln" style="--c:#4ee08f"><div class="tp"><span class="pill" style="--g:#4ee08f">프로비저닝</span><small>내 자리를 미리 잡아 둬요</small></div><div class="road"><div class="rsv"></div><div class="car" style="--t:2.6s"></div></div></div></div></div>
  </section>
- <section class="c" style="--g:var(--gr);--d:5.6s;--o:-1.5s">
-  <div class="hd"><span class="no">4</span><h2><span class="hl">모델 커스터마이징</span></h2><span class="pl">튜닝 vs 프롬프트</span></div>
-  <span class="lb k">핵심 포인트</span>
+ <section class="c" style="--g:#4ee08f;--d:5.6s;--o:-1.5s">
+  <div class="hd"><span class="no mono">04</span><h2>모델 커스터마이징</h2><span class="pl">튜닝 vs 프롬프트</span></div>
   <p class="ds">프롬프트만 바꾸면 모델은 그대로예요. 파인튜닝·지속 사전학습은 모델 자체를 더 학습시켜요.</p>
-  <hr class="sep"><span class="lb u">쉬운 비유</span>
-  <p class="an">메모 쪽지 건네기 vs <b>직무 교육</b> 보내기</p>
-  <div class="st" role="img" aria-label="프롬프트는 쪽지만 전달하고 모델은 그대로, 파인튜닝은 모델이 변하고, 지속 사전학습은 모델이 점점 채워지는 그림"><div class="s4"><div class="row"><span class="pill" style="--g:var(--yl)">프롬프트</span><div class="mb a" style="--c:var(--yl)"></div><p>모델은 그대로, 지시만 바꿔요</p></div>
- <div class="row"><span class="pill" style="--g:var(--pk)">파인튜닝</span><div class="mb b" style="--c:var(--pk)"></div><p>내 예시 데이터로 추가 학습해요</p></div>
- <div class="row"><span class="pill" style="--g:var(--gr)">지속 사전학습</span><div class="mb c" style="--c:var(--gr)"></div><p>내 분야 글을 더 읽혀 지식을 보태요</p></div></div></div>
+  <p class="an">비유: 메모 쪽지 건네기 vs <b>직무 교육</b> 보내기</p>
+  <div class="st" role="img" aria-label="프롬프트는 쪽지만 전달하고 모델은 그대로, 파인튜닝은 모델이 변하고, 지속 사전학습은 모델이 점점 채워지는 그림"><div class="s4"><div class="row"><span class="pill" style="--g:#ffd45e">프롬프트</span><div class="mb a" style="--c:#ffd45e"></div><p>모델은 그대로, 지시만 바꿔요</p></div>
+ <div class="row"><span class="pill" style="--g:#ff6fb5">파인튜닝</span><div class="mb b" style="--c:#ff6fb5"></div><p>내 예시 데이터로 추가 학습해요</p></div>
+ <div class="row"><span class="pill" style="--g:#4ee08f">지속 사전학습</span><div class="mb c" style="--c:#4ee08f"></div><p>내 분야 글을 더 읽혀 지식을 보태요</p></div></div></div>
  </section>
- <section class="c" style="--g:var(--lv);--d:5s;--o:-2.6s">
-  <div class="hd"><span class="no">5</span><h2><span class="hl">데이터 보호</span></h2><span class="pl">AWS 설명 기준</span></div>
-  <span class="lb k">핵심 포인트</span>
+ <section class="c" style="--g:#9b8cff;--d:5s;--o:-2.6s">
+  <div class="hd"><span class="no mono">05</span><h2>데이터 보호</h2><span class="pl">AWS 설명 기준</span></div>
   <p class="ds">내 프롬프트와 데이터는 기반 모델 학습에 쓰이지 않는다고 AWS 는 설명해요.</p>
-  <hr class="sep"><span class="lb u">쉬운 비유</span>
-  <p class="an">내 물건은 <b>잠금 보관함</b>에, 열쇠는 내가</p>
-  <div class="st" role="img" aria-label="내 데이터를 가운데 두고 IAM, VPC, KMS 가 둘레를 도는 그림"><div class="s5"><div class="orb"><div class="core">내<br>데이터</div><div class="ring"><b style="--a:0deg;--c:var(--sk)">IAM</b><b style="--a:120deg;--c:var(--pk)">VPC</b><b style="--a:240deg;--c:var(--yl)">KMS</b></div></div>
- <div class="ex"><div><span class="pill" style="--g:var(--sk)">IAM</span>누가 쓸 수 있는지 정해요</div><div><span class="pill" style="--g:var(--pk)">VPC</span>사설 네트워크로 연결해요</div><div><span class="pill" style="--g:var(--yl)">KMS</span>내 암호 키로 잠가요</div></div></div></div>
+  <p class="an">비유: 내 물건은 <b>잠금 보관함</b>에, 열쇠는 내가</p>
+  <div class="st" role="img" aria-label="내 데이터를 가운데 두고 IAM, VPC, KMS 가 둘레를 도는 그림"><div class="s5"><div class="orb"><div class="core">내<br>데이터</div><div class="ring"><b style="--a:0deg;--c:#5b9dff">IAM</b><b style="--a:120deg;--c:#ff6fb5">VPC</b><b style="--a:240deg;--c:#ffd45e">KMS</b></div></div>
+ <div class="ex"><div><span class="pill" style="--g:#5b9dff">IAM</span>누가 쓸 수 있는지 정해요</div><div><span class="pill" style="--g:#ff6fb5">VPC</span>사설 네트워크로 연결해요</div><div><span class="pill" style="--g:#ffd45e">KMS</span>내 암호 키로 잠가요</div></div></div></div>
  </section>
- <section class="c" style="--g:var(--sk);--d:4.6s;--o:-0.2s">
-  <div class="hd"><span class="no">6</span><h2><span class="hl">리전 · 모델 접근</span></h2><span class="pl">접근 켜기</span></div>
-  <span class="lb k">핵심 포인트</span>
+ <section class="c" style="--g:#5b9dff;--d:4.6s;--o:-0.2s">
+  <div class="hd"><span class="no mono">06</span><h2>리전 · 모델 접근</h2><span class="pl">접근 켜기</span></div>
   <p class="ds">리전마다 쓸 수 있는 모델이 달라요. 모델 접근을 켜야 호출할 수 있어요.</p>
-  <hr class="sep"><span class="lb u">쉬운 비유</span>
-  <p class="an">입장권을 <b>받아야</b> 들어가는 전시관</p>
+  <p class="an">비유: 입장권을 <b>받아야</b> 들어가는 전시관</p>
   <div class="st" role="img" aria-label="모델 접근 스위치를 켜면 잠겨 있던 모델들이 사용 가능으로 바뀌는 그림"><div class="s6"><div class="rg"><span class="pill">리전마다 모델 목록이 달라요</span></div>
  <div class="sw"><span>모델 접근</span><div class="tg2"></div></div>
  <div class="mc"><div style="--i:0"><span class="lo">잠김</span><span class="op">사용 가능</span></div><div style="--i:1"><span class="lo">잠김</span><span class="op">사용 가능</span></div><div style="--i:2"><span class="lo">잠김</span><span class="op">사용 가능</span></div></div></div></div>

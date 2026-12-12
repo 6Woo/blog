@@ -1,142 +1,133 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>타일 3번이 사라지면? QUIC, UDP, TCP</title>
+<title>타일 3번이 사라지면? QUIC · UDP · TCP</title>
 <style>
-:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--g:#fff0a0}
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--am:#ffc36b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
- linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
- radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
- radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+body{background:radial-gradient(90% 50% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 svg text{font-family:inherit}
-.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
-html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-.top{text-align:center}
-.tag{display:inline-block;font-size:15px;font-weight:800;padding:0 10px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;background:var(--sk);transform:rotate(-2deg)}
-h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.4;text-align:center;margin-top:10px}
-.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{text-align:center;font-size:19px;font-weight:700;color:var(--sub);margin:10px 0 22px;line-height:1.5}
-#g{display:flex;flex-direction:column;gap:20px}
-.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
-#g .c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
-.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
-.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
-.hd h2{font-size:clamp(23px,3vw,28px);font-weight:800;line-height:1.3}
-.pl{margin-left:auto;font-size:15px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 10px;background:var(--g);white-space:nowrap}
-.body{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:6px 22px;align-items:center;margin-top:4px}
-.lbl{display:inline-block;font-size:14px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
-.lbl.k{background:var(--pk)}.lbl.u{background:var(--gr)}
-.sb{font-size:17px;font-weight:700;color:var(--sub);margin-top:10px}
-.ds{font-size:19px;font-weight:700;line-height:1.5}
-.ds b{background:linear-gradient(transparent 55%,var(--g) 55%)}
-.st{border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;padding:6px 4px 4px;margin-top:12px}
-svg.d{width:100%;height:auto;display:block;overflow:visible}
-.pt{font-size:17px;font-weight:800;fill:#1f2a5a;text-anchor:middle;dominant-baseline:central}
-.sm{font-size:15px;font-weight:700;fill:#4a5585;dominant-baseline:central}
-.lb{font-size:17px;font-weight:800;fill:#1f2a5a;text-anchor:middle}
-.ln{stroke:#1f2a5a;stroke-opacity:.5;stroke-width:2;stroke-dasharray:5 6;fill:none;animation:fl 1.4s linear infinite}
-@keyframes fl{to{stroke-dashoffset:-11}}
-.sum{margin-top:22px}
-.sum h3{font-size:clamp(23px,3.2vw,30px);font-weight:800;text-align:center;line-height:1.5;margin-top:4px}
-.an{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
-.an div{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:14px 6px 16px 7px/7px 16px 6px 14px;padding:10px 12px;background:#fff;font-size:18px;line-height:1.45;font-weight:700;text-align:center}
-.an div b{background:linear-gradient(transparent 55%,var(--g) 55%)}
-.an svg{width:128px;height:auto;flex:none}
-.cs{font-size:19px;font-weight:700;color:var(--sub);margin-top:2px}
-.fn{margin-top:14px;text-align:center;font-size:16px;font-weight:600;color:var(--sub);line-height:1.5}
-@media(max-width:820px){.body{grid-template-columns:minmax(0,1fr)}.an{grid-template-columns:minmax(0,1fr)}.pl{margin-left:0}}
-@media(max-width:640px){body{padding:48px 12px 28px}.lead{font-size:18px}.ds{font-size:18px}}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *{animation:none!important;transition:none!important}
+body{max-width:980px;margin:0 auto;padding:26px 16px 36px}
+.tag{display:block;width:max-content;margin:0 auto 10px;font:700 12px ui-monospace,Menlo,monospace;color:#b9adff;border:1px solid rgba(155,140,255,.6);border-radius:6px;padding:3px 9px;background:rgba(155,140,255,.1)}
+h1{font-size:clamp(26px,4.4vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.2;text-align:center;padding:0 70px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:16px;font-weight:600;margin:8px 0 18px}
+#g{display:flex;flex-direction:column;gap:12px}
+.c{--g:#9b7bff;display:grid;grid-template-columns:250px minmax(0,1fr);gap:8px 18px;align-items:center;border-radius:22px;padding:12px 18px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 65%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--g) 22%,transparent);animation:gl 4.2s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s)}
+@keyframes gl{50%{box-shadow:0 0 36px color-mix(in srgb,var(--g) 44%,transparent)}}
+.if h2{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.1;color:var(--g)}
+.if .sb{color:var(--sub);font-size:14px;font-weight:600;margin:3px 0 9px}
+.ch{display:inline-block;font:700 13px ui-monospace,Menlo,monospace;color:#fff;background:color-mix(in srgb,var(--g) 30%,#15123f);border:1px solid var(--g);border-radius:99px;padding:3px 11px}
+.if p{font-size:14px;line-height:1.55;color:#d3cdf3;font-weight:500;margin-top:9px}
+.if p b{color:var(--g);font-weight:800}
+svg.d{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;overflow:visible}
+.pl{stroke-width:1.4;fill:#171350}
+.pt{font-size:11px;font-weight:700;fill:#f3efff;text-anchor:middle;dominant-baseline:central}
+.sm{font-size:11px;font-weight:700;fill:#b9b2e8;dominant-baseline:central}
+.lb{font-size:11px;font-weight:700;fill:#d9d0ff;text-anchor:middle}
+.ln{stroke:#8b7fe0;stroke-opacity:.55;stroke-width:1.5;stroke-dasharray:4 5;fill:none;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-9}}
+.sum{margin-top:14px;border-radius:22px;padding:16px 20px 14px;background:linear-gradient(180deg,#1a1650,#110e36);border:1.5px solid rgba(155,140,255,.5);box-shadow:0 0 26px rgba(155,140,255,.18)}
+.sum h3{font-size:clamp(20px,2.7vw,26px);font-weight:900;text-align:center;letter-spacing:-.03em;line-height:1.3}
+.sum h3 .u{color:var(--p)}.sum h3 .t{color:var(--b)}.sum h3 .q{color:var(--k)}
+.an{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.an div{--g:#9b7bff;display:flex;gap:10px;align-items:center;border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:14px;padding:8px 10px;background:rgba(13,11,36,.55);font-size:13.5px;line-height:1.45;font-weight:600;color:#d9d3f7}
+.an div b{color:var(--g);font-weight:800}
+.an svg{flex:none;width:96px;height:auto}
+.an .ti{font-size:13px;color:var(--sub);text-align:center;grid-column:1/-1;font-weight:700;margin-bottom:-2px}
+.fn{margin-top:9px;text-align:center;font-size:12px;color:#8f89bf;line-height:1.5}
+@media(max-width:820px){.c{grid-template-columns:minmax(0,1fr);padding:14px 12px}.an{grid-template-columns:minmax(0,1fr)}h1{padding:0;margin-top:26px}body{padding:14px 10px 28px}.if h2{font-size:30px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="t1" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#d2efb6"/><path d="M21 0l3 34" stroke="#1f2a5a" stroke-width="2.2"/><path d="M0 24h34" stroke="#1f2a5a" stroke-width="1.6" stroke-dasharray="3 3"/><rect width="34" height="34" rx="5" fill="none" stroke="#1f2a5a" stroke-width="2.4"/><circle cx="10" cy="10" r="8.5" fill="#fff" stroke="#1f2a5a" stroke-width="1.8"/><text x="10" y="10.5" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1f2a5a">1</text></symbol>
-<symbol id="t2" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#fff0a0"/><path d="M34 14v20H0V28z" fill="#9fd3f5"/><path d="M34 12L0 26" stroke="#1f2a5a" stroke-width="2.2"/><rect width="34" height="34" rx="5" fill="none" stroke="#1f2a5a" stroke-width="2.4"/><circle cx="10" cy="10" r="8.5" fill="#fff" stroke="#1f2a5a" stroke-width="1.8"/><text x="10" y="10.5" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1f2a5a">2</text></symbol>
-<symbol id="t3" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#ffd0e0"/><rect x="18" y="4" width="12" height="10" rx="2" fill="#fff" stroke="#1f2a5a" stroke-width="1.6"/><path d="M0 22h34" stroke="#1f2a5a" stroke-width="2.2"/><path d="M0 30q9-7 17-3t17-5" stroke="#1f2a5a" stroke-width="2.4" fill="none"/><rect width="34" height="34" rx="5" fill="none" stroke="#1f2a5a" stroke-width="2.4"/><circle cx="10" cy="10" r="8.5" fill="#fff" stroke="#1f2a5a" stroke-width="1.8"/><text x="10" y="10.5" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1f2a5a">3</text></symbol>
-<symbol id="t4" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#dcd0f5"/><path d="M34 8L10 34h24z" fill="#c3e4fa" stroke="#1f2a5a" stroke-width="2"/><rect width="34" height="34" rx="5" fill="none" stroke="#1f2a5a" stroke-width="2.4"/><circle cx="10" cy="10" r="8.5" fill="#fff" stroke="#1f2a5a" stroke-width="1.8"/><text x="10" y="10.5" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1f2a5a">4</text></symbol>
-<symbol id="lk" viewBox="0 0 20 24"><rect x="2" y="10" width="16" height="12" rx="3" fill="#fff0a0" stroke="#1f2a5a" stroke-width="2"/><path d="M5.5 10V7a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#1f2a5a" stroke-width="2"/><circle cx="10" cy="16" r="1.7" fill="#1f2a5a"/></symbol>
-<symbol id="ck" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#fff" stroke="#1f2a5a" stroke-width="2"/><path d="M10 5v5l3.5 2" fill="none" stroke="#1f2a5a" stroke-width="2" stroke-linecap="round"/></symbol>
+<filter id="gl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="t1" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#2a2866"/><circle cx="9" cy="9" r="13" fill="#6a58d6" opacity=".85"/><path d="M20 0l3 34" stroke="#f3efff" stroke-width="2"/><circle cx="8" cy="8" r="6.5" fill="#0d0b24"/><text x="8" y="11.2" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">1</text></symbol>
+<symbol id="t2" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#26275c"/><path d="M34 12L0 26" stroke="#f3efff" stroke-width="2.2"/><path d="M34 14v20H0z" fill="#3b82f6" opacity=".9" transform="translate(0 2)"/><path d="M34 12L0 26" stroke="#f3efff" stroke-width="2.2"/><circle cx="8" cy="8" r="6.5" fill="#0d0b24"/><text x="8" y="11.2" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">2</text></symbol>
+<symbol id="t3" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#2d2160"/><rect x="16" y="3" width="15" height="11" rx="2" fill="#ff6fb5" opacity=".55"/><path d="M0 22h34" stroke="#f3efff" stroke-width="2"/><path d="M0 30q9-7 17-3t17-5" stroke="#5b9dff" stroke-width="4" fill="none"/><circle cx="8" cy="8" r="6.5" fill="#0d0b24"/><text x="8" y="11.2" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">3</text></symbol>
+<symbol id="t4" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#252a66"/><path d="M34 8L10 34h24z" fill="#3b82f6"/><path d="M8 33h26" stroke="#ffc36b" stroke-width="2.4"/><circle cx="8" cy="8" r="6.5" fill="#0d0b24"/><text x="8" y="11.2" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">4</text></symbol>
+<symbol id="lk" viewBox="0 0 20 24"><rect x="2" y="10" width="16" height="12" rx="3" fill="#2a2380" stroke="#ffb3d6" stroke-width="1.8"/><path d="M5.5 10V7a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#ffb3d6" stroke-width="1.8"/><circle cx="10" cy="16" r="1.6" fill="#ffb3d6"/></symbol>
+<symbol id="ck" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#ffc36b" stroke-width="1.8"/><path d="M10 5v5l3.5 2" fill="none" stroke="#ffc36b" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </defs></svg>
 
 <button id="mt" class="mt" type="button">움직임 끄기</button>
-<div class="top"><span class="tag">지도 타일 4장</span></div>
-<h1>3번 타일이 사라졌어요<br><span class="hl" style="--g:var(--pk)">QUIC, UDP, TCP</span></h1>
-<p class="lead">폰이 서버에 지도 타일 4장(1번부터 4번)을 달라고 했는데, 3번이 중간에 사라지면?</p>
+<span class="tag">지도 타일 4장</span>
+<h1>3번 타일이 사라졌어요<br><em>QUIC · UDP · TCP</em></h1>
+<p class="lead">폰이 서버에 지도 타일 4장(1~4번)을 달라고 했는데, 3번이 중간에 사라지면?</p>
 <main id="g"></main>
-<section class="c sum">
-<div class="hd"><span class="no">4</span><h2><span class="hl" style="--g:var(--yl)">한 줄 정리</span></h2></div>
-<h3><span class="hl" style="--g:var(--lv)">UDP는 빠르게</span> vs <span class="hl" style="--g:var(--sk)">TCP는 믿을 수 있게</span><br>둘 다 노린 <span class="hl" style="--g:var(--pk)">QUIC</span></h3>
-<span class="lbl u">쉬운 비유</span>
-<p class="cs">택배 3상자 중 가운데 1상자가 분실됐어요</p>
+<section class="sum">
+<h3><span class="u">UDP는 빠르게</span> vs <span class="t">TCP는 믿을 수 있게</span><br>둘 다 노린 <span class="q">QUIC</span></h3>
 <div class="an">
-<div style="--g:var(--lv)"><svg viewBox="0 0 128 40" aria-hidden="true" id="bxu"></svg><span><b>UDP</b>는 그냥 포기해요. 도착한 상자만 받고 끝이에요.</span></div>
-<div style="--g:var(--sk)"><svg viewBox="0 0 128 40" aria-hidden="true" id="bxt"></svg><span><b>TCP</b>는 뒤따라온 상자도 창고에서 대기해요. 분실 상자가 다시 올 때까지요.</span></div>
-<div style="--g:var(--pk)"><svg viewBox="0 0 128 40" aria-hidden="true" id="bxq"></svg><span><b>QUIC</b>은 분실된 상자만 다시 주문해요. 나머지는 바로 받아요.</span></div>
+<div class="ti">쉬운 비유 · 택배 3상자 중 가운데 1상자가 분실됐어요</div>
+<div style="--g:#9b8cff"><svg viewBox="0 0 120 38" aria-hidden="true"><g id="bxu"></g></svg><span><b>UDP</b>는 그냥 포기해요. 도착한 상자만 받고 끝이에요.</span></div>
+<div style="--g:#5b9dff"><svg viewBox="0 0 120 38" aria-hidden="true"><g id="bxt"></g></svg><span><b>TCP</b>는 뒤따라온 상자도 창고에서 대기해요. 분실 상자가 다시 올 때까지요.</span></div>
+<div style="--g:#ff6fb5"><svg viewBox="0 0 120 38" aria-hidden="true"><g id="bxq"></g></svg><span><b>QUIC</b>은 분실된 상자만 다시 주문해요. 나머지는 바로 받아요.</span></div>
 </div>
 <p class="fn">왕복 수는 단순화한 약 값이에요. 이미 접속한 적이 있으면 QUIC은 0왕복도 가능해요. 시간 막대는 이해를 돕는 그림이고 실제 시간은 아니에요.</p>
 </section>
 <script>
-const D=9,T=.965,W=230,INK="#1f2a5a";
+const D=9,T=.965,W=300;
 const an=(a,v,k,x="")=>`<animate attributeName="${a}" values="${v}" keyTimes="${k}" dur="${D}s" repeatCount="indefinite" ${x}/>`;
 const vis=(a,b=T)=>an("opacity","0;0;1;1;0;0",`0;${a};${a+.012};${b};${b+.012};1`);
-const PY=62,PX=98,SX=270,LX=184,CX=182;
-const FILL={l:null,r:"#ffc2cf",w:"#ffe48a"};
-const pill=(s,f,t1,t2)=>{const w=[...s].reduce((a,ch)=>a+(ch<"~"?9:17),0)+26;return `<g opacity="0">${vis(t1,t2)}<rect x="${CX-w/2}" y="4" width="${w}" height="28" rx="14" fill="${f}" stroke="${INK}" stroke-width="2"/><text class="pt" x="${CX}" y="19">${s}</text></g>`};
-const pk=(n,x0,x1,ts,te)=>`<g opacity="0"><animateMotion path="M${x0} ${PY}L${x1} ${PY}" dur="${D}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${ts};${te};1"/>${vis(ts,te)}<use href="#t${n}" x="-15" y="-15" width="30" height="30"/></g>`;
-const hd=(c,ts)=>`<circle r="6" fill="${c}" stroke="${INK}" stroke-width="2" opacity="0"><animateMotion path="M${PX} ${PY}L${SX} ${PY}L${PX} ${PY}" dur="${D}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${ts};${ts+.1};1"/>${vis(ts,ts+.1)}</circle>`;
-const get=ts=>`<g opacity="0"><animateMotion path="M${PX} ${PY}L${SX} ${PY}" dur="${D}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${ts};${ts+.06};1"/>${vis(ts,ts+.06)}<rect x="-20" y="-11" width="40" height="22" rx="11" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="0" y="1" font-size="14" font-weight="800" fill="${INK}" text-anchor="middle" dominant-baseline="central">GET</text></g>`;
+const PY=62,PX=98,SX=422;
+const pill=(x,y,s,c,t1,t2)=>{const w=[...s].reduce((a,ch)=>a+(ch<"~"?6.6:11.6),0)+22;return `<g opacity="0">${vis(t1,t2)}<rect class="pl" x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" style="stroke:${c}"/><text class="pt" x="${x}" y="${y+.5}">${s}</text></g>`};
+const pk=(n,x0,x1,ts,te)=>`<g opacity="0"><animateMotion path="M${x0} ${PY}L${x1} ${PY}" dur="${D}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${ts};${te};1"/>${vis(ts,te)}<rect x="-12.5" y="-12.5" width="25" height="25" rx="7" fill="#0d0b24" opacity=".5"/><use href="#t${n}" x="-11" y="-11" width="22" height="22" filter="url(#gl)"/></g>`;
+const hd=(c,ts)=>`<circle r="4.6" fill="${c}" filter="url(#gl)" opacity="0"><animateMotion path="M${PX} ${PY}L${SX} ${PY}L${PX} ${PY}" dur="${D}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${ts};${ts+.1};1"/>${vis(ts,ts+.1)}</circle>`;
+const get=ts=>`<g opacity="0"><animateMotion path="M${PX} ${PY}L${SX} ${PY}" dur="${D}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${ts};${ts+.06};1"/>${vis(ts,ts+.06)}<rect x="-15" y="-8" width="30" height="16" rx="8" fill="#fff"/><text x="0" y="0.5" font-size="9.5" font-weight="800" fill="#1a1650" text-anchor="middle" dominant-baseline="central">GET</text></g>`;
 const SL={1:[14,20],2:[52,20],3:[14,58],4:[52,58]};
-const xmark=(x,y,s,a,b)=>`<g opacity="0" stroke="#e8567a" stroke-width="${s>10?3.6:3}" stroke-linecap="round">${vis(a,b)}<path d="M${x-s} ${y-s}L${x+s} ${y+s}M${x+s} ${y-s}L${x-s} ${y+s}"/></g>`;
+const xmark=(x,y,s,a,b)=>`<g opacity="0" stroke="#ff5c8a" stroke-width="${s>10?2.6:2.2}" stroke-linecap="round">${vis(a,b)}<path d="M${x-s} ${y-s}L${x+s} ${y+s}M${x+s} ${y-s}L${x-s} ${y+s}"/></g>`;
 const lane=o=>{const{c,hs,pills,gt,tiles,slots,clk,held,cnt,hsEnd,end,endLb,lock,xs}=o;let s="";
- s+=`<rect x="6" y="4" width="88" height="114" rx="15" fill="#fffdf7" stroke="${INK}" stroke-width="2.6"/><circle cx="50" cy="11" r="2.2" fill="${INK}"/>`;
- for(const n in SL){const[x,y]=SL[n];s+=`<rect x="${x}" y="${y}" width="34" height="34" rx="5" fill="#fff" stroke="${INK}" stroke-opacity=".45" stroke-width="1.8" stroke-dasharray="4 4"/><text x="${x+17}" y="${y+18}" font-size="17" font-weight="800" fill="${INK}" fill-opacity=".35" text-anchor="middle" dominant-baseline="central">${n}</text>`}
+ s+=`<rect x="6" y="4" width="88" height="114" rx="15" fill="#15123f" stroke="${c}" stroke-width="2"/><circle cx="50" cy="11" r="2" fill="#8b7fe0"/>`;
+ for(const n in SL){const[x,y]=SL[n];s+=`<rect x="${x}" y="${y}" width="34" height="34" rx="5" fill="#0d0b24" stroke="#5d55a8" stroke-dasharray="3 3"/><text x="${x+17}" y="${y+18}" font-size="12" font-weight="800" fill="#4d4690" text-anchor="middle" dominant-baseline="central">${n}</text>`}
  slots.forEach(([n,t])=>{const[x,y]=SL[n];s+=`<use href="#t${n}" x="${x}" y="${y}" width="34" height="34" opacity="0">${vis(t)}</use>`});
- held.forEach(([n,a,b])=>{const[x,y]=SL[n];s+=`<g opacity="0">${vis(a,b)}<use href="#t${n}" x="${x}" y="${y}" width="34" height="34" opacity=".35"/><rect x="${x}" y="${y}" width="34" height="34" rx="5" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="4 3"/></g>`});
- clk.forEach(([n,a,b])=>{const[x,y]=SL[n];s+=`<g opacity="0">${vis(a,b)}<rect x="${x}" y="${y}" width="34" height="34" rx="5" fill="#ffe48a" stroke="${INK}" stroke-width="2"/><use href="#ck" x="${x+7}" y="${y+7}" width="20" height="20"/></g>`});
- xs.forEach(([n,a,b])=>{const[x,y]=SL[n];s+=`<g opacity="0">${vis(a,b)}<rect x="${x}" y="${y}" width="34" height="34" rx="5" fill="#ffc2cf" stroke="${INK}" stroke-width="2" stroke-dasharray="4 3"/></g>`+xmark(x+17,y+17,9,a,b)});
- cnt.forEach(([a,b,t])=>{s+=`<text class="sm" x="50" y="106" text-anchor="middle" opacity="0">${vis(a,b)}표시 ${t}/4</text>`});
- s+=`<text class="lb" x="50" y="140">폰</text>`;
- s+=`<rect x="${SX+2}" y="18" width="86" height="88" rx="12" fill="${"#c3e4fa"}" stroke="${INK}" stroke-width="2.6"/>`+[26,48,70].map(y=>`<rect x="${SX+10}" y="${y}" width="70" height="16" rx="5" fill="#fff" stroke="${INK}" stroke-width="1.8"/><path d="M${SX+20} ${y+8}h20" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`).join("")+`<text class="lb" x="${SX+45}" y="140">서버</text>`;
- if(lock!=null)s+=`<g opacity="0">${vis(lock)}<circle cx="${SX+78}" cy="22" r="15" fill="#fff" stroke="${INK}" stroke-width="2"/><use href="#lk" x="${SX+70}" y="12" width="16" height="19"/></g>`;
- s+=`<path class="ln" d="M${PX} ${PY}H${SX-2}"/><path d="M${PX} ${PY}l7-5v10zM${SX-2} ${PY}l-7-5v10z" fill="${INK}" opacity=".6"/>`;
+ held.forEach(([n,a,b])=>{const[x,y]=SL[n];s+=`<g opacity="0">${vis(a,b)}<use href="#t${n}" x="${x}" y="${y}" width="34" height="34" opacity=".3"/><rect x="${x}" y="${y}" width="34" height="34" rx="5" fill="none" stroke="#ffc36b" stroke-width="1.8"/></g>`});
+ clk.forEach(([n,a,b])=>{const[x,y]=SL[n];s+=`<g opacity="0">${vis(a,b)}<rect x="${x}" y="${y}" width="34" height="34" rx="5" fill="#2a2210" stroke="#ffc36b" stroke-width="1.8"/><use href="#ck" x="${x+8}" y="${y+8}" width="18" height="18"/></g>`});
+ xs.forEach(([n,a,b])=>{const[x,y]=SL[n];s+=`<g opacity="0">${vis(a,b)}<rect x="${x}" y="${y}" width="34" height="34" rx="5" fill="#2a1030" stroke="#ff5c8a" stroke-width="1.8"/></g>`+xmark(x+17,y+17,9,a,b)});
+ cnt.forEach(([a,b,t])=>{s+=`<text x="50" y="106" class="sm" text-anchor="middle" opacity="0">${vis(a,b)}표시 ${t}/4</text>`});
+ s+=`<text class="lb" x="50" y="134">폰</text>`;
+ s+=`<rect x="${SX+2}" y="18" width="86" height="88" rx="12" fill="#1a1650" stroke="#a899ff" stroke-width="1.8"/>`+[26,48,70].map(y=>`<rect x="${SX+10}" y="${y}" width="70" height="16" rx="4" fill="#2a2380" stroke="#8d7dff"/><path d="M${SX+22} ${y+8}h22" stroke="#d3c9ff" stroke-width="2" stroke-linecap="round"/>`).join("")+`<text class="lb" x="${SX+45}" y="134">서버</text>`;
+ if(lock!=null)s+=`<g opacity="0">${vis(lock)}<circle cx="${SX+78}" cy="22" r="14" fill="#0d0b24" stroke="${c}" stroke-width="1.5"/><use href="#lk" x="${SX+70}" y="12" width="16" height="19"/></g>`;
+ s+=`<path class="ln" d="M${PX} ${PY}H${SX-2}"/><path d="M${PX} ${PY}l6-4v8zM${SX-2} ${PY}l-6-4v8z" fill="#8b7fe0" opacity=".7"/>`;
  hs.forEach(([t,hc])=>s+=hd(hc,t));
  s+=get(gt);
- tiles.forEach(([n,t,lost])=>s+=pk(n,SX,lost?LX:PX+6,t,lost?+(t+.07).toFixed(3):+(t+.14).toFixed(3)));
- if(o.lostAt)s+=xmark(LX,PY,10,o.lostAt,o.lostAt+.14);
- s+=`<use href="#ck" x="86" y="164" width="20" height="20"/><rect x="112" y="168" width="${W}" height="12" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
- s+=`<rect x="112" y="168" height="12" rx="6" fill="${c}" stroke="${INK}" stroke-width="2" width="0">${an("width",`0;0;${W*end};${W*end};0;0`,`0;.012;${end};${T};${T+.012};1`)}</rect>`;
+ tiles.forEach(([n,t,lost])=>s+=pk(n,SX,lost?260:PX+6,t,lost?+(t+.07).toFixed(3):+(t+.14).toFixed(3)));
+ if(o.lostAt)s+=xmark(260,PY,9,o.lostAt,o.lostAt+.14);
+ pills.forEach(([a,b,t,pc])=>s+=pill(260,32,t,pc,a,b));
+ s+=`<use href="#ck" x="88" y="148" width="16" height="16"/><rect x="112" y="151" width="${W}" height="10" rx="5" fill="#0d0b24" stroke="#3c3680"/>`;
+ s+=`<rect x="112" y="151" height="10" rx="5" fill="${c}" width="0" filter="url(#gl)">${an("width",`0;0;${W*end};${W*end};0;0`,`0;.012;${end};${T};${T+.012};1`)}</rect>`;
  const tx=112+W*hsEnd;
- s+=`<path d="M${tx} 160V190" stroke="${INK}" stroke-width="2" stroke-opacity=".7"/><text class="sm" x="${hsEnd?tx:tx+6}" y="204" text-anchor="${hsEnd?"middle":"start"}">${hsEnd?"연결 준비 끝":"준비 없음"}</text>`;
- s+=`<text class="sm" x="${112+W*end}" y="226" text-anchor="middle" opacity="0" style="fill:${INK}">${vis(end,T)}${endLb}</text>`;
- return `<g transform="translate(0 30)">${s}</g>`+pills.map(([a,b,t,k])=>pill(t,FILL[k]||c,a,b)).join("")};
+ s+=`<path d="M${tx} 146V166" stroke="#fff" stroke-width="1.5" opacity=".7"/><text class="sm" x="${hsEnd?tx:tx+4}" y="176" text-anchor="${hsEnd?"middle":"start"}">${hsEnd?"연결 준비 끝":"준비 없음"}</text>`;
+ s+=`<text class="sm" x="${112+W*end}" y="176" text-anchor="middle" opacity="0" style="fill:${c}">${vis(end,T)}${endLb}</text>`;
+ return s};
 const L=[
-{n:"QUIC",s:"UDP 위에서 돌아가고 암호화가 처음부터 들어 있어요",ch:"연결 준비 약 1왕복",p:"스트림이 따로따로라서 <b>3번만 다시</b> 받아요. 1, 2, 4번은 막힘 없이 바로 보여요.",g:"var(--pk)",
- c:"#ffb3cc",hs:[[.02,"#ffb3cc"]],hsEnd:.12,lock:.12,gt:.15,
+{n:"QUIC",s:"UDP 위에서 · 암호화 내장",ch:"연결 준비 약 1왕복",p:"스트림이 따로따로라서 <b>3번만 다시</b> 받아요. 1·2·4번은 막힘 없이 바로 보여요.",g:"#ff6fb5",
+ c:"#ff6fb5",hs:[[.02,"#ff6fb5"]],hsEnd:.12,lock:.12,gt:.15,
  tiles:[[1,.22],[2,.28],[3,.34,1],[4,.40],[3,.56]],lostAt:.41,
  slots:[[1,.36],[2,.42],[4,.54],[3,.70]],clk:[[3,.41,.70]],held:[],xs:[],
- pills:[[.02,.13,"연결+암호화 한 번에 1왕복"],[.15,.22,"GET 요청"],[.41,.54,"사라짐","r"],[.54,.71,"3번만 다시 받아요"],[.72,T,"1, 2, 4번은 막힘 없었어요"]],
+ pills:[[.02,.13,"연결+암호화 한 번에 · 1왕복","#ff6fb5"],[.15,.22,"GET 요청","#ff6fb5"],[.41,.54,"사라짐","#ff5c8a"],[.54,.71,"3번만 다시 받아요","#ff6fb5"],[.72,T,"1·2·4번은 막힘 없었어요","#ff6fb5"]],
  cnt:[[.001,.36,0],[.36,.42,1],[.42,.54,2],[.54,.70,3],[.70,T,4]],end:.70,endLb:"다 받았어요"},
-{n:"UDP",s:"악수도 약속도 없어요",ch:"연결 준비 0왕복",p:"악수 없이 바로 보내서 빠르고 가벼워요. 유실돼도 <b>다시 안 보내서</b> 3번 자리는 빈 채로 끝나요.",g:"var(--lv)",
- c:"#cbb8f2",hs:[],hsEnd:0,lock:null,gt:.04,
+{n:"UDP",s:"악수도 약속도 없어요",ch:"연결 준비 0왕복",p:"악수 없이 바로 보내서 빠르고 가벼워요. 유실돼도 <b>다시 안 보내서</b> 3번 자리는 빈 채로 끝나요.",g:"#9b8cff",
+ c:"#9b8cff",hs:[],hsEnd:0,lock:null,gt:.04,
  tiles:[[1,.11],[2,.17],[3,.23,1],[4,.29]],lostAt:.30,
  slots:[[1,.25],[2,.31],[4,.43]],clk:[],held:[],xs:[[3,.30,T]],
- pills:[[.02,.10,"악수 없이 바로 요청 0왕복"],[.30,.44,"사라짐","r"],[.44,T,"다시 안 보내요"]],
+ pills:[[.02,.10,"악수 없이 바로 요청 · 0왕복","#9b8cff"],[.30,.44,"사라짐","#ff5c8a"],[.44,T,"다시 안 보내요","#9b8cff"]],
  cnt:[[.001,.25,0],[.25,.31,1],[.31,.43,2],[.43,T,3]],end:.43,endLb:"3번 빈 채로 끝"},
-{n:"TCP + TLS 1.3",s:"순서와 도착을 꼼꼼히 챙겨요",ch:"연결+암호화 약 2왕복",p:"순서 보장 때문에 4번이 먼저 와도 3번이 다시 올 때까지 못 내요. 이걸 <b>줄서기 막힘</b>(head-of-line blocking)이라 해요.",g:"var(--sk)",
- c:"#9fd3f5",hs:[[.02,"#9fd3f5"],[.13,"#ffb3cc"]],hsEnd:.23,lock:.23,gt:.26,
+{n:"TCP + TLS 1.3",s:"순서와 도착을 꼼꼼히 챙겨요",ch:"연결+암호화 약 2왕복",p:"순서 보장 때문에 4번이 먼저 와도 3번이 다시 올 때까지 못 내요. 이걸 <b>줄서기 막힘</b>(head-of-line blocking)이라 해요.",g:"#5b9dff",
+ c:"#5b9dff",hs:[[.02,"#5b9dff"],[.13,"#ff6fb5"]],hsEnd:.23,lock:.23,gt:.26,
  tiles:[[1,.33],[2,.39],[3,.45,1],[4,.51],[3,.68]],lostAt:.52,
  slots:[[1,.47],[2,.53],[3,.82],[4,.82]],clk:[[3,.52,.82]],held:[[4,.65,.82]],xs:[],
- pills:[[.02,.12,"TCP 연결 1왕복"],[.13,.23,"TLS 암호화 1왕복"],[.26,.33,"GET 요청"],[.52,.66,"사라짐","r"],[.66,.83,"줄서기 막힘, 4번도 대기 중","w"]],
+ pills:[[.02,.12,"TCP 연결 · 1왕복","#5b9dff"],[.13,.23,"TLS 암호화 · 1왕복","#ff6fb5"],[.26,.33,"GET 요청","#5b9dff"],[.52,.66,"사라짐","#ff5c8a"],[.66,.83,"줄서기 막힘 · 4번도 대기 중","#ffc36b"]],
  cnt:[[.001,.47,0],[.47,.53,1],[.53,.82,2],[.82,T,4]],end:.82,endLb:"다 받았어요"}
 ];
-document.getElementById("g").innerHTML=L.map((o,i)=>`<section class="c" style="--g:${o.g}"><div class="hd"><span class="no">${i+1}</span><h2><span class="hl">${o.n}</span></h2><span class="pl">${o.ch}</span></div><div class="body"><div><p class="sb">${o.s}</p><span class="lbl k">핵심 포인트</span><p class="ds">${o.p}</p></div><div class="st"><svg class="d" viewBox="0 0 364 270" role="img" aria-label="${o.n} 애니메이션">${lane(o)}</svg></div></div></section>`).join("");
-const bx=(x,st,c)=>{const f=st=="ok"?c:st=="w"?"#ffe48a":"#fff";return `<rect x="${x}" y="6" width="34" height="28" rx="5" fill="${f}" stroke="${INK}" stroke-width="2.2" ${st=="x"?'stroke-dasharray="4 3"':""}/>`+(st=="x"?`<path d="M${x+9} 12l16 16M${x+25} 12L${x+9} 28" stroke="#e8567a" stroke-width="3" stroke-linecap="round"/>`:`<path d="M${x} 16h34M${x+17} 6v10" stroke="${INK}" stroke-width="1.6"/>`)};
-const an3=(c,a,b,d)=>[a,b,d].map((st,i)=>bx(6+i*42,st,c)).join("");
-bxu.innerHTML=an3("#cbb8f2","ok","x","ok");
-bxt.innerHTML=an3("#9fd3f5","ok","x","w");
-bxq.innerHTML=an3("#ffb3cc","ok","ok","ok");
+document.getElementById("g").innerHTML=L.map((o,i)=>`<section class="c" style="--i:${i};--g:${o.g}"><div class="if"><h2>${o.n}</h2><div class="sb">${o.s}</div><span class="ch">${o.ch}</span><p>${o.p}</p></div><svg class="d" viewBox="0 0 520 182" role="img" aria-label="${o.n} 애니메이션">${lane(o)}</svg></section>`).join("");
+const bx=(x,st,c)=>{const f=st=="ok"?c:st=="w"?"#ffc36b":"none";return `<rect x="${x}" y="6" width="30" height="26" rx="4" fill="${st=="ok"||st=="w"?f:"none"}" fill-opacity=".25" stroke="${st=="x"?"#ff5c8a":f}" stroke-width="2" ${st=="x"?'stroke-dasharray="3 3"':""}/>`+(st=="x"?`<path d="M${x+8} 12l14 14M${x+22} 12L${x+8} 26" stroke="#ff5c8a" stroke-width="2.2" stroke-linecap="round"/>`:`<path d="M${x} 15h30M${x+15} 6v9" stroke="${f}" stroke-width="1.6"/>`)};
+const an3=(c,a,b,d,e)=>[0,1,2].map(i=>bx(6+i*40,[a,b,d][i],c)).join("");
+bxu.innerHTML=an3("#9b8cff","ok","x","ok","포기");
+bxt.innerHTML=an3("#5b9dff","ok","x","w","창고 대기");
+bxq.innerHTML=an3("#ff6fb5","ok","ok","ok","2번만 재주문");
 (()=>{const b=document.getElementById("mt"),R=document.documentElement;
 const S=()=>document.querySelectorAll("svg.d");
 const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}
