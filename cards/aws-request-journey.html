@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AWS 구조 한눈에 - 요청이 지나가는 길</title>
+<style>
+:root{--bg:#fbf7ef;--ink:#1f2a5a;--sub:#4a5585;--yl:#fff0a0;--pk:#ffd0e0;--gr:#d2efb6;--sk:#c3e4fa;--lv:#dcd0f5;--g:#fff0a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html,body{font-family:"HiMelody","Hi Melody","Nanum Pen Script","Gaegu","Marker Felt","Comic Sans MS","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{max-width:1000px;margin:0 auto;padding:34px 16px 36px;background:
+ linear-gradient(rgba(31,42,90,.045) 1px,transparent 1px) 0 0/100% 30px,
+ radial-gradient(60% 300px at 20% 0,rgba(255,236,170,.35),transparent),
+ radial-gradient(50% 260px at 90% 100%,rgba(255,208,224,.3),transparent)}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:14px 6px 14px 6px/6px 14px 6px 14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mt:focus-visible{outline:3px solid #f58aa8;outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+.hero{display:flex;justify-content:center;margin-top:14px}
+.hero svg{width:min(300px,86%);height:auto;display:block}
+h1{font-size:clamp(28px,5.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin-top:6px}
+.hl{padding:0 8px;background:linear-gradient(transparent 38%,var(--g) 38% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{text-align:center;font-size:18px;font-weight:700;color:var(--sub);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{position:relative;min-width:0;padding:16px 16px 18px;background:#fffdf7;border:2px solid var(--ink);border-radius:26px 8px 22px 10px/10px 24px 8px 26px;box-shadow:3px 4px 0 rgba(31,42,90,.16)}
+.c:nth-child(even){border-radius:10px 24px 8px 22px/24px 8px 26px 10px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted rgba(31,42,90,.45)}
+.no{flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px 6px 11px 7px/7px 11px 6px 10px;transform:rotate(-5deg)}
+.hd h2{font-size:clamp(21px,2.6vw,24px);font-weight:800;line-height:1.3}
+.pl{margin-left:auto;font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:12px 5px 12px 6px/6px 12px 5px 12px;padding:1px 9px;background:var(--g);white-space:nowrap}
+.lb{display:inline-block;font-size:13px;font-weight:800;padding:0 9px;margin:12px 0 4px;border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px/5px 10px 4px 10px;transform:rotate(-2deg)}
+.lb.k{background:var(--pk)}.lb.u{background:var(--gr)}
+.ds{font-size:17px;font-weight:700;line-height:1.5;min-height:calc(1.5em*2)}
+.an{font-size:16px;font-weight:600;line-height:1.5;color:var(--sub);min-height:calc(1.5em*2)}
+.an b{color:var(--ink);background:linear-gradient(transparent 55%,var(--g) 55%)}
+.sep{border:0;border-top:2px dotted rgba(31,42,90,.4);margin:12px 0 10px}
+.st{position:relative;margin-top:12px;height:214px;border:2px solid var(--ink);border-radius:16px 8px 18px 8px/8px 18px 8px 16px;background:#fff;overflow:hidden}
+.st.s1{height:132px}.st.s2{height:150px}.st.s3{height:176px}.st.s4{height:170px}.st.s5{height:150px}.st.s6{height:176px}
+.pad{height:100%;padding:12px;display:grid;align-content:center}
+.box{flex:none;border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;padding:3px 6px;font-size:14px;font-weight:800;text-align:center;white-space:nowrap;background:var(--sk)}
+.tk{position:relative;height:30px;min-width:0}
+.tk::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(31,42,90,.55)}
+.stp{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:800;background:#fff;border:1.5px solid var(--ink);border-radius:8px 4px 8px 5px;padding:0 6px;white-space:nowrap}
+.dot{position:absolute;top:50%;left:0;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#e8567a;border:1.5px solid var(--ink);z-index:2}
+.rs{text-align:center;font-size:15px;font-weight:800}
+/* 01 */
+.l1{gap:14px}
+.ln{display:grid;grid-template-columns:66px minmax(0,1fr) 66px;gap:8px;align-items:center}
+.ln .box{padding:3px 2px}
+.gof{animation:gof 3.2s ease-in-out infinite}.gob{animation:gob 3.2s ease-in-out infinite;animation-delay:-1.6s}
+@keyframes gof{0%{left:0}55%,100%{left:calc(100% - 13px)}}
+@keyframes gob{0%{left:calc(100% - 13px)}55%,100%{left:0}}
+.hit .box{background:var(--gr)}.mis .box{background:var(--pk)}
+.hit .dot{animation:h1 1.8s ease-in-out infinite}
+@keyframes h1{0%{left:0}30%,45%{left:calc(30% - 6px)}85%,100%{left:0}}
+.mis .dot{animation:m1 4.4s ease-in-out infinite}
+@keyframes m1{0%{left:0}12%,20%{left:calc(30% - 6px)}52%,64%{left:calc(88% - 6px)}96%,100%{left:0}}
+.rs{text-align:center;font-size:15px;font-weight:800}
+.l1 .nt{font-size:15px;font-weight:700;text-align:center;line-height:1.3}
+/* 03 */
+.o3{gap:14px;padding:10px 12px}
+.gt{position:relative}
+.gt .gate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:14px;font-weight:800;background:var(--lv);border:2px solid var(--ink);border-radius:8px 4px 8px 5px;padding:4px 10px;white-space:nowrap;animation:gw 3s ease-in-out infinite}
+@keyframes gw{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-50%) rotate(-3deg)}}
+.pass .dot{animation:ps 3s linear infinite;animation-delay:calc(var(--i)*-1s)}
+@keyframes ps{0%{left:0}100%{left:calc(100% - 13px)}}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:2px solid var(--ink);border-radius:10px 5px 11px 6px/6px 11px 5px 10px;background:#fffdf7;padding:2px 9px;font-size:15px;font-weight:700;animation:ch 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-1.2s)}
+@keyframes ch{0%,100%{background:#fffdf7;transform:none}50%{background:var(--yl);transform:rotate(-1.5deg)}}
+/* 04 */
+.o4{gap:12px;padding:10px 12px}
+.cr{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center}
+.cr p{font-size:15px;font-weight:700;line-height:1.25;margin-top:2px}
+.bar{height:22px;border:2px solid var(--ink);border-radius:8px 4px 8px 5px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:var(--c);border-right:2px solid var(--ink);animation:bp 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bp{0%,100%{width:var(--w)}50%{width:calc(var(--w) - 12%)}}
+/* 05 */
+.o5{gap:12px;padding:10px 12px}
+.q5{display:grid;grid-template-columns:58px minmax(0,1fr) 40px minmax(0,1fr) 58px;gap:6px;align-items:center}
+.q5 .box{padding:3px 2px}
+.f1 .dot{animation:fa 1.8s linear infinite;animation-delay:calc(var(--i)*-.6s)}
+@keyframes fa{0%{left:0}100%{left:calc(100% - 13px)}}
+.f2 .dot{animation:fb 3.6s linear infinite}
+@keyframes fb{0%{left:0}100%{left:calc(100% - 13px)}}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cells i{height:26px;border:2px solid var(--ink);border-radius:7px 4px 7px 4px;background:#fff;animation:cb 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.6s)}
+@keyframes cb{0%,100%{background:#fff}40%,60%{background:var(--yl)}}
+.cl{text-align:center;font-size:15px;font-weight:700}
+/* 06 */
+.o6{gap:8px;padding:10px 12px}
+.sp{display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;padding:2px 8px;border:2px solid transparent;border-radius:10px 5px 11px 6px/6px 11px 5px 10px;animation:hop 6s ease-in-out infinite;animation-delay:calc(var(--i)*2s)}
+@keyframes hop{0%,28%{background:var(--g);border-color:var(--ink);transform:translateX(4px) rotate(-.6deg)}34%,100%{background:transparent;border-color:transparent;transform:none}}
+.sp .box{flex:none;width:92px;background:#fff;padding:1px 4px}
+.sp .t{font-size:15px;font-weight:700;min-width:0;line-height:1.25}
+/* 07 */
+.kd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+.kd .st{margin-top:0}
+.kt{display:inline-block;font-size:14px;font-weight:800;background:var(--lv);border:1.5px solid var(--ink);border-radius:10px 4px 10px 5px;padding:0 9px;margin:10px 0 0 12px;transform:rotate(-2deg)}
+.wv{height:100%;padding:8px 12px 10px;display:grid;align-content:center}
+.wv svg{width:100%;height:auto;display:block}
+.wb{transform-box:fill-box;transform-origin:bottom;animation:wb 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.5s)}
+@keyframes wb{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.o7{gap:14px;padding:10px 12px}
+.am{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;gap:8px;align-items:center}
+.am .box{padding:3px 2px}
+.am.ok .dot{animation:ok 3.6s ease-in-out infinite}
+@keyframes ok{0%{left:0;opacity:1}60%,85%{left:calc(100% - 13px);opacity:1}100%{left:0;opacity:1}}
+.am.dn .dot{animation:no 3.6s ease-in-out infinite;animation-delay:-1.2s}
+@keyframes no{0%{left:0;opacity:1}40%,70%{left:calc(38% - 6px);opacity:1}100%{left:0;opacity:1}}
+.am.dn .xx{position:absolute;left:58%;top:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:800;background:var(--pk);border:1.5px solid var(--ink);border-radius:8px 4px 8px 5px;padding:0 6px;white-space:nowrap}
+.am.ok .box.e{background:var(--gr)}.am.dn .box.e{background:var(--pk)}
+.cap{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:24px}
+.cap b{padding:0 6px;background:linear-gradient(transparent 40%,var(--pk) 40% 92%,transparent 92%)}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(min-width:641px){.full{grid-column:1/-1}.full .ds,.full .an{min-height:0}}
+@media(max-width:640px){body{padding:48px 12px 28px}.grid{grid-template-columns:minmax(0,1fr)}.ds,.an{min-height:0}.lead{font-size:17px}.cap{font-size:18px}.pl{margin-left:0}.kd{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+
+<div class="hero" role="img" aria-label="사람에서 시작해 문, 서버, 줄, 보관함을 차례로 지나가는 요청의 길 그림">
+<svg viewBox="0 0 300 96" fill="none" stroke="#1f2a5a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+ <g class="bob"><circle cx="24" cy="38" r="10" fill="#ffd0e0"/><path d="M8 78c0-14 8-22 16-22s16 8 16 22z" fill="#ffd0e0"/></g>
+ <path d="M48 60h22M62 52l10 8-10 8" stroke-dasharray="2 8"/>
+ <g class="bob" style="animation-delay:-.8s"><rect x="78" y="34" width="36" height="46" rx="6" fill="#c3e4fa"/><path d="M78 50h36M96 50v30"/></g>
+ <path d="M118 60h16M128 52l10 8-10 8" stroke-dasharray="2 8"/>
+ <g class="bob" style="animation-delay:-1.6s"><rect x="142" y="38" width="42" height="42" rx="6" fill="#d2efb6"/><path d="M142 54h42M150 66h12"/></g>
+ <path d="M188 60h14M196 52l10 8-10 8" stroke-dasharray="2 8"/>
+ <g class="bob" style="animation-delay:-2.4s"><rect x="208" y="44" width="36" height="12" rx="3" fill="#fff0a0"/><rect x="208" y="60" width="36" height="12" rx="3" fill="#fff0a0"/></g>
+ <path d="M248 60h8M252 52l10 8-10 8" stroke-dasharray="2 8"/>
+ <g class="bob" style="animation-delay:-3.2s"><path d="M264 40v34c0 6 30 6 30 0V40" fill="#dcd0f5"/><ellipse cx="279" cy="40" rx="15" ry="6" fill="#dcd0f5"/></g>
+</svg></div>
+<h1><span class="hl">AWS 구조, 요청이 지나가는 길</span></h1>
+<p class="lead">요청 하나를 따라가 보면 쉬워요</p>
+
+<div class="grid">
+
+<section class="c" style="--g:var(--sk)">
+ <div class="hd"><span class="no">1</span><h2><span class="hl">Route 53</span></h2><span class="pl">이름을 번호로</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">인터넷은 이름이 아니라 숫자로 움직여서, 이름을 숫자 주소로 바꿔 줘요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">친구 이름으로 <b>전화번호부</b>에서 번호를 찾는 것</p>
+ <div class="st s1" role="img" aria-label="이름을 물어보면 Route 53 이 숫자 주소로 답해 주는 모습"><div class="pad l1">
+  <div class="ln"><span class="box">이름?</span><div class="tk"><span class="stp" style="left:50%">전화번호부</span><i class="dot gof"></i></div><span class="box" style="background:var(--lv)">Route 53</span></div>
+  <div class="ln"><span class="box" style="background:var(--gr)">번호!</span><div class="tk"><i class="dot gob"></i></div><span class="box" style="background:var(--lv)">Route 53</span></div>
+ </div></div>
+</section>
+
+<section class="c" style="--g:var(--pk)">
+ <div class="hd"><span class="no">2</span><h2><span class="hl">CloudFront</span></h2><span class="pl">가까운 사본</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">자주 쓰는 사진과 파일의 사본을 사용자 가까이 두고 바로 내줘요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">본사까지 안 가고 <b>동네 편의점</b>에서 사 오는 것</p>
+ <div class="st s2" role="img" aria-label="사본이 가까이 있으면 금방 받고, 없을 때만 멀리 있는 원본까지 다녀오는 모습"><div class="pad l1">
+  <div class="ln hit"><span class="box">사본 있음</span><div class="tk"><span class="stp" style="left:30%">편의점</span><i class="dot"></i></div><span class="rs">빨라요</span></div>
+  <div class="ln mis"><span class="box">처음이에요</span><div class="tk"><span class="stp" style="left:30%">편의점</span><span class="stp" style="left:88%">본사</span><i class="dot"></i></div><span class="rs">느려요</span></div>
+ </div></div>
+</section>
+
+<section class="c" style="--g:var(--gr)">
+ <div class="hd"><span class="no">3</span><h2><span class="hl">API Gateway</span></h2><span class="pl">앱의 정문</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">모든 요청은 이 문을 지나요. 길 안내, 신분 확인, 횟수 제한을 해줘요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">건물 입구 <b>안내 데스크</b>가 방문증을 확인하는 것</p>
+ <div class="st s3" role="img" aria-label="요청이 문지기를 하나씩 지나가고, 문지기가 하는 일 네 가지가 번갈아 켜지는 모습"><div class="pad o3">
+  <div class="tk gt pass"><span class="gate">문지기</span><i class="dot" style="--i:0"></i><i class="dot" style="--i:1"></i><i class="dot" style="--i:2"></i></div>
+  <div class="tags"><span style="--i:0">길 안내</span><span style="--i:1">신분 확인</span><span style="--i:2">횟수 제한</span><span style="--i:3">속도 조절</span></div>
+ </div></div>
+</section>
+
+<section class="c" style="--g:var(--yl)">
+ <div class="hd"><span class="no">4</span><h2><span class="hl">EC2·ECS·Lambda</span></h2><span class="pl">일꾼 고르기</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">내가 얼마나 직접 관리할지에 따라 세 가지 중에서 골라요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>내 차</b>는 정비까지 내 몫, <b>택시</b>는 목적지만 말하면 끝</p>
+ <div class="st s4" role="img" aria-label="EC2 는 관리할 게 많고 ECS 는 중간, Lambda 는 함수만 쓰면 되는 모습"><div class="pad o4">
+  <div class="cr"><span class="box">EC2</span><div><div class="bar"><i style="--w:96%;--c:var(--pk)"></i></div><p>서버를 전부 직접 관리해요</p></div></div>
+  <div class="cr"><span class="box">ECS</span><div><div class="bar"><i style="--w:62%;--c:var(--yl);--d:-1.2s"></i></div><p>컨테이너 상자만 관리해요</p></div></div>
+  <div class="cr"><span class="box">Lambda</span><div><div class="bar"><i style="--w:28%;--c:var(--gr);--d:-2.4s"></i></div><p>함수만 올리면 나머진 자동</p></div></div>
+ </div></div>
+</section>
+
+<section class="c" style="--g:var(--lv)">
+ <div class="hd"><span class="no">5</span><h2><span class="hl">SQS</span></h2><span class="pl">줄 세우기</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">100만 명이 한꺼번에 와도 요청을 줄에 세워 두고 차례로 처리해요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>번호표</b>를 뽑고 기다리면 가게가 무너지지 않아요</p>
+ <div class="st s5" role="img" aria-label="많은 요청이 빠르게 줄에 들어오고, 일꾼은 하나씩 천천히 꺼내 처리하는 모습"><div class="pad o5">
+  <div class="q5"><span class="box">요청들</span><div class="tk f1"><i class="dot" style="--i:0"></i><i class="dot" style="--i:1"></i><i class="dot" style="--i:2"></i></div><span class="box" style="background:var(--yl)">SQS</span><div class="tk f2"><i class="dot"></i></div><span class="box" style="background:var(--gr)">일꾼</span></div>
+  <div class="cells"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div>
+  <p class="cl">줄에 서 있는 요청들</p>
+ </div></div>
+</section>
+
+<section class="c" style="--g:var(--sk)">
+ <div class="hd"><span class="no">6</span><h2><span class="hl">RDS·DynamoDB·S3</span></h2><span class="pl">어디에 넣을까</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">표 같은 데이터는 RDS나 DynamoDB, 사진과 영상 같은 파일은 S3에 둬요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>장부</b>는 서랍에, <b>큰 짐</b>은 창고에</p>
+ <div class="st s6" role="img" aria-label="세 가지 저장소가 번갈아 강조되는 모습"><div class="pad o6">
+  <div class="sp" style="--i:0"><span class="box">RDS</span><span class="t">행과 열이 반듯한 표</span></div>
+  <div class="sp" style="--i:1"><span class="box">DynamoDB</span><span class="t">이름표로 뚝딱 찾는 칸</span></div>
+  <div class="sp" style="--i:2"><span class="box">S3</span><span class="t">사진과 영상 보관함</span></div>
+ </div></div>
+</section>
+
+<section class="c full" style="--g:var(--pk)">
+ <div class="hd"><span class="no">7</span><h2><span class="hl">CloudWatch·IAM</span></h2><span class="pl">지켜보기와 출입증</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">CloudWatch는 로그와 숫자를 모아 보여 주고, IAM은 누가 읽고 쓸 수 있는지 정해요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>CCTV 화면</b>으로 지켜보고, <b>출입증</b>으로 들어갈 사람을 가려요</p>
+ <div class="kd">
+  <div class="st s6" role="img" aria-label="CloudWatch 화면에서 막대 그래프가 계속 오르내리는 모습"><span class="kt">CloudWatch</span><div class="wv" style="height:calc(100% - 28px)">
+   <svg viewBox="0 0 220 90" fill="none" stroke="#1f2a5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 82h204"/>
+    <rect class="wb" style="--i:0" x="18" y="20" width="22" height="62" fill="#c3e4fa"/><rect class="wb" style="--i:1" x="52" y="10" width="22" height="72" fill="#d2efb6"/><rect class="wb" style="--i:2" x="86" y="30" width="22" height="52" fill="#fff0a0"/><rect class="wb" style="--i:3" x="120" y="14" width="22" height="68" fill="#ffd0e0"/><rect class="wb" style="--i:4" x="154" y="24" width="22" height="58" fill="#dcd0f5"/><rect class="wb" style="--i:5" x="188" y="16" width="22" height="66" fill="#c3e4fa"/></svg>
+  </div></div>
+  <div class="st s6" role="img" aria-label="출입증이 있는 직원은 창고까지 가고, 낯선 사람은 중간에서 막히는 모습"><span class="kt">IAM</span><div class="pad o7" style="height:calc(100% - 28px)">
+   <div class="am ok"><span class="box">직원</span><div class="tk"><i class="dot"></i></div><span class="box e">S3 열림</span></div>
+   <div class="am dn"><span class="box">낯선 사람</span><div class="tk"><span class="xx">막힘</span><i class="dot"></i></div><span class="box e">S3 잠김</span></div>
+  </div></div>
+ </div>
+</section>
+</div>
+
+<p class="cap">요청 하나가 <b>이름 찾기부터 출입증까지</b> 차례로 지나가요</p>
+
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
