@@ -43,5 +43,8 @@
   {"id":"waf","file":"waf.html","cat":"AWS","title":"WAF(웹 방화벽) — 웹 요청을 검문하는 경비","desc":""},
   {"id":"tls-advanced","file":"tls-advanced.html","cat":"네트워크","title":"TLS 심화 — mTLS·TLS 종료·인증서 체인","desc":""},
   {"id":"sso-oauth-oidc-saml","file":"sso-oauth-oidc-saml.html","cat":"보안·인증","title":"로그인의 큰 그림 — SSO·OAuth·OIDC·SAML","desc":""},
-  {"id":"sso-scim-mfa","file":"sso-scim-mfa.html","cat":"보안·인증","title":"계정 관리 자동화 — SCIM·MFA·RBAC","desc":""}
+  {"id":"sso-scim-mfa","file":"sso-scim-mfa.html","cat":"보안·인증","title":"계정 관리 자동화 — SCIM·MFA·RBAC","desc":""},
+  {"id":"aws-observe-trail-watch-bridge","file":"aws-observe-trail-watch-bridge.html","cat":"AWS","title":"AWS 관찰·감사 3총사 — CloudTrail·CloudWatch·EventBridge","desc":""},
+  {"id":"aws-log-audit-services","file":"aws-log-audit-services.html","cat":"AWS","title":"AWS 로그·감사·보안 감시 서비스 — 이름이 비슷해서 헷갈리는 것들","desc":""},
+  {"id":"aws-messaging-sqs-sns-kinesis","file":"aws-messaging-sqs-sns-kinesis.html","cat":"AWS","title":"AWS 메시지·스트림 서비스 — SQS·SNS·Kinesis","desc":""}
 ]
