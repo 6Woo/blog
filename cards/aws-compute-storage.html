@@ -40,14 +40,31 @@ svg text{font-size:10px;font-weight:700;fill:#d9d0ff}
 .win{animation:wn 3s ease-in-out infinite}
 @keyframes wn{0%,100%{opacity:.7}50%{opacity:1}}
 /* 02 Lambda */
-.taxi{animation:tx 5s linear infinite;opacity:0}
-@keyframes tx{0%,8%{transform:translateX(0);opacity:0}12%{opacity:1}50%{transform:translateX(150px);opacity:1}56%,100%{transform:translateX(165px);opacity:0}}
-.call{animation:ca 5s ease-in-out infinite;opacity:0;transform-box:fill-box;transform-origin:center}
-@keyframes ca{0%{opacity:0;transform:scale(.6)}4%,12%{opacity:1;transform:scale(1)}18%,100%{opacity:0;transform:scale(.8)}}
-.coin{animation:co 5s ease-out infinite;opacity:0}
-@keyframes co{0%,48%{opacity:0;transform:translateY(6px)}56%{opacity:1;transform:translateY(-4px)}72%,100%{opacity:0;transform:translateY(-14px)}}
-.zz{animation:zz 5s ease-in-out infinite;opacity:0}
-@keyframes zz{0%,56%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+.sp{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:8px;padding:6px 8px;border:1px solid color-mix(in srgb,var(--g) 38%,transparent);border-radius:12px;background:color-mix(in srgb,var(--g) 7%,transparent)}
+.sp .pill{width:24px;height:24px;padding:0;text-align:center;line-height:22px;border-radius:50%}
+.st.flow{height:auto;padding:8px 10px 6px}
+.st.flow svg{height:auto}
+.fl{position:relative;width:2px;height:18px;margin-left:19px;background:repeating-linear-gradient(180deg,var(--g) 0 4px,transparent 4px 8px)}
+.fl::after{content:"";position:absolute;left:-4px;bottom:-3px;border:5px solid transparent;border-top:6px solid var(--g);border-bottom:0}
+.fl i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);animation:fd 1.6s linear infinite}
+@keyframes fd{0%{top:0;opacity:0}15%,85%{opacity:1}100%{top:calc(100% - 8px);opacity:0}}
+.ft{text-align:center;font-size:11.5px;font-weight:700;color:var(--sub);margin-top:6px}
+.s1b{animation:s1b 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes s1b{0%{opacity:.3;transform:scale(.7)}15%,70%{opacity:1;transform:scale(1)}100%{opacity:.3;transform:scale(.7)}}
+.s1d{animation:s1d 1.8s linear infinite;animation-delay:calc(var(--i)*-.6s)}
+@keyframes s1d{0%{opacity:0;transform:translateX(0)}15%,85%{opacity:1}100%{opacity:0;transform:translateX(140px)}}
+.s1r{animation:s1r 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes s1r{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.8)}}
+.s2t{animation:s2t 3.2s linear infinite;opacity:0}
+@keyframes s2t{0%{transform:translateX(0);opacity:0}8%{opacity:1}60%{transform:translateX(150px);opacity:1}70%,100%{transform:translateX(165px);opacity:0}}
+.s2c{animation:s2c 3.2s ease-out infinite;opacity:0}
+@keyframes s2c{0%,55%{opacity:0;transform:translateY(6px)}65%{opacity:1;transform:translateY(-3px)}85%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-12px)}}
+.s3p{animation:s3p 3s ease-in-out infinite}
+@keyframes s3p{0%,100%{opacity:.25}50%{opacity:.5}}
+.s3t{animation:s3t 3s ease-in-out infinite}
+@keyframes s3t{0%,100%{opacity:.55}50%{opacity:1}}
+.s3z{animation:s3z 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.8s)}
+@keyframes s3z{0%{opacity:0;transform:translateY(8px)}40%,60%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 .wh{transform-box:fill-box;transform-origin:center;animation:wh .5s linear infinite}
 @keyframes wh{to{transform:rotate(360deg)}}
 /* 03 apartment */
@@ -129,17 +146,30 @@ svg text{font-size:10px;font-weight:700;fill:#d9d0ff}
   <div class="hd"><span class="no mono">02</span><h2>Lambda</h2><span class="pl">부를 때만 일해요</span></div>
   <p class="ds">함수만 올려 두면, 호출이 올 때만 켜져서 일하고 끝나면 꺼져요.</p>
   <p class="an">비유: 부를 때만 달려오는 <b>택시</b>. 탄 만큼만 내요</p>
-  <div class="st" role="img" aria-label="호출이 오면 택시가 달려가고 건당 요금이 붙고, 쉬는 동안은 꺼져 있는 그림">
-   <svg viewBox="0 0 280 132">
-    <line x1="10" y1="92" x2="270" y2="92" stroke="#ff6fb5" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 6"/>
-    <g class="call"><rect x="14" y="18" width="62" height="22" rx="11" fill="#ff6fb5" fill-opacity=".2" stroke="#ff6fb5"/><text x="26" y="33">호출 왔다!</text></g>
-    <g class="taxi" transform="translate(20 0)">
-     <g><rect x="0" y="68" width="42" height="16" rx="5" fill="#ff6fb5"/><path d="M9 68l6-12h16l6 12z" fill="#ffd45e"/><circle class="wh" cx="10" cy="86" r="5" fill="#0a0820" stroke="#fff" stroke-width="1.5"/><circle class="wh" cx="32" cy="86" r="5" fill="#0a0820" stroke="#fff" stroke-width="1.5"/><line class="wh" x1="7" y1="86" x2="13" y2="86" stroke="#fff"/></g>
-    </g>
-    <g class="coin"><circle cx="232" cy="66" r="10" fill="#ffd45e"/><text x="232" y="70" text-anchor="middle" style="fill:#0a0820">1건</text></g>
-    <g class="zz"><text x="20" y="72">쉬는 중</text><text x="20" y="86" style="fill:#ff6fb5">대기 요금 없음</text></g>
-    <text x="14" y="122" style="fill:#c7a9ff">건당 계산 · 짧게 끝나는 일</text>
-   </svg>
+  <div class="st flow" role="img" aria-label="1단계 호출이 오면, 2단계 택시가 달려가 건당 요금 1건이 붙고, 3단계 쉬는 동안은 꺼져 있어 대기 요금이 없는 그림">
+   <div class="sp"><span class="pill">1</span>
+    <svg viewBox="0 0 250 56">
+     <g class="s1b"><rect x="6" y="14" width="70" height="26" rx="13" fill="#ff6fb5" fill-opacity=".2" stroke="#ff6fb5"/><text x="18" y="31">호출 왔다!</text></g>
+     <line x1="88" y1="27" x2="226" y2="27" stroke="#ff6fb5" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 6"/>
+     <circle class="s1d" style="--i:0" cx="88" cy="27" r="3" fill="#fff"/><circle class="s1d" style="--i:1" cx="88" cy="27" r="3" fill="#fff"/><circle class="s1d" style="--i:2" cx="88" cy="27" r="3" fill="#fff"/>
+     <circle class="s1r" cx="234" cy="27" r="10" fill="none" stroke="#ff6fb5" stroke-width="2"/><circle cx="234" cy="27" r="4" fill="#ff6fb5"/>
+    </svg></div>
+   <div class="fl"><i></i></div>
+   <div class="sp"><span class="pill">2</span>
+    <svg viewBox="0 0 250 56">
+     <line x1="4" y1="46" x2="246" y2="46" stroke="#ff6fb5" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 6"/>
+     <g transform="translate(8 -46)"><g class="s2t"><rect x="0" y="68" width="42" height="16" rx="5" fill="#ff6fb5"/><path d="M9 68l6-12h16l6 12z" fill="#ffd45e"/><circle class="wh" cx="10" cy="86" r="5" fill="#0a0820" stroke="#fff" stroke-width="1.5"/><circle class="wh" cx="32" cy="86" r="5" fill="#0a0820" stroke="#fff" stroke-width="1.5"/><line class="wh" x1="7" y1="86" x2="13" y2="86" stroke="#fff"/></g></g>
+     <g class="s2c"><circle cx="222" cy="24" r="12" fill="#ffd45e"/><text x="222" y="28" text-anchor="middle" style="fill:#0a0820">1건</text></g>
+    </svg></div>
+   <div class="fl"><i style="animation-delay:-.8s"></i></div>
+   <div class="sp"><span class="pill">3</span>
+    <svg viewBox="0 0 250 56">
+     <line x1="4" y1="46" x2="246" y2="46" stroke="#ff6fb5" stroke-opacity=".3" stroke-width="2" stroke-dasharray="6 6"/>
+     <g transform="translate(8 -46)"><g class="s3p"><rect x="0" y="68" width="42" height="16" rx="5" fill="#ff6fb5"/><path d="M9 68l6-12h16l6 12z" fill="#ffd45e"/><circle cx="10" cy="86" r="5" fill="#0a0820" stroke="#fff" stroke-width="1.5"/><circle cx="32" cy="86" r="5" fill="#0a0820" stroke="#fff" stroke-width="1.5"/></g></g>
+     <text class="s3t" x="66" y="22">쉬는 중</text><text class="s3t" x="66" y="40" style="fill:#ff6fb5">대기 요금 없음</text>
+     <circle class="s3z" style="--i:0" cx="196" cy="30" r="2.5" fill="#c7a9ff"/><circle class="s3z" style="--i:1" cx="212" cy="30" r="2.5" fill="#c7a9ff"/><circle class="s3z" style="--i:2" cx="228" cy="30" r="2.5" fill="#c7a9ff"/>
+    </svg></div>
+   <p class="ft">건당 계산 · 짧게 끝나는 일</p>
   </div>
  </section>
 
