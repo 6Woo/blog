@@ -240,6 +240,14 @@
   "keywords": "AI 인공지능 머신러닝 챗봇 음성비서 추천 IBM"
  },
  {
+  "id": "ai-at-work",
+  "file": "ai-at-work.html",
+  "cat": "AI 도구",
+  "title": "AI 는 일할 때 어떻게 쓰일까?",
+  "desc": "자동화와 증강의 차이, 사람이 최종 판단하는 이유를 8장 그림으로",
+  "keywords": "AI 자동화 증강 업무 IBM Bob 판단"
+ },
+ {
   "id": "process-thread-deadlock",
   "file": "process-thread-deadlock.html",
   "cat": "운영체제",

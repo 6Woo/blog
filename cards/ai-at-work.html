@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 는 일할 때 어떻게 쓰일까?</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e;--sk:#17295f;--pk:#3b1846;--gr:#10343a;--yl:#3a3417;--lv:#2a2278;--g:#9b8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
+body{max-width:1000px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,.box,.stp,.lb,.pl,.no,.hd h2{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+.hero{display:flex;justify-content:center;margin-top:12px}
+.hero svg{width:min(300px,86%);height:auto;display:block;filter:drop-shadow(0 0 10px rgba(155,140,255,.35))}
+.hero svg *{fill-opacity:.3}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:10px}
+h1 .hl{background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd .hl{color:inherit}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c{position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl 4.8s ease-in-out infinite}
+.c:nth-child(2n){animation-delay:-1.6s}.c:nth-child(3n){animation-delay:-3.1s}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{flex:none;font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
+.hd h2{font-size:clamp(16px,2.2vw,19px);font-weight:800;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font-size:11px;font-weight:600;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.lb{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 9px;margin:10px 0 3px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 50%,transparent);background:color-mix(in srgb,currentColor 12%,transparent)}
+.lb.k{color:var(--k)}.lb.u{color:var(--ok)}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;color:#efeaff}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;color:#b9b2e6}
+.an b{color:var(--g)}
+.sep{border:0;border-top:1px dashed rgba(155,140,255,.25);margin:9px 0 7px}
+.st{position:relative;margin-top:10px;height:214px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{max-width:100%}
+.box{flex:none;border:1px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:8px;padding:4px 6px;font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap;background:#14123e;color:#efeaff}
+.tk{position:relative;height:28px;min-width:0}
+.tk::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--g) 55%,transparent) 0 4px,transparent 4px 8px)}
+.stp{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:10.5px;font-weight:700;color:var(--g);background:#14123e;border:1px solid var(--g);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.dot{position:absolute;top:50%;left:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);z-index:2}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(min-width:641px){.full{grid-column:1/-1}.ds,.an{min-height:calc(1.45em*2)}.full .ds,.full .an{min-height:0}}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.lead{font-size:13.5px}.cap{font-size:13px}}
+
+.lane,.o2,.o4{height:100%;padding:12px;display:grid;align-content:center}
+.lane{gap:12px}
+.rw{display:flex;align-items:center;gap:8px;min-width:0}
+.tp{font:600 12px ui-monospace,Menlo,monospace;text-align:center;color:#b9b2e6}
+.ar{position:relative;flex:1;min-width:26px;height:22px}
+.ar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ar::after{content:"";position:absolute;right:3px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--g);border-width:2px 2px 0 0;border-radius:2px;transform:rotate(45deg)}
+.ar i{position:absolute;top:50%;left:0;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);animation:mv var(--t,2s) linear var(--o2,0s) infinite}
+@keyframes mv{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 16px);opacity:0}}
+.o2{gap:5px;padding:10px 12px}
+.sp{display:flex;align-items:center;gap:8px;min-width:0;height:34px;padding:2px 8px;border:1px solid transparent;border-radius:12px;animation:hop 10s ease-in-out infinite;animation-delay:calc(var(--i)*2s)}
+@keyframes hop{0%,16%{background:color-mix(in srgb,var(--g) 16%,transparent);border-color:var(--g);box-shadow:0 0 12px color-mix(in srgb,var(--g) 35%,transparent)}22%,100%{background:transparent;border-color:transparent;box-shadow:none}}
+.sp .box{width:76px;padding:1px 4px}
+.sp .t{font-size:12px;font-weight:600;min-width:0;line-height:1.3;color:#cfc8f5}
+.sp.b3{height:auto;min-height:56px;padding:5px 8px;animation-duration:7.5s;animation-delay:calc(var(--i)*2.5s)}
+.o4{gap:6px;padding:10px 12px}
+.rc{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;align-items:center;height:34px;padding:2px 8px;border:1px dashed rgba(155,140,255,.4);border-radius:12px;animation:rg var(--t) ease-in-out infinite}
+@keyframes rg{0%,100%{background:transparent;border-color:rgba(155,140,255,.4);box-shadow:none}50%{background:color-mix(in srgb,var(--g) 16%,transparent);border-color:var(--g);box-shadow:0 0 12px color-mix(in srgb,var(--g) 35%,transparent)}}
+.rc .box{padding:1px 4px}
+.rc span.t{font-size:12px;font-weight:600;line-height:1.3;color:#cfc8f5}
+.rc.t2{height:auto;min-height:34px;padding:5px 8px}
+.rc .box.w{width:auto}
+.nt{text-align:center;font-size:13px;font-weight:700;color:#fff}
+.nt span{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--g) 18%,transparent)}
+.zone{border:1px dashed rgba(155,140,255,.5);border-radius:12px;padding:6px 8px}
+.bad{background:var(--pk);border-color:var(--k);animation:shk 2.4s ease-in-out infinite}
+@keyframes shk{0%,60%,100%{transform:none}70%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}}
+.flo{animation:ipg 3.6s ease-in-out infinite}
+@keyframes ipg{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) scale(1.04)}75%{transform:rotate(1.5deg)}}
+.ra{display:inline-block;position:relative;width:1.1em;height:2px;background:currentColor;margin:0 .45em;vertical-align:middle}.ra::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+@media(max-width:640px){.ds,.an{min-height:0}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+
+<div class="hero" role="img" aria-label="사람 옆에 AI 동료가 앉아 함께 일하는 그림">
+<svg viewBox="0 0 300 96" fill="none" stroke="#b8a8ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+ <g class="bob"><circle cx="50" cy="30" r="14" fill="#ffd45e"/><path d="M22 80q0-24 28-24t28 24z" fill="#4ee08f"/></g>
+ <path d="M96 76h108"/>
+ <rect x="124" y="40" width="52" height="30" rx="5" fill="#5b9dff"/><path d="M150 70v6"/>
+ <g class="bob" style="animation-delay:-1.5s"><rect x="226" y="22" width="56" height="46" rx="12" fill="#ff6fb5"/><circle cx="242" cy="42" r="5" fill="#fff"/><circle cx="266" cy="42" r="5" fill="#fff"/><path d="M240 56q14 7 28 0M254 22v-10"/></g>
+</svg></div>
+<h1><span class="hl">AI 는 일할 때 어떻게 쓰일까?</span></h1>
+<p class="lead">자동화, 증강, 그리고 사람의 판단</p>
+
+<div class="grid">
+
+<section class="c" style="--g:#5b9dff">
+ <div class="hd"><span class="no">1</span><h2><span class="hl">책상 옆 동료</span></h2><span class="pl">일하는 방식</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">AI 를 쓰는 게 아니라, 일하는 방식이 바뀌어요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">도구 하나가 아니라 <b>옆자리 동료</b>가 생긴 것</p>
+ <div class="st" role="img" aria-label="두 줄이 번갈아 켜지며 예전에는 도구를 쓰고 지금은 동료와 함께 일하는 그림">
+  <div class="lane" style="gap:9px"><div class="tp">예전: 도구를 써요</div><div class="rc" style="--t:5s;grid-template-columns:minmax(0,1fr);height:44px"><div class="rw" style="justify-content:center"><div class="box" style="width:64px">나</div><div class="ar" style="--t:2.4s;--o2:0s"><svg viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M2 12c30-5 60 4 94-1" stroke="#b8a8ff" stroke-width="3" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i></i></div><div class="box" style="width:64px">도구</div></div></div><div class="tp">지금: 동료와 함께해요</div><div class="rc" style="--t:5s;animation-delay:-2.5s;grid-template-columns:minmax(0,1fr);height:44px"><div class="rw" style="justify-content:center"><div class="box" style="width:64px">나</div><div class="ar" style="--t:2.4s;--o2:-1s"><svg viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M2 12c30-5 60 4 94-1" stroke="#b8a8ff" stroke-width="3" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i></i></div><div class="box flo" style="width:64px;background:var(--lv)">AI</div></div></div></div>
+ </div>
+</section>
+<section class="c" style="--g:#ff6fb5">
+ <div class="hd"><span class="no">2</span><h2><span class="hl">두 가지 도움</span></h2><span class="pl">자동화와 증강</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">AI 의 도움은 크게 두 가지예요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>알아서 해 주는 것</b>과 <b>함께 생각해 주는 것</b></p>
+ <div class="st" role="img" aria-label="자동화와 증강 두 칸이 번갈아 켜지는 그림">
+  <div class="o4" style="gap:10px"><div class="rc t2" style="--t:5s;"><span class="box">자동화</span><span class="t">파일 정리, 정기 보고서처럼 반복되고 정해진 일이에요. 예: 반복 회의를 알아서 잡는 캘린더 앱</span></div><div class="rc t2" style="--t:5s;animation-delay:-2.5s"><span class="box">증강</span><span class="t">생각, 판단, 창의를 도와요. 예: 어떤 회의가 중요한지 고르게 도와주는 똑똑한 비서</span></div></div>
+ </div>
+</section>
+<section class="c full" style="--g:#9b8cff">
+ <div class="hd"><span class="no">3</span><h2><span class="hl">하나의 규칙</span></h2><span class="pl">최종 권한은 사람</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">둘은 동시에 일어나고, 규칙은 하나예요. 최종 권한은 항상 사람에게 있어요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>속도는 엔진이</b>, <b>방향은 운전자</b>가 정해요</p>
+ <div class="st" role="img" aria-label="AI 는 속도를 내고 사람은 방향을 정하는 두 칸이 번갈아 켜지는 그림">
+  <div class="o4" style="gap:10px"><div class="rc t2" style="--t:4.2s;"><span class="box">AI</span><span class="t">속도를 내요. 빠르게 만들고 빠르게 정리해요</span></div><div class="rc t2" style="--t:4.2s;animation-delay:-2.1s"><span class="box">사람</span><span class="t">방향을 정해요. 무엇이 맞는지 마지막에 결정해요</span></div><p class="nt"><span>최종 권한은 항상 사람이에요</span></p></div>
+ </div>
+</section>
+<section class="c full" style="--g:#4ee08f">
+ <div class="hd"><span class="no">4</span><h2><span class="hl">개발 예시</span></h2><span class="pl">IBM Bob 5단계</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">IBM Bob 은 능숙한 견습생, 개발자는 리드예요. 다섯 단계마다 사람이 확인해요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an">견습생이 초안을 만들면 <b>리드가 검토</b>해요</p>
+ <div class="st" role="img" aria-label="다섯 단계가 차례로 칠해지며 AI 가 만들고 사람이 확인하는 그림">
+  <div class="o2" style="gap:5px;padding:8px 10px"><div class="sp" style="--i:0"><span class="box" style="width:78px">기초 만들기</span><span class="t">AI 로그인 뼈대, 사람 계획 확인</span></div><div class="sp" style="--i:1"><span class="box" style="width:78px">문제 풀기</span><span class="t">AI 오류 수정안, 사람 원인 조사</span></div><div class="sp" style="--i:2"><span class="box" style="width:78px">안전 점검</span><span class="t">AI 테스트 생성, 사람 보안 검토</span></div><div class="sp" style="--i:3"><span class="box" style="width:78px">설명 문서</span><span class="t">AI 주석 작성, 사람이 다듬기</span></div><div class="sp" style="--i:4"><span class="box" style="width:78px">개선하기</span><span class="t">AI 정리 제안, 사람이 판단</span></div></div>
+ </div>
+</section>
+<section class="c" style="--g:#ffd45e">
+ <div class="hd"><span class="no">5</span><h2><span class="hl">직업별 모습</span></h2><span class="pl">네 가지 직업</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">직업이 달라도 AI 가 돕고, 중요한 판단은 사람이 해요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>밑작업은 AI</b>, 마무리는 사람</p>
+ <div class="st" role="img" aria-label="네 가지 직업이 번갈아 켜지는 그림">
+  <div class="o4" style="gap:5px;padding:8px 10px"><div class="rc t2" style="--t:6s;animation-delay:-0.0s;min-height:42px"><span class="box">매니저</span><span class="t">회의록을 브리프로. 우선순위와 전달은 사람이</span></div><div class="rc t2" style="--t:6s;animation-delay:-1.5s;min-height:42px"><span class="box">보안</span><span class="t">수천 경보를 정렬. 진짜 위험 평가는 사람이</span></div><div class="rc t2" style="--t:6s;animation-delay:-3.0s;min-height:42px"><span class="box">데이터</span><span class="t">말을 쿼리로. 가정 검증은 사람이</span></div><div class="rc t2" style="--t:6s;animation-delay:-4.5s;min-height:42px"><span class="box">교사</span><span class="t">학습 패턴 제안. 의미와 관계는 사람이</span></div></div>
+ </div>
+</section>
+<section class="c" style="--g:#ff6fb5">
+ <div class="hd"><span class="no">6</span><h2><span class="hl">잘하는 것 비교</span></h2><span class="pl">AI 와 사람</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">AI 는 패턴과 정리에 강하고, 사람은 판단과 책임을 맡아요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>계산기</b>와 <b>책임자</b>처럼 역할이 달라요</p>
+ <div class="st" role="img" aria-label="AI 가 잘하는 것과 사람이 하는 것이 번갈아 켜지는 그림">
+  <div class="o4" style="gap:10px"><div class="rc t2" style="--t:4.2s;"><span class="box">AI</span><span class="t">패턴 찾기, 결과 만들기, 정보 정리</span></div><div class="rc t2" style="--t:4.2s;animation-delay:-2.1s"><span class="box">사람</span><span class="t">판단, 맥락, 책임</span></div><p class="nt"><span>서로 잘하는 일이 달라요</span></p></div>
+ </div>
+</section>
+<section class="c" style="--g:#5b9dff">
+ <div class="hd"><span class="no">7</span><h2><span class="hl">최종본이 아니에요</span></h2><span class="pl">검토와 승인</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">AI 결과물은 절대 최종본이 아니에요. 사람이 검토하고 승인해야 끝나요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>초안</b>에 도장을 찍는 건 사람</p>
+ <div class="st" role="img" aria-label="AI 초안, 사람 검토, 승인이 차례로 칠해지는 그림">
+  <div class="o2" style="gap:6px"><div class="sp b3" style="--i:0"><span class="box">AI 초안</span><span class="t">빠르게 만든 첫 결과예요</span></div><div class="sp b3" style="--i:1"><span class="box">사람 검토</span><span class="t">틀린 곳과 빠진 곳을 살펴요</span></div><div class="sp b3" style="--i:2"><span class="box" style="background:var(--gr)">승인</span><span class="t">사람이 OK 해야 최종본이에요</span></div></div>
+ </div>
+</section>
+<section class="c" style="--g:#4ee08f">
+ <div class="hd"><span class="no">8</span><h2><span class="hl">마무리 질문</span></h2><span class="pl">나에게 물어봐요</span></div>
+ <span class="lb k">핵심 포인트</span>
+ <p class="ds">내 일에 AI 를 어떻게 놓을지 스스로 물어봐요.</p>
+ <hr class="sep">
+ <span class="lb u">쉬운 비유</span>
+ <p class="an"><b>맡길 일</b>과 <b>지킬 일</b>을 나눠 봐요</p>
+ <div class="st" role="img" aria-label="두 가지 질문이 번갈아 켜지는 그림">
+  <div class="o4" style="gap:10px"><div class="rc t2" style="--t:4.2s;"><span class="box">질문 1</span><span class="t">내 일 중 AI 가 자동화하거나 증강할 부분은 어디일까?</span></div><div class="rc t2" style="--t:4.2s;animation-delay:-2.1s"><span class="box">질문 2</span><span class="t">내 판단이 꼭 필요한 부분은 어디일까?</span></div></div>
+ </div>
+</section>
+</div>
+
+<p class="cap">AI 는 속도를 내고, <b>방향은 사람이 정해요</b></p>
+
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement;
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
