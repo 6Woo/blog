@@ -10,18 +10,12 @@ body{max-width:560px;margin:0 auto;padding:30px 16px 34px}
 html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
 .mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible,.tab:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
 h1{font-size:clamp(25px,5vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
 h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin:8px 0 18px}
-.c{--g:#9b8cff;position:relative;overflow:hidden;min-width:0;height:440px;display:flex;flex-direction:column;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl 4.8s ease-in-out infinite;transition:border-color .4s}
 @keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
-.c[data-s="0"]{--g:#ff6fb5}.c[data-s="1"]{--g:#5b9dff}.c[data-s="2"]{--g:#ffd45e}.c[data-s="3"]{--g:#4ee08f}
-.scs{position:relative;flex:1;min-height:0}
-.sc{display:none;height:100%;flex-direction:column}
-.sc.on{display:flex;animation:in .5s ease both}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
 .hd h2{font:800 18px ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
@@ -31,13 +25,6 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b
 .an b{color:var(--g)}
 .st{position:relative;flex:1;min-height:0;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden;padding:10px}
 .pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.tab{position:relative;overflow:hidden;height:30px;border-radius:999px;border:1px solid rgba(155,140,255,.3);background:transparent;color:#9d96d6;font:700 11px ui-monospace,Menlo,monospace;cursor:pointer;white-space:nowrap;padding:0 2px}
-.tab.on{color:#fff;border-color:var(--g);background:color-mix(in srgb,var(--g) 18%,transparent)}
-.tab i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--g);transform-origin:0 50%;transform:scaleX(0)}
-.tab.on i{animation:pg 6s linear both}
-html[data-mo=off] .tab.on i{transform:scaleX(1)}
-@keyframes pg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* 01 */
 .s1{display:grid;align-content:center;gap:7px;height:100%;position:relative}
 .rw{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;animation:rin 6s ease-in-out infinite;animation-delay:calc(var(--i)*.35s)}
@@ -105,14 +92,25 @@ html[data-mo=off] .gr u.hot{background:var(--g);opacity:1;box-shadow:0 0 8px var
 @keyframes fd{0%,38%{opacity:.25}48%,92%{opacity:1}100%{opacity:.25}}
 .cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:18px}
 .cap b{color:#fff}
+
+body{max-width:560px}
+.grid{display:grid;gap:14px}
+.c{--g:#9b8cff;position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl 4.8s ease-in-out infinite}
+.c:nth-child(1){--g:#ff6fb5}.c:nth-child(2){--g:#5b9dff;animation-delay:-1.2s}.c:nth-child(3){--g:#ffd45e;animation-delay:-2.4s}.c:nth-child(4){--g:#4ee08f;animation-delay:-3.6s}
+.ds,.an{min-height:0}
+.st{flex:none;height:148px;margin-top:10px}
+.s1,.s2,.s3,.s4{height:100%}
+.s1{gap:5px}.cl{height:28px}
+.mix{height:100px}
+.s4{gap:6px}
+@media(min-width:760px){body{max-width:900px}.grid{grid-template-columns:1fr 1fr}.cap{font-size:14.5px}}
 @media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.cap{font-size:13px}.c{padding:12px}.hd h2{font-size:16px}.ds{font-size:13.5px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
 <h1><em>AI가 풀어 주는 데이터 문제</em></h1>
 <p class="lead">IBM AI Literacy 과정에서 배운 3가지와 사람의 한계</p>
-
-<section class="c" data-s="0" aria-label="AI가 풀어 주는 데이터 문제 네 장면">
- <div class="scs">
+<div class="grid">
+<section class="c" aria-label="빠진 맥락 사례">
   <div class="sc on">
    <div class="hd"><span class="no mono">01</span><h2>빠진 맥락</h2><span class="pl">Missing context</span></div>
    <p class="ds">반품 이유는 기록됐는데, 구매·반품 장소가 없어요.</p>
@@ -123,9 +121,8 @@ html[data-mo=off] .gr u.hot{background:var(--g);opacity:1;box-shadow:0 0 8px var
     <div class="rw" style="--i:2"><span class="pill">반품 장소</span><span class="cl no2" style="--i:1">?</span></div>
     <span class="pill res">원인 해석이 막혀요</span>
    </div></div>
-  </div>
-
-  <div class="sc">
+</section>
+<section class="c" aria-label="제각각인 구조 사례">
    <div class="hd"><span class="no mono">02</span><h2>제각각인 구조</h2><span class="pl">Inconsistent structure</span></div>
    <p class="ds">설문 응답이 스프레드시트, 문서, 음성으로 섞여 있어요.</p>
    <p class="an">한데 모아 <b>분석하기</b> 어려워요</p>
@@ -142,9 +139,8 @@ html[data-mo=off] .gr u.hot{background:var(--g);opacity:1;box-shadow:0 0 8px var
     </div>
     <div class="mix"><b>?</b><span>한데 모아<br>분석하기</span></div>
    </div></div>
-  </div>
-
-  <div class="sc">
+</section>
+<section class="c" aria-label="불확실한 결과 사례">
    <div class="hd"><span class="no mono">03</span><h2>불확실한 결과</h2><span class="pl">Uncertain outcomes</span></div>
    <p class="ds">매출이 올랐는데, 이유가 날씨인지 바이럴인지 몰라요.</p>
    <p class="an">원인을 <b>단정하기</b> 어려워요</p>
@@ -156,38 +152,24 @@ html[data-mo=off] .gr u.hot{background:var(--g);opacity:1;box-shadow:0 0 8px var
      <div class="cn">바이럴<em>?</em></div>
      <span class="pill">가려내지 못해요</span></div>
    </div></div>
-  </div>
-
-  <div class="sc">
-   <div class="hd"><span class="no mono">04</span><h2>정보 과부하</h2><span class="pl">사람의 추론 한계</span></div>
+</section>
+<section class="c" aria-label="정보 과부하 사례">
+   <div class="hd"><span class="no mono">04</span><h2>정보 과부하</h2><span class="pl">Information overload</span></div>
    <p class="ds">병원 대시보드의 센서 수치 수천 개를 사람이 제때 훑기 어려워요.</p>
    <p class="an">AI가 <b>패턴을 대신 찾아</b> 줘요</p>
    <div class="st" role="img" aria-label="수많은 센서 수치 칸을 AI가 훑으며 눈여겨볼 패턴 몇 곳을 표시하는 그림"><div class="s4">
     <div class="gr" id="gr"><i class="sw"></i></div>
     <div class="ft"><span class="pill">센서 수치 수천 개</span><span class="pill">AI가 패턴 발견</span></div>
    </div></div>
-  </div>
- </div>
- <div class="tabs" role="group" aria-label="장면 선택">
-  <button class="tab on" type="button" aria-pressed="true">빠진 맥락<i></i></button>
-  <button class="tab" type="button" aria-pressed="false">제각각 구조<i></i></button>
-  <button class="tab" type="button" aria-pressed="false">불확실<i></i></button>
-  <button class="tab" type="button" aria-pressed="false">과부하<i></i></button>
- </div>
 </section>
-
+</div>
 <p class="cap">데이터는 <b>빠지고, 섞이고, 불확실해요</b> 사람이 다 훑기엔 너무 많고요</p>
 
 <script>
 (()=>{const b=document.getElementById("mt"),H=document.documentElement;
-const card=document.querySelector(".c"),sc=[...document.querySelectorAll(".sc")],tb=[...document.querySelectorAll(".tab")];
-const gr=document.getElementById("gr"),hot={19:1,20:1,33:1,34:1,47:1,48:1,61:1};
-for(let i=0;i<70;i++){const u=document.createElement("u"),col=i%14;u.style.setProperty("--w",hot[i]?(col/14*2.2)+"s":(-((i*37)%17)*.23)+"s");if(hot[i])u.className="hot";gr.appendChild(u)}
-let cur=0,tm=null;
-const go=n=>{cur=n;card.dataset.s=n;sc.forEach((e,i)=>e.classList.toggle("on",i==n));tb.forEach((e,i)=>{e.classList.toggle("on",i==n);e.setAttribute("aria-pressed",i==n)});run()};
-const run=()=>{clearInterval(tm);if(H.dataset.mo!="off")tm=setInterval(()=>go((cur+1)%4),6000)};
-tb.forEach((e,i)=>e.onclick=()=>go(i));
-const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}run()};
+const gr=document.getElementById("gr"),hot={19:1,20:1,33:1,34:1,47:1};
+for(let i=0;i<56;i++){const u=document.createElement("u"),col=i%14;u.style.setProperty("--w",hot[i]?(col/14*2.2)+"s":(-((i*37)%17)*.23)+"s");if(hot[i])u.className="hot";gr.appendChild(u)}
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
 b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
 </script>
 </body></html>
