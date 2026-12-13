@@ -52,21 +52,23 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b
 @keyframes bm{0%{transform:translateX(0);opacity:0}8%,88%{opacity:1}100%{transform:translateX(-178px);opacity:0}}
 .kg{animation:kg 4.8s ease-in-out infinite}
 @keyframes kg{0%,100%{filter:drop-shadow(0 0 1px #ffd45e)}50%{filter:drop-shadow(0 0 6px #ffd45e)}}
-.hs{display:grid;grid-template-rows:20px repeat(4,minmax(0,1fr));gap:2px;height:100%;padding:8px 12px}
-.hh,.hr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center}
-.hn{display:flex;justify-content:space-between}
-.hr{opacity:.38;animation:ro 10s ease-in-out infinite;animation-delay:calc(var(--i)*2.5s)}
-@keyframes ro{0%{opacity:.38}2%,23%{opacity:1}25%,100%{opacity:.38}}
-.hr .pill{font-size:10.5px;padding:2px 8px;justify-self:start}
-.ht{display:block;font-size:11.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#efeaff}
-.tr{position:relative;height:2px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--g) 0 4px,transparent 4px 8px)}
-.tr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--g);border-right:0}
-.tr.rv::after{right:auto;left:-1px;border-left:0;border-right:7px solid var(--g)}
-.tr.bo::before{content:"";position:absolute;left:-1px;top:-4px;border:5px solid transparent;border-right:7px solid var(--g);border-left:0}
-.tr i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);opacity:0;animation:dt 10s linear infinite;animation-delay:calc(var(--i)*2.5s)}
-.tr i.b{animation-name:dr}
-@keyframes dt{0%{left:0;opacity:0}3%{opacity:1}21%{left:calc(100% - 8px);opacity:1}25%,100%{left:calc(100% - 8px);opacity:0}}
-@keyframes dr{0%{left:calc(100% - 8px);opacity:0}3%{opacity:1}21%{left:0;opacity:1}25%,100%{left:0;opacity:0}}
+.sp{display:grid;gap:0;margin-top:10px}
+.sc{border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);padding:8px 10px 4px;min-width:0}
+.sh{display:flex;align-items:center;gap:8px;min-width:0}
+.sh span.t{font-size:12.5px;font-weight:700;line-height:1.35;color:#efeaff;min-width:0}
+.sc svg{display:block;width:100%;height:56px;margin-top:2px}
+.cn{position:relative;height:20px;width:2px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--g) 0 4px,transparent 4px 8px)}
+.cn::after{content:"";position:absolute;left:-4px;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--g);border-bottom:0}
+.cn i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g);animation:cd 1.6s linear infinite}
+@keyframes cd{0%{top:0;opacity:0}15%,80%{opacity:1}100%{top:12px;opacity:0}}
+.r1{animation:r1 2.6s linear infinite}.r2{animation:l2 3s linear infinite}.r3{animation:r3 3.4s linear infinite}
+.r4{animation:r4 2.2s linear infinite}.l4{animation:l4 2.2s linear infinite;animation-delay:-1.1s}
+@keyframes r1{0%{transform:translateX(0);opacity:0}10%,85%{opacity:1}100%{transform:translateX(120px);opacity:0}}
+@keyframes l2{0%{transform:translateX(0);opacity:0}10%,85%{opacity:1}100%{transform:translateX(-120px);opacity:0}}
+@keyframes r3{0%{transform:translateX(0);opacity:0}10%,85%{opacity:1}100%{transform:translateX(130px);opacity:0}}
+@keyframes r4{0%{transform:translateX(0);opacity:0}10%,85%{opacity:1}100%{transform:translateX(138px);opacity:0}}
+@keyframes l4{0%{transform:translateX(0);opacity:0}10%,85%{opacity:1}100%{transform:translateX(-138px);opacity:0}}
+.ck2{stroke-dasharray:30;animation:ck 3s ease-in-out infinite}
 .w5{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;height:100%;padding:8px 10px;align-items:center}
 .w5 svg{display:block;width:100%;height:100%}
 .wr{display:grid;gap:5px}
@@ -120,13 +122,15 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b
  <div class="hd"><span class="no mono">03</span><h2>핸드셰이크</h2><span class="pl">TLS 악수 4단계</span></div>
  <p class="ds">대화를 시작하기 전에 인사하고, 신분을 확인하고, 둘만 아는 비밀 열쇠를 정해요.</p>
  <p class="an">비유: 만나서 <b>신분증을 보여 주고 암호를 맞춘 뒤</b> 대화를 시작해요</p>
- <div class="st" style="height:176px" role="img" aria-label="브라우저와 서버가 인사, 인증서 확인, 비밀 열쇠 합의, 암호 통신 순서로 악수하는 그림"><div class="hs">
-<div class="hh"><span></span><div class="hn"><b class="pill" style="--g:#5b9dff">브라우저</b><b class="pill" style="--g:#ff6fb5">서버</b></div></div>
-<div class="hr" style="--i:0"><span class="pill">1 인사</span><div><span class="ht">안녕! 쓸 수 있는 암호 목록이에요</span><div class="tr "><i></i></div></div></div>
-<div class="hr" style="--i:1"><span class="pill">2 인증서 확인</span><div><span class="ht">인증서를 내밀면 브라우저가 확인해요</span><div class="tr rv"><i class="b"></i></div></div></div>
-<div class="hr" style="--i:2"><span class="pill">3 열쇠 합의</span><div><span class="ht">비밀 열쇠를 잠가 보내 합의해요</span><div class="tr "><i></i></div></div></div>
-<div class="hr" style="--i:3"><span class="pill">4 암호 통신</span><div><span class="ht">같은 열쇠로 잠가서 주고받아요</span><div class="tr bo"><i></i><i class="b"></i></div></div></div>
-</div></div>
+ <div class="sp" role="group" aria-label="TLS 악수 4단계: 인사, 인증서 확인, 비밀 열쇠 합의, 암호 통신 순서로 차례대로 이어져요">
+<div class="sc"><div class="sh"><span class="pill">1 인사</span><span class="t">안녕! 쓸 수 있는 암호 목록이에요</span></div><svg viewBox="0 0 300 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="6" y="4" width="56" height="48" rx="9" fill="#14123e" stroke="#5b9dff"/><text x="34" y="31" text-anchor="middle" font-size="10" fill="#d9d0ff">브라우저</text><rect x="238" y="4" width="56" height="48" rx="9" fill="#14123e" stroke="#ff6fb5"/><text x="266" y="31" text-anchor="middle" font-size="10" fill="#d9d0ff">서버</text><path d="M66 28 H234" stroke="#5b4fa8" stroke-dasharray="4 4"/><g transform="translate(70 28)"><g class="r1"><rect y="-8" width="44" height="16" rx="3" fill="#f3efff"/><text x="22" y="3" text-anchor="middle" font-size="8.5" fill="#1a1346">암호 목록</text></g></g></svg></div>
+<div class="cn" aria-hidden="true"><i></i></div>
+<div class="sc"><div class="sh"><span class="pill">2 인증서 확인</span><span class="t">인증서를 내밀면 브라우저가 확인해요</span></div><svg viewBox="0 0 300 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="6" y="4" width="56" height="48" rx="9" fill="#14123e" stroke="#5b9dff"/><text x="34" y="22" text-anchor="middle" font-size="10" fill="#d9d0ff">브라우저</text><rect x="238" y="4" width="56" height="48" rx="9" fill="#14123e" stroke="#ff6fb5"/><text x="266" y="31" text-anchor="middle" font-size="10" fill="#d9d0ff">서버</text><path class="ck2" d="M26 36l5 5 9-10" fill="none" stroke="#4ee08f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 28 H234" stroke="#5b4fa8" stroke-dasharray="4 4"/><g transform="translate(190 28)"><g class="r2"><rect y="-9" width="44" height="18" rx="3" fill="#1a1346" stroke="#9b8cff" stroke-width="1.5"/><text x="22" y="3" text-anchor="middle" font-size="8.5" fill="#fff">인증서</text></g></g></svg></div>
+<div class="cn" aria-hidden="true"><i></i></div>
+<div class="sc"><div class="sh"><span class="pill">3 열쇠 합의</span><span class="t">비밀 열쇠를 잠가 보내 합의해요</span></div><svg viewBox="0 0 300 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="6" y="4" width="56" height="48" rx="9" fill="#14123e" stroke="#5b9dff"/><text x="34" y="24" text-anchor="middle" font-size="10" fill="#d9d0ff">브라우저</text><rect x="238" y="4" width="56" height="48" rx="9" fill="#14123e" stroke="#ff6fb5"/><text x="266" y="24" text-anchor="middle" font-size="10" fill="#d9d0ff">서버</text><g class="kg"><g transform="translate(266 38) scale(0.9)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#ffd45e"/><path d="M-3.5 -1v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="#ffd45e" stroke-width="2"/></g></g><path d="M66 28 H234" stroke="#5b4fa8" stroke-dasharray="4 4"/><g transform="translate(70 28)"><g class="r3"><rect y="-9" width="34" height="18" rx="3" fill="#14123e" stroke="#ffd45e" stroke-width="1.5"/><g transform="translate(17 1) scale(0.75)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#ffd45e"/><path d="M-3.5 -1v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="#ffd45e" stroke-width="2"/></g></g></g></svg></div>
+<div class="cn" aria-hidden="true"><i></i></div>
+<div class="sc"><div class="sh"><span class="pill">4 암호 통신</span><span class="t">같은 열쇠로 잠가서 주고받아요</span></div><svg viewBox="0 0 300 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="6" y="4" width="56" height="48" rx="9" fill="#14123e" stroke="#5b9dff"/><text x="34" y="31" text-anchor="middle" font-size="10" fill="#d9d0ff">브라우저</text><rect x="238" y="4" width="56" height="48" rx="9" fill="#14123e" stroke="#ff6fb5"/><text x="266" y="31" text-anchor="middle" font-size="10" fill="#d9d0ff">서버</text><path d="M66 20 H234" stroke="#5b4fa8" stroke-dasharray="4 4"/><path d="M66 38 H234" stroke="#5b4fa8" stroke-dasharray="4 4"/><g transform="translate(70 20)"><g class="r4"><rect y="-7" width="26" height="14" rx="3" fill="#14123e" stroke="#ffd45e" stroke-width="1.3"/><g transform="translate(13 1) scale(0.6)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#ffd45e"/><path d="M-3.5 -1v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="#ffd45e" stroke-width="2"/></g></g></g><g transform="translate(208 38)"><g class="l4"><rect y="-7" width="26" height="14" rx="3" fill="#14123e" stroke="#ffd45e" stroke-width="1.3"/><g transform="translate(13 1) scale(0.6)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#ffd45e"/><path d="M-3.5 -1v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="#ffd45e" stroke-width="2"/></g></g></g></svg></div>
+</div>
 </section>
 <section class="c" style="--g:#ffd45e;--d:4.8s;--o:-1.5s">
  <div class="hd"><span class="no mono">04</span><h2>공개키 · 대칭키</h2><span class="pl">자물쇠 · 열쇠</span></div>

@@ -48,6 +48,31 @@ svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700}
 @keyframes mv{0%{transform:translate(var(--x0),var(--y0));opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(var(--x1),var(--y1));opacity:0}}
 .px{font-size:7px;fill:#ff9ec9}
 .fl{fill:#ff6fb5}
+.c.w{grid-column:1/-1}
+.rw{display:flex;align-items:stretch;gap:3px}
+.st{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:5px}
+.sh{display:flex;gap:5px;align-items:flex-start;min-height:30px}
+.sn{flex:none;width:17px;height:17px;border-radius:99px;display:grid;place-items:center;font:800 10px ui-monospace,Menlo,monospace;color:#fff;background:color-mix(in srgb,var(--g) 40%,#12104a);border:1px solid color-mix(in srgb,var(--g) 75%,transparent)}
+.sl{font-size:11.5px;font-weight:800;line-height:1.3;color:#efeaff;padding-top:1px}
+.st .sc{width:100%;max-width:120px;margin:0 auto}.st svg{aspect-ratio:84/80}
+.ar{flex:none;width:14px;align-self:center;margin-top:22px}
+.ar svg{aspect-ratio:auto;width:14px;height:24px}
+.al{fill:none;stroke:#b9a8ff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:3 3;animation:ad .8s linear infinite}
+.ah{fill:none;stroke:#b9a8ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ad{to{stroke-dashoffset:-6}}
+.pu{animation:pu 2.6s ease-in-out infinite}
+@keyframes pu{50%{stroke-opacity:.4;fill-opacity:.55}}
+.xx{fill:none;stroke:#ff6fb5;stroke-width:1.5;stroke-linecap:round;animation:xb 1.2s ease-in-out infinite}
+@keyframes xb{50%{opacity:.3}}
+.s1{opacity:1;animation:s1 3.8s ease-in-out infinite}.s0{opacity:0;animation:s0 3.8s ease-in-out infinite}.s2{opacity:0;animation:s2 3.8s ease-in-out infinite}
+@keyframes s1{0%,28%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+@keyframes s0{0%,28%{opacity:0}36%,60%{opacity:1}68%,100%{opacity:0}}
+@keyframes s2{0%,56%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+.gw{transform-box:fill-box;transform-origin:left;transform:scaleX(var(--v));animation:gw 3.4s ease-out infinite}
+@keyframes gw{0%{transform:scaleX(0)}55%,100%{transform:scaleX(var(--v))}}
+.kn{fill:#fff;animation:kn 2.2s ease-in-out infinite}
+@keyframes kn{50%{transform:translateX(2px)}}
+.rg{fill:none;stroke:#ff6fb5;stroke-width:1.4;animation:lg 2.2s ease-in-out infinite}
 @media(max-width:520px){body{padding:44px 10px 26px}h1{margin-top:0}#g{gap:8px}.lead{font-size:13px}.in{padding:9px 8px 10px}.nm{font-size:11px;letter-spacing:-.05em}.ds{font-size:12px}.an{font-size:11.5px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
@@ -84,37 +109,56 @@ function scene(c,show){
   if(v.bar)s+=`<rect x="${SX+4}" y="${y+3.2}" width="${SW-8}" height="2.4" rx="1.2" fill="#2a2560"/><rect x="${SX+4}" y="${y+3.2}" width="${SW-8}" height="2.4" rx="1.2" fill="${v.bar[0]}" style="transform-box:fill-box;transform-origin:left;${T(v.bar[1],x=>`transform:scaleX(${x})`,show)}"/>`});
  return s+(c.ex?c.ex(show):"")}
 
+const GX=54,GW=30,GH=15;
+const dt=(x0,y0,x1,y1,j,cls="",t=1)=>`<circle class="d ${cls}" r="1.8" style="--x0:${x0}px;--y0:${y0}px;--x1:${x1}px;--y1:${y1}px;--f:${(j+.5)/LN};--t:${t}s;--dl:${f2(-j*t/LN)}s"/>`;
+const box=(r,tc,x,y,lab,fs,st="")=>`<rect class="${r} pu" x="${x}" y="${y-GH/2}" width="${GW}" height="${GH}" rx="4.5" style="${st}"/><text class="${tc}" x="${x+GW/2}" y="${y+3}" text-anchor="middle" font-size="${fs}">${lab}</text>`;
+const V1=(y,l,st)=>box("sa","ta",GX,y,l,l.length>4?6:8.5,st),V2=(y,l,st)=>box("sv","tv",GX,y,l,l.length>4?6:8.5,st);
+function stage(g){
+ let s=`<circle class="ub" cx="9" cy="36.5" r="3"/><path class="ub" d="M3 48a6 6 0 0 1 12 0z"/><path class="ul" d="M16 40L24 40"/>`;
+ for(let j=0;j<2;j++)s+=dt(16,40,24,40,j*2,"u",1);
+ s+=`<rect class="lb" x="24" y="30" width="18" height="20" rx="6"/><text class="lt" x="33" y="43" text-anchor="middle">LB</text>`;
+ g.srv.forEach((v,q)=>{const y=v.y,k=v.k,n=v.n||0,[la,lb]=v.lab||["v1","v2"],dl=`animation-delay:${-q*.9}s`;
+  s+=`<path class="ln" d="M42 40L${GX} ${y}" style="opacity:${n?.85:.15}"/><rect class="sb" x="${GX}" y="${y-GH/2}" width="${GW}" height="${GH}" rx="4.5"/>`;
+  const cross=`<path class="xx" d="M${GX+GW/2-4} ${y-4}l8 8m0-8l-8 8"/>`;
+  if(k=="A")s+=V1(y,la,dl);
+  else if(k=="B")s+=V2(y,lb,dl);
+  else if(k=="a")s+=`<g style="opacity:.38">${V1(y,la)}</g>`;
+  else if(k=="b")s+=`<g style="opacity:.38">${V2(y,lb)}</g>`;
+  else if(k=="X")s+=cross;
+  else if(k=="W")s+=`<g class="s1">${V1(y,la)}</g><g class="s0">${cross}</g><g class="s2">${V2(y,lb)}</g>`;
+  for(let j=0;j<n;j++)s+=v.blk?dt(42,40,48,(40+y)/2,j,"",1):dt(42,40,GX,y,j,"",1);
+  if(v.blk)s+=cross;
+ });
+ if(g.bar){const [c,val]=g.bar;s+=`<rect x="8" y="68" width="68" height="4" rx="2" fill="#2a2560"/><rect class="gw" x="8" y="68" width="68" height="4" rx="2" fill="${c}" style="--v:${val}"/>`}
+ if(g.sw!=null){const on=g.sw;s+=`<rect x="${GX}" y="54" width="24" height="11" rx="5.5" fill="#2a2560" stroke="#6a62b8"/>`+(on?`<rect x="${GX}" y="54" width="24" height="11" rx="5.5" fill="rgba(255,111,181,.45)" stroke="#ff6fb5"/><rect class="rg" x="${GX-1}" y="${g.srv[0].y-GH/2-1}" width="${GW+2}" height="${GH+2}" rx="5.5"/>`:"")+`<circle class="kn" cx="${GX+5.5+on*13}" cy="59.5" r="3.6"/>`}
+ return s}
+const AR=`<span class="ar" aria-hidden="true"><svg viewBox="0 0 14 24"><path class="al" d="M1 12H10"/><path class="ah" d="M8 8l4 4-4 4"/></svg></span>`;
+const S3=(k,n,o={})=>[14,40,66].map(y=>({y,k,n,...o}));
 const C=[
-{n:"Recreate",pill:"다운타임",ds:"v1을 전부 내리고 v2를 올려요. 그동안은 잠깐 멈춰요.",an:"가게 문을 닫고 인테리어를 싹 바꾸는 느낌이에요",d:9.5,o:-3,show:48,
- srv:[14,40,66].map(y=>({y,tl:[[0,"A"],[36,"X"],[60,"B"]]})),
- ex:sh=>`<g style="${T([[0,0],[38,1],[58,0]],op,sh)}"><rect x="30" y="58" width="56" height="13" rx="6.5" fill="rgba(255,111,181,.22)" stroke="#ff6fb5"/><text class="px" x="58" y="67" text-anchor="middle" font-size="7.5">다운타임</text></g>`},
-{n:"Rolling Update",pill:"무중단",ds:"서버를 한 대씩 v1에서 v2로 바꿔요.",an:"직원들이 한 명씩 새 유니폼으로 갈아입는 느낌이에요",d:12.5,o:-7,show:50,
- srv:[[14,12,20],[40,34,42],[66,56,64]].map(([y,a,b])=>({y,tl:[[0,"A"],[a,"X"],[b,"B"]]}))},
-{n:"Blue-Green",pill:"한 번에 전환",ds:"Blue(v1)와 Green(v2)를 따로 띄우고 트래픽을 한 번에 넘겨요.",an:"새 가게를 옆에 차려 놓고 간판만 바꿔 다는 느낌이에요",d:11,o:-2,show:70,
- srv:[{y:24,lab:["Blue v1","Blue v1"],tl:[[0,"A",4],[48,"a",0]]},{y:56,lab:["Green v2","Green v2"],tl:[[0,"b",0],[48,"B",4]]}]},
-{n:"Canary",pill:"일부만",ds:"트래픽 일부만 v2로 보내서 먼저 확인해요.",an:"광산의 카나리아처럼 일부만 먼저 내보내 보는 느낌이에요",d:10,o:-5,show:55,
- srv:[{y:14,tl:[[0,"A"]]},{y:40,tl:[[0,"A"]]},{y:66,tl:[[0,"b",0],[14,"B",1]]}]},
-{n:"Progressive Rollout",pill:"점진 확대",ds:"v2 비율을 10%, 50%, 100%로 조금씩 늘려요.",an:"수도꼭지를 조금씩 열어 물줄기를 키우는 느낌이에요",d:13,o:-9,show:50,
- srv:[{y:22,tl:[[0,"A",4],[34,"A",2],[64,"a",0]]},{y:48,tl:[[0,"B",1],[34,"B",2],[64,"B",4]]}],
- ex:sh=>`<rect x="12" y="70" width="96" height="4" rx="2" fill="#2a2560"/><rect x="12" y="70" width="96" height="4" rx="2" fill="#ff6fb5" style="transform-box:fill-box;transform-origin:left;${T([[0,.1],[34,.5],[64,1]],x=>`transform:scaleX(${x})`,sh)}"/>`+
- [[0,"v2 10%"],[34,"v2 50%"],[64,"v2 100%"]].map(([t,l],i,a)=>`<text class="px" x="114" y="75.5" style="${T(a.map(([u],k)=>[u,k==i?1:0]),op,sh)}">${l}</text>`).join("")},
+{n:"Recreate",pill:"다운타임",ds:"v1을 전부 내리고 v2를 올려요. 그동안은 잠깐 멈춰요.",an:"가게 문을 닫고 인테리어를 싹 바꾸는 느낌이에요",
+ st:[{l:"v1",srv:S3("A",4)},{l:"다운타임",srv:S3("X",2,{blk:1})},{l:"v2",srv:S3("B",4)}]},
+{n:"Rolling Update",pill:"무중단",ds:"서버를 한 대씩 v1에서 v2로 바꿔요.",an:"직원들이 한 명씩 새 유니폼으로 갈아입는 느낌이에요",
+ st:["첫 서버 교체","둘째 서버 교체","셋째 서버 교체"].map((l,i)=>({l,srv:[14,40,66].map((y,j)=>j<i?{y,k:"B",n:4}:j==i?{y,k:"W",n:0}:{y,k:"A",n:4})}))},
+{n:"Blue-Green",pill:"한 번에 전환",ds:"Blue(v1)와 Green(v2)를 따로 띄우고 트래픽을 한 번에 넘겨요.",an:"새 가게를 옆에 차려 놓고 간판만 바꿔 다는 느낌이에요",
+ st:[{l:"전환 전",srv:[{y:24,k:"A",n:4,lab:["Blue v1"]},{y:56,k:"b",n:0,lab:["","Green v2"]}]},{l:"전환 후",srv:[{y:24,k:"a",n:0,lab:["Blue v1"]},{y:56,k:"B",n:4,lab:["","Green v2"]}]}]},
+{n:"Canary",pill:"일부만",ds:"트래픽 일부만 v2로 보내서 먼저 확인해요.",an:"광산의 카나리아처럼 일부만 먼저 내보내 보는 느낌이에요",
+ st:[{l:"v2 대기",srv:[{y:14,k:"A",n:4},{y:40,k:"A",n:4},{y:66,k:"b",n:0}]},{l:"일부만 v2",srv:[{y:14,k:"A",n:4},{y:40,k:"A",n:4},{y:66,k:"B",n:1}]}]},
+{n:"Progressive Rollout",pill:"점진 확대",ds:"v2 비율을 10%, 50%, 100%로 조금씩 늘려요.",an:"수도꼭지를 조금씩 열어 물줄기를 키우는 느낌이에요",
+ st:[["v2 10%",.1,"A",4,1],["v2 50%",.5,"A",2,2],["v2 100%",1,"a",0,4]].map(([l,v,k,a,b])=>({l,bar:["#ff6fb5",v],srv:[{y:22,k,n:a},{y:46,k:"B",n:b}]}))},
 {n:"A/B Testing",pill:"비교용",ds:"두 버전을 사용자 일부씩에게 보여 주고 결과를 비교해요.",an:"시식 코너에 두 가지 맛을 놓고 반응을 보는 느낌이에요",d:11.5,o:-4,show:75,users:[24,56],
  srv:[{y:24,bar:["#5b9dff",[[0,.1],[60,.5]]],tl:[[0,"A"]]},{y:56,bar:["#5ee6a0",[[0,.1],[60,.85]]],tl:[[0,"B"]]}]},
 {n:"Shadow",pill:"테스트용",ds:"실제 트래픽을 v2로 복제해 보내고, 응답은 버려요.",an:"그림자 쌍둥이가 몰래 같은 주문을 받아 연습하는 느낌이에요",d:9,o:-1,show:40,
  srv:[{y:24,tl:[[0,"A"]]},{y:50,shadow:1,tl:[[0,"B",3]]}],
  ex:sh=>`<path d="M149 47l6 6m0-6l-6 6" stroke="#ff6fb5" stroke-width="1.2" stroke-linecap="round" fill="none"/><text class="px" x="${SX}" y="73">응답은 버려요</text>`+
  `<g style="${T([[0,1],[50,.3]],op,sh)}"><circle class="d s" r="1.6" style="--x0:146px;--y0:50px;--x1:151px;--y1:50px;--t:1s"/></g>`},
-{n:"Feature Flags",pill:"스위치",ds:"배포는 해 두고, 기능은 스위치로 켜고 꺼요.",an:"새 전등을 달아 두고 스위치로 켜고 끄는 느낌이에요",d:12,o:-6,show:45,
- srv:[{y:34,lab:["v2","v2"],tl:[[0,"B"]]}],
- ex:sh=>{const F=[[0,0],[28,1],[72,0]],on=T(F,op,sh);return `<rect x="${SX-1}" y="22" width="${SW+2}" height="${SH+2}" rx="5.5" fill="none" stroke="#ff6fb5" stroke-width="1.4" style="${on}"/>`+
- `<rect x="${SX+3}" y="54" width="24" height="11" rx="5.5" fill="#2a2560" stroke="#6a62b8"/><rect x="${SX+3}" y="54" width="24" height="11" rx="5.5" fill="rgba(255,111,181,.45)" stroke="#ff6fb5" style="${on}"/>`+
- `<circle class="fl" cx="${SX+8.5}" cy="59.5" r="3.6" fill="#fff" style="${T(F,x=>`transform:translateX(${x*13}px)`,sh)}"/>`+
- `<text class="px" x="${SX+31}" y="62.5" style="${T([[0,1],[28,0],[72,1]],op,sh)}">OFF</text><text class="px" x="${SX+31}" y="62.5" style="${T(F,op,sh)}">ON</text>`}}];
+{n:"Feature Flags",pill:"스위치",ds:"배포는 해 두고, 기능은 스위치로 켜고 꺼요.",an:"새 전등을 달아 두고 스위치로 켜고 끄는 느낌이에요",
+ st:[{l:"OFF",sw:0,srv:[{y:28,k:"b",n:0}]},{l:"ON",sw:1,srv:[{y:28,k:"B",n:4}]}]}];
 
 const COL=["#9b8cff","#ff6fb5","#5b9dff"];
 document.getElementById("g").innerHTML=C.map((c,i)=>{
- const body=scene(c,c.show);
- return `<section class="c" style="--g:${COL[i%3]};--d:${c.d}s;--o:${c.o}s"><div class="in"><div class="hd"><span class="nu">${i+1}</span><span class="nm">${c.n}</span></div><div class="sc"><svg viewBox="0 0 160 80" role="img" aria-label="${c.n} 흐름도">${body}</svg></div><p class="ds"><span class="pill">${c.pill}</span>${c.ds}</p><p class="an">${c.an}</p></div></section>`}).join("");
+ const hd=`<div class="hd"><span class="nu">${i+1}</span><span class="nm">${c.n}</span></div>`,tx=`<p class="ds"><span class="pill">${c.pill}</span>${c.ds}</p><p class="an">${c.an}</p>`;
+ if(c.st)return `<section class="c w" style="--g:${COL[i%3]};--d:10s;--o:0s"><div class="in">${hd}<div class="rw">${c.st.map((g,k)=>`<div class="st"><div class="sh"><span class="sn">${k+1}</span><span class="sl">${g.l}</span></div><div class="sc"><svg viewBox="0 0 84 80" role="img" aria-label="${c.n} ${k+1}단계 ${g.l}">${stage(g)}</svg></div></div>`).join(AR)}</div>${tx}</div></section>`;
+ return `<section class="c" style="--g:${COL[i%3]};--d:${c.d}s;--o:${c.o}s"><div class="in">${hd}<div class="sc"><svg viewBox="0 0 160 80" role="img" aria-label="${c.n} 흐름도">${scene(c,c.show)}</svg></div>${tx}</div></section>`}).join("");
 const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
 (()=>{const b=document.getElementById("mt"),R=document.documentElement;
 const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
