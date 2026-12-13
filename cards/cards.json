@@ -512,6 +512,14 @@
   "keywords": "DB RDBMS 관계형 NoSQL 키값 Redis DynamoDB 문서 MongoDB 그래프 Neo4j 시계열 Redshift 웨어하우스"
  },
  {
+  "id": "db-scaling-ten",
+  "file": "db-scaling-ten.html",
+  "cat": "데이터베이스",
+  "title": "DB 성능·확장 10가지",
+  "desc": "인덱싱, 캐싱, 샤딩, 복제, 커넥션 풀링 등 열 가지를 한 화면에",
+  "keywords": "데이터베이스 인덱스 캐시 샤딩 복제 풀링 비정규화 구체화된뷰"
+ },
+ {
   "id": "cicd-terms",
   "file": "cicd-terms.html",
   "cat": "서버·인프라",
