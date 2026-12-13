@@ -1,179 +1,131 @@
 <!DOCTYPE html>
-<html lang="ko" data-s="1"><head><meta charset="utf-8">
+<html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI의 한계 4가지</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e}
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--ok:#4ee08f}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,var(--bg)}
-body{max-width:680px;height:606px;margin:0 auto;padding:30px 16px 0;overflow:hidden}
+body{max-width:760px;margin:0 auto;padding:46px 14px 18px}
 html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
 .mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.mt:focus-visible,.tab:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.mt:focus-visible{outline:2px solid #ff6fb5;outline-offset:2px}
 html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
-h1{font-size:clamp(25px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1{font-size:clamp(25px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center}
 h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 16px}
-.c{position:relative;overflow:hidden;height:394px;border-radius:22px;padding:12px 14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.55);animation:gl 4.8s ease-in-out infinite}
-@keyframes gl{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.14)}50%{box-shadow:0 0 28px rgba(255,111,181,.32)}}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:relative;z-index:2}
-.tab{height:28px;border-radius:999px;border:1px solid rgba(155,140,255,.35);background:transparent;color:#b9b2e6;font:700 11px ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap;cursor:pointer;padding:0 2px;animation:tb 24s linear calc(var(--n)*6s) infinite backwards}
-@keyframes tb{0%{background:transparent;color:#b9b2e6;border-color:rgba(155,140,255,.35)}1.5%,23.5%{background:color-mix(in srgb,var(--g) 20%,transparent);color:var(--g);border-color:var(--g)}25%,100%{background:transparent;color:#b9b2e6;border-color:rgba(155,140,255,.35)}}
-html[data-mo=off][data-s="1"] .tab[data-s="1"],html[data-mo=off][data-s="2"] .tab[data-s="2"],html[data-mo=off][data-s="3"] .tab[data-s="3"],html[data-mo=off][data-s="4"] .tab[data-s="4"]{background:color-mix(in srgb,var(--g) 20%,transparent);color:var(--g);border-color:var(--g)}
-.body{position:absolute;left:14px;right:14px;top:52px;bottom:12px}
-.sc{--g:#9b8cff;position:absolute;inset:0;opacity:0;pointer-events:none;animation:sc 24s linear calc(var(--n)*6s) infinite backwards}
-@keyframes sc{0%{opacity:0;transform:translateY(6px)}1.5%,23.5%{opacity:1;transform:none}25%,100%{opacity:0;transform:none}}
-html[data-mo=off][data-s="1"] .sc1,html[data-mo=off][data-s="2"] .sc2,html[data-mo=off][data-s="3"] .sc3,html[data-mo=off][data-s="4"] .sc4{opacity:1}
+.lead{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.c{--g:#9b8cff;position:relative;overflow:hidden;border-radius:20px;padding:12px 14px 14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);animation:gl 4.8s ease-in-out var(--d) infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 10px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 24px color-mix(in srgb,var(--g) 38%,transparent)}}
 .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .no{font-size:11px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:999px;padding:1px 8px}
-.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
-.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.ds{font-size:14px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
-.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:8px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.hd h2{font:800 18px ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 10.5px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.ds{font-size:14px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff}
+.st{position:relative;height:96px;margin-top:10px;border-radius:14px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden;display:grid;align-content:center;gap:7px;padding:0 10px}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:9px;color:#b9b2e6}
 .an b{color:var(--g)}
-.st{position:relative;height:206px;margin-top:10px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
-.pill{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap;text-align:center}
-.dot{position:absolute;top:50%;left:0;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g)}
-.tk{position:relative;height:28px;min-width:0}
-.tk::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--g) 55%,transparent) 0 4px,transparent 4px 8px)}
-.bx{display:grid;place-items:center;height:30px;border-radius:9px;border:1px solid color-mix(in srgb,var(--g) 55%,transparent);background:color-mix(in srgb,var(--g) 12%,#14123e);font:700 10.5px ui-monospace,Menlo,monospace;color:var(--g);white-space:nowrap}
-/* 01 */
-.t1{display:grid;align-content:center;gap:8px;height:100%;padding:10px 12px}
-.q{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#efeaff;min-width:0}
-.q span:last-child{border-radius:10px;border:1px solid rgba(155,140,255,.4);background:#14123e;padding:3px 9px;min-width:0}
-.pp{display:grid;grid-template-columns:44px minmax(0,1fr) 66px;gap:8px;align-items:center;height:28px;border-radius:9px;border:1px solid rgba(155,140,255,.3);background:#100e38;padding:0 8px}
-.pp .sk{height:6px;border-radius:3px;background:linear-gradient(90deg,#8d7dff,#5b9dff);width:var(--w)}
-.pp .no2{font:700 10.5px ui-monospace,Menlo,monospace;color:#b9b2e6}
-.pp .pill{--g:#ff6fb5;font-size:10px;padding:1px 0}
-.pp.r1{animation:ra 6s ease-out calc(var(--n)*6s) infinite backwards}
-.pp.r2{animation:rb 6s ease-out calc(var(--n)*6s) infinite backwards}
-.pp.r3{animation:rc 6s ease-out calc(var(--n)*6s) infinite backwards}
-@keyframes ra{0%,4%{opacity:0;transform:translateX(-10px)}14%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
-@keyframes rb{0%,12%{opacity:0;transform:translateX(-10px)}22%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
-@keyframes rc{0%,20%{opacity:0;transform:translateX(-10px)}30%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
-.pp .sk{transform-origin:left;animation:cf 3s ease-in-out calc(var(--n)*6s) infinite backwards}
-@keyframes cf{0%{transform:scaleX(.2)}40%,100%{transform:scaleX(1)}}
-.pp .pill{animation:tg 6s ease-out calc(var(--n)*6s) infinite backwards}
-@keyframes tg{0%,52%{opacity:0;transform:scale(.6)}62%{opacity:1;transform:scale(1.12)}70%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
-/* 02 */
-.t2{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:4px;align-items:end;height:100%;padding:12px}
-.pn{display:grid;grid-template-rows:96px auto;gap:10px;justify-items:center;min-width:0}
-.bars{display:flex;align-items:flex-end;gap:7px;height:96px;border-bottom:1px solid rgba(155,140,255,.35);padding:0 8px}
-.bars i{display:block;width:16px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--g),color-mix(in srgb,var(--g) 30%,#14123e));transform-origin:bottom}
-.bi i{animation:gw 6s ease-out calc(var(--n)*6s) infinite backwards}
-.bo i{animation:gw2 6s ease-out calc(var(--n)*6s) infinite backwards}
-@keyframes gw{0%,4%{transform:scaleY(0)}24%,92%{transform:scaleY(1)}98%,100%{transform:scaleY(0)}}
-@keyframes gw2{0%,34%{transform:scaleY(0)}54%,92%{transform:scaleY(1)}98%,100%{transform:scaleY(0)}}
-.ar2{position:relative;height:96px}
-.ar2::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,#c7a9ff 0 4px,transparent 4px 8px)}
-.ar2 .dot{--g:#ff6fb5;animation:fl 2s linear calc(var(--n)*6s) infinite backwards}
-.ar2 .dot+.dot{animation-duration:3s}
-@keyframes fl{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
-/* 03 */
-.t3{display:grid;align-content:center;gap:10px;height:100%;padding:10px 12px}
-.rw{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;align-items:center}
-.cl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
-.cl i{display:block;height:26px;border-radius:7px;border:1px solid color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 16%,#14123e)}
-.cl i.g{border:1px dashed var(--k);background:repeating-linear-gradient(135deg,rgba(255,111,181,.22) 0 4px,transparent 4px 8px)}
-.res{position:relative;animation:rv 6s ease-in-out calc(var(--n)*6s) infinite backwards}
-@keyframes rv{0%,18%{clip-path:inset(0 100% 0 0)}70%,92%{clip-path:inset(0 0 0 0)}98%,100%{clip-path:inset(0 100% 0 0)}}
-.res i{background:color-mix(in srgb,var(--ok) 30%,#14123e)}
-.res i.g{border:1px solid var(--k);background:color-mix(in srgb,var(--k) 30%,#14123e)}
-.scan{position:relative;height:10px;margin-left:58px}
-.scan .dot{--g:#ffd45e;top:1px;margin:0;animation:sn 6s linear calc(var(--n)*6s) infinite backwards}
-@keyframes sn{0%,18%{left:0;opacity:0}22%{opacity:1}70%{left:calc(100% - 8px);opacity:1}76%,100%{left:calc(100% - 8px);opacity:0}}
-.lb{display:grid;grid-template-columns:5fr 3fr;gap:4px;margin-left:58px}
-.lb .pill{font-size:10.5px}
-.lb .pill+.pill{--g:#ff6fb5}
-.lb .pill:first-child{--g:#4ee08f;animation:lb1 6s ease-in-out calc(var(--n)*6s) infinite backwards}
-.lb .pill+.pill{animation:lb2 6s ease-in-out calc(var(--n)*6s) infinite backwards}
-@keyframes lb1{0%,30%{opacity:.25}40%,92%{opacity:1}98%,100%{opacity:.25}}
-@keyframes lb2{0%,52%{opacity:.25}64%,92%{opacity:1;box-shadow:0 0 12px rgba(255,111,181,.6)}98%,100%{opacity:.25}}
-/* 04 */
-.t4{display:grid;align-content:center;gap:14px;height:100%;padding:10px 12px}
-.ln{display:grid;grid-template-columns:38px 54px minmax(0,1fr) 92px;gap:6px;align-items:center}
-.ln .pill{padding:2px 0}
-.ln .bx{height:32px}
-.ln .tk .dot{animation:mv 3s ease-in-out calc(var(--n)*6s) infinite backwards}
-.ln.v .tk .dot{animation-duration:2s}
-@keyframes mv{0%{left:0;opacity:0}15%{opacity:1}75%,100%{left:calc(100% - 8px);opacity:1}}
-.ln .end{animation:en 3s ease-in-out calc(var(--n)*6s) infinite backwards}
-.ln.v .end{animation-duration:2s}
-@keyframes en{0%,70%{box-shadow:none}85%,100%{box-shadow:0 0 14px color-mix(in srgb,var(--g) 70%,transparent)}}
-.hm{--g:#ff6fb5}.vr{--g:#4ee08f}
+.pill{display:inline-block;font:700 10px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:1px 8px;white-space:nowrap;text-align:center}
+/* 01 환각 */
+.pp{display:grid;grid-template-columns:36px minmax(0,1fr) 62px;gap:6px;align-items:center;height:20px;border-radius:7px;border:1px solid rgba(155,140,255,.3);background:#100e38;padding:0 6px;font:700 9.5px ui-monospace,Menlo,monospace;color:#b9b2e6;animation:fk 3.2s ease-in-out var(--d) infinite}
+.pp i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,#8d7dff,#5b9dff);width:var(--w)}
+.pp .pill{font-size:9px;padding:0}
+@keyframes fk{0%,30%{opacity:1;filter:none}38%{opacity:.35}46%{opacity:1}56%{opacity:.25;filter:blur(1.5px)}70%,100%{opacity:.5;filter:blur(2.5px)}}
+/* 02 편향 */
+.t2{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:end;gap:4px;padding:10px 12px}
+.pn{display:grid;gap:5px;justify-items:center}
+.bars{display:flex;align-items:flex-end;gap:6px;height:48px;border-bottom:1px solid rgba(155,140,255,.35);padding:0 6px}
+.bars i{display:block;width:12px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--g),color-mix(in srgb,var(--g) 30%,#14123e));transform-origin:bottom;animation:gw 4.5s ease-in-out var(--d) infinite}
+.bo{--g:#ff6fb5}
+.bo i{animation-delay:calc(var(--d) + .6s)}
+@keyframes gw{0%{transform:scaleY(.1)}30%,80%{transform:scaleY(1)}100%{transform:scaleY(.1)}}
+.ar{position:relative;height:48px}
+.ar::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,#c7a9ff 0 4px,transparent 4px 8px)}
+.dot{position:absolute;top:50%;left:0;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--g)}
+.ar .dot{animation:fl 2s linear var(--d) infinite}
+.ar .dot+.dot{animation-delay:calc(var(--d) + 1s)}
+@keyframes fl{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+/* 03 빈틈 */
+.cl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.cl i{display:block;height:20px;border-radius:5px;border:1px solid color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 16%,#14123e)}
+.cl i.g{border:1px dashed #ff6fb5;background:repeating-linear-gradient(135deg,rgba(255,111,181,.25) 0 3px,transparent 3px 6px);animation:gp 3.6s ease-in-out var(--d) infinite}
+.cl i.g:nth-of-type(7){animation-delay:calc(var(--d) + .3s)}.cl i.g:nth-of-type(8){animation-delay:calc(var(--d) + .6s)}
+@keyframes gp{0%,100%{opacity:.5}50%{opacity:1}}
+.scan{position:relative;height:9px}
+.scan .dot{--g:#ffd45e;top:1px;margin:0;animation:sn 3.6s linear var(--d) infinite}
+@keyframes sn{0%{left:0;opacity:0}8%{opacity:1}85%{left:calc(100% - 7px);opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+.lb{display:grid;grid-template-columns:5fr 3fr;gap:3px}
+.lb .pill{font-size:9.5px;--g:#4ee08f}
+.lb .pill+.pill{--g:#ff6fb5;animation:wr 3.6s ease-in-out var(--d) infinite}
+@keyframes wr{0%,55%{opacity:.3}70%,90%{opacity:1;box-shadow:0 0 10px rgba(255,111,181,.6)}100%{opacity:.3}}
+/* 04 오해 */
+.ln{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:center}
+.tr{position:relative;height:22px;border-radius:7px;border:1px solid rgba(155,140,255,.3);background:#100e38}
+.tr i{position:absolute;top:5px;height:10px;width:46%;left:8px;border-radius:5px;background:linear-gradient(90deg,#8d7dff,#5b9dff)}
+.mine i{--g:#ff6fb5;background:linear-gradient(90deg,#ff6fb5,#ffd45e);animation:dr 4s ease-in-out var(--d) infinite}
+@keyframes dr{0%,15%{left:8px;width:46%}50%,85%{left:34%;width:60%}100%{left:8px;width:46%}}
+.sm{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px}
+.sm span{grid-column:2;font:700 9.5px ui-monospace,Menlo,monospace;color:#ff6fb5;animation:wr 4s ease-in-out var(--d) infinite}
 .cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:16px}
 .cap b{color:#fff}
-@media(max-width:640px){body{padding:46px 10px 0;height:616px}h1{margin-top:0}.lead{font-size:13.5px}.cap{font-size:13px}.c{padding:12px}.body{left:12px;right:12px}.ds{font-size:13.5px}.an{font-size:12px}.hd h2{font-size:15px}.pl{font-size:10.5px;padding:2px 8px}}
+@media(max-width:640px){body{padding:46px 10px 14px}.grid{grid-template-columns:1fr;gap:10px}.st{height:92px}.lead{font-size:13.5px}.cap{font-size:13.5px}.ds{font-size:13.5px}.an{font-size:12.5px}.pp{grid-template-columns:44px minmax(0,1fr) 70px}}
 </style></head><body>
 <button id="mt" class="mt" type="button">움직임 끄기</button>
 <h1><em>AI의 한계 4가지</em></h1>
 <p class="lead">IBM AI Literacy 과정에서 배웠어요</p>
+<div class="grid">
 
-<div class="c">
- <div class="tabs" role="group" aria-label="장면 선택">
-  <button class="tab" type="button" data-s="1" style="--n:0;--g:#ff6fb5">01 환각</button>
-  <button class="tab" type="button" data-s="2" style="--n:1;--g:#5b9dff">02 편향</button>
-  <button class="tab" type="button" data-s="3" style="--n:2;--g:#ffd45e">03 빈틈</button>
-  <button class="tab" type="button" data-s="4" style="--n:3;--g:#9b8cff">04 오해</button>
+<section class="c" style="--g:#ff6fb5;--d:0s">
+ <div class="hd"><span class="no mono">01</span><h2>환각</h2><span class="pl">Hallucination</span></div>
+ <p class="ds">없는 것을 그럴듯하게 지어내요.</p>
+ <div class="st" role="img" aria-label="존재하지 않는 논문 세 편이 깜빡이며 흐려지는 모습">
+  <div class="pp" style="--d:0s"><span>논문 1</span><i style="--w:92%"></i><span class="pill">없는 논문</span></div>
+  <div class="pp" style="--d:.5s"><span>논문 2</span><i style="--w:78%"></i><span class="pill">없는 논문</span></div>
+  <div class="pp" style="--d:1s"><span>논문 3</span><i style="--w:86%"></i><span class="pill">없는 논문</span></div>
  </div>
- <div class="body">
+ <p class="an">예: 존재하지 않는 논문 목록을 <b>자신 있게</b> 추천해요</p>
+</section>
 
-  <section class="sc sc1" style="--n:0;--g:#ff6fb5">
-   <div class="hd"><span class="no mono">01</span><h2>환각</h2><span class="pl">Hallucination</span></div>
-   <p class="ds">없는 것을 그럴듯하게 지어내요.</p>
-   <div class="st" role="img" aria-label="논문 목록을 요청하자 AI가 존재하지 않는 논문 세 편을 자신 있게 내놓는 모습"><div class="t1">
-    <div class="q"><span class="pill" style="--g:#5b9dff">질문</span><span>논문 목록 추천해줘</span></div>
-    <div class="pp r1"><span class="no2">논문 1</span><i class="sk" style="--w:92%;display:block"></i><span class="pill">없는 논문</span></div>
-    <div class="pp r2"><span class="no2">논문 2</span><i class="sk" style="--w:78%;display:block"></i><span class="pill">없는 논문</span></div>
-    <div class="pp r3"><span class="no2">논문 3</span><i class="sk" style="--w:86%;display:block"></i><span class="pill">없는 논문</span></div>
-   </div></div>
-   <p class="an">예: 존재하지 않는 논문 목록을 <b>자신 있게</b> 추천해요</p>
-  </section>
-
-  <section class="sc sc2" style="--n:1;--g:#5b9dff">
-   <div class="hd"><span class="no mono">02</span><h2>편향</h2><span class="pl">Bias</span></div>
-   <p class="ds">학습 데이터의 편향이 결과에 반영돼요.</p>
-   <div class="st" role="img" aria-label="한쪽으로 쏠린 학습 데이터 막대가 화살표를 지나 쏠린 결과 막대로 이어지는 모습"><div class="t2">
-    <div class="pn"><div class="bars bi"><i style="height:92%"></i><i style="height:34%"></i><i style="height:20%"></i><i style="height:12%"></i></div><span class="pill">학습 데이터</span></div>
-    <div class="ar2"><i class="dot"></i><i class="dot" style="animation-delay:calc(var(--n)*6s + .9s)"></i></div>
-    <div class="pn" style="--g:#ff6fb5"><div class="bars bo"><i style="height:92%"></i><i style="height:34%"></i><i style="height:20%"></i><i style="height:12%"></i></div><span class="pill">결과</span></div>
-   </div></div>
-   <p class="an">쏠린 데이터는 <b>쏠린 결과</b>로 이어져요</p>
-  </section>
-
-  <section class="sc sc3" style="--n:2;--g:#ffd45e">
-   <div class="hd"><span class="no mono">03</span><h2>빈틈</h2><span class="pl">Training data gaps</span></div>
-   <p class="ds">데이터에 없는 상황에서는 틀려요.</p>
-   <div class="st" role="img" aria-label="학습 데이터에 빈 칸이 있고, 그 빈 칸에 해당하는 상황에서 결과가 틀리는 모습"><div class="t3">
-    <div class="scan"><i class="dot"></i></div>
-    <div class="rw"><span class="pill" style="--g:#9b8cff">데이터</span><div class="cl"><i></i><i></i><i></i><i></i><i></i><i class="g"></i><i class="g"></i><i class="g"></i></div></div>
-    <div class="rw"><span class="pill" style="--g:#5b9dff">결과</span><div class="cl res"><i></i><i></i><i></i><i></i><i></i><i class="g"></i><i class="g"></i><i class="g"></i></div></div>
-    <div class="lb"><span class="pill">아는 상황 맞아요</span><span class="pill">빈틈 틀려요</span></div>
-   </div></div>
-   <p class="an">배운 적 없는 <b>빈틈</b>에서는 답이 어긋나요</p>
-  </section>
-
-  <section class="sc sc4" style="--n:3;--g:#9b8cff">
-   <div class="hd"><span class="no mono">04</span><h2>결과 오해</h2><span class="pl">Misunderstood output</span></div>
-   <p class="ds">사람이 AI 답을 잘못 해석하거나 맹신해요.</p>
-   <div class="st" role="img" aria-label="AI 답을 그대로 믿는 길과 사람이 확인하고 판단하는 길을 비교하는 모습"><div class="t4">
-    <div class="ln hm"><span class="pill">맹신</span><span class="bx" style="--g:#9b8cff">AI 답</span><div class="tk"><i class="dot"></i></div><span class="bx end">그대로 믿음</span></div>
-    <div class="ln v vr"><span class="pill">검증</span><span class="bx" style="--g:#9b8cff">AI 답</span><div class="tk"><i class="dot"></i></div><span class="bx end">확인하고 판단</span></div>
-   </div></div>
-   <p class="an">AI 답을 그대로 믿으면 <b>오해</b>가 생겨요</p>
-  </section>
-
+<section class="c" style="--g:#5b9dff;--d:.6s">
+ <div class="hd"><span class="no mono">02</span><h2>편향</h2><span class="pl">Bias</span></div>
+ <p class="ds">학습 데이터의 편향이 결과에 반영돼요.</p>
+ <div class="st t2" role="img" aria-label="한쪽으로 쏠린 학습 데이터 막대가 쏠린 결과 막대로 이어지는 모습">
+  <div class="pn"><div class="bars"><i style="height:100%"></i><i style="height:36%"></i><i style="height:22%"></i><i style="height:14%"></i></div><span class="pill">학습 데이터</span></div>
+  <div class="ar"><i class="dot" style="--g:#ff6fb5"></i><i class="dot" style="--g:#ff6fb5"></i></div>
+  <div class="pn bo"><div class="bars"><i style="height:100%"></i><i style="height:36%"></i><i style="height:22%"></i><i style="height:14%"></i></div><span class="pill">결과</span></div>
  </div>
+ <p class="an">예: 쏠린 데이터는 <b>쏠린 결과</b>로 이어져요</p>
+</section>
+
+<section class="c" style="--g:#ffd45e;--d:1.2s">
+ <div class="hd"><span class="no mono">03</span><h2>빈틈</h2><span class="pl">Training data gaps</span></div>
+ <p class="ds">데이터에 없는 상황에서는 틀려요.</p>
+ <div class="st" role="img" aria-label="학습 데이터에 빈 칸이 있고 그 빈 칸에 해당하는 상황에서 결과가 틀리는 모습">
+  <div class="scan"><i class="dot"></i></div>
+  <div class="cl"><i></i><i></i><i></i><i></i><i></i><i class="g"></i><i class="g"></i><i class="g"></i></div>
+  <div class="lb"><span class="pill">데이터 안: 맞아요</span><span class="pill">빈틈: 틀려요</span></div>
+ </div>
+ <p class="an">예: 데이터에 없던 상황을 만나면 <b>틀린 답</b>이 나와요</p>
+</section>
+
+<section class="c" style="--g:#9b8cff;--d:1.8s">
+ <div class="hd"><span class="no mono">04</span><h2>오해</h2><span class="pl">Misinterpretation</span></div>
+ <p class="ds">사람이 AI 답을 잘못 해석하거나 맹신해요.</p>
+ <div class="st" role="img" aria-label="AI의 답과 사람이 받아들인 해석이 서로 어긋나는 모습">
+  <div class="ln"><span class="pill" style="--g:#5b9dff">AI 답</span><div class="tr"><i></i></div></div>
+  <div class="ln mine" style="--g:#ff6fb5"><span class="pill">내 해석</span><div class="tr"><i></i></div></div>
+  <div class="sm"><span>어긋남</span></div>
+ </div>
+ <p class="an">예: 답을 <b>그대로 믿거나</b> 다르게 읽어요</p>
+</section>
+
 </div>
-
-<p class="cap">그래서 <b>사람이 확인하고 판단해요</b> 사람 검증</p>
-
+<p class="cap">그래서 <b>사람이 확인하고 판단해요</b></p>
 <script>
 (()=>{const b=document.getElementById("mt"),H=document.documentElement;
-const set=(o,keep)=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");if(!keep)try{localStorage.mo=o?"off":"on"}catch(e){}};
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
 b.onclick=()=>set(H.dataset.mo!="off");
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{H.dataset.s=t.dataset.s;set(true,true)});
 let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
 </script>
 </body></html>
