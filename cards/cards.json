@@ -248,6 +248,38 @@
   "keywords": "AI 자동화 증강 업무 IBM Bob 판단"
  },
  {
+  "id": "ai-ethics-five-pillars",
+  "file": "ai-ethics-five-pillars.html",
+  "cat": "AI 도구",
+  "title": "AI 윤리 다섯 기둥",
+  "desc": "개인정보, 공정성, 견고성, 투명성, 설명 가능성을 일상 예시로",
+  "keywords": "AI 윤리 공정성 투명성 설명가능성 개인정보"
+ },
+ {
+  "id": "ai-limits-four",
+  "file": "ai-limits-four.html",
+  "cat": "AI 도구",
+  "title": "AI의 한계 네 가지",
+  "desc": "환각, 편향, 데이터 빈틈, 결과 오해와 사람의 검증",
+  "keywords": "AI 환각 편향 한계 hallucination"
+ },
+ {
+  "id": "ai-data-challenges",
+  "file": "ai-data-challenges.html",
+  "cat": "AI 도구",
+  "title": "AI가 풀어 주는 데이터 문제",
+  "desc": "빠진 맥락, 제각각인 구조, 불확실한 결과, 정보 과부하",
+  "keywords": "데이터 맥락 구조 정보과부하"
+ },
+ {
+  "id": "ai-interaction-types",
+  "file": "ai-interaction-types.html",
+  "cat": "AI 도구",
+  "title": "사람이 AI와 만나는 네 가지 방식",
+  "desc": "텍스트, 음성, 추천, 생활 속에 스며든 AI",
+  "keywords": "AI 챗봇 음성비서 추천시스템"
+ },
+ {
   "id": "process-thread-deadlock",
   "file": "process-thread-deadlock.html",
   "cat": "운영체제",

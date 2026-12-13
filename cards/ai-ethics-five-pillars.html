@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 윤리 5기둥 한눈에</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--ok:#4ee08f;--y:#ffd45e;--rd:#ff5b6e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(70% 380px at 50% 0,#241a66 0,transparent 100%) no-repeat,radial-gradient(40% 300px at 0 100%,rgba(255,111,181,.16) 0,transparent 100%) no-repeat,radial-gradient(40% 300px at 100% 70%,rgba(91,157,255,.16) 0,transparent 100%) no-repeat,var(--bg);min-height:100%}
+body{max-width:520px;margin:0 auto;padding:30px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono,svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible,.stp:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:15px;font-weight:600;margin:8px 0 18px}
+.c{--g:#9b8cff;position:relative;overflow:hidden;min-width:0;border-radius:22px;padding:14px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:gl 4.8s ease-in-out infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--g) 14%,transparent)}50%{box-shadow:0 0 28px color-mix(in srgb,var(--g) 42%,transparent)}}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hd h2{font:800 clamp(16px,2.2vw,19px) ui-monospace,"SF Mono",Menlo,monospace;color:var(--g);letter-spacing:-.02em}
+.pl{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ds{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:8px;color:#efeaff;min-height:calc(1.45em*2)}
+.an{font-size:12.5px;font-weight:500;line-height:1.45;margin-top:3px;color:#b9b2e6;min-height:calc(1.45em*2)}
+.an b{color:var(--g)}
+.sp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.stp{font:700 11px ui-monospace,Menlo,monospace;color:#8d86c4;background:transparent;border:1px solid rgba(155,140,255,.25);border-radius:999px;padding:3px 0;cursor:default}
+.stp:nth-child(1){animation:st1 18s linear infinite}
+.stp:nth-child(2){animation:st2 18s linear infinite}
+.stp:nth-child(3){animation:st3 18s linear infinite}
+@keyframes st1{0%,31%{color:#fff;border-color:var(--g);background:color-mix(in srgb,var(--g) 28%,transparent)}33.4%,100%{color:#8d86c4;border-color:rgba(155,140,255,.25);background:transparent}}
+@keyframes st2{0%,33%{color:#8d86c4;border-color:rgba(155,140,255,.25);background:transparent}33.4%,64.6%{color:#fff;border-color:var(--g);background:color-mix(in srgb,var(--g) 28%,transparent)}66.7%,100%{color:#8d86c4;border-color:rgba(155,140,255,.25);background:transparent}}
+@keyframes st3{0%,66%{color:#8d86c4;border-color:rgba(155,140,255,.25);background:transparent}66.7%,98%{color:#fff;border-color:var(--g);background:color-mix(in srgb,var(--g) 28%,transparent)}100%{color:#8d86c4;border-color:rgba(155,140,255,.25);background:transparent}}
+html[data-mo=off] .stp{cursor:pointer}
+html[data-mo=off] .c[data-s="1"] .stp:nth-child(1),html[data-mo=off] .c[data-s="2"] .stp:nth-child(2),html[data-mo=off] .c[data-s="3"] .stp:nth-child(3){color:#fff;border-color:var(--g);background:color-mix(in srgb,var(--g) 28%,transparent)}
+.st{position:relative;height:250px;margin-top:8px;border-radius:16px;background:#0a0820;border:1px solid rgba(155,140,255,.22);overflow:hidden}
+.st svg{display:block;width:100%;height:100%}
+.st text{font-size:10.5px;font-weight:700;fill:#c9c1f3}
+.st .tt{font-size:10px;fill:var(--g)}
+.sc{position:absolute;inset:0;opacity:0}
+.s1{opacity:1;animation:v1 18s linear infinite}
+.s2{animation:v2 18s linear infinite}
+.s3{animation:v3 18s linear infinite}
+@keyframes v1{0%{opacity:0}3%,30%{opacity:1}33.3%,100%{opacity:0}}
+@keyframes v2{0%,33.3%{opacity:0}36.3%,63.3%{opacity:1}66.6%,100%{opacity:0}}
+@keyframes v3{0%,66.6%{opacity:0}69.6%,96.6%{opacity:1}100%{opacity:0}}
+html[data-mo=off] .c[data-s="2"] .s1,html[data-mo=off] .c[data-s="3"] .s1{opacity:0}
+html[data-mo=off] .c[data-s="2"] .s2,html[data-mo=off] .c[data-s="3"] .s3{opacity:1}
+.tf{transform-box:fill-box}
+/* scene 1 */
+.pi{transform-box:fill-box;transform-origin:50% 100%;animation:rise 6s ease-out infinite;animation-delay:calc(var(--i)*.3s)}
+@keyframes rise{0%{transform:scaleY(0)}18%,100%{transform:scaleY(1)}}
+.pn{animation:pn 6s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+@keyframes pn{0%,12%{opacity:0}28%,100%{opacity:1}}
+.pg{animation:pg 3s ease-in-out infinite;animation-delay:calc(var(--i)*.5s)}
+@keyframes pg{0%,100%{opacity:.25}50%{opacity:.7}}
+.rf{transform-box:fill-box;transform-origin:50% 100%;animation:rf 6s ease-out infinite}
+@keyframes rf{0%,55%{opacity:0;transform:translateY(-14px)}75%,100%{opacity:1;transform:none}}
+.tw{animation:tw 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+/* scene 2 */
+.o2{display:grid;gap:5px;height:100%;padding:8px;align-content:center}
+.rw{display:flex;align-items:center;gap:8px;min-width:0;height:42px;border-radius:12px;border:1px solid rgba(155,140,255,.22);padding:0 8px;animation:hop 6s ease-in-out infinite;animation-delay:calc(var(--i)*1.2s)}
+@keyframes hop{0%,18%{border-color:var(--g);background:color-mix(in srgb,var(--g) 22%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--g) 55%,transparent)}24%,100%{border-color:rgba(155,140,255,.22);background:transparent;box-shadow:none}}
+.pill{flex:none;width:100px;text-align:center;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:999px;padding:2px 0;white-space:nowrap;animation:pp 6s ease-in-out infinite;animation-delay:calc(var(--i)*1.2s)}
+@keyframes pp{0%,18%{background:var(--g);color:#0d0b24}24%,100%{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)}}
+.tx{min-width:0;line-height:1.3}
+.tx b{display:block;font-size:11.5px;font-weight:700;color:#efeaff}
+.tx span{display:block;font-size:10.5px;font-weight:500;color:#b9b2e6}
+.tx i{font-style:normal;font-weight:700;color:var(--g)}
+/* scene 3 */
+.dt{animation:dt 2s linear infinite}
+@keyframes dt{0%{transform:translate(0,0);opacity:0}15%,85%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.bA,.bB{transform-box:fill-box;transform-origin:0 50%;animation:bg 6s ease-out infinite}
+.bB{animation-delay:.4s}
+@keyframes bg{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sa{animation:sa 6s ease-in-out infinite}
+@keyframes sa{0%,26%{opacity:0}40%,100%{opacity:1}}
+.sb{animation:sb 6s ease-in-out infinite}
+@keyframes sb{0%,38%{opacity:0}52%,100%{opacity:1}}
+.wn{animation:wn 6s ease-in-out infinite}
+@keyframes wn{0%,50%{opacity:0;transform:translateY(6px)}66%,100%{opacity:1;transform:none}}
+.bl{animation:bl 1.4s ease-in-out infinite}
+@keyframes bl{0%,100%{opacity:.45}50%{opacity:1}}
+.cap{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-top:18px}
+.cap b{color:#fff}
+@media(max-width:640px){body{padding:46px 10px 26px}h1{margin-top:0}.lead{font-size:13.5px}.cap{font-size:13px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>믿을 수 있는 AI의 5기둥</em></h1>
+<p class="lead">IBM AI Literacy 과정에서 배운 AI 윤리예요</p>
+
+<section class="c" id="c" data-s="1" style="--g:#9b8cff">
+ <div class="hd"><h2>AI 윤리 5기둥</h2><span class="pl">IBM AI Literacy</span></div>
+ <p class="ds">AI를 믿고 쓰려면 다섯 기둥이 모두 서 있어야 해요.</p>
+ <p class="an">비유: 지붕을 받치는 <b>다섯 개의 기둥</b></p>
+ <div class="sp3"><button class="stp" type="button" disabled>기둥</button><button class="stp" type="button" disabled>예시</button><button class="stp" type="button" disabled>사례</button></div>
+ <div class="st">
+  <div class="sc s1" role="img" aria-label="믿을 수 있는 AI라는 지붕을 Privacy, Fairness, Robustness, Transparency, Explainability 다섯 기둥이 받치는 그림">
+   <svg viewBox="0 0 330 250" preserveAspectRatio="xMidYMid meet">
+    <circle class="tw" style="--i:0" cx="22" cy="22" r="1.6" fill="#c9c1f3"/><circle class="tw" style="--i:1" cx="306" cy="30" r="1.6" fill="#c9c1f3"/><circle class="tw" style="--i:2" cx="300" cy="236" r="1.6" fill="#c9c1f3"/><circle class="tw" style="--i:3" cx="18" cy="232" r="1.6" fill="#c9c1f3"/>
+    <g class="rf"><path d="M20 52L165 18L310 52Z" fill="#241a66" stroke="#9b8cff" stroke-width="1.5" stroke-linejoin="round"/><text x="165" y="44" text-anchor="middle" style="fill:#fff;font-size:11.5px">믿을 수 있는 AI</text><rect x="20" y="52" width="290" height="9" rx="3" fill="#2a2575" stroke="#9b8cff"/></g>
+    <g>
+     <rect class="pg" style="--i:0" x="26" y="66" width="48" height="124" rx="10" fill="#9b8cff"/>
+     <rect class="pg" style="--i:1" x="84" y="66" width="48" height="124" rx="10" fill="#ff6fb5"/>
+     <rect class="pg" style="--i:2" x="142" y="66" width="48" height="124" rx="10" fill="#5b9dff"/>
+     <rect class="pg" style="--i:3" x="200" y="66" width="48" height="124" rx="10" fill="#4ee08f"/>
+     <rect class="pg" style="--i:4" x="258" y="66" width="48" height="124" rx="10" fill="#ffd45e"/>
+    </g>
+    <g>
+     <rect class="pi" style="--i:0" x="30" y="66" width="40" height="124" rx="8" fill="#1d1a52" stroke="#9b8cff" stroke-width="1.5"/>
+     <rect class="pi" style="--i:1" x="88" y="66" width="40" height="124" rx="8" fill="#1d1a52" stroke="#ff6fb5" stroke-width="1.5"/>
+     <rect class="pi" style="--i:2" x="146" y="66" width="40" height="124" rx="8" fill="#1d1a52" stroke="#5b9dff" stroke-width="1.5"/>
+     <rect class="pi" style="--i:3" x="204" y="66" width="40" height="124" rx="8" fill="#1d1a52" stroke="#4ee08f" stroke-width="1.5"/>
+     <rect class="pi" style="--i:4" x="262" y="66" width="40" height="124" rx="8" fill="#1d1a52" stroke="#ffd45e" stroke-width="1.5"/>
+    </g>
+    <g text-anchor="middle" style="font-size:10.5px">
+     <text class="pn" style="--i:0;fill:#cfc6ff" transform="translate(54 128) rotate(-90)">Privacy</text>
+     <text class="pn" style="--i:1;fill:#ffc2e0" transform="translate(112 128) rotate(-90)">Fairness</text>
+     <text class="pn" style="--i:2;fill:#bcd6ff" transform="translate(170 128) rotate(-90)">Robustness</text>
+     <text class="pn" style="--i:3;fill:#b5f5d3" transform="translate(228 128) rotate(-90)">Transparency</text>
+     <text class="pn" style="--i:4;fill:#ffe9a8" transform="translate(286 128) rotate(-90)">Explainability</text>
+    </g>
+    <rect x="16" y="190" width="298" height="9" rx="3" fill="#2a2575" stroke="#9b8cff"/>
+    <g text-anchor="middle" style="font-size:10.5px">
+     <text x="50" y="220" style="fill:#cfc6ff">개인정보</text><text x="108" y="220" style="fill:#ffc2e0">공정성</text><text x="166" y="220" style="fill:#bcd6ff">견고성</text><text x="224" y="220" style="fill:#b5f5d3">투명성</text><text x="282" y="220" style="fill:#ffe9a8">설명 가능성</text>
+    </g>
+   </svg>
+  </div>
+
+  <div class="sc s2" role="img" aria-label="다섯 기둥의 뜻과 일상 예시를 한 줄씩 차례로 보여 주는 목록">
+   <div class="o2">
+    <div class="rw" style="--g:#9b8cff;--i:0"><span class="pill" style="--i:0">Privacy</span><div class="tx"><b>동의 범위 안에서 안전하게</b><span><i>예</i> 허락한 정보만 쓰는 앱</span></div></div>
+    <div class="rw" style="--g:#ff6fb5;--i:1"><span class="pill" style="--i:1">Fairness</span><div class="tx"><b>특정 집단을 차별하지 않기</b><span><i>예</i> 지역별로 점수 깎는 이력서 AI</span></div></div>
+    <div class="rw" style="--g:#5b9dff;--i:2"><span class="pill" style="--i:2">Robustness</span><div class="tx"><b>오류·공격·이상 입력에도 안정</b><span><i>예</i> 엉뚱한 질문에도 버티는 챗봇</span></div></div>
+    <div class="rw" style="--g:#4ee08f;--i:3"><span class="pill" style="--i:3">Transparency</span><div class="tx"><b>AI를 어디에 쓰는지 공개</b><span><i>예</i> AI가 쓴 글이라고 표시</span></div></div>
+    <div class="rw" style="--g:#ffd45e;--i:4"><span class="pill" style="--i:4">Explainability</span><div class="tx"><b>결과가 왜 나왔는지 설명</b><span><i>예</i> 대출 거절 이유를 알려주기</span></div></div>
+   </div>
+  </div>
+
+  <div class="sc s3" role="img" aria-label="이력서 AI가 지역에 따라 점수를 낮게 주는 공정성 문제를 보여 주는 그림. 지역 A는 점수가 높고 지역 B는 낮음">
+   <svg viewBox="0 0 330 250" preserveAspectRatio="xMidYMid meet">
+    <rect x="12" y="10" width="104" height="18" rx="9" fill="#3a1030" stroke="#ff6fb5"/><text x="64" y="22.5" text-anchor="middle" class="tt" style="fill:#ffc2e0">Fairness 사례</text>
+    <rect x="14" y="62" width="48" height="62" rx="6" fill="#1c1a55" stroke="#9b8cff"/>
+    <rect x="21" y="71" width="22" height="4" rx="2" fill="#cfc6ff"/><rect x="21" y="81" width="34" height="3" rx="1.5" fill="#8d86c4"/><rect x="21" y="89" width="34" height="3" rx="1.5" fill="#8d86c4"/><rect x="21" y="97" width="28" height="3" rx="1.5" fill="#8d86c4"/>
+    <text x="38" y="140" text-anchor="middle">이력서</text>
+    <path d="M62 93H94" stroke="#4a4a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="94" y="70" width="56" height="46" rx="12" fill="#1c2a5e" stroke="#5b9dff" stroke-width="1.5"/><text x="122" y="97" text-anchor="middle" style="fill:#bcd6ff;font-size:14px">AI</text>
+    <path d="M150 93L176 66M150 93L176 112" stroke="#4a4a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle class="dt" style="--dx:32px;--dy:0px" cx="62" cy="93" r="3.5" fill="#fff"/>
+    <circle class="dt" style="--dx:26px;--dy:-27px;animation-delay:.9s" cx="150" cy="93" r="3.5" fill="#fff"/>
+    <circle class="dt" style="--dx:26px;--dy:19px;animation-delay:.9s" cx="150" cy="93" r="3.5" fill="#fff"/>
+    <text x="180" y="54">지역 A</text>
+    <rect x="180" y="60" width="132" height="12" rx="6" fill="#17144a"/><rect class="bA" x="180" y="60" width="116" height="12" rx="6" fill="#4ee08f"/>
+    <text class="sa" x="312" y="54" text-anchor="end" style="fill:#b5f5d3">점수 높음</text>
+    <text x="180" y="100">지역 B</text>
+    <rect x="180" y="106" width="132" height="12" rx="6" fill="#17144a"/><rect class="bB" x="180" y="106" width="52" height="12" rx="6" fill="#ff5b6e"/>
+    <text class="sb" x="312" y="100" text-anchor="end" style="fill:#ffb3bd">점수 낮음</text>
+    <g class="wn"><rect x="40" y="154" width="250" height="26" rx="13" fill="#3a1424" stroke="#ff5b6e"/><circle class="bl" cx="60" cy="167" r="4" fill="#ff5b6e"/><text x="170" y="171" text-anchor="middle" style="fill:#ffb3bd">지역 때문에 점수가 낮아졌어요</text></g>
+    <rect x="12" y="196" width="306" height="40" rx="12" fill="#1c1a55" stroke="#9b8cff" stroke-opacity=".5"/>
+    <text x="165" y="213" text-anchor="middle" style="fill:#ffc2e0;font-size:11px">Fairness 공정성</text>
+    <text x="165" y="228" text-anchor="middle" style="font-weight:500">특정 집단을 차별하지 않아야 해요</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<p class="cap">다섯 기둥이 함께 <b>AI를 받쳐 줘요</b></p>
+
+<script>
+(()=>{const b=document.getElementById("mt"),H=document.documentElement,c=document.getElementById("c"),sp=[...c.querySelectorAll(".stp")];
+const set=o=>{H.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");sp.forEach(s=>s.disabled=!o);try{localStorage.mo=o?"off":"on"}catch(e){}};
+sp.forEach((s,i)=>s.onclick=()=>{c.dataset.s=i+1});
+b.onclick=()=>set(H.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
