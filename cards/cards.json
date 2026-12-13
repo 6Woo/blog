@@ -232,6 +232,14 @@
   "keywords": "임베딩 벡터 DB 벡터 검색 의미 검색 RAG 유사도"
  },
  {
+  "id": "what-is-ai",
+  "file": "what-is-ai.html",
+  "cat": "AI 도구",
+  "title": "AI 가 뭐예요?",
+  "desc": "AI 가 무엇이고 일상·산업 어디에 쓰이는지 7장 그림으로",
+  "keywords": "AI 인공지능 머신러닝 챗봇 음성비서 추천 IBM"
+ },
+ {
   "id": "process-thread-deadlock",
   "file": "process-thread-deadlock.html",
   "cat": "운영체제",
