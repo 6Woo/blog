@@ -66,3 +66,4 @@ db-02-rds
 db-03-mongodb
 db-04-valkey
 aws-genai-dev-pro-plan
+ai-intro-certs-one-day
