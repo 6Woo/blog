@@ -83,7 +83,36 @@ footer{text-align:center;color:var(--mut);font-size:12px;border-top:1px solid va
   .card::before{left:-27px}
   .card:nth-child(even)::before{display:none}
 }
-@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+.rv{transition:opacity .35s,transform .35s}
+.rv.hid{opacity:0;transform:translateY(6px) scale(.92)}
+.b{transform-box:fill-box;transition:transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*45ms)}
+.hid .b,.z .b{transform:scaleY(0)}
+.row .val{transition:opacity .3s}
+.row.z .fill{width:0!important}.row.z .val{opacity:0}
+#d7 .fill{transition:width .7s cubic-bezier(.3,.7,.2,1)}
+#d8 .fill{transition:width .8s cubic-bezier(.3,.7,.2,1)}
+tr.hit td{background:linear-gradient(#1b2c5c,#1b2c5c) no-repeat left/100% 100%;transition:background-size .35s}
+tr.hit td+td{transition-delay:.3s}
+tr.hit.hid td{background-size:0 100%}
+.id{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1) .35s,opacity .2s .35s}
+tr.hit.hid .id{opacity:0;transform:scale(.3)}
+#ty{border-right:2px solid var(--c1)}
+.hr{transition:opacity .4s}.hr.hid{opacity:0}
+.hr.pl{animation:pl .7s}.hr.pl rect:not(.m){stroke:#fff;stroke-width:1.5}
+.stack div{transition:box-shadow .3s,filter .3s}
+.stack .glow{box-shadow:0 0 14px 2px currentColor;filter:brightness(1.5)}
+.sp{display:inline-block}.rp.on .sp{animation:spin 1s linear infinite}
+#d5 path{stroke-dasharray:1;transition:stroke-dashoffset 1.1s ease calc(var(--i,0)*.15s)}
+.hid path{stroke-dashoffset:1}
+#fly{transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .3s}
+.eb{transition:fill .3s}.l1 .eb{fill:#1b5a45}
+.l2 .lp{stroke-width:3;animation:march .6s linear infinite}
+#sum8{transition:opacity .4s}
+#mo{margin-top:12px;font-size:12px;min-height:30px;padding:4px 12px;color:var(--mut);border-color:var(--line)}
+@keyframes pl{50%{opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes march{to{stroke-dashoffset:-18}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -97,6 +126,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;border-top:1px solid va
     <span style="color:var(--pref);border-color:var(--pref)">PREFILL 6-8</span>
     <span style="color:var(--dec);border-color:var(--dec)">DECODE 루프 9-10</span>
   </div>
+  <button id="mo" type="button" aria-pressed="false">움직임 멈추기</button>
 </header>
 
 <section class="phase">
@@ -107,7 +137,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;border-top:1px solid va
     <div class="top"><div class="num">1</div><h2>입력 프롬프트<small>Input prompt</small></h2></div>
     <p class="desc">사용자가 보낸 질문은 그냥 글자 한 줄이에요.</p>
     <div class="dia">
-      <div class="flex" style="justify-content:center"><span class="bubble">What is AI?</span></div>
+      <div class="flex" style="justify-content:center"><span class="bubble" id="b1" role="img" aria-label="What is AI?">What is AI?</span></div>
       <div class="arrow">↓</div>
       <div class="note" style="text-align:center">문자열 1개 · 11글자 (공백 포함) → 아직 숫자가 아니에요</div>
     </div>
@@ -142,7 +172,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;border-top:1px solid va
         <tr class="hit"><td><span class="chip k2">AI</span></td><td>927</td></tr>
         <tr class="hit"><td><span class="chip k0">What</span></td><td>2048</td></tr>
       </table>
-      <div class="mono" style="text-align:center;font-size:13px">[2048, 318, 927, 30]</div>
+      <div class="mono" id="arr3" style="text-align:center;font-size:13px">[2048, 318, 927, 30]</div>
     </div>
     <p class="why"><b>왜 필요해요?</b> 컴퓨터는 숫자만 계산해요. 번호가 있어야 다음 단계의 표에서 자기 행을 찾을 수 있어요.</p>
   </article>
@@ -174,7 +204,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;border-top:1px solid va
     <div class="dia">
       <div class="split">
         <div id="d6"></div>
-        <div class="stack"><div class="at">Attention</div><div class="ff">FFN</div><div class="mut" style="border:0;color:var(--mut)">× N층</div></div>
+        <div class="stack"><div class="at">Attention</div><div class="ff">FFN</div><div class="rp" style="border:0;color:var(--mut)"><span class="sp">↻</span> × N층</div></div>
       </div>
       <div class="note" style="text-align:center">어텐션 : 각 토큰이 앞쪽 토큰을 얼마나 참고할지 (진할수록 많이). 뒤쪽 토큰은 못 봐요(빗금).</div>
     </div>
@@ -196,7 +226,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;border-top:1px solid va
     <p class="desc">점수를 확률로 바꿔요. 전부 더하면 100%예요.</p>
     <div class="dia">
       <div id="d8"></div>
-      <div class="mono" id="d8s" style="font-size:12px;color:var(--c1);text-align:right"></div>
+      <div class="mono" id="sum8" style="font-size:12px;color:var(--c1);text-align:right"></div>
     </div>
     <p class="why"><b>왜 필요해요?</b> 점수는 음수도 되고 크기도 제각각이에요. 0~1 확률로 맞춰야 "뽑기"를 할 수 있어요.</p>
   </article>
@@ -225,11 +255,12 @@ footer{text-align:center;color:var(--mut);font-size:12px;border-top:1px solid va
     <p class="desc">뽑은 토큰을 뒤에 붙이고, 끝 토큰(EOS)이 나올 때까지 반복해요.</p>
     <div class="dia">
       <div class="chips"><span class="chip k0 dim">What</span><span class="chip k1 dim">is</span><span class="chip k2 dim">AI</span><span class="chip k3 dim">?</span>
-        <span class="chip" style="background:var(--dec)">Artificial</span><span class="chip" style="background:var(--dec)">intelligence</span><span class="chip" style="background:var(--dec)">is</span><span class="mono note">…</span><span class="chip eos">EOS</span></div>
-      <svg viewBox="0 0 300 74" role="img" aria-label="아니오이면 6단계로 돌아가는 루프 화살표">
+        <span class="chip" style="background:var(--dec)">Artificial</span><span class="chip" style="background:var(--dec)">intelligence</span><span class="chip" style="background:var(--dec)">is</span><span class="chip" id="slot" style="background:var(--dec)">a</span><span class="mono note">…</span><span class="chip eos">EOS</span></div>
+      <div class="flex"><span class="note">9단계에서 방금 뽑은 토큰</span><span class="chip" id="fly" style="background:var(--dec)">a</span></div>
+      <svg id="lp10" viewBox="0 0 300 74" role="img" aria-label="아니오이면 6단계로 돌아가는 루프 화살표">
         <defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6ee7a8"/></marker></defs>
-        <rect x="95" y="6" width="110" height="28" rx="8" fill="#0f2a22" stroke="#6ee7a8"/><text x="150" y="25" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#6ee7a8">EOS 인가요?</text>
-        <path d="M95 20 H20 V60 H150" fill="none" stroke="#6ee7a8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+        <rect class="eb" x="95" y="6" width="110" height="28" rx="8" fill="#0f2a22" stroke="#6ee7a8"/><text x="150" y="25" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#6ee7a8">EOS 인가요?</text>
+        <path class="lp" d="M95 20 H20 V60 H150" fill="none" stroke="#6ee7a8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
         <text x="26" y="52" class="cap">아니오 → 6단계로</text>
         <text x="213" y="25" class="cap" style="fill:#fff">예 → 답변 완료</text>
         <text x="156" y="64" class="cap">새 토큰만 다시 계산</text>
@@ -253,10 +284,10 @@ const E=[[.7,-.4,.2,.9,-.6,.1,-.3,.5],[-.2,.6,-.8,.3,.4,-.5,.7,-.1],[.9,.5,-.3,-
 const dim=8;
 function bars(v,w=88,h=40,cls=''){
   const bw=w/v.length-2;
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="벡터 막대">`+
+  return `<svg class="bsvg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="벡터 막대">`+
     `<line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" stroke="#2a3c6e"/>`+
     v.map((x,i)=>{const bh=Math.abs(x)*(h/2-2);const y=x>=0?h/2-bh:h/2;
-      return `<rect x="${i*(bw+2)+1}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="${x>=0?'#4fd6c0':'#ff7a7a'}"/>`}).join('')+`</svg>`;
+      return `<rect class="b" style="--i:${i};transform-origin:50% ${x>=0?'100%':'0'}" x="${i*(bw+2)+1}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="${x>=0?'#4fd6c0':'#ff7a7a'}"/>`}).join('')+`</svg>`;
 }
 // 4
 $('d4').innerHTML=toks.map((t,i)=>`<div class="flex" style="justify-content:space-between;flex-wrap:nowrap"><span class="chip ${kc[i]}">${t}</span><span class="mono note">${ids[i]} →</span>${bars(E[i])}</div>`).join('')+
@@ -266,7 +297,7 @@ const pi=2, pos=Array.from({length:dim},(_,i)=>Math.sin((pi+1)/Math.pow(3,i/2))*
 const sum=E[pi].map((x,i)=>Math.max(-1,Math.min(1,x+pos[i])));
 let wave='';
 [1,2,4].forEach((f,k)=>{let d='';for(let x=0;x<=220;x+=4){const y=22-14*Math.sin(x/220*Math.PI*2*f);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
-  wave+=`<path d="${d}" transform="translate(0 ${k*44})" fill="none" stroke="${['#ffc857','#5ec2ff','#b8a2ff'][k]}" stroke-width="2"/>`});
+  wave+=`<path pathLength="1" style="--i:${k}" d="${d}" transform="translate(0 ${k*44})" fill="none" stroke="${['#ffc857','#5ec2ff','#b8a2ff'][k]}" stroke-width="2"/>`});
 $('d5').innerHTML=`<div class="flex" style="justify-content:center;gap:6px;flex-wrap:nowrap"><div style="text-align:center">${bars(E[pi],80)}<div class="note">"AI" 벡터</div></div><b>+</b>
   <div style="text-align:center">${bars(pos,80)}<div class="note">3번째 위치</div></div><b>=</b>
   <div style="text-align:center">${bars(sum,80)}<div class="note">위치 반영</div></div></div>
@@ -275,10 +306,10 @@ $('d5').innerHTML=`<div class="flex" style="justify-content:center;gap:6px;flex-
 // 6 attention heatmap (causal)
 const A=[[1,0,0,0],[.35,.65,0,0],[.2,.15,.65,0],[.1,.1,.55,.25]], cs=34;
 let h=`<svg width="${cs*4+40}" height="${cs*4+24}" role="img" aria-label="어텐션 히트맵"><defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#0d1630"/><line x1="0" y1="0" x2="0" y2="6" stroke="#2a3c6e" stroke-width="2"/></pattern></defs>`;
-toks.forEach((t,i)=>{h+=`<text class="cap" x="${40+i*cs+cs/2}" y="12" text-anchor="middle">${t}</text><text class="cap" x="36" y="${24+i*cs+cs/2+4}" text-anchor="end">${t}</text>`;
+toks.forEach((t,i)=>{h+=`<text class="cap" x="${40+i*cs+cs/2}" y="12" text-anchor="middle">${t}</text><text class="cap" x="36" y="${24+i*cs+cs/2+4}" text-anchor="end">${t}</text><g class="hr">`;
   A[i].forEach((w,j)=>{const x=40+j*cs,y=24+i*cs;
-    h+=j>i?`<rect x="${x}" y="${y}" width="${cs-2}" height="${cs-2}" rx="4" fill="url(#hat)"/>`:
-    `<rect x="${x}" y="${y}" width="${cs-2}" height="${cs-2}" rx="4" fill="#5ec2ff" fill-opacity="${.1+w*.9}"/><text class="cap" style="fill:${w>.5?'#06101f':'#cfd8ff'}" x="${x+cs/2-1}" y="${y+cs/2+3}" text-anchor="middle">${Math.round(w*100)}</text>`});});
+    h+=j>i?`<rect class="m" x="${x}" y="${y}" width="${cs-2}" height="${cs-2}" rx="4" fill="url(#hat)"/>`:
+    `<rect x="${x}" y="${y}" width="${cs-2}" height="${cs-2}" rx="4" fill="#5ec2ff" fill-opacity="${.1+w*.9}"/><text class="cap" style="fill:${w>.5?'#06101f':'#cfd8ff'}" x="${x+cs/2-1}" y="${y+cs/2+3}" text-anchor="middle">${Math.round(w*100)}</text>`});h+='</g>';});
 $('d6').innerHTML=h+'</svg>';
 // 7,8,9 data
 const C=[['Artificial',4.1],['AI',3.3],['It',2.6],['A',2.0],['Machine',1.2],['Hello',.4]];
@@ -287,7 +318,7 @@ const row=(t,frac,txt,cls='')=>`<div class="row ${cls}"><span class="tk">${t}</s
 $('d7').innerHTML=C.map(([t,z])=>row(t,z/4.5,z.toFixed(1))).join('');
 const p1=soft(C.map(c=>c[1]));
 $('d8').innerHTML=C.map(([t],i)=>row(t,p1[i]/Math.max(...p1),(p1[i]*100).toFixed(1)+'%')).join('');
-$('d8s').textContent='합계 = '+(p1.reduce((a,b)=>a+b)*100).toFixed(0)+'%';
+const sum8=(p1.reduce((a,b)=>a+b)*100).toFixed(0);$('sum8').textContent='합계 = '+sum8+'%';
 // 9 sampling
 let picked=-1;
 function filt(){
@@ -307,6 +338,65 @@ function draw(){const {q}=filt();let r=Math.random(),i=0;for(;i<q.length-1;i++){
 ['temp','topp'].forEach(id=>$(id).addEventListener('input',()=>{picked=-1;render9()}));
 $('draw').addEventListener('click',draw);
 render9();
+// ---- 애니메이션 엔진 : 카드가 화면에 들어오면 처음부터 반복 재생, 벗어나면 멈춤 ----
+const cards=[...document.querySelectorAll('.card')], scenes=new Map();
+let paused=matchMedia('(prefers-reduced-motion:reduce)').matches, touch=0;
+function add(card,ms,o){const sc={ms,o,t:0,vis:false};
+  sc.go=()=>{if(sc.t||paused||!sc.vis)return;let s=0;o.fn(0);sc.t=setInterval(()=>{s=(s+1)%o.n;o.fn(s)},ms)};
+  sc.halt=()=>{clearInterval(sc.t);sc.t=0;o.fin?o.fin():o.fn(o.F)};scenes.set(card,sc)}
+function reveal(els,cls,hold){const n=els.length;
+  els.forEach(e=>{if(cls==='hid'&&e.tagName!=='TR')e.classList.add('rv')});
+  return {n:n+1+hold,F:n,fn:s=>els.forEach((e,i)=>e.classList.toggle(cls,i>=s))}}
+const $a=(r,q)=>[...r.querySelectorAll(q)];
+// 1 타이핑
+{const T='What is AI?',b=$('b1'),a=cards[0].querySelector('.arrow'),nt=cards[0].querySelector('.dia .note');
+ a.classList.add('rv');nt.classList.add('rv');
+ add(cards[0],130,{n:24,F:99,fn:s=>{const k=Math.min(s,T.length);
+  b.innerHTML='<span id="ty">'+T.slice(0,k)+'</span><span style="visibility:hidden">'+T.slice(k)+'</span>';
+  a.classList.toggle('hid',s<12);nt.classList.toggle('hid',s<13)}})}
+// 2 토큰 칩
+{const c=cards[1],cs2=$a(c,'.chips');
+ add(c,650,reveal([...cs2[0].children,c.querySelector('.note'),...cs2[1].children],'hid',3))}
+// 3 단어장 조회
+{const H=$a(cards[2],'tr.hit');H.forEach(r=>{const t=r.cells[1];t.innerHTML='<span class="id">'+t.textContent+'</span>'});
+ add(cards[2],750,reveal([3,0,2,1].map(i=>H[i]).concat($('arr3')),'hid',3))}
+// 4 임베딩 막대
+add(cards[3],900,reveal($a($('d4'),':scope>.flex'),'z',3))
+// 5 위치 사인파
+{const k=$('d5').firstElementChild.children,w=$('d5').querySelector('svg');
+ add(cards[4],900,reveal([k[0],w,k[1],k[2],k[3],k[4]],'hid',3))}
+// 6 어텐션 → FFN × N
+{const rows=$a($('d6'),'.hr'),at=cards[5].querySelector('.at'),ff=cards[5].querySelector('.ff'),rp=cards[5].querySelector('.rp');
+ add(cards[5],750,{n:9,F:-1,fn:s=>{const f=s<0;
+  rows.forEach((g,i)=>{g.classList.toggle('hid',!f&&i>=s);g.classList.toggle('pl',!f&&s>=1&&s<=4&&i===s-1)});
+  at.classList.toggle('glow',!f&&s>=5);ff.classList.toggle('glow',!f&&s>=6);rp.classList.toggle('on',!f&&s>=7)}})}
+// 7 로짓 막대
+add(cards[6],600,reveal($a($('d7'),'.row'),'z',4))
+// 8 점수 → 확률
+{const r=$a($('d8'),'.row');
+ add(cards[7],1300,{n:4,F:1,fn:s=>{const pr=s>=1;
+  r.forEach((e,i)=>{e.querySelector('.fill').style.width=(pr?p1[i]/Math.max(...p1):C[i][1]/4.5)*100+'%';
+   e.querySelector('.val').textContent=pr?(p1[i]*100).toFixed(1)+'%':C[i][1].toFixed(1)});
+  $('sum8').textContent=pr?'합계 = '+sum8+'%':'점수 → 확률로 바꾸는 중…'}})}
+// 9 자동 뽑기 (만지면 멈춤)
+['pointerdown','input','keydown'].forEach(e=>cards[8].addEventListener(e,()=>touch=Date.now()));
+add(cards[8],3500,{n:1,fin:()=>{},fn:()=>{if(Date.now()-touch>6000)draw()}})
+// 10 뽑은 토큰이 날아가 붙고 EOS 확인 → 루프
+{const fly=$('fly'),slot=$('slot'),sv=$('lp10');slot.classList.add('rv');
+ const fin=()=>{fly.style.transform='';fly.style.opacity='';slot.classList.remove('hid');sv.setAttribute('class','')};
+ add(cards[9],900,{n:7,fin,fn:s=>{
+  if(s===0){fly.style.transition='none';fly.style.transform='';fly.style.opacity=1;void fly.offsetWidth;fly.style.transition=''}
+  if(s===1){const a=fly.getBoundingClientRect(),b=slot.getBoundingClientRect();fly.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px)`}
+  slot.classList.toggle('hid',s<2);if(s>=2)fly.style.opacity=0;
+  sv.setAttribute('class',s>=3&&s<6?'l1 l2':s===2?'l1':'')}})}
+const stopAll=()=>scenes.forEach(s=>s.halt()),goAll=()=>scenes.forEach(s=>s.go());
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const sc=scenes.get(e.target);sc.vis=e.isIntersecting;e.isIntersecting?sc.go():sc.halt()}),{threshold:.3});
+  scenes.forEach((_,c)=>io.observe(c))}
+else scenes.forEach(s=>{s.vis=true;s.go()});
+const mo=$('mo'),lab=()=>{mo.textContent=paused?'움직임 켜기':'움직임 멈추기';mo.setAttribute('aria-pressed',paused)};lab();
+mo.onclick=()=>{paused=!paused;lab();paused?stopAll():goAll()};
+document.addEventListener('visibilitychange',()=>document.hidden?stopAll():(paused||goAll()));
 </script>
 </body>
 </html>
