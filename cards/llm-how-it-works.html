@@ -112,7 +112,6 @@ tr.hit.hid .id{opacity:0;transform:scale(.3)}
 @keyframes pl{50%{opacity:.5}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes march{to{stroke-dashoffset:-18}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -334,13 +333,13 @@ function render9(){
   $('d9').innerHTML=C.map(([t],i)=>row(t,q[i],(q[i]*100).toFixed(1)+'%',(keep.has(i)?'':'out ')+(i===picked?'pick':''))).join('');
   $('hint').textContent=T<=.3?'온도가 낮아서 거의 항상 1등을 뽑아요 (그리디에 가까워요)':T>=1.5?'온도가 높아서 평평해져요. 엉뚱한 토큰도 가끔 뽑혀요':P<1?'확률 합이 top-p에 닿을 때까지의 후보만 남겨요 (취소선은 제외)':'온도 1.0 : 확률 그대로 뽑아요';
 }
-function draw(){const {q}=filt();let r=Math.random(),i=0;for(;i<q.length-1;i++){r-=q[i];if(r<0)break}picked=i;render9()}
+function draw(auto){const {q}=filt();let i;for(let k=0;k<20;k++){let r=Math.random();i=0;for(;i<q.length-1;i++){r-=q[i];if(r<0)break}if(!auto||i!==picked)break}picked=i;render9()}
 ['temp','topp'].forEach(id=>$(id).addEventListener('input',()=>{picked=-1;render9()}));
-$('draw').addEventListener('click',draw);
+$('draw').addEventListener('click',()=>draw());
 render9();
 // ---- 애니메이션 엔진 : 카드가 화면에 들어오면 처음부터 반복 재생, 벗어나면 멈춤 ----
 const cards=[...document.querySelectorAll('.card')], scenes=new Map();
-let paused=matchMedia('(prefers-reduced-motion:reduce)').matches, touch=0;
+let paused=false, touch=0;
 function add(card,ms,o){const sc={ms,o,t:0,vis:false};
   sc.go=()=>{if(sc.t||paused||!sc.vis)return;let s=0;o.fn(0);sc.t=setInterval(()=>{s=(s+1)%o.n;o.fn(s)},ms)};
   sc.halt=()=>{clearInterval(sc.t);sc.t=0;o.fin?o.fin():o.fn(o.F)};scenes.set(card,sc)}
@@ -380,7 +379,7 @@ add(cards[6],600,reveal($a($('d7'),'.row'),'z',4))
   $('sum8').textContent=pr?'합계 = '+sum8+'%':'점수 → 확률로 바꾸는 중…'}})}
 // 9 자동 뽑기 (만지면 멈춤)
 ['pointerdown','input','keydown'].forEach(e=>cards[8].addEventListener(e,()=>touch=Date.now()));
-add(cards[8],3500,{n:1,fin:()=>{},fn:()=>{if(Date.now()-touch>6000)draw()}})
+add(cards[8],3500,{n:1,fin:()=>{},fn:()=>{if(Date.now()-touch>6000)draw(1)}})
 // 10 뽑은 토큰이 날아가 붙고 EOS 확인 → 루프
 {const fly=$('fly'),slot=$('slot'),sv=$('lp10');slot.classList.add('rv');
  const fin=()=>{fly.style.transform='';fly.style.opacity='';slot.classList.remove('hid');sv.setAttribute('class','')};
@@ -390,10 +389,8 @@ add(cards[8],3500,{n:1,fin:()=>{},fn:()=>{if(Date.now()-touch>6000)draw()}})
   slot.classList.toggle('hid',s<2);if(s>=2)fly.style.opacity=0;
   sv.setAttribute('class',s>=3&&s<6?'l1 l2':s===2?'l1':'')}})}
 const stopAll=()=>scenes.forEach(s=>s.halt()),goAll=()=>scenes.forEach(s=>s.go());
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const sc=scenes.get(e.target);sc.vis=e.isIntersecting;e.isIntersecting?sc.go():sc.halt()}),{threshold:.3});
-  scenes.forEach((_,c)=>io.observe(c))}
-else scenes.forEach(s=>{s.vis=true;s.go()});
+const chk=()=>{const H=innerHeight||document.documentElement.clientHeight;scenes.forEach((sc,c)=>{const r=c.getBoundingClientRect(),v=r.top<H&&r.bottom>0;if(v===sc.vis)return;sc.vis=v;v?sc.go():sc.halt()})};
+['scroll','resize','load','orientationchange','touchmove'].forEach(e=>addEventListener(e,chk,{passive:true}));chk();setInterval(chk,500);
 const mo=$('mo'),lab=()=>{mo.textContent=paused?'움직임 켜기':'움직임 멈추기';mo.setAttribute('aria-pressed',paused)};lab();
 mo.onclick=()=>{paused=!paused;lab();paused?stopAll():goAll()};
 document.addEventListener('visibilitychange',()=>document.hidden?stopAll():(paused||goAll()));
