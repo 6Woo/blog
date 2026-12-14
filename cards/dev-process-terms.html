@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개발 프로세스 용어 12가지</title>
+<style>
+:root{--bg:#efece5;--card:#fbfaf7;--line:#dcd7cb;--txt:#2a2f3b;--mut:#7a7f8c;--bl:#4a78d4;--bl2:#e1eafa;--bld:#2c53a8;--rd:#d4504a;--rd2:#fbe3e0;
+--sans:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.55 var(--sans);padding:62px 14px 70px;-webkit-text-size-adjust:100%}
+.wrap{max-width:1100px;margin:0 auto}
+header{text-align:center;padding:6px 0 20px}
+h1{font-size:clamp(23px,6vw,34px);letter-spacing:-.02em;font-weight:800}
+header p{color:var(--mut);margin:8px auto 0;max-width:620px;font-size:14px}
+header p b{color:var(--bld);font-weight:700}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.tg{align-self:flex-start;font-size:11px;font-weight:700;color:var(--bld);background:var(--bl2);border-radius:99px;padding:1px 9px}
+h2{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.mean{font-size:13.5px;color:#454b59}
+.d{position:relative;background:#f4f2ec;border:1px solid #e4e0d5;border-radius:12px;padding:12px 10px;height:148px;display:flex;flex-direction:column;justify-content:center;gap:9px;overflow:hidden;font-size:12px}
+.ex,.chk{font-size:12.5px;color:#454b59;border-top:1px dashed var(--line);padding-top:7px}
+.ex b,.chk b{color:var(--bld);margin-right:5px}
+.chk{border-top:0;padding-top:0;margin-top:-2px}
+.chk b{color:var(--mut)}
+/* shared pieces */
+.flow{display:flex;align-items:center;gap:3px}
+.flow .box{flex:1}
+.box{border:1px solid #d8d3c6;background:#fff;border-radius:8px;padding:7px 3px;text-align:center;font-style:normal;font-weight:600;font-size:12px;white-space:nowrap;transition:all .35s;color:#59606e}
+.box.on{background:var(--bl2);border-color:var(--bl);color:var(--bld);transform:translateY(-3px);box-shadow:0 4px 8px -4px rgba(74,120,212,.5)}
+.box.red{color:var(--rd);border-color:#e7b4b0;background:var(--rd2)}
+.box.red.on{border-color:var(--rd);color:var(--rd);background:var(--rd2);box-shadow:0 4px 8px -4px rgba(212,80,74,.5);animation:pu 1s infinite}
+@keyframes pu{50%{background:#f6c9c5}}
+.ar{color:#aaa49a;font-size:14px;transition:color .3s;flex:none}
+.ar.on{color:var(--bl)}
+.cap{text-align:center;color:var(--mut);font-size:11.5px;transition:all .4s;opacity:.35}
+.cap.on{opacity:1;color:var(--bld);font-weight:700}
+.cap.r.on{color:var(--rd)}
+.fadein{opacity:0;transform:translateY(5px);transition:all .4s}
+.fadein.on{opacity:1;transform:none}
+/* sprint */
+.loop{width:100%;height:34px}
+.loop path{fill:none;stroke:#c5bfb0;stroke-width:2;stroke-dasharray:5 5;transition:stroke .3s}
+.loop .on{stroke:var(--bl);animation:dash .8s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-10}}
+/* backlog */
+.bl{position:relative;height:132px}
+.bl .r{position:absolute;left:22px;right:0;height:29px;line-height:27px;padding:0 10px;background:#fff;border:1px solid #d8d3c6;border-radius:7px;font-weight:600;color:#59606e;transition:top .6s cubic-bezier(.5,0,.2,1),background .3s,border-color .3s}
+.bl .r.on{background:var(--bl2);border-color:var(--bl);color:var(--bld);z-index:2}
+.bl .n{position:absolute;left:4px;width:14px;text-align:center;color:var(--mut);font-weight:700;line-height:29px}
+.bl .pr{position:absolute;right:2px;top:-2px;font-size:10.5px;color:var(--mut)}
+/* kanban */
+.kb{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:118px}
+.kb .c{margin:0 3px;background:#ebe8df;border:1px solid transparent;border-radius:8px;padding:4px;transition:all .35s}
+.kb .c.on{background:var(--bl2);border-color:var(--bl)}
+.kb .c u{display:block;text-decoration:none;text-align:center;font-weight:700;font-size:11px;color:var(--mut);margin-bottom:4px}
+.kb .c.on u{color:var(--bld)}
+.kb i{display:block;font-style:normal;background:#fff;border:1px solid #d8d3c6;border-radius:5px;text-align:center;padding:2px 0;margin-bottom:4px;font-size:11px;color:#59606e;height:22px;line-height:17px}
+.kb .mv{position:absolute;top:79px;height:22px;width:calc(100%/3 - 14px);left:calc(var(--c,0)*100%/3 + 7px);background:var(--bl);color:#fff;border-radius:5px;text-align:center;font-size:11px;font-weight:700;line-height:22px;transition:left .7s cubic-bezier(.5,0,.2,1);box-shadow:0 3px 8px -3px rgba(44,83,168,.7)}
+/* scrum */
+.sc .row{border:1px solid #d8d3c6;background:#fff;border-radius:8px;padding:6px 10px;font-weight:600;color:#59606e;transition:all .35s}
+.sc .row.on{background:var(--bl2);border-color:var(--bl);color:var(--bld);transform:translateX(5px)}
+.sc .row.red.on{background:var(--rd2);border-color:var(--rd);color:var(--rd)}
+.tm{height:7px;border-radius:9px;background:#e3dfd3;overflow:hidden}
+.tm i{display:block;height:100%;width:0;background:var(--bl);border-radius:9px;transition:width .7s}
+.tmr{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+/* retro */
+.rt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:96px}
+.rt .c{background:#ebe8df;border-radius:8px;padding:4px;font-size:11px;font-weight:700;color:var(--mut);text-align:center}
+.rt .c.m{background:var(--rd2);color:var(--rd)}
+.rt .c.t{background:var(--bl2);color:var(--bld)}
+.rt .st{height:20px;border-radius:3px;margin-top:5px;background:#fff6c9;box-shadow:0 2px 0 rgba(0,0,0,.08);opacity:0;transform:translateY(-26px) rotate(-6deg);transition:all .5s cubic-bezier(.3,1.5,.5,1)}
+.rt .m .st{background:#fbd1cc}.rt .t .st{background:#cfe0fb}
+.rt .st.on{opacity:1;transform:rotate(var(--r,0deg))}
+/* cicd */
+.pl{height:6px;border-radius:9px;background:#e3dfd3;overflow:hidden}
+.pl i{display:block;height:100%;width:0;background:var(--bl);transition:width .6s}
+/* freeze */
+.lk{width:30px;height:30px;flex:none;margin:0 auto;opacity:0;transform:scale(.3);transition:all .45s cubic-bezier(.3,1.6,.5,1)}
+.lk.on{opacity:1;transform:none}
+.lk .sh{transform-origin:20px 14px;transition:transform .45s .2s}
+.lk:not(.on) .sh{transform:translateY(-4px) rotate(-30deg)}
+.tags{display:flex;gap:8px;justify-content:center}
+.tag{padding:3px 10px;border-radius:7px;font-weight:700;font-size:11.5px;border:1px solid}
+.tag.no{color:var(--rd);background:var(--rd2);border-color:#e7b4b0;text-decoration:line-through}
+.tag.ok{color:var(--bld);background:var(--bl2);border-color:var(--bl)}
+/* hotfix */
+.byp{display:flex;justify-content:center;gap:6px;color:#a7a294;font-size:11.5px;transition:all .4s}
+.byp s{text-decoration-color:var(--rd)}
+/* rollback */
+.rb{display:flex;align-items:center;gap:6px}
+.rb .box{flex:1;padding:12px 3px 8px;position:relative;font-size:14px}
+.rb .box small{display:block;font-size:10.5px;font-weight:700;margin-top:1px;opacity:0;transition:opacity .3s}
+.rb .box.live{background:var(--bl2);border-color:var(--bl);color:var(--bld)}
+.rb .box.live small{opacity:1}
+.rb .box.bad{background:var(--rd2);border-color:var(--rd);color:var(--rd);animation:pu 1s infinite}
+.rb .box.bad small{opacity:1}
+.rb .box.gone{opacity:.35}
+.rb .box.hide{opacity:0;transform:translateX(14px)}
+.rba{flex:none;width:44px;height:16px}
+.rba path{fill:none;stroke:var(--bl);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:46;stroke-dashoffset:46;transition:stroke-dashoffset .7s}
+.rba.on path{stroke-dashoffset:0}
+/* canary */
+.cn{display:grid;grid-template-columns:repeat(10,1fr);gap:5px 4px;width:100%}
+.cn i{aspect-ratio:1;border-radius:50%;background:#e1ddd1;transition:all .3s;max-width:20px;justify-self:center;width:100%}
+.cn i.on{background:var(--bl);transform:scale(1.08)}
+.big{text-align:center;font-weight:800;font-size:22px;color:var(--bld);line-height:1;letter-spacing:-.02em}
+/* staging */
+.stg{position:relative}
+.gt{flex:none;width:6px;height:30px;border-radius:3px;background:#b9b3a3;transition:all .5s;transform-origin:50% 100%}
+.gt.on{background:var(--bl);transform:rotate(55deg) translateY(2px);opacity:.6}
+.trk{position:relative;height:14px;margin-top:4px}
+.trk::before{content:"";position:absolute;left:8%;right:8%;top:6px;height:2px;background:#d8d3c6}
+.tok{position:absolute;top:1px;width:12px;height:12px;border-radius:50%;background:var(--bl);left:calc(var(--p,16.6)*1% - 6px);transition:left .8s cubic-bezier(.5,0,.2,1);box-shadow:0 0 0 4px rgba(74,120,212,.2)}
+/* dod */
+.dd{display:grid;gap:5px}
+.dd .row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #d8d3c6;border-radius:8px;padding:4px 9px;font-weight:600;color:#59606e;transition:all .35s}
+.dd .row.on{background:var(--bl2);border-color:#aac0ee;color:var(--bld)}
+.tk{width:17px;height:17px;flex:none;margin-left:8px}
+.tk circle{fill:#fff;stroke:#c5bfb0;stroke-width:1.5;transition:all .3s}
+.tk path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .35s .1s}
+.row.on .tk circle{fill:var(--bl);stroke:var(--bl)}
+.row.on .tk path{stroke-dashoffset:0}
+.dn{position:absolute;right:10px;bottom:8px;border:2px solid var(--bl);color:var(--bl);border-radius:6px;padding:0 8px;font-weight:800;font-size:13px;transform:rotate(-8deg) scale(1.8);opacity:0;transition:all .35s cubic-bezier(.3,1.5,.5,1);background:rgba(251,250,247,.9)}
+.dn.on{opacity:1;transform:rotate(-8deg)}
+/* toggle */
+#mo{position:fixed;right:12px;bottom:12px;z-index:9;font:700 13px var(--sans);color:var(--bld);background:#fff;border:1px solid var(--bl);border-radius:99px;padding:9px 16px;box-shadow:0 6px 16px -6px rgba(44,83,168,.5);cursor:pointer}
+#mo[aria-pressed=true]{background:var(--bl);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>개발 프로세스 용어 12가지</h1>
+  <p>12개 용어는 네 묶음이에요. <b>계획</b>(스프린트·백로그·칸반) / <b>소통</b>(스크럼·회고) / <b>배포</b>(CI/CD·프리즈·핫픽스·롤백·카나리·스테이징) / <b>품질</b>(DoD)</p>
+</header>
+<main class="grid">
+
+<article class="card"><span class="tg">계획</span><h2>스프린트</h2>
+<p class="mean">1~2주처럼 짧게 끊어서 기획부터 회고까지 한 바퀴 도는 개발 주기예요.</p>
+<div class="d" data-ms="800" data-n="6">
+ <div class="flow"><i class="box" data-a="0" data-b="1">기획</i><span class="ar">›</span><i class="box" data-a="1" data-b="2">개발</i><span class="ar">›</span><i class="box" data-a="2" data-b="3">테스트</i><span class="ar">›</span><i class="box" data-a="3" data-b="4">회고</i></div>
+ <svg class="loop" viewBox="0 0 300 34" preserveAspectRatio="none"><path data-a="4" d="M262 2V26H38V8"/><path data-a="4" class="h" d="M32 14L38 6L44 14" style="stroke-dasharray:none"/></svg>
+ <div class="cap" data-a="4">반복 · 1~2주 단위</div>
+</div>
+<p class="ex"><b>ex.</b>이번 2주 동안 '쿠폰 적용'만 만들어서 내보내요.</p>
+<p class="chk"><b>self check</b>큰 일을 한 번에 못 끝내겠다면 짧은 주기로 쪼개요.</p></article>
+
+<article class="card"><span class="tg">계획</span><h2>백로그</h2>
+<p class="mean">앞으로 해야 할 일을 우선순위 순으로 쌓아 둔 목록이에요.</p>
+<div class="d" data-ms="900" data-n="5" id="bl">
+ <div class="bl"><span class="pr">위가 먼저</span>
+  <span class="n" style="top:0">1</span><span class="n" style="top:34px">2</span><span class="n" style="top:68px">3</span><span class="n" style="top:102px">4</span>
+  <div class="r">로그인 개선</div><div class="r">쿠폰 적용</div><div class="r">리뷰 사진 첨부</div><div class="r">다크 모드</div></div>
+</div>
+<p class="ex"><b>ex.</b>로그인 개선이 급해져서 맨 위로 올렸어요.</p>
+<p class="chk"><b>self check</b>다음에 뭘 할지 매번 헷갈리면 목록부터 정리해요.</p></article>
+
+<article class="card"><span class="tg">계획</span><h2>칸반</h2>
+<p class="mean">일의 상태를 할 일·진행·완료 칸에 카드로 붙여 보는 보드예요.</p>
+<div class="d" data-ms="900" data-n="5" id="kb">
+ <div class="kb">
+  <div class="c" data-a="0" data-b="1"><u>할 일</u><i>결제</i><i>쿠폰</i></div>
+  <div class="c" data-a="1" data-b="2"><u>진행 중</u></div>
+  <div class="c" data-a="2" data-b="5"><u>완료</u><i>로그인</i></div>
+  <div class="mv">알림</div>
+ </div>
+</div>
+<p class="ex"><b>ex.</b>'알림' 카드를 진행 칸으로 옮기며 작업을 시작해요.</p>
+<p class="chk"><b>self check</b>누가 뭘 하는지 한눈에 보고 싶을 때 써요.</p></article>
+
+<article class="card"><span class="tg">소통</span><h2>데일리 스크럼</h2>
+<p class="mean">어제 한 일, 오늘 할 일, 막힌 것을 15분 안에 나누는 짧은 회의예요.</p>
+<div class="d sc" data-ms="900" data-n="5" id="sc">
+ <div class="row" data-a="0" data-b="1">어제 한 일</div><div class="row" data-a="1" data-b="2">오늘 할 일</div><div class="row red" data-a="2" data-b="3">막힌 것</div>
+ <div><div class="tm"><i></i></div><div class="tmr"><span>0분</span><span>15분 이내</span></div></div>
+</div>
+<p class="ex"><b>ex.</b>"결제 연동 중인데 키 발급이 막혔어요."</p>
+<p class="chk"><b>self check</b>서로 뭘 하는지 모르겠다면 매일 같은 시간에 열어요.</p></article>
+
+<article class="card"><span class="tg">소통</span><h2>회고</h2>
+<p class="mean">한 주기가 끝난 뒤 좋았던 것·아쉬운 것·시도할 것을 돌아보는 시간이에요.</p>
+<div class="d" data-ms="800" data-n="7">
+ <div class="rt"><div class="c">좋았던 것<div class="st" style="--r:-2deg" data-a="0"></div><div class="st" style="--r:2deg" data-a="3"></div></div>
+  <div class="c m">아쉬운 것<div class="st" style="--r:2deg" data-a="1"></div><div class="st" style="--r:-3deg" data-a="4"></div></div>
+  <div class="c t">시도할 것<div class="st" style="--r:-2deg" data-a="2"></div></div></div>
+ <div class="cap" data-a="5">다음 주기에 반영</div>
+</div>
+<p class="ex"><b>ex.</b>'리뷰가 늦었어요'를 '리뷰는 하루 안에'로 바꿨어요.</p>
+<p class="chk"><b>self check</b>같은 실수가 또 나오면 멈추고 돌아봐요.</p></article>
+
+<article class="card"><span class="tg">배포</span><h2>CI/CD</h2>
+<p class="mean">코드를 올리면 빌드·테스트·배포가 사람 손 없이 이어지는 자동 파이프라인이에요.</p>
+<div class="d" data-ms="800" data-n="7" id="ci">
+ <div class="flow"><i class="box" data-a="0" data-b="1">커밋</i><span class="ar" data-a="1">›</span><i class="box" data-a="1" data-b="2">빌드</i><span class="ar" data-a="2">›</span><i class="box" data-a="2" data-b="3">테스트</i><span class="ar" data-a="3">›</span><i class="box" data-a="3" data-b="7">배포</i></div>
+ <div class="pl"><i></i></div>
+ <div class="cap" data-a="4">사람 손 없이 자동으로</div>
+</div>
+<p class="ex"><b>ex.</b>PR을 합치면 테스트가 돌고, 통과하면 서버에 자동 배포돼요.</p>
+<p class="chk"><b>self check</b>배포 때마다 명령어를 손으로 치고 있다면 자동화할 때예요.</p></article>
+
+<article class="card"><span class="tg">배포</span><h2>코드 프리즈</h2>
+<p class="mean">배포 직전에 새 기능 반영을 멈추고 버그 수정만 받는 기간이에요.</p>
+<div class="d" data-ms="850" data-n="6">
+ <div class="flow"><i class="box" data-a="0" data-b="1">개발</i><span class="ar">›</span><i class="box" data-a="1" data-b="3">프리즈</i><span class="ar">›</span><i class="box" data-a="3" data-b="6">배포</i></div>
+ <svg class="lk" data-a="2" viewBox="0 0 40 40"><path class="sh" d="M12 18V12a8 8 0 0116 0v6" fill="none" stroke="#2c53a8" stroke-width="3" stroke-linecap="round"/><rect x="8" y="18" width="24" height="18" rx="4" fill="#4a78d4"/><circle cx="20" cy="27" r="2.6" fill="#fff"/></svg>
+ <div class="tags fadein" data-a="2"><span class="tag no">새 기능</span><span class="tag ok">버그 수정</span></div>
+</div>
+<p class="ex"><b>ex.</b>출시 3일 전부터는 크래시 수정 PR만 받아요.</p>
+<p class="chk"><b>self check</b>출시 직전 변경이 계속 들어와 불안하면 걸어요.</p></article>
+
+<article class="card"><span class="tg">배포</span><h2>핫픽스</h2>
+<p class="mean">운영 중 장애가 나면 정규 일정을 건너뛰고 급하게 고쳐 바로 내보내는 거예요.</p>
+<div class="d" data-ms="800" data-n="7">
+ <div class="flow"><i class="box red on" data-a="0" data-b="7" style="flex:1.1">운영 장애</i><span class="ar" data-a="1">›</span><i class="box" data-a="2" data-b="7">긴급 수정</i><span class="ar" data-a="3">›</span><i class="box" data-a="4" data-b="7">바로 배포</i></div>
+ <div class="byp fadein" data-a="4"><span>정규 일정</span><s>기획 › 개발 › 테스트</s><span style="color:var(--rd)">건너뜀</span></div>
+ <div class="cap r" data-a="1">사용자가 지금 피해를 보고 있어요</div>
+</div>
+<p class="ex"><b>ex.</b>결제 버튼이 안 눌려서 한 줄 고치고 그날 바로 배포했어요.</p>
+<p class="chk"><b>self check</b>다음 정규 배포까지 못 기다릴 장애일 때만 써요.</p></article>
+
+<article class="card"><span class="tg">배포</span><h2>롤백</h2>
+<p class="mean">새 버전에 문제가 생기면 이전 안정 버전으로 되돌리는 거예요.</p>
+<div class="d" data-ms="850" data-n="6" id="rb">
+ <div class="rb"><i class="box" id="v3">v2.3<small>안정 버전</small></i>
+  <svg class="rba" viewBox="0 0 44 16"><path d="M42 8H4M10 2L3 8l7 6"/></svg>
+  <i class="box hide" id="v4">v2.4<small>문제 발생</small></i></div>
+ <div class="cap" id="rbc">현재 운영 버전</div>
+</div>
+<p class="ex"><b>ex.</b>v2.4에서 로그인이 깨져서 v2.3으로 바로 되돌렸어요.</p>
+<p class="chk"><b>self check</b>원인 찾기보다 서비스 복구가 먼저일 때 되돌려요.</p></article>
+
+<article class="card"><span class="tg">배포</span><h2>카나리 배포</h2>
+<p class="mean">먼저 5%의 사용자에게만 내보내 확인하고, 괜찮으면 100%까지 넓혀요.</p>
+<div class="d" data-ms="900" data-n="6" id="cn">
+ <div class="cn"></div><div class="big">5%</div><div class="cap" data-a="1" data-b="2">오류율 확인 중</div>
+</div>
+<p class="ex"><b>ex.</b>새 결제 화면을 5%에게만 열고 오류율을 지켜봐요.</p>
+<p class="chk"><b>self check</b>전체에 한 번에 내보내기 무서운 변경에 써요.</p></article>
+
+<article class="card"><span class="tg">배포</span><h2>스테이징</h2>
+<p class="mean">운영과 똑같이 꾸민 환경에서 마지막으로 리허설하는 단계예요.</p>
+<div class="d stg" data-ms="850" data-n="6" id="stg">
+ <div><div class="flow"><i class="box" data-a="0" data-b="1">개발</i><span class="ar">›</span><i class="box" data-a="1" data-b="4">스테이징</i><span class="gt" data-a="3"></span><i class="box" data-a="4" data-b="6">운영</i></div>
+ <div class="trk"><span class="tok"></span></div></div>
+ <div class="cap" data-a="2" data-b="4">운영과 같은 환경에서 리허설</div>
+</div>
+<p class="ex"><b>ex.</b>스테이징에서 테스트 카드로 결제해 본 뒤 운영에 올려요.</p>
+<p class="chk"><b>self check</b>내 PC에선 되는데 운영에서 깨질까 걱정될 때 거쳐요.</p></article>
+
+<article class="card"><span class="tg">품질</span><h2>DoD</h2>
+<p class="mean">Definition of Done. 리뷰·테스트·QA·문서까지 다 체크돼야 '끝'으로 보는 기준이에요.</p>
+<div class="d dd" data-ms="750" data-n="7" style="justify-content:center">
+ <div class="row" data-a="1">코드 리뷰<svg class="tk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5"/><path d="M5.8 10.3l3 3 5.6-6"/></svg></div>
+ <div class="row" data-a="2">테스트 통과<svg class="tk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5"/><path d="M5.8 10.3l3 3 5.6-6"/></svg></div>
+ <div class="row" data-a="3">QA 확인<svg class="tk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5"/><path d="M5.8 10.3l3 3 5.6-6"/></svg></div>
+ <div class="row" data-a="4">문서 반영<svg class="tk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5"/><path d="M5.8 10.3l3 3 5.6-6"/></svg></div>
+ <span class="dn" data-a="5">DONE</span>
+</div>
+<p class="ex"><b>ex.</b>리뷰·QA·문서까지 돼야 티켓을 '완료'로 옮겨요.</p>
+<p class="chk"><b>self check</b>'다 됐어요'의 기준이 사람마다 다르면 미리 정해 둬요.</p></article>
+
+</main>
+</div>
+<button id="mo" type="button" aria-pressed="false">움직임 멈추기</button>
+<script>
+const $=id=>document.getElementById(id),sc=new Map();let paused=false,force=false;
+const ds=[...document.querySelectorAll('.d')];
+// 카드별 추가 동작 (s = 현재 단계)
+const X={};
+{const o=[[3,1,0,2],[0,3,1,2],[0,1,3,2],[0,1,2,3],[0,1,2,3]],m=[-1,0,1,2,-1];
+ X.bl=(d,s)=>d.querySelectorAll('.r').forEach((r,i)=>{r.style.top=o[s].indexOf(i)*34+'px';r.classList.toggle('on',m[s]===i)})}
+X.kb=(d,s)=>d.querySelector('.kb').style.setProperty('--c',Math.min(s,2));
+X.sc=(d,s)=>d.querySelector('.tm i').style.width=[8,36,64,100,100][s]+'%';
+X.ci=(d,s)=>d.querySelector('.pl i').style.width=Math.min(100,(s+1)*25)+'%';
+{const L=d=>d.querySelector.bind(d);
+ X.rb=(d,s)=>{const a=$('v3'),b=$('v4');a.classList.toggle('live',s===0||s>=4);b.classList.toggle('hide',s<1);
+  b.classList.toggle('live',false);b.classList.toggle('bad',s>=2&&s<4);b.classList.toggle('gone',s>=4);
+  d.querySelector('.rba').classList.toggle('on',s>=3&&s<5);
+  $('rbc').textContent=['현재 운영 버전','v2.4 배포','v2.4 에서 문제 발생','이전 버전으로 되돌리는 중','v2.3 으로 복구 완료','v2.3 으로 복구 완료'][s];
+  $('rbc').classList.toggle('on',s>=2)}}
+{const dots=[];const g=document.querySelector('.cn');for(let i=0;i<20;i++){const e=document.createElement('i');g.appendChild(e);dots.push(e)}
+ const cnt=[1,1,5,10,20,20],pc=['5%','5%','25%','50%','100%','100%'];
+ X.cn=(d,s)=>{dots.forEach((e,i)=>e.classList.toggle('on',i<cnt[s]));d.querySelector('.big').textContent=pc[s]}}
+X.stg=(d,s)=>d.querySelector('.stg .tok,.tok').style.setProperty('--p',[16.6,50,50,50,83.4,83.4][s]);
+// 엔진
+function build(d){const els=[...d.querySelectorAll('[data-a]')],n=+d.dataset.n,ms=+d.dataset.ms,x=X[d.id];
+ const fn=s=>{els.forEach(e=>{const a=+e.dataset.a,b=e.dataset.b?+e.dataset.b:99;e.classList.toggle('on',s>=a&&s<b)});x&&x(d,s)};
+ const o={vis:false,t:0};
+ o.go=()=>{if(o.t||paused||!o.vis)return;let s=0;fn(0);o.t=setInterval(()=>{s=(s+1)%n;fn(s)},ms)};
+ o.halt=()=>{clearInterval(o.t);o.t=0;fn(n-1)};
+ sc.set(d,o);fn(n-1)}
+ds.forEach(build);
+const stopAll=()=>sc.forEach(o=>o.halt()),goAll=()=>sc.forEach(o=>o.go());
+const chk=()=>{const H=innerHeight||document.documentElement.clientHeight;sc.forEach((o,d)=>{const r=d.getBoundingClientRect(),v=force||(r.top<H&&r.bottom>0);if(v===o.vis)return;o.vis=v;v?o.go():o.halt()})};
+['scroll','resize','load','orientationchange','touchmove'].forEach(e=>addEventListener(e,chk,{passive:true}));chk();setInterval(chk,500);
+setTimeout(()=>{force=true;chk()},2000);
+const mo=$('mo'),lab=()=>{mo.textContent=paused?'움직임 켜기':'움직임 멈추기';mo.setAttribute('aria-pressed',paused)};lab();
+mo.onclick=()=>{paused=!paused;lab();paused?stopAll():goAll()};
+document.addEventListener('visibilitychange',()=>document.hidden?stopAll():(paused||goAll()));
+</script>
+</body>
+</html>

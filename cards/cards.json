@@ -534,5 +534,13 @@
   "title": "CI/CD 용어 12가지 — 코드가 서비스가 되기까지",
   "desc": "",
   "keywords": "CI CD 파이프라인 빌드 아티팩트 브랜치 PR 스테이징 롤백 피처플래그 배포 자동화"
+ },
+ {
+  "id": "dev-process-terms",
+  "file": "dev-process-terms.html",
+  "cat": "서버·인프라",
+  "title": "개발 프로세스 용어 12가지",
+  "desc": "",
+  "keywords": "스프린트 백로그 칸반 데일리 스크럼 회고 CI/CD 코드 프리즈 핫픽스 롤백 카나리 배포 스테이징 DoD 완료의 정의 애자일 개발 프로세스"
  }
 ]
