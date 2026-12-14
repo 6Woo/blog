@@ -280,6 +280,14 @@
   "keywords": "AI 챗봇 음성비서 추천시스템"
  },
  {
+  "id": "llm-how-it-works",
+  "file": "llm-how-it-works.html",
+  "cat": "AI 도구",
+  "title": "LLM은 질문에 어떻게 답할까, 10단계",
+  "desc": "",
+  "keywords": "LLM 토크나이저 토큰 ID 임베딩 위치 정보 트랜스포머 어텐션 로짓 소프트맥스 샘플링 온도 top-p EOS KV 캐시 디코딩 프롬프트"
+ },
+ {
   "id": "process-thread-deadlock",
   "file": "process-thread-deadlock.html",
   "cat": "운영체제",

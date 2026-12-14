@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM은 질문에 어떻게 답할까, 10단계</title>
+<style>
+:root{
+  --bg:#080d1c; --card:#111a33; --card2:#16213f; --line:#243460; --txt:#e8edff; --mut:#93a0c8;
+  --c1:#ffc857; --c2:#5ec2ff; --c3:#b8a2ff; --c4:#ff8fc8; --pos:#4fd6c0; --neg:#ff7a7a;
+  --prep:#5ec2ff; --pref:#ffc857; --dec:#6ee7a8;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 15% -10%,#14224a 0,transparent 60%),var(--bg);color:var(--txt);font:15px/1.55 var(--sans);padding:24px 14px 48px;-webkit-text-size-adjust:100%;padding-top:62px}
+.wrap{max-width:1040px;margin:0 auto}
+header{text-align:center;padding:8px 0 22px}
+h1{font-size:clamp(24px,6vw,40px);line-height:1.2;letter-spacing:-.02em;font-weight:800}
+h1 em{font-style:normal;color:#0b1020;background:var(--c1);padding:0 .3em;border-radius:.25em}
+header p{color:var(--mut);margin-top:8px}
+.legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;font:600 11px var(--mono)}
+.legend span{border:1px solid;border-radius:99px;padding:3px 10px}
+.phase{--pc:var(--prep);border-left:3px solid var(--pc);padding:2px 0 2px 12px;margin:0 0 26px 2px;position:relative}
+.phase.pref{--pc:var(--pref)} .phase.dec{--pc:var(--dec)}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px}
+.ph b{font:700 12px var(--mono);letter-spacing:.08em;color:var(--pc)}
+.ph small{color:var(--mut);font-size:13px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;position:relative}
+.card::before{content:"";position:absolute;left:-16px;top:22px;width:11px;height:11px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 4px var(--bg)}
+.top{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:34px;height:34px;border-radius:10px;background:var(--pc);color:#0b1020;font:800 16px var(--mono);display:grid;place-items:center}
+.top h2{font-size:17px;line-height:1.25}
+.top h2 small{display:block;color:var(--mut);font:500 11px var(--mono);margin-top:1px}
+.desc{font-size:14px}
+.dia{background:#0a1226;border:1px solid #1d2b52;border-radius:12px;padding:12px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.why{font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:9px;margin-top:auto}
+.why b{color:var(--pc);font-weight:700}
+.note{font-size:12px;color:var(--mut)}
+.mono{font-family:var(--mono)}
+/* chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font:700 15px var(--mono);padding:4px 10px;border-radius:8px;color:#0b1020;white-space:nowrap}
+.k0{background:var(--c1)}.k1{background:var(--c2)}.k2{background:var(--c3)}.k3{background:var(--c4)}
+.chip.dim{opacity:.45}.chip.eos{background:#fff;color:#0b1020}
+.arrow{color:var(--mut);text-align:center;font:14px var(--mono)}
+.bubble{border:1px solid #3a5190;border-radius:12px;padding:10px 14px;font:700 20px var(--mono);background:#101b3a}
+/* vocab table */
+table{border-collapse:collapse;font:13px var(--mono);width:100%}
+td,th{padding:4px 8px;border-bottom:1px solid #1d2b52;text-align:left}
+th{color:var(--mut);font-weight:600;font-size:11px}
+tr.hit td{background:#1b2c5c}
+tr.ell td{color:var(--mut);text-align:center}
+td .chip{font-size:12px;padding:1px 7px}
+/* bars */
+.row{display:grid;grid-template-columns:78px 1fr 52px;gap:8px;align-items:center;font:12px var(--mono);margin:3px 0}
+.row .tk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk{height:14px;background:#0f1a38;border-radius:4px;overflow:hidden}
+.fill{height:100%;border-radius:4px;background:var(--c2);transition:width .25s}
+.row.pick .fill{background:var(--dec)} .row.pick .tk{color:var(--dec);font-weight:800}
+.row.out{opacity:.35}.row.out .tk{text-decoration:line-through}
+.val{text-align:right;color:var(--mut)}
+/* sampling controls */
+.ctl{display:grid;grid-template-columns:auto 1fr 38px;gap:8px;align-items:center;font:12px var(--mono);color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--dec);min-height:24px}
+button{font:700 13px var(--sans);border:1px solid var(--dec);background:transparent;color:var(--dec);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:36px}
+button:hover,button:focus-visible{background:var(--dec);color:#0b1020;outline:none}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.split{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.stack{display:flex;flex-direction:column;gap:4px;font:700 11px var(--mono);text-align:center;min-width:92px}
+.stack div{padding:5px 6px;border-radius:6px;border:1px solid}
+.at{color:var(--c2);border-color:var(--c2);background:#10244a}.ff{color:var(--c1);border-color:var(--c1);background:#33290f}
+.tag{display:inline-block;font:700 11px var(--mono);border:1px solid var(--pc);color:var(--pc);border-radius:99px;padding:2px 9px}
+svg{display:block;max-width:100%}
+.cap{font:11px var(--mono);fill:#93a0c8}
+footer{text-align:center;color:var(--mut);font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+@media(min-width:760px){
+  body{padding:62px 24px 64px}
+  .grid{grid-template-columns:1fr 1fr;gap:16px}
+  .card:last-child:nth-child(odd){grid-column:1/-1}
+  .phase{padding-left:20px}
+  .card::before{left:-27px}
+  .card:nth-child(even)::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>How an <em>LLM</em> works</h1>
+  <p>프롬프트에서 답변까지 10단계, 한 화면에 전부</p>
+  <p class="mono" style="font-size:13px">예시 질문 : <b>"What is AI?"</b></p>
+  <div class="legend">
+    <span style="color:var(--prep);border-color:var(--prep)">PREPARE INPUT 1-5</span>
+    <span style="color:var(--pref);border-color:var(--pref)">PREFILL 6-8</span>
+    <span style="color:var(--dec);border-color:var(--dec)">DECODE 루프 9-10</span>
+  </div>
+</header>
+
+<section class="phase">
+  <div class="ph"><b>PREPARE INPUT</b><small>글자를 모델이 계산할 수 있는 숫자 덩어리로 바꾸는 준비 단계</small></div>
+  <div class="grid">
+
+  <article class="card">
+    <div class="top"><div class="num">1</div><h2>입력 프롬프트<small>Input prompt</small></h2></div>
+    <p class="desc">사용자가 보낸 질문은 그냥 글자 한 줄이에요.</p>
+    <div class="dia">
+      <div class="flex" style="justify-content:center"><span class="bubble">What is AI?</span></div>
+      <div class="arrow">↓</div>
+      <div class="note" style="text-align:center">문자열 1개 · 11글자 (공백 포함) → 아직 숫자가 아니에요</div>
+    </div>
+    <p class="why"><b>왜 필요해요?</b> 모델은 글자를 직접 읽지 못해요. 모든 처리는 이 문자열을 숫자로 바꾸는 데서 시작해요.</p>
+  </article>
+
+  <article class="card">
+    <div class="top"><div class="num">2</div><h2>토크나이저<small>Tokenizer</small></h2></div>
+    <p class="desc">글자를 모델이 쓰는 조각, 토큰으로 잘라요.</p>
+    <div class="dia">
+      <div class="chips" style="justify-content:center"><span class="chip k0">What</span><span class="chip k1">is</span><span class="chip k2">AI</span><span class="chip k3">?</span></div>
+      <div class="note" style="text-align:center"><b style="color:var(--txt)">= 4 토큰</b> (단어 4개가 우연히 토큰 4개예요)</div>
+      <div style="border-top:1px dashed #2a3c6e;padding-top:8px;text-align:center">
+        <div class="note">드문 단어는 조각으로 쪼개져요</div>
+        <div class="chips" style="justify-content:center;margin-top:5px"><span class="mono">"tokenization"</span><span class="arrow">→</span><span class="chip k0">token</span><span class="chip k1">ization</span></div>
+        <div class="note" style="margin-top:5px">영어는 대략 1토큰 ≈ ¾ 단어</div>
+      </div>
+    </div>
+    <p class="why"><b>왜 필요해요?</b> 단어 전체가 아니라 조각 단위로 다루면, 처음 보는 단어도 아는 조각의 조합으로 처리할 수 있어요.</p>
+  </article>
+
+  <article class="card">
+    <div class="top"><div class="num">3</div><h2>토큰 ID<small>Token IDs</small></h2></div>
+    <p class="desc">단어장(약 10만 줄)에서 토큰을 찾아 번호로 바꿔요.</p>
+    <div class="dia">
+      <table aria-label="단어장 조회 예시">
+        <tr><th>토큰</th><th>ID</th></tr>
+        <tr class="ell"><td colspan="2">… 약 100,000 줄 …</td></tr>
+        <tr class="hit"><td><span class="chip k1">is</span></td><td>318</td></tr>
+        <tr class="ell"><td colspan="2">⋮</td></tr>
+        <tr class="hit"><td><span class="chip k3">?</span></td><td>30</td></tr>
+        <tr class="hit"><td><span class="chip k2">AI</span></td><td>927</td></tr>
+        <tr class="hit"><td><span class="chip k0">What</span></td><td>2048</td></tr>
+      </table>
+      <div class="mono" style="text-align:center;font-size:13px">[2048, 318, 927, 30]</div>
+    </div>
+    <p class="why"><b>왜 필요해요?</b> 컴퓨터는 숫자만 계산해요. 번호가 있어야 다음 단계의 표에서 자기 행을 찾을 수 있어요.</p>
+  </article>
+
+  <article class="card">
+    <div class="top"><div class="num">4</div><h2>임베딩<small>Embeddings</small></h2></div>
+    <p class="desc">번호마다 학습된 숫자 묶음(벡터)을 꺼내 와요.</p>
+    <div class="dia" id="d4"></div>
+    <p class="why"><b>왜 필요해요?</b> 번호 자체엔 뜻이 없어요. 학습으로 비슷한 뜻이 비슷한 벡터가 되게 만들어서 의미를 담아요.</p>
+  </article>
+
+  <article class="card">
+    <div class="top"><div class="num">5</div><h2>위치 정보<small>Positional info</small></h2></div>
+    <p class="desc">벡터에 "몇 번째 토큰인지" 신호를 더해요.</p>
+    <div class="dia" id="d5"></div>
+    <p class="why"><b>왜 필요해요?</b> 어텐션은 순서를 따로 몰라요. 위치를 더해 줘야 "개가 사람을 문다"와 "사람이 개를 문다"가 구분돼요.</p>
+  </article>
+
+  </div>
+</section>
+
+<section class="phase pref">
+  <div class="ph"><b>PREFILL</b><small>프롬프트 토큰 4개를 한꺼번에 병렬로 처리 (GPU가 잘하는 방식)</small></div>
+  <div class="grid">
+
+  <article class="card">
+    <div class="top"><div class="num">6</div><h2>트랜스포머 × N<small>Transformer blocks</small></h2></div>
+    <p class="desc">어텐션으로 토큰끼리 정보를 섞고, FFN으로 다듬는 블록을 N번 쌓아요.</p>
+    <div class="dia">
+      <div class="split">
+        <div id="d6"></div>
+        <div class="stack"><div class="at">Attention</div><div class="ff">FFN</div><div class="mut" style="border:0;color:var(--mut)">× N층</div></div>
+      </div>
+      <div class="note" style="text-align:center">어텐션 : 각 토큰이 앞쪽 토큰을 얼마나 참고할지 (진할수록 많이). 뒤쪽 토큰은 못 봐요(빗금).</div>
+    </div>
+    <p class="why"><b>왜 필요해요?</b> 문맥이 섞여야 "AI ?"가 "인공지능이 뭐냐는 질문"이라는 의미를 갖게 돼요.</p>
+  </article>
+
+  <article class="card">
+    <div class="top"><div class="num">7</div><h2>로짓<small>Logits</small></h2></div>
+    <p class="desc">마지막 위치의 벡터를 "다음 단어 점수표"로 바꿔요.</p>
+    <div class="dia">
+      <div class="note">선형 변환(W) 한 번으로 단어장 전체(약 10만 개)에 점수를 매겨요. 상위 일부만 표시해요.</div>
+      <div id="d7"></div>
+    </div>
+    <p class="why"><b>왜 필요해요?</b> 다음에 올 수 있는 모든 토큰에 점수가 있어야 서로 비교해서 고를 수 있어요.</p>
+  </article>
+
+  <article class="card">
+    <div class="top"><div class="num">8</div><h2>소프트맥스<small>Softmax</small></h2></div>
+    <p class="desc">점수를 확률로 바꿔요. 전부 더하면 100%예요.</p>
+    <div class="dia">
+      <div id="d8"></div>
+      <div class="mono" id="d8s" style="font-size:12px;color:var(--c1);text-align:right"></div>
+    </div>
+    <p class="why"><b>왜 필요해요?</b> 점수는 음수도 되고 크기도 제각각이에요. 0~1 확률로 맞춰야 "뽑기"를 할 수 있어요.</p>
+  </article>
+
+  </div>
+</section>
+
+<section class="phase dec">
+  <div class="ph"><b>DECODE 루프</b><small>토큰을 1개씩 순서대로. 6~10을 반복해요</small></div>
+  <div class="grid">
+
+  <article class="card">
+    <div class="top"><div class="num">9</div><h2>샘플링<small>Sampling</small></h2></div>
+    <p class="desc">확률대로 다음 토큰 하나를 뽑아요. 슬라이더로 직접 바꿔 보세요.</p>
+    <div class="dia">
+      <div id="d9"></div>
+      <label class="ctl"><span>온도</span><input id="temp" type="range" min="0.1" max="2" step="0.05" value="1"><span id="tv">1.0</span></label>
+      <label class="ctl"><span>top-p</span><input id="topp" type="range" min="0.3" max="1" step="0.05" value="1"><span id="pv">1.0</span></label>
+      <div class="flex"><button id="draw" type="button">한 번 뽑기</button><span class="note" id="hint"></span></div>
+    </div>
+    <p class="why"><b>왜 필요해요?</b> 항상 1등만 고르면 답이 딱딱하고 반복돼요. 온도(낮을수록 1등 몰아주기)와 top-p(상위 확률 묶음만 후보)로 다양성을 조절해요.</p>
+  </article>
+
+  <article class="card">
+    <div class="top"><div class="num">10</div><h2>끝났나요? (EOS)<small>Done? → append &amp; repeat</small></h2></div>
+    <p class="desc">뽑은 토큰을 뒤에 붙이고, 끝 토큰(EOS)이 나올 때까지 반복해요.</p>
+    <div class="dia">
+      <div class="chips"><span class="chip k0 dim">What</span><span class="chip k1 dim">is</span><span class="chip k2 dim">AI</span><span class="chip k3 dim">?</span>
+        <span class="chip" style="background:var(--dec)">Artificial</span><span class="chip" style="background:var(--dec)">intelligence</span><span class="chip" style="background:var(--dec)">is</span><span class="mono note">…</span><span class="chip eos">EOS</span></div>
+      <svg viewBox="0 0 300 74" role="img" aria-label="아니오이면 6단계로 돌아가는 루프 화살표">
+        <defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6ee7a8"/></marker></defs>
+        <rect x="95" y="6" width="110" height="28" rx="8" fill="#0f2a22" stroke="#6ee7a8"/><text x="150" y="25" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#6ee7a8">EOS 인가요?</text>
+        <path d="M95 20 H20 V60 H150" fill="none" stroke="#6ee7a8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+        <text x="26" y="52" class="cap">아니오 → 6단계로</text>
+        <text x="213" y="25" class="cap" style="fill:#fff">예 → 답변 완료</text>
+        <text x="156" y="64" class="cap">새 토큰만 다시 계산</text>
+      </svg>
+      <div class="note">KV 캐시 : 앞 토큰의 어텐션 계산 결과를 저장해 두고 재사용해서, 매번 새 토큰 1개만 계산해요.</div>
+    </div>
+    <p class="why"><b>왜 필요해요?</b> 답변 길이를 미리 알 수 없어요. 모델이 스스로 "끝"을 뜻하는 토큰을 내야 멈춰요.</p>
+  </article>
+
+  </div>
+</section>
+
+<footer>이 페이지의 모든 숫자(토큰 ID, 벡터 값, 어텐션, 점수, 확률)는 설명을 위한 예시예요. 실제 모델과 값이 달라요.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const toks=['What','is','AI','?'], ids=[2048,318,927,30], kc=['k0','k1','k2','k3'];
+// 임베딩 예시 (8차원만 표시, 실제는 수천 차원)
+const E=[[.7,-.4,.2,.9,-.6,.1,-.3,.5],[-.2,.6,-.8,.3,.4,-.5,.7,-.1],[.9,.5,-.3,-.7,.2,.8,-.4,.6],[-.5,-.1,.4,.1,-.9,.3,.2,-.6]];
+const dim=8;
+function bars(v,w=88,h=40,cls=''){
+  const bw=w/v.length-2;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="벡터 막대">`+
+    `<line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" stroke="#2a3c6e"/>`+
+    v.map((x,i)=>{const bh=Math.abs(x)*(h/2-2);const y=x>=0?h/2-bh:h/2;
+      return `<rect x="${i*(bw+2)+1}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="${x>=0?'#4fd6c0':'#ff7a7a'}"/>`}).join('')+`</svg>`;
+}
+// 4
+$('d4').innerHTML=toks.map((t,i)=>`<div class="flex" style="justify-content:space-between;flex-wrap:nowrap"><span class="chip ${kc[i]}">${t}</span><span class="mono note">${ids[i]} →</span>${bars(E[i])}</div>`).join('')+
+  `<div class="note">8개 막대는 예시. 실제는 수천 차원이고 값은 학습으로 정해져요. 청록 = +, 빨강 = −</div>`;
+// 5
+const pi=2, pos=Array.from({length:dim},(_,i)=>Math.sin((pi+1)/Math.pow(3,i/2))*.8);
+const sum=E[pi].map((x,i)=>Math.max(-1,Math.min(1,x+pos[i])));
+let wave='';
+[1,2,4].forEach((f,k)=>{let d='';for(let x=0;x<=220;x+=4){const y=22-14*Math.sin(x/220*Math.PI*2*f);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+  wave+=`<path d="${d}" transform="translate(0 ${k*44})" fill="none" stroke="${['#ffc857','#5ec2ff','#b8a2ff'][k]}" stroke-width="2"/>`});
+$('d5').innerHTML=`<div class="flex" style="justify-content:center;gap:6px;flex-wrap:nowrap"><div style="text-align:center">${bars(E[pi],80)}<div class="note">"AI" 벡터</div></div><b>+</b>
+  <div style="text-align:center">${bars(pos,80)}<div class="note">3번째 위치</div></div><b>=</b>
+  <div style="text-align:center">${bars(sum,80)}<div class="note">위치 반영</div></div></div>
+  <svg viewBox="0 0 220 130" width="100%" height="96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="주파수가 다른 사인파들">${wave}</svg>
+  <div class="note">위치 신호는 주기가 다른 파동 값들로 만들어요 (사인파 방식 외에 학습형, RoPE 방식도 있어요)</div>`;
+// 6 attention heatmap (causal)
+const A=[[1,0,0,0],[.35,.65,0,0],[.2,.15,.65,0],[.1,.1,.55,.25]], cs=34;
+let h=`<svg width="${cs*4+40}" height="${cs*4+24}" role="img" aria-label="어텐션 히트맵"><defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#0d1630"/><line x1="0" y1="0" x2="0" y2="6" stroke="#2a3c6e" stroke-width="2"/></pattern></defs>`;
+toks.forEach((t,i)=>{h+=`<text class="cap" x="${40+i*cs+cs/2}" y="12" text-anchor="middle">${t}</text><text class="cap" x="36" y="${24+i*cs+cs/2+4}" text-anchor="end">${t}</text>`;
+  A[i].forEach((w,j)=>{const x=40+j*cs,y=24+i*cs;
+    h+=j>i?`<rect x="${x}" y="${y}" width="${cs-2}" height="${cs-2}" rx="4" fill="url(#hat)"/>`:
+    `<rect x="${x}" y="${y}" width="${cs-2}" height="${cs-2}" rx="4" fill="#5ec2ff" fill-opacity="${.1+w*.9}"/><text class="cap" style="fill:${w>.5?'#06101f':'#cfd8ff'}" x="${x+cs/2-1}" y="${y+cs/2+3}" text-anchor="middle">${Math.round(w*100)}</text>`});});
+$('d6').innerHTML=h+'</svg>';
+// 7,8,9 data
+const C=[['Artificial',4.1],['AI',3.3],['It',2.6],['A',2.0],['Machine',1.2],['Hello',.4]];
+const soft=(z,T=1)=>{const m=Math.max(...z),e=z.map(x=>Math.exp((x-m)/T)),s=e.reduce((a,b)=>a+b);return e.map(x=>x/s)};
+const row=(t,frac,txt,cls='')=>`<div class="row ${cls}"><span class="tk">${t}</span><span class="trk"><div class="fill" style="width:${frac*100}%"></div></span><span class="val">${txt}</span></div>`;
+$('d7').innerHTML=C.map(([t,z])=>row(t,z/4.5,z.toFixed(1))).join('');
+const p1=soft(C.map(c=>c[1]));
+$('d8').innerHTML=C.map(([t],i)=>row(t,p1[i]/Math.max(...p1),(p1[i]*100).toFixed(1)+'%')).join('');
+$('d8s').textContent='합계 = '+(p1.reduce((a,b)=>a+b)*100).toFixed(0)+'%';
+// 9 sampling
+let picked=-1;
+function filt(){
+  const T=+$('temp').value,P=+$('topp').value,p=soft(C.map(c=>c[1]),T);
+  const ord=p.map((v,i)=>i).sort((a,b)=>p[b]-p[a]);let c=0;const keep=new Set();
+  for(const i of ord){keep.add(i);c+=p[i];if(c>=P-1e-9)break}
+  const s=[...keep].reduce((a,i)=>a+p[i],0);
+  return {p,keep,q:p.map((v,i)=>keep.has(i)?v/s:0),T,P};
+}
+function render9(){
+  const {q,keep,T,P}=filt();
+  $('tv').textContent=T.toFixed(1);$('pv').textContent=P.toFixed(2).replace(/0$/,'');
+  $('d9').innerHTML=C.map(([t],i)=>row(t,q[i],(q[i]*100).toFixed(1)+'%',(keep.has(i)?'':'out ')+(i===picked?'pick':''))).join('');
+  $('hint').textContent=T<=.3?'온도가 낮아서 거의 항상 1등을 뽑아요 (그리디에 가까워요)':T>=1.5?'온도가 높아서 평평해져요. 엉뚱한 토큰도 가끔 뽑혀요':P<1?'확률 합이 top-p에 닿을 때까지의 후보만 남겨요 (취소선은 제외)':'온도 1.0 : 확률 그대로 뽑아요';
+}
+function draw(){const {q}=filt();let r=Math.random(),i=0;for(;i<q.length-1;i++){r-=q[i];if(r<0)break}picked=i;render9()}
+['temp','topp'].forEach(id=>$(id).addEventListener('input',()=>{picked=-1;render9()}));
+$('draw').addEventListener('click',draw);
+render9();
+</script>
+</body>
+</html>
