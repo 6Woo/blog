@@ -542,5 +542,53 @@
   "title": "개발 프로세스 용어 12가지",
   "desc": "",
   "keywords": "스프린트 백로그 칸반 데일리 스크럼 회고 CI/CD 코드 프리즈 핫픽스 롤백 카나리 배포 스테이징 DoD 완료의 정의 애자일 개발 프로세스"
+ },
+ {
+  "id": "git-branch-strategy",
+  "file": "git-branch-strategy.html",
+  "cat": "서버·인프라",
+  "title": "Git 브랜치 전략 — main·feature·PR·머지",
+  "desc": "main 과 feature 브랜치, PR 리뷰, 머지 흐름을 움직이는 그림으로 보고 트렁크 기반과 git-flow 를 비교해요.",
+  "keywords": "git 브랜치 branch main feature PR pull request 머지 merge 트렁크 trunk git-flow 깃플로우 협업 리뷰"
+ },
+ {
+  "id": "docker-image-container",
+  "file": "docker-image-container.html",
+  "cat": "서버·인프라",
+  "title": "Docker 이미지와 컨테이너 — Dockerfile 에서 실행까지",
+  "desc": "Dockerfile 로 이미지를 만들고, 레이어가 쌓이고, 레지스트리를 거쳐 컨테이너로 실행되는 흐름을 움직이는 그림으로 보여줘요.",
+  "keywords": "docker 도커 Dockerfile 이미지 image 컨테이너 container 레이어 layer 레지스트리 registry docker hub build run push pull"
+ },
+ {
+  "id": "cookie-session",
+  "file": "cookie-session.html",
+  "cat": "보안·인증",
+  "title": "쿠키 vs 세션 — 로그인 상태를 누가 기억할까",
+  "desc": "로그인 상태를 쿠키와 서버 세션이 어떻게 나눠 기억하는지, 토큰 방식과 어떻게 다른지 움직이는 그림으로 비교해요.",
+  "keywords": "쿠키 cookie 세션 session 로그인 상태 세션ID Set-Cookie HttpOnly Secure SameSite 토큰 인증 stateless"
+ },
+ {
+  "id": "cors",
+  "file": "cors.html",
+  "cat": "네트워크",
+  "title": "CORS — 브라우저가 막는 이유와 preflight",
+  "desc": "출처(Origin)가 다를 때 브라우저가 요청을 막고 확인하는 이유와, preflight·Access-Control-Allow-Origin 의 동작을 움직이는 그림으로 알려줘요.",
+  "keywords": "CORS 교차 출처 Origin preflight OPTIONS Access-Control-Allow-Origin 동일 출처 정책 SOP 브라우저 에러 프론트엔드 API"
+ },
+ {
+  "id": "event-loop",
+  "file": "event-loop.html",
+  "cat": "운영체제",
+  "title": "비동기와 이벤트 루프 — 콜 스택·큐·Web API",
+  "desc": "자바스크립트가 한 번에 하나만 실행하면서도 기다리지 않는 이유를 콜 스택·Web API·큐·이벤트 루프로 보여줘요.",
+  "keywords": "이벤트 루프 event loop 비동기 async 콜 스택 call stack 콜백 큐 마이크로태스크 Promise setTimeout 자바스크립트 JavaScript Web API 싱글 스레드"
+ },
+ {
+  "id": "rest-vs-graphql",
+  "file": "rest-vs-graphql.html",
+  "cat": "네트워크",
+  "title": "REST vs GraphQL — 요청을 여러 번 vs 한 번에",
+  "desc": "REST 와 GraphQL 이 데이터를 가져오는 방식, over-fetching 과 under-fetching 차이를 움직이는 그림으로 비교해요.",
+  "keywords": "REST GraphQL API 엔드포인트 over-fetching under-fetching 쿼리 스키마 리소스 HTTP 프론트엔드 백엔드 비교"
  }
 ]
