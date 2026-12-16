@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>정규표현식</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--h:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;background:rgba(155,140,255,.14)}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bxs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bx{--g:var(--h);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 10s ease-in-out var(--dl) infinite}
+.bx.p{--g:var(--pl);--dl:1.4s}.bx.s{--g:var(--s);--dl:2.8s}
+@keyframes bx{0%,20%,100%{box-shadow:0 0 0 transparent}6%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx pre{font:600 13px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:#efeaff;margin:7px 0 4px}
+.bx .an{font-size:12px;line-height:1.4;color:#b9b2e6}
+.note{font-size:12px;color:var(--mono);margin-top:7px;text-align:center}
+.lbl{font-size:12.5px;font-weight:700;color:#efeaff;line-height:1.35}
+.lbl small{display:block;font-size:12px;font-weight:500;color:#b9b2e6}
+.ln{position:relative;height:2px;margin:7px 4px 3px;background:rgba(155,140,255,.4);border-radius:2px}
+.dt{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--k)}
+.warn{margin-top:10px;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffd9ec;border-radius:12px;padding:8px 11px;background:rgba(255,111,181,.12);border:1px solid rgba(255,111,181,.5)}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px;position:relative}
+.cap b{color:#fff}
+.re{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px;font:700 17px ui-monospace,Menlo,monospace;padding:8px 6px;border-radius:12px;background:#0a0820;border:1px solid rgba(155,140,255,.4)}
+.re b{--g:var(--h);--d:0;color:var(--g);padding:2px 3px;border-radius:6px;animation:t1 10s linear calc(var(--d)*.3s) infinite}
+.re b.t4{animation-name:t4}.re b.t7{animation-name:t7}
+.re u{text-decoration:none;color:#fff;opacity:.75}
+@keyframes t1{0%,5%,100%{background:transparent;box-shadow:none}1%,3%{background:color-mix(in srgb,var(--g) 34%,transparent);box-shadow:0 0 12px var(--g)}}
+@keyframes t4{0%,13%,100%{background:transparent;box-shadow:none}1%,11%{background:color-mix(in srgb,var(--g) 34%,transparent);box-shadow:0 0 12px var(--g)}}
+@keyframes t7{0%,23%,100%{background:transparent;box-shadow:none}1%,21%{background:color-mix(in srgb,var(--g) 34%,transparent);box-shadow:0 0 12px var(--g)}}
+.str{display:flex;flex-wrap:wrap;justify-content:center;margin-top:10px;font:700 17px ui-monospace,Menlo,monospace}
+.str i{--d:0;font-style:normal;min-width:.62em;text-align:center;padding:3px 0;color:#8f89c4;border-bottom:3px solid transparent;white-space:pre}
+.str i.m{color:#fff;background:color-mix(in srgb,var(--g) 22%,transparent);border-bottom-color:var(--g);animation:ch 10s linear calc(var(--d)*.3s) infinite}
+.str i.n{animation:nx 10s linear calc(var(--d)*.3s) infinite}
+@keyframes ch{0%,4%,100%{background:color-mix(in srgb,var(--g) 22%,transparent);color:#fff;transform:none;box-shadow:none}1.5%{background:var(--g);color:#0d0b24;transform:translateY(-3px);box-shadow:0 0 14px var(--g)}}
+@keyframes nx{0%,4%,100%{color:#8f89c4;background:transparent}1.5%{color:#ff9d9d;background:rgba(255,90,90,.22)}}
+.lg{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 12px;margin-top:9px;font-size:12px;color:#b9b2e6}
+.lg code{font:700 12.5px ui-monospace,Menlo,monospace}
+.res{text-align:center;font-size:12.5px;font-weight:700;color:#efeaff;margin-top:7px}
+.res code{font:700 13px ui-monospace,Menlo,monospace;color:#fff;border-bottom:2px solid var(--g,var(--s))}
+.res small{font-size:12px;font-weight:500;color:var(--mono)}
+@media(min-width:900px){body{max-width:980px;padding:30px 22px 36px}h1{font-size:50px;margin-top:6px}.lead{font-size:19px;margin:8px 0 18px}.sec{padding:16px 18px;margin-top:18px}.sh{margin-bottom:14px}.sh span.t{font-size:16px}.pill{font-size:13px}.bx{padding:12px 14px}.bx pre{font-size:17px}.bx .an{font-size:16px}.lbl{font-size:17.5px}.lbl small{font-size:15.5px}.note{font-size:14px}.warn{font-size:16px;padding:12px 16px}.cap{font-size:20px;margin-top:24px}.re,.str{font-size:29px}.re{padding:12px}.str{margin-top:14px}.str i{padding:5px 0;border-bottom-width:4px}.lg{font-size:15.5px;gap:4px 20px;margin-top:13px}.lg code{font-size:16px}.res{font-size:17px;margin-top:10px}.res code{font-size:18px}.res small{font-size:14.5px}}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.bxs,.bxs.two{grid-template-columns:1fr}.sec{padding:11px 10px}.re,.str{font-size:15.5px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>정규표현식</em> 한눈에</h1>
+<p class="lead">글자의 '생김새'를 적어서 찾는, 몽타주 같은 검색 규칙이에요</p>
+<section class="sec" aria-label="패턴을 만드는 세 가지 부품"><div class="sh"><span class="pill">01 부품</span><span class="t">패턴을 만드는 세 가지 부품</span></div><div class="bxs"><div class="bx"><span class="pill">문자 클래스</span><pre>[a-z]  \d  \w  .</pre><p class="an">그 자리에 올 수 있는 글자 후보예요. [a-z] 는 소문자, \d 는 숫자, \w 는 영문·숫자·밑줄, 점(.)은 줄바꿈만 빼고 아무 글자 하나예요</p></div><div class="bx p"><span class="pill">수량자</span><pre>+  *  ?  {3}  {2,}</pre><p class="an">바로 앞의 것을 몇 번 반복할지 정해요. + 는 1번 이상, * 는 0번 이상, ? 는 있어도 없어도, {3} 은 딱 3번, {2,} 는 2번 이상이에요</p></div><div class="bx s"><span class="pill">그룹</span><pre>(ha)+  →  hahaha</pre><p class="an">괄호로 묶으면 한 덩어리가 돼요. 통째로 반복시키거나, 맞은 부분만 따로 꺼내 쓸 수 있어요(캡처)</p></div></div></section>
+<section class="sec f" aria-label="전화번호 찾기"><div class="sh"><span class="pill">02 전화번호</span><span class="t">문장 앞에서부터 한 글자씩 대 봐요</span></div><div class="re" aria-label="패턴 \d{3}-\d{4}-\d{4}"><u>/</u><b class="t4" style="--g:var(--h);--d:5">\d{3}</b><b class="t1" style="--g:var(--k);--d:8">-</b><b class="t4" style="--g:var(--pl);--d:9">\d{4}</b><b class="t1" style="--g:var(--k);--d:13">-</b><b class="t4" style="--g:var(--s);--d:14">\d{4}</b><u>/</u></div><div class="str" role="img" aria-label="문장 앞에서부터 한 글자씩 대 보다가 010-0000-0000 에서 패턴 전체가 맞는 모습"><i class="n" style="--d:0">연</i><i class="n" style="--d:1">락</i><i class="n" style="--d:2">처</i><i class="n" style="--d:3">는</i><i class="n" style="--d:4"> </i><i class="m" style="--g:var(--h);--d:5">0</i><i class="m" style="--g:var(--h);--d:6">1</i><i class="m" style="--g:var(--h);--d:7">0</i><i class="m" style="--g:var(--k);--d:8">-</i><i class="m" style="--g:var(--pl);--d:9">0</i><i class="m" style="--g:var(--pl);--d:10">0</i><i class="m" style="--g:var(--pl);--d:11">0</i><i class="m" style="--g:var(--pl);--d:12">0</i><i class="m" style="--g:var(--k);--d:13">-</i><i class="m" style="--g:var(--s);--d:14">0</i><i class="m" style="--g:var(--s);--d:15">0</i><i class="m" style="--g:var(--s);--d:16">0</i><i class="m" style="--g:var(--s);--d:17">0</i><i> </i><i>이</i><i>에</i><i>요</i></div><p class="lg"><span><code style="color:var(--h)">\d{3}</code> 숫자 3개</span><span><code style="color:var(--k)">-</code> 하이픈 글자 그대로</span><span><code style="color:var(--pl)">\d{4}</code> 숫자 4개</span><span><code style="color:var(--s)">\d{4}</code> 숫자 4개</span></p><p class="res" style="--g:var(--s)">찾은 부분 <code>010-0000-0000</code> <small>· 안 맞는 칸은 지나치고, 패턴 끝까지 이어지면 성공이에요 (설명용 가짜 번호)</small></p></section>
+<section class="sec" aria-label="이메일 찾기"><div class="sh"><span class="pill">03 이메일</span><span class="t">괄호로 아이디와 도메인을 나눠 꺼내요</span></div><div class="re" aria-label="패턴 ([\w.]+)@([\w-]+\.[a-z]{2,})"><u>/</u><u>(</u><b class="t7" style="--g:var(--h);--d:4">[\w.]+</b><u>)</u><b class="t1" style="--g:var(--k);--d:11">@</b><u>(</u><b class="t7" style="--g:var(--pl);--d:12">[\w-]+</b><b class="t1" style="--g:var(--k);--d:19">\.</b><b class="t4" style="--g:var(--s);--d:20">[a-z]{2,}</b><u>)</u><u>/</u></div><div class="str" role="img" aria-label="문장 속 hong.gd@example.com 에 패턴이 맞고 아이디와 도메인이 그룹으로 나뉘는 모습"><i class="n" style="--d:0">문</i><i class="n" style="--d:1">의</i><i class="n" style="--d:2">:</i><i class="n" style="--d:3"> </i><i class="m" style="--g:var(--h);--d:4">h</i><i class="m" style="--g:var(--h);--d:5">o</i><i class="m" style="--g:var(--h);--d:6">n</i><i class="m" style="--g:var(--h);--d:7">g</i><i class="m" style="--g:var(--h);--d:8">.</i><i class="m" style="--g:var(--h);--d:9">g</i><i class="m" style="--g:var(--h);--d:10">d</i><i class="m" style="--g:var(--k);--d:11">@</i><i class="m" style="--g:var(--pl);--d:12">e</i><i class="m" style="--g:var(--pl);--d:13">x</i><i class="m" style="--g:var(--pl);--d:14">a</i><i class="m" style="--g:var(--pl);--d:15">m</i><i class="m" style="--g:var(--pl);--d:16">p</i><i class="m" style="--g:var(--pl);--d:17">l</i><i class="m" style="--g:var(--pl);--d:18">e</i><i class="m" style="--g:var(--k);--d:19">.</i><i class="m" style="--g:var(--s);--d:20">c</i><i class="m" style="--g:var(--s);--d:21">o</i><i class="m" style="--g:var(--s);--d:22">m</i><i> </i><i>으</i><i>로</i></div><p class="lg"><span><code style="color:var(--h)">[\w.]+</code> 영문·숫자·밑줄·점이 1개 이상</span><span><code style="color:var(--k)">@</code> @ 글자 그대로</span><span><code style="color:var(--pl)">[\w-]+</code> 영문·숫자·밑줄·하이픈이 1개 이상</span><span><code style="color:var(--k)">\.</code> 진짜 점 (역슬래시로 특수 뜻을 꺼요)</span><span><code style="color:var(--s)">[a-z]{2,}</code> 소문자 2개 이상</span></p><p class="res">그룹 1 <code style="--g:var(--h)">hong.gd</code> · 그룹 2 <code style="--g:var(--pl)">example.com</code> <small>(설명용 가짜 주소)</small></p><p class="warn">이해를 돕기 위해 단순화한 패턴이에요. 실제 이메일 규칙은 훨씬 복잡해서, 실무에서는 검증된 라이브러리를 쓰거나 확인 메일을 보내요.</p></section>
+<p class="cap"><b>클래스로 후보</b>를, <b>수량자로 횟수</b>를, <b>그룹으로 덩어리</b>를 정해요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>

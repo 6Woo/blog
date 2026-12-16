@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>인덱스는 왜 빠를까: B-Tree</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--h:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;background:rgba(155,140,255,.14)}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bx{--g:var(--h);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 10s ease-in-out var(--dl) infinite}
+.bx.p{--g:var(--pl);--dl:1.4s}.bx.s{--g:var(--s);--dl:2.8s}
+@keyframes bx{0%,20%,100%{box-shadow:0 0 0 transparent}6%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx .an{font-size:12px;line-height:1.45;color:#b9b2e6;margin-top:6px}
+.note{font-size:12px;color:var(--mono);margin-top:7px;text-align:center}
+.scan{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px}
+.c{font:700 12px/1 ui-monospace,Menlo,monospace;text-align:center;padding:5px 0;border-radius:6px;background:#12104a;border:1px solid rgba(155,140,255,.3);color:#b9b2e6}
+.c.go{animation:sc 12s linear calc(var(--i)*.4s) infinite}
+.c.hit{border-color:var(--k);color:#fff;background:rgba(255,111,181,.22);animation:fd 12s linear infinite}
+@keyframes sc{0%,3%{background:rgba(91,157,255,.6);color:#fff}3.4%,100%{background:#12104a;color:#b9b2e6}}
+@keyframes fd{0%,73%{background:#12104a;box-shadow:0 0 0 transparent}74%,93%{background:rgba(255,111,181,.45);box-shadow:0 0 14px var(--k)}96%,100%{background:#12104a;box-shadow:0 0 0 transparent}}
+.tree{margin-top:2px}
+.lv{display:grid;justify-items:center;align-items:start}
+.l2{grid-template-columns:repeat(3,minmax(0,1fr))}.l3{grid-template-columns:repeat(9,minmax(0,1fr))}
+.nd{display:inline-flex;border-radius:8px;border:1.5px solid rgba(155,140,255,.55);background:#12104a;font:700 12px/1 ui-monospace,Menlo,monospace;color:#d9d0ff}
+.nd b{padding:5px 6px}
+.nd b+b{border-left:1px solid rgba(155,140,255,.35)}
+.nd.hit{border-color:var(--k);color:#fff;background:rgba(255,111,181,.16)}
+.nd .tg{color:var(--k)}
+.n1,.s1{animation:n1 12s linear infinite}.n2,.s2{animation:n2 12s linear infinite}.n3,.s3{animation:n3 12s linear infinite}
+@keyframes n1{0%,3%,96%,100%{box-shadow:0 0 0 transparent}5%,93%{box-shadow:0 0 16px var(--k)}}
+@keyframes n2{0%,13%,96%,100%{box-shadow:0 0 0 transparent}15%,93%{box-shadow:0 0 16px var(--k)}}
+@keyframes n3{0%,23%,96%,100%{box-shadow:0 0 0 transparent}25%,93%{box-shadow:0 0 16px var(--k)}}
+.eg{display:block;width:100%;height:20px;fill:none;stroke:rgba(155,140,255,.45);stroke-width:1.5}
+.eg path{vector-effect:non-scaling-stroke}
+.pe{stroke:var(--k);stroke-width:2.5}
+.e1{animation:e1 12s linear infinite}.e2{animation:e2 12s linear infinite}
+@keyframes e1{0%,8%,96%,100%{stroke-opacity:.15}11%,93%{stroke-opacity:1}}
+@keyframes e2{0%,18%,96%,100%{stroke-opacity:.15}21%,93%{stroke-opacity:1}}
+.bxs.st{margin-top:10px}
+.st .bx{--g:var(--k)}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px;position:relative}
+.cap b{color:#fff}
+@media(min-width:900px){body{max-width:980px;padding:30px 22px 36px}h1{font-size:50px;margin-top:6px}.lead{font-size:19px;margin:8px 0 18px}.sec{padding:16px 18px;margin-top:18px}.sh{margin-bottom:14px}.sh span.t{font-size:16px}.pill{font-size:13px}.bx{padding:12px 14px}.bx .an{font-size:16px}.note{font-size:14px;margin-top:10px}.cap{font-size:20px;margin-top:24px}.scan{grid-template-columns:repeat(26,minmax(0,1fr));gap:4px}.c{font-size:15px;padding:8px 0}.nd{font-size:18px;border-radius:10px}.nd b{padding:8px 11px}.eg{height:30px}}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.bxs{grid-template-columns:1fr}.sec{padding:11px 10px}.l3 .nd{flex-direction:column}.l3 .nd b+b{border-left:0;border-top:1px solid rgba(155,140,255,.35)}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>인덱스</em>는 왜 빠를까</h1>
+<p class="lead">사전을 첫 장부터 넘기지 않고, 가나다순을 따라 몇 번 만에 펼치는 것과 같아요</p>
+<section class="sec" aria-label="인덱스가 없으면 처음부터 끝까지 훑어요, 풀스캔"><div class="sh"><span class="pill">01 풀스캔</span><span class="t">인덱스가 없으면: 37 을 찾아 앞에서부터 한 줄씩</span></div><div class="scan" role="img" aria-label="뒤섞인 26줄을 앞에서부터 차례로 비교해 23번째 줄에서 37 을 찾는 그림"><span class="c go" style="--i:0">42</span><span class="c go" style="--i:1">7</span><span class="c go" style="--i:2">29</span><span class="c go" style="--i:3">55</span><span class="c go" style="--i:4">13</span><span class="c go" style="--i:5">2</span><span class="c go" style="--i:6">33</span><span class="c go" style="--i:7">49</span><span class="c go" style="--i:8">20</span><span class="c go" style="--i:9">11</span><span class="c go" style="--i:10">58</span><span class="c go" style="--i:11">25</span><span class="c go" style="--i:12">45</span><span class="c go" style="--i:13">5</span><span class="c go" style="--i:14">31</span><span class="c go" style="--i:15">18</span><span class="c go" style="--i:16">53</span><span class="c go" style="--i:17">9</span><span class="c go" style="--i:18">40</span><span class="c go" style="--i:19">27</span><span class="c go" style="--i:20">15</span><span class="c go" style="--i:21">47</span><span class="c hit">37</span><span class="c">22</span><span class="c">51</span><span class="c">35</span></div><p class="note">설명용 가짜 데이터 26줄이에요. 37 이 하나뿐이라고 치면, 23번째 줄에 있어서 23번 비교해요. 줄이 n개면 최악에는 n번 — O(n) 이에요.</p></section>
+<section class="sec f" aria-label="B-Tree 인덱스는 루트에서 리프까지 갈림길만 따라가요"><div class="sh"><span class="pill">02 B-Tree</span><span class="t">인덱스가 있으면: 같은 26개에서 37 찾기</span></div><div class="tree" role="img" aria-label="루트 20, 40 에서 가운데 가지 27, 33 을 거쳐 리프 35, 37 에 도착하는 B-Tree 그림"><div class="lv"><span class="nd hit n1"><b>20</b><b>40</b></span></div><svg class="eg" viewBox="0 0 18 1" preserveAspectRatio="none" aria-hidden="true"><path d="M9 0L3 1M9 0L15 1"/><path class="pe e1" d="M9 0L9 1"/></svg><div class="lv l2"><span class="nd"><b>7</b><b>13</b></span><span class="nd hit n2"><b>27</b><b>33</b></span><span class="nd"><b>47</b><b>53</b></span></div><svg class="eg" viewBox="0 0 18 1" preserveAspectRatio="none" aria-hidden="true"><path d="M3 0L1 1M3 0L3 1M3 0L5 1M9 0L7 1M9 0L9 1M15 0L13 1M15 0L15 1M15 0L17 1"/><path class="pe e2" d="M9 0L11 1"/></svg><div class="lv l3"><span class="nd"><b>2</b><b>5</b></span><span class="nd"><b>9</b><b>11</b></span><span class="nd"><b>15</b><b>18</b></span><span class="nd"><b>22</b><b>25</b></span><span class="nd"><b>29</b><b>31</b></span><span class="nd hit n3"><b>35</b><b class="tg">37</b></span><span class="nd"><b>42</b><b>45</b></span><span class="nd"><b>49</b><b>51</b></span><span class="nd"><b>55</b><b>58</b></span></div></div><div class="bxs st"><div class="bx s1"><span class="pill">① 루트 20·40</span><p class="an">37 은 20 과 40 사이예요. 가운데 가지로 내려가요</p></div><div class="bx s2"><span class="pill">② 가지 27·33</span><p class="an">37 은 33 보다 커요. 오른쪽 가지로 내려가요</p></div><div class="bx s3"><span class="pill">③ 리프 35·37</span><p class="an">찾았어요. 노드 3개만 읽었어요</p></div></div><p class="note">한 노드에 키가 여러 개, 항상 정렬돼 있고, 어느 리프든 루트에서 같은 깊이(균형)예요. 위 풀스캔과 동시에 출발해요.</p></section>
+<section class="sec" aria-label="풀스캔과 B-Tree 비교"><div class="sh"><span class="pill">03 비교</span><span class="t">데이터가 늘수록 차이가 벌어져요</span></div><div class="bxs"><div class="bx"><span class="pill">풀스캔 O(n)</span><p class="an">100만 줄이면 최악에 100만 줄을 다 봐요. 줄이 2배면 일도 2배예요</p></div><div class="bx s"><span class="pill">B-Tree O(log n)</span><p class="an">노드 하나에 키가 100개쯤 들어간다고 치면(설명용 가정) 100만 줄도 3~4단계면 닿아요</p></div><div class="bx p"><span class="pill">공짜는 아니에요</span><p class="an">인덱스는 저장 공간을 따로 쓰고, 데이터를 넣고 고칠 때마다 트리도 함께 고쳐야 해서 쓰기는 조금 느려져요</p></div></div><p class="note">실제 DB(MySQL InnoDB, PostgreSQL 등)는 주로 B+Tree 계열을 써요. 데이터는 리프에만 두고 리프끼리 이어 범위 검색이 쉬운 변형이고, 내려가며 찾는 원리는 같아요.</p></section>
+<p class="cap">인덱스는 <b>정렬된 갈림길</b>이라, 전부 훑지 않고 <b>몇 단계만 내려가면</b> 돼요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>

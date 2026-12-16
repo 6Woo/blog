@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CPU 스케줄링</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--h:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;white-space:nowrap;flex:none;background:rgba(155,140,255,.14)}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bx{--g:var(--h);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 10s ease-in-out var(--dl) infinite}
+.bx.p{--g:var(--pl);--dl:1.4s}.bx.s{--g:var(--s);--dl:2.8s}
+@keyframes bx{0%,20%,100%{box-shadow:0 0 0 transparent}6%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx .an{font-size:12px;line-height:1.4;color:#b9b2e6;margin-top:6px}
+.note{font-size:12px;color:var(--mono);margin-top:7px;text-align:center}
+.act{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.act .a,.act .b,.act .c{color:#0d0b24;border-color:transparent;background:var(--g)}
+.a{--g:var(--k)}.b{--g:var(--b)}.c{--g:var(--s)}
+.rows{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.rw{--dl:0s;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:5px 6px;border-radius:12px;animation:rwg 9s linear var(--dl) infinite}
+@keyframes rwg{0%,30%,100%{background:transparent}3%,24%{background:rgba(155,140,255,.14)}}
+.no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px ui-monospace,Menlo,monospace;color:#fff;background:linear-gradient(135deg,#7a62ff,#ff6fb5)}
+.lbl{font-size:12.5px;font-weight:700;color:#efeaff;line-height:1.35}
+.lbl small{display:block;font-size:12px;font-weight:500;color:#b9b2e6}
+.lbl small b{color:#fff}
+.g{position:relative;display:flex;height:24px;border-radius:8px;overflow:hidden;margin:5px 0 4px}
+.g b{flex:var(--u) 0 0;min-width:0;display:grid;place-items:center;font:800 12px ui-monospace,Menlo,monospace;color:#0d0b24;background:var(--g);border-right:2px solid #0d0b24;white-space:nowrap}
+.g i{position:absolute;top:0;right:0;bottom:0;width:0;background:rgba(13,11,36,.62);border-left:2px solid #fff;animation:cv 9s linear infinite}
+html[data-mo=off] .g i{display:none}
+@keyframes cv{0%{width:100%}70%,100%{width:0}}
+.warn{margin-top:10px;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffd9ec;border-radius:12px;padding:8px 11px;background:rgba(255,111,181,.12);border:1px solid rgba(255,111,181,.5)}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px;position:relative}
+.cap b{color:#fff}
+@media(min-width:900px){body{max-width:980px;padding:30px 22px 36px}h1{font-size:50px;margin-top:6px}.lead{font-size:19px;margin:8px 0 18px}.sec{padding:14px 18px;margin-top:16px}.sh span.t{font-size:17px}.pill{font-size:13px}.act .pill{font-size:16px;padding:4px 16px}.bx{padding:11px 14px}.bx .an{font-size:17px}.no{width:28px;height:28px;font-size:13px}.rw{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:6px 8px}.lbl{font-size:18.5px}.lbl small{font-size:16.5px}.g{height:38px;margin:7px 0 6px}.g b{font-size:16.5px}.note{font-size:15.5px}.warn{font-size:15.5px;padding:10px 16px}.cap{font-size:20px;margin-top:22px}.sh{margin-bottom:12px}}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.bxs{grid-template-columns:1fr}.sec{padding:11px 10px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>CPU 스케줄링</em> 누구부터 돌릴까</h1>
+<p class="lead">CPU 는 하나인데 할 일은 여럿이라, 누구를 먼저 얼마나 돌릴지 정하는 규칙이에요</p>
+<section class="sec" aria-label="예시 프로세스 세 개"><div class="sh"><span class="pill">01 예시</span><span class="t">계산대가 하나뿐인 마트에 손님 셋이 줄을 섰어요</span></div><div class="act"><span class="pill a">A 실행 9초</span><span class="pill b">B 실행 3초</span><span class="pill c">C 실행 3초</span><span class="pill">셋 다 0초 도착 · 줄 순서 A→B→C</span></div><p class="note">설명용 가짜 값이에요. 프로세스는 실행 중인 프로그램이고, 대기시간은 준비 줄에서 CPU 를 기다린 시간(끝난 시각 − 실행시간)이에요</p></section>
+<section class="sec f" aria-label="세 가지 방식의 평균 대기시간 비교"><div class="sh"><span class="pill">02 비교</span><span class="t">같은 손님, 순서만 바꿔도 평균 대기가 달라져요</span></div><div class="rows"><div class="rw" style="--dl:0s"><span class="no">1</span><div><p class="lbl">FCFS — 먼저 온 순서대로</p><div class="g" role="img" aria-label="A 0초부터 9초, B 9초부터 12초, C 12초부터 15초"><b class="a" style="--u:9">A 0–9</b><b class="b" style="--u:3">B 9–12</b><b class="c" style="--u:3">C 12–15</b><i></i></div><p class="lbl"><small>대기 A 0 · B 9 · C 12 → (0+9+12)÷3 = <b>평균 7초</b>. 긴 A 뒤에서 모두가 기다려요</small></p></div></div><div class="rw" style="--dl:3s"><span class="no">2</span><div><p class="lbl">SJF — 실행시간이 짧은 것부터</p><div class="g" role="img" aria-label="B 0초부터 3초, C 3초부터 6초, A 6초부터 15초"><b class="b" style="--u:3">B 0–3</b><b class="c" style="--u:3">C 3–6</b><b class="a" style="--u:9">A 6–15</b><i></i></div><p class="lbl"><small>대기 B 0 · C 3 · A 6 → (0+3+6)÷3 = <b>평균 3초</b>. 실행시간을 미리 알 수 없어 실제로는 추정하고, 긴 작업은 계속 밀릴 수 있어요</small></p></div></div><div class="rw" style="--dl:6s"><span class="no">3</span><div><p class="lbl">라운드 로빈 — 3초씩 쓰고 줄 맨 뒤로 (타임 퀀텀 3초)</p><div class="g" role="img" aria-label="A 0초부터 3초, B 3초부터 6초, C 6초부터 9초, 다시 A 9초부터 15초"><b class="a" style="--u:3">A 0–3</b><b class="b" style="--u:3">B 3–6</b><b class="c" style="--u:3">C 6–9</b><b class="a" style="--u:6">A 9–15</b><i></i></div><p class="lbl"><small>대기 A 6 · B 3 · C 6 → (6+3+6)÷3 = <b>평균 5초</b>. 평균은 SJF 보다 길지만 실행시간을 몰라도 되고, FCFS 에서 12초 기다린 C 도 6초 만에 첫 차례가 와요</small></p></div></div></div></section>
+<section class="sec" aria-label="타임 퀀텀 크기"><div class="sh"><span class="pill">03 타임 퀀텀</span><span class="t">한 번에 CPU 를 쓰는 최대 시간이에요</span></div><div class="bxs"><div class="bx"><span class="pill">너무 작으면</span><p class="an">퀀텀이 1초면 위 예시의 교대가 3번에서 9번으로 늘어요. 교대마다 하던 일을 저장하고 불러오는 문맥 전환 비용이 들어요</p></div><div class="bx p"><span class="pill">너무 크면</span><p class="an">퀀텀이 9초 이상이면 A 가 한 번에 끝나서 FCFS 와 똑같아져요. 짧은 작업이 다시 오래 기다려요</p></div><div class="bx s"><span class="pill">실제로는</span><p class="an">보통 밀리초 단위로 잡아요. 위 계산은 문맥 전환 비용을 0 으로 둔 값이에요</p></div></div></section>
+<p class="cap">평균 대기는 SJF 가 가장 짧고, <b>고르게 빠른 응답은 라운드 로빈</b>이 챙겨요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>

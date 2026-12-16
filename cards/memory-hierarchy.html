@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>메모리 계층 구조</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--h:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;background:rgba(155,140,255,.14)}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bxs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bx{--g:var(--h);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 10s ease-in-out var(--dl) infinite}
+.bx.p{--g:var(--pl);--dl:1.4s}.bx.s{--g:var(--s);--dl:2.8s}
+@keyframes bx{0%,20%,100%{box-shadow:0 0 0 transparent}6%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx pre{font:600 13px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:#efeaff;margin:7px 0 4px}
+.bx .an{font-size:12px;line-height:1.4;color:#b9b2e6}
+.note{font-size:12px;color:var(--mono);margin-top:7px;text-align:center}
+.lbl{font-size:12.5px;font-weight:700;color:#efeaff;line-height:1.35}
+.lbl small{display:block;font-size:12px;font-weight:500;color:#b9b2e6}
+.ln{position:relative;height:2px;margin:7px 4px 3px;background:rgba(155,140,255,.4);border-radius:2px}
+.dt{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--k)}
+.warn{margin-top:10px;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffd9ec;border-radius:12px;padding:8px 11px;background:rgba(255,111,181,.12);border:1px solid rgba(255,111,181,.5)}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px;position:relative}
+.cap b{color:#fff}
+.pyr{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding-left:24px}
+.pyr::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:rgba(155,140,255,.4);border-radius:2px}
+.pd{position:absolute;left:4px;top:calc(100% - 18px);width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--k);animation:ud 10s ease-in-out infinite}
+@keyframes ud{0%,90%,100%{top:calc(100% - 18px)}30%,60%{top:8px}}
+.tr{--g:var(--k);--dl:3s;width:58%;border-radius:12px;padding:6px 10px;text-align:center;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 10s ease-in-out var(--dl) infinite}
+.tr.c2{--g:var(--pl);--dl:2s;width:72%}.tr.c3{--g:var(--h);--dl:1s;width:86%}.tr.c4{--g:var(--s);--dl:0s;width:100%}
+.tr b{font-size:13.5px;color:var(--g)}.tr b small{font-size:12px;font-weight:600;color:#d9d0ff}
+.tr span{display:block;font-size:12px;line-height:1.4;color:#d5cff5}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lane{--g:var(--s);border-radius:14px;padding:9px 12px 12px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent)}
+.lane.ms{--g:var(--k)}
+.sts{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.sts .c{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.lane.ht .r{opacity:.4}
+.lane .ln{margin:10px 18px 3px}
+.lane .dt{left:calc(50% - 5px);animation:ht 6s ease-in-out infinite}
+.lane.ms .dt{left:calc(100% - 10px);animation:ms 9s ease-in-out infinite}
+.lane.ms .c{animation:no 9s linear infinite}
+@keyframes ht{0%,80%,100%{left:0}35%,50%{left:calc(50% - 5px)}}
+@keyframes ms{0%,100%{left:0}18%,26%{left:calc(50% - 5px)}48%,56%{left:calc(100% - 10px)}76%,84%{left:calc(50% - 5px)}}
+@keyframes no{0%,17%,30%,100%{background:color-mix(in srgb,var(--g) 14%,transparent);box-shadow:none}20%,26%{background:rgba(255,111,181,.5);box-shadow:0 0 14px var(--k)}}
+@media(min-width:900px){body{max-width:980px;padding:30px 22px 36px}h1{font-size:50px;margin-top:6px}.lead{font-size:19px;margin:8px 0 18px}.sec{padding:16px 18px;margin-top:18px}.sh{margin-bottom:14px}.sh span.t{font-size:16px}.pill{font-size:13px}.bx{padding:12px 14px}.bx pre{font-size:17px}.bx .an{font-size:16px}.lbl{font-size:17.5px}.lbl small{font-size:15.5px}.note{font-size:14px}.warn{font-size:16px;padding:12px 16px}.cap{font-size:20px;margin-top:24px}.pyr{gap:8px;padding-left:34px}.pyr::before{left:12px}.pd{left:7px;width:12px;height:12px}.tr{padding:8px 14px;width:52%}.tr.c2{width:68%}.tr.c3{width:84%}.tr b{font-size:19px}.tr b small{font-size:15px}.tr span{font-size:15.5px}.lanes{gap:12px}.lane{padding:12px 16px 16px}.sts{margin-top:10px}.lane .ln{margin:13px 24px 4px}}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.bxs,.bxs.two{grid-template-columns:1fr}.sec{padding:11px 10px}.lanes{grid-template-columns:1fr}.tr{width:74%}.tr.c2{width:84%}.tr.c3{width:92%}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>메모리 계층</em> 구조</h1>
+<p class="lead">손·공구벨트·공구함·창고처럼, 가까울수록 빠르지만 좁아요</p>
+<section class="sec" aria-label="위로 갈수록 빠르고 작고 비싸요"><div class="sh"><span class="pill">01 피라미드</span><span class="t">위로 갈수록 빠르고 · 작고 · 비싸요</span></div><div class="pyr" role="img" aria-label="위에서부터 레지스터, 캐시, RAM, SSD 순서로 넓어지는 피라미드. 흰 점이 아래에서 위로 올라갔다 내려와요"><i class="pd"></i><div class="tr"><b>레지스터 <small>· 손에 쥔 연장</small></b><span>CPU 안의 작업 칸</span><span>대략 1ns 미만 · 값 몇십 개</span></div><div class="tr c2"><b>캐시 L1·L2·L3 <small>· 공구벨트</small></b><span>CPU 바로 곁의 임시 보관함</span><span>L1 은 대략 1ns 수준 · KB~MB 크기</span></div><div class="tr c3"><b>RAM (메모리) <small>· 작업실 공구함</small></b><span>실행 중인 프로그램이 머무는 곳</span><span>대략 수십~100ns · GB 크기</span></div><div class="tr c4"><b>SSD (저장 장치) <small>· 창고</small></b><span>전원을 꺼도 남는 보관 창고</span><span>대략 수십~수백 µs · 수백 GB~TB 크기</span></div></div><p class="note">ns 는 10억분의 1초, µs 는 그 1,000배예요. 기기마다 달라서 숫자는 자릿수만 보는 대략값이에요 · 같은 용량이면 위층일수록 비싸요</p></section>
+<section class="sec f" aria-label="캐시 히트와 미스"><div class="sh"><span class="pill">02 히트·미스</span><span class="t">찾는 데이터가 캐시에 있나요?</span></div><div class="lanes"><div class="lane ht" role="img" aria-label="캐시 히트: 흰 점이 CPU 와 캐시 사이만 짧게 오가요"><p class="lbl">캐시 히트 — 필요한 데이터가 캐시에 있어요 <small>멀리 안 가고 바로 꺼내 써요. 가장 빠른 길이에요</small></p><div class="sts"><span class="pill">CPU</span><span class="pill c">캐시 · 있음</span><span class="pill r">RAM</span></div><div class="ln"><i class="dt"></i></div></div><div class="lane ms" role="img" aria-label="캐시 미스: 흰 점이 캐시를 지나 RAM 까지 갔다가 돌아와요"><p class="lbl">캐시 미스 — 캐시에 없어서 아래 계층까지 가요 <small>RAM 에서 가져와 캐시에 채워 둬요. 그만큼 오래 걸려요</small></p><div class="sts"><span class="pill">CPU</span><span class="pill c">캐시 · 없음</span><span class="pill r">RAM</span></div><div class="ln"><i class="dt"></i></div></div></div><p class="warn">미스가 잦을수록 느려져요. 그래서 캐시는 '곧 다시 쓸 것 같은 데이터'를 골라 담아 둬요.</p></section>
+<section class="sec" aria-label="지역성, 캐시가 잘 맞는 이유"><div class="sh"><span class="pill">03 지역성</span><span class="t">작은 캐시로도 히트가 잘 나는 이유</span></div><div class="bxs two"><div class="bx"><span class="pill">시간 지역성</span><pre>방금 쓴 것 → 곧 또 써요</pre><p class="an">반복문 안의 변수처럼, 한 번 쓴 데이터는 금방 다시 쓰일 때가 많아요</p></div><div class="bx p"><span class="pill">공간 지역성</span><pre>arr[0] → arr[1] → arr[2]</pre><p class="an">배열처럼 옆자리 데이터를 이어서 쓸 때가 많아요. 그래서 캐시는 이웃 데이터까지 한 묶음으로 가져와요</p></div></div></section>
+<p class="cap">자주 쓰는 건 <b>작고 빠른 위층</b>에, 나머지는 <b>크고 싼 아래층</b>에 둬요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
