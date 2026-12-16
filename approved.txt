@@ -67,3 +67,9 @@ db-03-mongodb
 db-04-valkey
 aws-genai-dev-pro-plan
 ai-intro-certs-one-day
+aws-06-elb-autoscaling
+aws-07-route53
+db-05-dynamodb
+aws-cloud-practitioner-4weeks
+ai-coding-beginner-5-rules
+cs-interview-http-request-journey
