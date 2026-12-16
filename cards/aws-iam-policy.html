@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AWS IAM, 누가 무엇을 할 수 있나</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--h:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;background:rgba(155,140,255,.14);white-space:nowrap}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+/* 누구 */
+.bxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bx{--g:var(--h);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 10s ease-in-out var(--dl) infinite}
+.bx.g{--g:var(--pl);--dl:1.4s}.bx.r{--g:var(--s);--dl:2.8s}.bx.y{--g:var(--k);--dl:4.2s}
+@keyframes bx{0%,20%,100%{box-shadow:0 0 0 transparent}6%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx b{display:block;font-size:13px;margin:6px 0 2px;color:#fff}
+.bx .an{font-size:12px;line-height:1.4;color:#b9b2e6}
+/* 정책 */
+.pol{display:grid;grid-template-columns:1fr;gap:8px}
+.js{border-radius:14px;padding:9px 10px;background:#0a0820;border:1px solid rgba(155,140,255,.4);font:600 12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:#cfc8f5}
+.js .st{--c:var(--s);--dl:0s;display:block;border-radius:8px;animation:hl 16s linear var(--dl) infinite}
+.js .st.d{--c:var(--k);--dl:5.3s}
+@keyframes hl{0%,33%,100%{background:transparent}3%,28%{background:color-mix(in srgb,var(--c) 20%,transparent)}}
+.js .ke{color:var(--b)}.js .ok{color:var(--s)}.js .no2{color:var(--k)}.js .ac{color:var(--pl)}
+.ks{list-style:none;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.ks li{font-size:12.5px;line-height:1.4;color:#d9d3f7;border-left:3px solid var(--c);padding-left:8px}
+.ks code{font:700 12.5px ui-monospace,Menlo,monospace;color:var(--c)}
+.note{font-size:12px;color:var(--mono);margin-top:7px;text-align:center}
+/* 판정 */
+.rows{display:flex;flex-direction:column;gap:2px}
+.rw{--dl:0s;--v:var(--s);position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;padding:5px 6px;border-radius:12px;animation:rwg 16s linear var(--dl) infinite}
+.rw.x{--v:var(--k)}
+@keyframes rwg{0%,33%,100%{background:transparent}3%,28%{background:rgba(155,140,255,.14)}}
+.no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px ui-monospace,Menlo,monospace;color:#fff;background:linear-gradient(135deg,#7a62ff,#ff6fb5)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lbl{font-size:12.5px;font-weight:700;color:#efeaff;line-height:1.35}
+.lbl code{font:700 12.5px ui-monospace,Menlo,monospace;color:var(--pl)}
+.lbl small{display:block;font-size:12px;font-weight:500;color:#b9b2e6}
+.vd{flex:none;font-size:12.5px;font-weight:800;color:var(--v);border:1.5px solid var(--v);border-radius:99px;padding:2px 11px;background:color-mix(in srgb,var(--v) 14%,transparent);animation:vd 16s linear var(--dl) infinite}
+@keyframes vd{0%,15%{opacity:.25;box-shadow:none}19%,30%{opacity:1;box-shadow:0 0 16px var(--v)}36%,100%{opacity:1;box-shadow:none}}
+.ln{position:relative;height:2px;margin:7px 4px 3px;background:rgba(155,140,255,.4);border-radius:2px}
+.ln::after{content:"";position:absolute;top:-4px;right:-4px;width:0;height:0;border:5px solid transparent;border-left:8px solid #9b8cff;border-right:0}
+.dt{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--v);opacity:0;animation:fr 16s linear var(--dl) infinite}
+@keyframes fr{0%{left:0;opacity:0}2%{opacity:1}18%{left:calc(100% - 10px);opacity:1}28%{left:calc(100% - 10px);opacity:1}31%,100%{left:calc(100% - 10px);opacity:0}}
+.warn{margin-top:10px;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffd9ec;border-radius:12px;padding:8px 11px;background:rgba(255,111,181,.12);border:1px solid rgba(255,111,181,.5)}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px}
+.cap b{color:#fff}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.bxs{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{padding:11px 10px}}
+@media(min-width:900px){body{max-width:980px;padding:26px 22px 30px}h1{font-size:50px;margin-top:4px}.lead{font-size:19px;margin:8px 0 14px}.sec{padding:14px 18px;margin-top:14px}.sh{margin-bottom:12px}.sh span.t{font-size:16px}.pill{font-size:13px}.bx{padding:11px 13px}.bx b{font-size:18px}.bx .an{font-size:16px}.pol{grid-template-columns:1.9fr 1fr;gap:14px}.js{font-size:14.5px;padding:12px 14px}.ks{gap:12px}.ks li,.ks code{font-size:16.5px}.no{width:28px;height:28px;font-size:13px}.rw{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:6px 8px}.lbl,.lbl code{font-size:18px}.lbl small{font-size:16px}.vd{font-size:16.5px;padding:3px 16px}.note{font-size:14px}.warn{font-size:16px;padding:10px 16px}.cap{font-size:20px;margin-top:20px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>AWS IAM</em>, 누가 무엇을 할 수 있나</h1>
+<p class="lead">호텔 카드키처럼, 적힌 문만 열리게 하는 권한 관리예요</p>
+
+<section class="sec" aria-label="IAM 구성 요소 네 가지">
+<div class="sh"><span class="pill">01 구성</span><span class="t">권한을 받는 쪽 셋, 규칙 하나예요</span></div>
+<div class="bxs">
+<div class="bx"><span class="pill">User</span><b>사용자</b><p class="an">한 사람(또는 프로그램)의 전용 카드예요. 비밀번호나 액세스 키처럼 오래 쓰는 열쇠를 가져요</p></div>
+<div class="bx g"><span class="pill">Group</span><b>그룹</b><p class="an">사용자를 묶은 단체예요. 묶음에 정책을 붙이면 모두가 받아요. 그룹 안에 그룹은 못 넣어요</p></div>
+<div class="bx r"><span class="pill">Role</span><b>역할</b><p class="an">필요할 때 잠깐 빌리는 카드예요. 오래 쓰는 열쇠가 없고, 맡는 동안만 임시 열쇠를 받아요</p></div>
+<div class="bx y"><span class="pill">Policy</span><b>정책</b><p class="an">카드에 담긴 출입 규칙이에요. JSON 문서로 쓰고 사용자·그룹·역할에 붙여요</p></div>
+</div>
+</section>
+
+<section class="sec f" aria-label="정책 JSON 읽는 법">
+<div class="sh"><span class="pill">02 정책</span><span class="t">JSON 은 세 가지만 읽으면 돼요</span></div>
+<div class="pol">
+<div class="js" role="img" aria-label="버킷 읽기와 삭제를 허용하고 backup 폴더 삭제는 거부하는 정책 예시">{ <span class="ke">"Version"</span>: "2012-10-17",
+  <span class="ke">"Statement"</span>: [
+<span class="st">  { <span class="ke">"Effect"</span>: <span class="ok">"Allow"</span>,
+    <span class="ke">"Action"</span>: [<span class="ac">"s3:GetObject"</span>, <span class="ac">"s3:DeleteObject"</span>],
+    <span class="ke">"Resource"</span>: "arn:aws:s3:::amzn-s3-demo-bucket/*" },</span><span class="st d">  { <span class="ke">"Effect"</span>: <span class="no2">"Deny"</span>,
+    <span class="ke">"Action"</span>: <span class="ac">"s3:DeleteObject"</span>,
+    <span class="ke">"Resource"</span>: "arn:aws:s3:::amzn-s3-demo-bucket/backup/*" }</span> ] }</div>
+<ul class="ks">
+<li style="--c:var(--s)"><code>Effect</code> 허용(Allow)인지 거부(Deny)인지</li>
+<li style="--c:var(--pl)"><code>Action</code> 어떤 행동인지 (서비스:동작)</li>
+<li style="--c:var(--b)"><code>Resource</code> 어떤 대상인지 (ARN 주소)</li>
+<li style="--c:var(--p)">이렇게 사용자·그룹·역할에 붙이는 정책엔 누구인지 안 적어요</li>
+</ul>
+</div>
+<p class="note">※ 버킷 이름과 경로는 설명용 가짜 예시예요</p>
+</section>
+
+<section class="sec" aria-label="요청 판정 흐름">
+<div class="sh"><span class="pill">03 판정</span><span class="t">위 정책을 가진 사용자가 요청하면</span></div>
+<div class="rows">
+<div class="rw" style="--dl:0s"><span class="no">1</span><div><div class="top"><p class="lbl"><code>GetObject</code> 사진 읽기 <small>Allow 에 적혀 있고 막는 Deny 가 없어요</small></p><span class="vd">허용</span></div><div class="ln"><i class="dt"></i></div></div></div>
+<div class="rw x" style="--dl:5.3s"><span class="no">2</span><div><div class="top"><p class="lbl"><code>DeleteObject</code> backup 파일 삭제 <small>Allow 가 있어도 명시적 Deny 가 이겨요</small></p><span class="vd">거부</span></div><div class="ln"><i class="dt"></i></div></div></div>
+<div class="rw x" style="--dl:10.6s"><span class="no">3</span><div><div class="top"><p class="lbl"><code>PutObject</code> 파일 올리기 <small>어디에도 안 적혔어요. 기본값이 거부(암묵적 거부)예요</small></p><span class="vd">거부</span></div><div class="ln"><i class="dt"></i></div></div></div>
+</div>
+<p class="note">※ 같은 계정에서 이 정책 하나만 붙어 있을 때 기준이에요</p>
+<p class="warn">최소 권한: 일에 꼭 필요한 행동과 대상만 허용하세요. 프로그램에는 오래 쓰는 키 대신 역할을 맡기는 걸 AWS 가 권장해요.</p>
+</section>
+
+<p class="cap">안 적으면 못 하고, <b>Deny 가 적히면 Allow 도 진다</b>, 그게 IAM&nbsp;이에요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>

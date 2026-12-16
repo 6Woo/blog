@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Route 53 과 CloudFront — 이름 찾기와 엣지 캐시</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--h:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;background:rgba(155,140,255,.14);white-space:nowrap}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+/* 연결 */
+.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bx{--g:var(--h);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 9s ease-in-out var(--dl) infinite}
+.bx.p{--g:var(--pl);--dl:1.4s}.bx.s{--g:var(--s);--dl:2.8s}
+@keyframes bx{0%,20%,100%{box-shadow:0 0 0 transparent}6%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx pre{font:600 12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:#efeaff;margin:7px 0 4px}
+.bx .an{font-size:12px;line-height:1.4;color:#b9b2e6}
+.bx:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);opacity:0;z-index:1;animation:hop 9s linear var(--dl) infinite}
+@keyframes hop{0%,5%{opacity:0;transform:translateX(-10px)}8%{opacity:1}15%{opacity:1;transform:translateX(4px)}18%,100%{opacity:0;transform:translateX(4px)}}
+.note{font-size:12px;color:var(--mono);margin-top:7px;text-align:center}
+/* 히트·미스 */
+.lane{--c:var(--pl);--dl:0s;border-radius:14px;padding:8px 12px 9px;background:#0a0820;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.lane+.lane{margin-top:8px}
+.lane.hit{--c:var(--s);--dl:6s}
+.lh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#efeaff;line-height:1.35}
+.lh .pill{color:var(--c);border-color:color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.nd{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:8px;font-size:12px;font-weight:700;color:#d9d0ff}
+.nd span:nth-child(2){text-align:center}.nd span:nth-child(3){text-align:right}
+.nd .e{animation:eg 12s linear var(--dl) infinite}
+@keyframes eg{0%,7%,22%,100%{color:#d9d0ff;text-shadow:none}9%,18%{color:var(--c);text-shadow:0 0 10px var(--c)}}
+.lane.hit .nd span:nth-child(3){opacity:.4}
+.ln{position:relative;height:2px;margin:8px 5px 4px;background:rgba(155,140,255,.4);border-radius:2px}
+.ln::before{content:"";position:absolute;left:calc(50% - 4px);top:-3px;width:8px;height:8px;border-radius:50%;background:#2a2470;border:1.5px solid var(--c)}
+.lane.hit .ln{background:linear-gradient(90deg,rgba(155,140,255,.4) 50%,rgba(155,140,255,.12) 50%)}
+.dt{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--c);opacity:0;animation:ms 12s linear var(--dl) infinite}
+.lane.hit .dt{animation-name:ht}
+@keyframes ms{0%{left:0;opacity:0}2%{opacity:1}8%,12%{left:calc(50% - 5px)}20%,24%{left:calc(100% - 10px);background:#fff}25%{background:var(--c)}32%,34%{left:calc(50% - 5px)}42%{left:0;opacity:1;background:var(--c)}45%,100%{left:0;opacity:0}}
+@keyframes ht{0%{left:0;opacity:0}2%{opacity:1}8%,12%{left:calc(50% - 5px);background:#fff}13%{background:var(--c)}20%{left:0;opacity:1;background:var(--c)}23%,100%{left:0;opacity:0}}
+.ld{font-size:12px;line-height:1.4;color:#b9b2e6;margin-top:6px}
+/* TTL */
+.tl{display:grid;grid-template-columns:1fr 2.2fr 1.3fr 1.5fr;gap:6px}
+.sg{--dl:0s;border-radius:12px;padding:7px 9px;background:#0a0820;border:1px solid rgba(155,140,255,.35);font-size:12px;line-height:1.4;color:#b9b2e6;animation:sgh 12s linear var(--dl) infinite}
+.sg b{display:block;color:#fff;font-size:12.5px}
+.sg code{font:700 12px ui-monospace,Menlo,monospace;color:var(--s)}
+@keyframes sgh{0%,26%,100%{background:#0a0820;border-color:rgba(155,140,255,.35)}2%,22%{background:rgba(155,140,255,.16);border-color:rgba(255,111,181,.7)}}
+.bar{height:6px;border-radius:3px;background:rgba(94,230,160,.18);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--s);transform-origin:left;animation:dr 12s linear infinite}
+@keyframes dr{0%,22%{transform:scaleX(1)}50%,96%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.kv p{font-size:12px;line-height:1.4;color:#b9b2e6;border-left:3px solid var(--k);padding-left:8px}
+.kv p:nth-child(2){border-left-color:var(--b)}.kv p:nth-child(3){border-left-color:var(--pl)}
+.kv b{display:block;color:#efeaff;font:700 12px ui-monospace,Menlo,monospace;word-break:break-all}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px}
+.cap b{color:#fff}
+.fine{text-align:center;font-size:12px;color:var(--mono);margin-top:5px}
+@media(min-width:900px){body{max-width:980px;padding:30px 22px 36px}h1{font-size:50px;margin-top:6px}.lead{font-size:19px;margin:8px 0 18px}.sec{padding:16px 18px;margin-top:18px}.sh{margin-bottom:14px}.sh span.t{font-size:16px}.pill{font-size:13px}.bxs{gap:12px}.bx{padding:12px 14px}.bx pre{font-size:15px}.bx .an{font-size:16.5px}.bx:not(:last-child)::after{right:-11px}.lane{padding:11px 16px 12px}.lane+.lane{margin-top:10px}.lh{font-size:16.5px}.nd{font-size:16px;margin-top:10px}.ld{font-size:16px}.tl{gap:8px}.sg{font-size:15.5px;padding:10px 12px}.sg b{font-size:15.5px}.sg code{font-size:14px}.kv{gap:12px;margin-top:12px}.kv p{font-size:15.5px}.kv b{font-size:14px}.note,.fine{font-size:14px}.cap{font-size:20px;margin-top:22px}}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.bxs,.kv{grid-template-columns:1fr}.bx:not(:last-child)::after{display:none}.tl{grid-template-columns:1fr 1fr}.sec{padding:11px 10px}.lh{flex-wrap:wrap}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>Route 53</em> 과 <em>CloudFront</em></h1>
+<p class="lead">지도 앱이 가까운 지점을 알려 주고, 지점 진열대에 있으면 바로 받아 가요</p>
+
+<section class="sec" aria-label="Route 53 별칭 레코드로 CloudFront 배포에 연결">
+<div class="sh"><span class="pill">01 연결</span><span class="t">별칭 레코드 하나로 내 도메인을 배포에 이어요</span></div>
+<div class="bxs">
+<div class="bx"><span class="pill">Route 53 별칭 레코드</span>
+<pre>example.com  A (별칭)
+→ d111111abcdef8
+  .cloudfront.net</pre>
+<p class="an">지도 앱에 등록한 가게 이름이에요. CNAME 과 달리 루트 도메인(example.com)에도 만들 수 있어요</p></div>
+<div class="bx p"><span class="pill">CloudFront 배포</span>
+<pre>대체 도메인 이름:
+  example.com
+오리진: S3 버킷</pre>
+<p class="an">배포에도 같은 이름을 대체 도메인 이름으로 넣어 둬요. 원본을 가져올 곳(오리진)도 여기 적어요</p></div>
+<div class="bx s"><span class="pill">DNS 응답</span>
+<pre>example.com
+→ 엣지 서버 주소
+  (엣지 서버)</pre>
+<p class="an">Route 53 은 내 콘텐츠를 줄 수 있는 엣지 서버 주소로 답해요. 이 별칭 조회는 요금이 없어요</p></div>
+</div>
+<p class="note">별칭 레코드의 TTL 은 직접 못 정해요 · IPv6 를 켠 배포라면 AAAA 별칭도 하나 더 만들어요</p>
+</section>
+
+<section class="sec f" aria-label="캐시 미스와 캐시 히트">
+<div class="sh"><span class="pill">02 히트·미스</span><span class="t">첫 사람은 오리진까지, 다음 사람은 엣지에서 끝나요</span></div>
+<div class="lane" role="img" aria-label="미스: 요청이 엣지를 지나 오리진까지 갔다가 돌아와요">
+<p class="lh"><span class="pill">Miss</span>첫 번째 사용자 → 엣지에 사본이 아직 없어요</p>
+<div class="nd"><span>사용자 A</span><span class="e">엣지 서버</span><span>오리진 (원본)</span></div>
+<div class="ln"><i class="dt"></i></div>
+<p class="ld">엣지가 오리진에 요청을 넘겨요. 첫 바이트가 오자마자 사용자에게 보내기 시작하고, 다음 사람을 위해 캐시에 넣어 둬요</p>
+</div>
+<div class="lane hit" role="img" aria-label="히트: 요청이 엣지에서 바로 돌아와요">
+<p class="lh"><span class="pill">Hit</span>같은 엣지를 쓰는 다음 사용자 → 사본이 있어요</p>
+<div class="nd"><span>사용자 B</span><span class="e">엣지 서버</span><span>오리진 (원본)</span></div>
+<div class="ln"><i class="dt"></i></div>
+<p class="ld">오리진까지 가지 않아요. 히트 비율이 높을수록 응답이 빠르고 오리진이 덜 바빠요</p>
+</div>
+</section>
+
+<section class="sec" aria-label="엣지 캐시 TTL 과 만료 뒤 확인">
+<div class="sh"><span class="pill">03 TTL</span><span class="t">사본은 진열 시간(TTL) 동안만 그대로 내줘요</span></div>
+<div class="tl">
+<div class="sg"><b>캐시에 저장</b>첫 요청 <code>Miss</code></div>
+<div class="sg" style="--dl:2.5s"><b>TTL 이 남은 동안</b>오리진에 묻지 않고 <code>Hit</code><div class="bar"><i></i></div></div>
+<div class="sg" style="--dl:6s"><b>만료 뒤 첫 요청</b>오리진에 "바뀌었나요?" 하고 물어요</div>
+<div class="sg" style="--dl:8.5s"><b>오리진의 대답</b><code>304</code> 그대로 써요(<code>RefreshHit</code>) · <code>200</code> 새 파일로 바꿔요</div>
+</div>
+<div class="kv">
+<p><b>Cache-Control: max-age=3600</b>오리진이 붙이는 진열 시간(초)이에요. 배포의 최소~최대 TTL 범위 안에서 따라요</p>
+<p><b>기본 TTL</b>헤더가 없으면 배포의 기본 TTL 을 써요. 캐시 정책을 안 쓸 때 기본값은 24시간이에요</p>
+<p><b>무효화 · 파일 이름 버전</b>TTL 전에 지우려면 무효화해요. 자주 바꾸는 파일은 logo_v2.png 처럼 이름을 바꾸는 쪽을 AWS 가 권장해요</p>
+</div>
+</section>
+
+<p class="cap">이름은 <b>Route 53</b> 이 잇고, 사본은 <b>엣지</b>가 TTL 만큼 들고 있어요</p>
+<p class="fine">※ 도메인·주소·파일 이름은 모두 설명용 가짜 예시예요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>

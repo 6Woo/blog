@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RDS·Aurora 란?</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--pl:#ffa04d;--s:#5ee6a0;--r:#ff5d7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;background:rgba(155,140,255,.14);white-space:nowrap}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+/* 01 관리형 */
+.who{display:grid;grid-template-columns:1fr;gap:8px}
+.wg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.wg b{font-size:12.5px;font-weight:800;color:var(--s);margin-right:2px}
+.wg.me b{color:var(--pl)}
+.ch{--g:var(--s);--dl:0s;font-size:12.5px;font-weight:700;color:#efeaff;border-radius:10px;padding:4px 9px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 55%,transparent);animation:ch 8s ease-in-out var(--dl) infinite}
+.wg.me .ch{--g:var(--pl)}
+@keyframes ch{0%,16%,100%{box-shadow:0 0 0 transparent}6%{box-shadow:0 0 16px color-mix(in srgb,var(--g) 60%,transparent);transform:translateY(-2px)}}
+/* 02 대기 vs 읽기 복제본 */
+.ep{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;border-radius:12px;padding:7px 10px;margin-bottom:9px;background:#0a0820;border:1px solid rgba(155,140,255,.4);font-size:12.5px;font-weight:700;color:#efeaff}
+.ep code{font:600 12px ui-monospace,Menlo,monospace;color:var(--b);word-break:break-all}
+.ep small{font-size:12px;font-weight:500;color:var(--mono)}
+.sw{display:inline-grid}
+.sw>*{grid-area:1/1;white-space:nowrap}
+.sw .a{animation:swa 16s linear var(--dl,0s) infinite}
+.sw .z{opacity:0;animation:swz 16s linear var(--dl,0s) infinite}
+@keyframes swa{0%,54%,96%,100%{opacity:1}58%,92%{opacity:0}}
+@keyframes swz{0%,54%,96%,100%{opacity:0}58%,92%{opacity:1}}
+.tri{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1.02fr) 78px minmax(0,1fr);align-items:stretch}
+.bx{--g:var(--b);position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent)}
+.bx.sb{--g:var(--s);animation:sbf 16s linear 1s infinite}
+.bx.pr{animation:prf 16s linear infinite}
+.bx.rr{--g:var(--pl);animation:rrf 16s linear infinite}
+@keyframes prf{0%,54%,96%,100%{border-color:color-mix(in srgb,var(--b) 60%,transparent);background:#12104a;box-shadow:0 0 14px rgba(91,157,255,.3)}58%,92%{border-color:var(--r);background:#2a0f2c;box-shadow:0 0 22px rgba(255,93,122,.5)}}
+@keyframes sbf{0%,54%,96%,100%{box-shadow:0 0 0 transparent}58%,92%{box-shadow:0 0 24px rgba(94,230,160,.6);border-color:var(--s)}}
+@keyframes rrf{0%,20%,44%,100%{box-shadow:0 0 0 transparent}30%{box-shadow:0 0 20px rgba(255,160,77,.45)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx .ro{display:block;font-size:12px;font-weight:600;color:var(--mono);margin:5px 0 4px}
+.bx .st{display:grid;justify-items:start;font-size:12.5px;font-weight:800;color:var(--g);margin-bottom:4px}
+.bx .st .z{color:#fff}
+.bx.pr .st .z{color:var(--r)}
+.bx ul{list-style:none}
+.bx li{position:relative;font-size:12.5px;line-height:1.4;color:#d8d2f5;padding-left:15px;margin-top:3px}
+.bx li::before{content:"";position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--g)}
+.bx li b{color:#fff}
+.bx li.x::before{background:transparent;border:1.5px solid var(--r);border-radius:2px}
+.cn{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 5px;text-align:center;font-size:12px;font-weight:800;color:var(--s);line-height:1.25}
+.cn.as{color:var(--pl)}
+.cn small{display:block;font-size:12px;font-weight:600;color:var(--mono)}
+.cn .av{display:none}
+.ln{position:relative;height:2px;background:currentColor;border-radius:2px;opacity:.9;animation:lf 16s linear infinite}
+.cn.as .ln{background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 11px)}
+@keyframes lf{0%,54%,96%,100%{opacity:.9}58%,92%{opacity:.15}}
+.dt{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px currentColor;opacity:0;animation:gl 1.8s linear infinite}
+.cn.as .dt{animation:gr 3.6s linear .9s infinite}
+@keyframes gl{0%{left:calc(100% - 10px);opacity:0}15%,85%{opacity:1}100%{left:0;opacity:0}}
+@keyframes gr{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+.warn{margin-top:10px;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffd9ec;border-radius:12px;padding:8px 11px;background:rgba(255,111,181,.12);border:1px solid rgba(255,111,181,.5)}
+.warn b{color:#fff}
+/* 03·04 */
+.two{display:grid;grid-template-columns:1fr;gap:0}
+.fx{list-style:none;margin-top:8px}
+.fx li{position:relative;font-size:12.5px;line-height:1.45;color:#d8d2f5;padding-left:15px;margin-top:3px}
+.fx li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--k)}
+.fx li b{color:#fff}
+.tl{position:relative;height:26px;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(94,230,160,.9) 0 3px,transparent 3px 12.5%),linear-gradient(90deg,rgba(155,140,255,.15),rgba(155,140,255,.5));border:1px solid rgba(155,140,255,.45);overflow:hidden}
+.tl i{position:absolute;top:0;bottom:0;left:6%;width:3px;background:#fff;box-shadow:0 0 12px 3px var(--k);animation:cur 7s ease-in-out infinite alternate}
+@keyframes cur{0%,8%{left:6%}92%,100%{left:93%}}
+.tx{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mono);margin-top:4px}
+.tx b{color:var(--s);font-weight:700}
+.cl{display:flex;gap:5px}
+.in{--dl:0s;flex:1;min-width:0;text-align:center;font:700 12px ui-monospace,Menlo,monospace;color:#efeaff;border-radius:9px;padding:5px 2px;background:#12104a;border:1.5px solid rgba(255,160,77,.6);animation:inr 9s ease-in-out var(--dl) infinite}
+.in.w{border-color:rgba(91,157,255,.8);animation:none}
+.in.m{flex:.7;border-style:dashed;color:var(--mono);animation:none}
+@keyframes inr{0%,22%,100%{box-shadow:0 0 0 transparent}10%{box-shadow:0 0 14px rgba(255,160,77,.7);transform:translateY(-2px)}}
+.vol{margin-top:6px;border-radius:10px;padding:6px 7px 7px;background:#0a0820;border:1px solid rgba(94,230,160,.5)}
+.vol p{font-size:12px;font-weight:700;color:var(--s);text-align:center;margin-bottom:5px}
+.az{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.az div{display:flex;align-items:center;justify-content:center;gap:4px;font:600 12px ui-monospace,Menlo,monospace;color:var(--mono);border:1px dashed rgba(155,140,255,.45);border-radius:8px;padding:4px 2px}
+.az i{--dl:0s;width:13px;height:13px;border-radius:4px;background:rgba(94,230,160,.3);border:1px solid var(--s);animation:nd 4.8s linear var(--dl) infinite}
+@keyframes nd{0%,30%,100%{background:rgba(94,230,160,.3);box-shadow:none}8%,18%{background:var(--s);box-shadow:0 0 10px var(--s)}}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px;position:relative}
+.cap b{color:#fff}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.sec{padding:11px 10px}
+.tri{grid-template-columns:1fr}.cn{flex-direction:row;gap:6px;padding:5px 0}.cn .ln{display:none}.cn .ah{display:none}.cn .av{display:inline}.cn small{display:inline}}
+@media(min-width:900px){body{max-width:1000px;padding:28px 22px 34px}h1{font-size:50px;margin-top:4px}.lead{font-size:21px;margin:10px 0 18px}.sec{padding:14px 18px;margin-top:16px}.sh{margin-bottom:12px}.sh span.t{font-size:19px}.pill{font-size:15px}
+.who{grid-template-columns:1.45fr 1fr;gap:14px}.wg b{font-size:18px}.ch{font-size:17.5px;padding:6px 12px}
+.ep{font-size:18px;padding:10px 14px;margin-bottom:12px}.ep code{font-size:17px}.ep small{font-size:14.5px}
+.tri{grid-template-columns:minmax(0,1fr) 104px minmax(0,1.02fr) 104px minmax(0,1fr)}.bx{padding:12px 14px}.bx .ro{font-size:15.5px}.bx .st{font-size:17.5px}.bx li{font-size:17.5px;padding-left:18px;margin-top:5px}
+.cn{font-size:16px}.cn small{font-size:14px}.warn{font-size:17.5px;padding:10px 16px;margin-top:12px}
+.two{grid-template-columns:1fr 1fr;gap:16px}.fx li{font-size:17px;margin-top:5px}.tl{height:38px}.tx{font-size:15px}.in{font-size:16px;padding:8px 2px}.vol p{font-size:16px}.az div{font-size:15px;padding:6px 2px}.az i{width:16px;height:16px}
+.cap{font-size:22px;margin-top:20px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>RDS·Aurora</em> 란?</h1>
+<p class="lead">식당으로 치면, 주방 설비 관리는 건물(AWS)이 하고 나는 요리만 하는 DB 예요</p>
+
+<section class="sec" aria-label="관리형 데이터베이스">
+<div class="sh"><span class="pill">01 관리형 DB</span><span class="t">DB 서버 살림을 AWS 가 대신 해 줘요</span></div>
+<div class="who">
+<div class="wg"><b>AWS 가</b><span class="ch">OS·DB 설치</span><span class="ch" style="--dl:.8s">패치</span><span class="ch" style="--dl:1.6s">백업</span><span class="ch" style="--dl:2.4s">장애 감지·복구</span><span class="ch" style="--dl:3.2s">하드웨어</span></div>
+<div class="wg me"><b>내가</b><span class="ch" style="--dl:4.4s">테이블 설계</span><span class="ch" style="--dl:5.2s">쿼리 튜닝</span></div>
+</div>
+</section>
+
+<section class="sec f" aria-label="Multi-AZ 대기 인스턴스와 읽기 복제본의 차이">
+<div class="sh"><span class="pill">02 대기 vs 복제본</span><span class="t">둘 다 사본이지만 하는 일이 달라요</span></div>
+<p class="ep">앱이 아는 DB 주소 <code>mydb.abc123.rds.amazonaws.com</code> <small>(설명용 가짜)</small> → <span class="sw" style="--dl:1s"><span class="a">기본을 가리켜요</span><span class="z" style="color:var(--s)">대기 쪽으로 바뀌었어요</span></span></p>
+<div class="tri">
+<div class="bx sb"><span class="pill">Multi-AZ 대기</span>
+<span class="ro">옆 건물에서 똑같이 받아 적는 대역 주방장</span>
+<span class="st sw" style="--dl:1s"><span class="a">대기 중</span><span class="z">교대! 이제 내가 기본</span></span>
+<ul><li>다른 가용 영역(AZ)에 있어요</li><li><b>동기 복제</b>, 기본과 같이 써져요</li><li class="x">읽기 요청도 <b>못 받아요</b></li><li>기본이 죽으면 <b>자동 교대</b></li></ul></div>
+<div class="cn"><span><span class="ah">← </span><span class="av">↑ </span>동기 <small>같이 기록</small></span><div class="ln"><i class="dt"></i></div></div>
+<div class="bx pr"><span class="pill">기본 Primary</span>
+<span class="ro">주문을 받는 주방장</span>
+<span class="st sw"><span class="a">쓰기·읽기 처리 중</span><span class="z">장애 발생!</span></span>
+<ul><li>쓰기는 <b>여기서만</b> 해요</li><li>바뀐 내용을 두 사본으로 보내요</li><li>장애조치는 보통 <b>60~120초</b></li><li>주소는 그대로, 앱은 다시 연결만 해요</li></ul></div>
+<div class="cn as"><span><span class="av">↓ </span>비동기<span class="ah"> →</span> <small>조금 늦게</small></span><div class="ln"><i class="dt"></i></div></div>
+<div class="bx rr"><span class="pill">읽기 복제본</span>
+<span class="ro">메뉴만 알려 주는 안내 직원</span>
+<span class="st">읽기 전용으로 일하는 중</span>
+<ul><li>자기 주소가 <b>따로</b> 있어요</li><li><b>비동기 복제</b>, 살짝 옛 데이터일 수 있어요</li><li>조회를 나눠 받아 기본이 한가해져요</li><li class="x">자동 교대 없음, 승격은 <b>직접</b> 해요</li></ul></div>
+</div>
+<p class="warn">Multi-AZ 대기는 <b>안 멈추려고</b>, 읽기 복제본은 <b>조회를 나누려고</b> 둬요. 목적이 달라서 둘을 같이 쓰기도 해요.</p>
+</section>
+
+<div class="two">
+<section class="sec" aria-label="자동 백업과 시점 복원">
+<div class="sh"><span class="pill">03 자동 백업</span><span class="t">원하는 시점으로 되돌려요</span></div>
+<div class="tl" role="img" aria-label="보관 기간 안에서 복원 시점을 고르는 타임라인"><i></i></div>
+<p class="tx"><span>최대 35일 전</span><b>복원 시점 고르기</b><span>약 5분 전</span></p>
+<ul class="fx"><li>백업 시간대에 <b>스냅샷</b>을 찍고, 변경 기록(트랜잭션 로그)은 <b>5분마다</b> 올려 둬요</li><li>보관 기간은 <b>0~35일</b>, 0 이면 자동 백업이 꺼져요</li><li>복원하면 기존 DB 를 덮지 않고 <b>새 DB 인스턴스</b>가 생겨요</li><li>직접 찍은 <b>수동 스냅샷</b>은 DB 를 지워도 남아요</li></ul>
+</section>
+<section class="sec f" aria-label="Aurora 구조">
+<div class="sh"><span class="pill">04 Aurora</span><span class="t">저장소를 다 같이 써요</span></div>
+<div class="cl"><span class="in w">쓰기</span><span class="in">읽기</span><span class="in" style="--dl:1.5s">읽기</span><span class="in m">…최대 15</span></div>
+<div class="vol"><p>클러스터 볼륨 하나 · 저장 노드 6곳</p>
+<div class="az"><div>AZ-a <i></i><i style="--dl:.8s"></i></div><div>AZ-b <i style="--dl:1.6s"></i><i style="--dl:2.4s"></i></div><div>AZ-c <i style="--dl:3.2s"></i><i style="--dl:4s"></i></div></div></div>
+<ul class="fx"><li>RDS 에서 고르는 <b>MySQL·PostgreSQL 호환</b> 엔진이에요</li><li>쓰기 인스턴스가 죽으면 읽기 인스턴스가 승격, 보통 <b>60초 안</b>에 돌아와요</li><li>저장 공간은 데이터만큼 <b>자동으로</b> 늘어요</li></ul>
+</section>
+</div>
+
+<p class="cap">Multi-AZ 는 <b>안 멈추게</b>, 읽기 복제본은 <b>안 밀리게</b>, 백업은 <b>되돌릴 수 있게</b> 해 줘요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>

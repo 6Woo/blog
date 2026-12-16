@@ -638,5 +638,53 @@
   "title": "메모리 계층 구조 — 레지스터·캐시·RAM·SSD",
   "desc": "레지스터·캐시·RAM·SSD 가 위로 갈수록 빠르고 작고 비싼 이유와 캐시 히트·미스, 지역성을 피라미드로 보여줘요.",
   "keywords": "메모리 계층 memory hierarchy 레지스터 register CPU 캐시 L1 L2 L3 RAM SSD 캐시 히트 캐시 미스 지역성 locality 시간 지역성 공간 지역성 하드웨어"
+ },
+ {
+  "id": "aws-iam-policy",
+  "file": "aws-iam-policy.html",
+  "cat": "AWS",
+  "title": "AWS IAM, 누가 무엇을 할 수 있나",
+  "desc": "사용자·그룹·역할·정책이 무엇인지와, 정책 JSON 을 읽는 법, 명시적 Deny 가 Allow 를 이기는 판정 순서를 움직이는 그림으로 보여 줘요.",
+  "keywords": "AWS IAM 사용자 그룹 역할 정책 policy JSON Effect Action Resource Allow Deny 최소 권한 암묵적 거부 권한 관리"
+ },
+ {
+  "id": "aws-s3-classes",
+  "file": "aws-s3-classes.html",
+  "cat": "AWS",
+  "title": "S3 스토리지 클래스·수명주기·버저닝",
+  "desc": "S3 버킷·객체 구조와 Standard부터 Glacier까지 보관 등급, 날짜가 지나면 알아서 옮기고 지우는 수명주기 규칙, 실수로 지워도 되살리는 버저닝을 도서관 비유로 풀었어요.",
+  "keywords": "AWS S3 버킷 객체 키 스토리지 클래스 Standard Standard-IA Glacier Deep Archive 수명주기 Lifecycle 버저닝 삭제 마커"
+ },
+ {
+  "id": "aws-lambda",
+  "file": "aws-lambda.html",
+  "cat": "AWS",
+  "title": "AWS Lambda 는 어떻게 일할까?",
+  "desc": "이벤트가 오면 켜져서 일하고 얼려 두는 Lambda 의 실행 흐름과 콜드 스타트, 과금, 제한을 주방 비유로 봐요.",
+  "keywords": "AWS Lambda 람다 서버리스 serverless 콜드 스타트 cold start 이벤트 핸들러 실행 환경 과금 GB-초 타임아웃 30분 프로비저닝된 동시성"
+ },
+ {
+  "id": "aws-dynamodb",
+  "file": "aws-dynamodb.html",
+  "cat": "AWS",
+  "title": "DynamoDB, 키로 바로 찾는 DB",
+  "desc": "파티션 키와 정렬 키로 항목을 곧장 찾는 원리와 온디맨드·프로비저닝 용량 모드를 보관함 그림으로 보여 줘요.",
+  "keywords": "AWS DynamoDB 다이나모DB 파티션 키 정렬 키 기본 키 해시 Query Scan GetItem 온디맨드 프로비저닝 RCU WCU 스로틀링 NoSQL"
+ },
+ {
+  "id": "aws-rds-aurora",
+  "file": "aws-rds-aurora.html",
+  "cat": "AWS",
+  "title": "RDS·Aurora 란?",
+  "desc": "관리형 DB 인 RDS 에서 Multi-AZ 대기 인스턴스와 읽기 복제본이 어떻게 다른지, 자동 백업 시점 복원과 Aurora 의 공유 저장소 구조까지 한 장으로 봐요.",
+  "keywords": "RDS Aurora 관리형 DB Multi-AZ 장애조치 failover 대기 인스턴스 standby 읽기 복제본 read replica 동기 복제 비동기 복제 자동 백업 시점 복원 PITR 스냅샷 클러스터 볼륨 AWS"
+ },
+ {
+  "id": "aws-cloudfront-route53",
+  "file": "aws-cloudfront-route53.html",
+  "cat": "AWS",
+  "title": "Route 53 과 CloudFront, 이름 찾기와 엣지 캐시",
+  "desc": "별칭 레코드로 내 도메인을 CloudFront 배포에 잇고, 엣지 캐시가 히트·미스와 TTL 로 움직이는 흐름을 그림으로 따라가요.",
+  "keywords": "AWS Route53 CloudFront 별칭 레코드 alias CNAME 엣지 로케이션 오리진 캐시 히트 미스 RefreshHit TTL Cache-Control max-age 무효화 invalidation CDN"
  }
 ]

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AWS Lambda 는 어떻게 일할까?</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--h:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;background:rgba(155,140,255,.14);white-space:nowrap}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+/* 01 흐름 */
+.act{display:flex;justify-content:space-between;gap:8px}
+.act .pill{color:#fff;border-color:rgba(255,111,181,.6);background:rgba(255,111,181,.14)}
+.act .pill.sv{border-color:rgba(91,157,255,.7);background:rgba(91,157,255,.15)}
+.rows{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.rw{--dl:0s;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;padding:4px 6px;border-radius:12px;animation:rwg 15s linear var(--dl) infinite}
+@keyframes rwg{0%,18%,100%{background:transparent}2%,12%{background:rgba(155,140,255,.16)}}
+.no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px ui-monospace,Menlo,monospace;color:#fff;background:linear-gradient(135deg,#7a62ff,#ff6fb5)}
+.lbl{font-size:13px;font-weight:700;color:#efeaff;line-height:1.35}
+.lbl small{display:block;font-size:12px;font-weight:500;color:#b9b2e6}
+.ln{position:relative;height:2px;margin:6px 4px 3px;background:rgba(155,140,255,.4);border-radius:2px}
+.ln::after{content:"";position:absolute;top:-4px;width:0;height:0;border:5px solid transparent}
+.rw.r .ln::after{right:-4px;border-left:8px solid #9b8cff;border-right:0}
+.rw.l .ln::after{left:-4px;border-right:8px solid #9b8cff;border-left:0}
+.dt{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--k);opacity:0;animation:var(--fl) 15s linear var(--dl) infinite}
+.rw.r{--fl:fr}.rw.l{--fl:fl}
+@keyframes fr{0%{left:0;opacity:0}2%{opacity:1}12%{left:calc(100% - 10px);opacity:1}14%,100%{left:calc(100% - 10px);opacity:0}}
+@keyframes fl{0%{left:calc(100% - 10px);opacity:0}2%{opacity:1}12%{left:0;opacity:1}14%,100%{left:0;opacity:0}}
+.rw.nt .lbl{border-left:3px solid var(--b);padding-left:8px}
+.rw.nt.c .lbl{border-left-color:var(--pl)}
+.rw.nt.z .lbl{border-left-color:var(--s)}
+/* 02 콜드 vs 웜 */
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center}
+.tl .pill.c{color:var(--pl);border-color:color-mix(in srgb,var(--pl) 60%,transparent);background:color-mix(in srgb,var(--pl) 14%,transparent)}
+.tl .pill.w{color:var(--s);border-color:color-mix(in srgb,var(--s) 60%,transparent);background:color-mix(in srgb,var(--s) 14%,transparent)}
+.tr{display:flex;height:30px;border-radius:9px;background:#0a0820;border:1px solid rgba(155,140,255,.35);overflow:hidden}
+.sg{display:grid;place-items:center;font-size:12px;font-weight:800;color:#14102e;white-space:nowrap;animation:8s linear infinite}
+.sg.i{flex:3;background:var(--pl);animation-name:g1}
+.sg.v{flex:2;background:var(--s);animation-name:g2}
+.sg.v.w{animation-name:g3}
+.sg.x{flex:3;font-weight:700;color:var(--s);animation-name:g4}
+.tr.w .sg.x{flex:5}
+@keyframes g1{0%{clip-path:inset(0 100% 0 0)}36%,92%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
+@keyframes g2{0%,36%{clip-path:inset(0 100% 0 0)}60%,92%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
+@keyframes g3{0%{clip-path:inset(0 100% 0 0)}24%,92%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
+@keyframes g4{0%,24%{opacity:0}30%,92%{opacity:1}100%{opacity:0}}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:9px;list-style:none}
+.fx li{font-size:12.5px;line-height:1.4;color:#d9d3f7;padding-left:10px;border-left:3px solid rgba(155,140,255,.6)}
+.fx b{color:#fff}
+/* 03 과금·제한 */
+.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bx{--g:var(--h);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 9s ease-in-out var(--dl) infinite}
+.bx.p{--g:var(--pl);--dl:3s}.bx.s{--g:var(--k);--dl:6s}
+@keyframes bx{0%,30%,100%{box-shadow:0 0 0 transparent;transform:none}10%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx .big{font-size:15px;font-weight:800;color:#fff;margin:6px 0 2px;line-height:1.3}
+.bx .an{font-size:12px;line-height:1.4;color:#b9b2e6}
+.tk{margin-top:8px;border-radius:14px;padding:8px 12px;background:#0a0820;border:1px solid rgba(155,140,255,.4);font:600 12.5px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.tk .lb{display:block;font:600 12px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--mono)}
+.tk .i{color:var(--pl)}.tk .v{color:var(--s)}.tk .q{color:#fff;animation:bl 3s ease-in-out infinite}
+@keyframes bl{0%,100%{text-shadow:none}50%{text-shadow:0 0 12px var(--k)}}
+.warn{margin-top:8px;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffd9ec;border-radius:12px;padding:8px 11px;background:rgba(255,111,181,.12);border:1px solid rgba(255,111,181,.5)}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px;position:relative}
+.cap b{color:#fff}
+@media(min-width:900px){body{max-width:980px;padding:24px 22px 28px}h1{font-size:48px;margin-top:4px}.lead{font-size:19px;margin:6px 0 12px}.sec{padding:13px 18px;margin-top:13px}.sh{margin-bottom:10px}.sh span.t{font-size:16px}.pill{font-size:13px}.no{width:28px;height:28px;font-size:13px}.rw{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:6px 8px}.lbl{font-size:17.5px}.lbl small{font-size:15.5px}.tr{height:38px}.sg{font-size:15px}.tl{gap:8px 12px}.fx{margin-top:12px;gap:8px 18px}.fx li{font-size:15.5px}.bx{padding:11px 14px}.bx .big{font-size:19px}.bx .an{font-size:15px}.tk{font-size:15px;padding:10px 16px}.tk .lb{font-size:14px}.warn{font-size:15.5px;padding:10px 16px;margin-top:10px}.cap{font-size:20px;margin-top:18px}}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.bxs,.fx{grid-template-columns:1fr}.sec{padding:11px 10px}.act .pill{white-space:normal}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>Lambda</em> 는 어떻게 일할까?</h1>
+<p class="lead">주문 벨이 울릴 때만 불을 켜는 주방 같은 서비스예요</p>
+
+<section class="sec" aria-label="Lambda 실행 흐름">
+<div class="sh"><span class="pill">01 흐름</span><span class="t">이벤트가 오면 실행하고, 끝나면 얼려 둬요</span></div>
+<div class="act"><span class="pill">이벤트 (업로드 · HTTP 요청 · 예약)</span><span class="pill sv">Lambda 함수</span></div>
+<div class="rows">
+<div class="rw r" style="--dl:0s"><span class="no">1</span><div><p class="lbl">이벤트 도착 <small>무슨 일이 생겼는지 JSON 으로 적힌 주문서가 와요</small></p><div class="ln"><i class="dt"></i></div></div></div>
+<div class="rw nt c" style="--dl:2.5s"><span class="no">2</span><p class="lbl">실행 환경 준비 <small>쉬는 환경이 없으면 코드를 내려받고 새로 켜요. 주방 불 켜기예요</small></p></div>
+<div class="rw nt" style="--dl:5s"><span class="no">3</span><p class="lbl">핸들러 실행 <small>내가 올린 함수가 이벤트를 받아 일해요</small></p></div>
+<div class="rw l" style="--dl:7.5s"><span class="no">4</span><div><p class="lbl">결과 돌려주기 <small>기다리는 호출자가 있으면 응답을 보내요</small></p><div class="ln"><i class="dt"></i></div></div></div>
+<div class="rw nt z" style="--dl:10s"><span class="no">5</span><p class="lbl">환경을 얼려 둬요 <small>한동안 보관했다 다음 이벤트에 다시 쓰고, 안 쓰면 치워요</small></p></div>
+</div>
+</section>
+
+<section class="sec f" aria-label="콜드 스타트와 웜 스타트 비교">
+<div class="sh"><span class="pill">02 콜드 스타트</span><span class="t">새로 켜면 준비 시간만큼 늦어져요</span></div>
+<div class="tl" role="img" aria-label="콜드 스타트는 환경 준비 뒤에 실행하고, 웜 스타트는 준비 없이 바로 실행해서 먼저 끝나는 막대 그림">
+<span class="pill c">콜드</span><div class="tr"><span class="sg i">환경 준비</span><span class="sg v">실행</span><span class="sg x"></span></div>
+<span class="pill w">웜</span><div class="tr w"><span class="sg v w">실행</span><span class="sg x">준비 없이 바로 끝!</span></div>
+</div>
+<ul class="fx">
+<li>콜드 스타트는 보통 전체 호출의 <b>1% 미만</b>이에요. 길이는 0.1초 미만부터 1초 넘게까지 달라요</li>
+<li>코드와 라이브러리가 클수록 준비가 길어져요. <b>가볍게</b> 올리는 게 좋아요</li>
+<li>환경 하나는 <b>한 번에 요청 하나</b>만 맡아요. 동시에 몰리면 환경을 더 만들어요</li>
+<li>늘 빨라야 하면 미리 켜 두는 <b>프로비저닝된 동시성</b>을 써요 (추가 요금)</li>
+</ul>
+</section>
+
+<section class="sec" aria-label="Lambda 과금과 제한">
+<div class="sh"><span class="pill">03 과금 · 제한</span><span class="t">부른 횟수와 일한 시간만큼 내요</span></div>
+<div class="bxs">
+<div class="bx"><span class="pill">요청 수</span><p class="big">부른 횟수만큼</p><p class="an">함수가 한 번 불릴 때마다 1건으로 세요</p></div>
+<div class="bx p"><span class="pill">실행 시간</span><p class="big">시간 × 메모리</p><p class="an">메모리를 크게 잡을수록 같은 시간도 비싸져요 (GB-초)</p></div>
+<div class="bx s"><span class="pill">제한</span><p class="big">한 번에 최대 30분</p><p class="an">기본값은 3초예요. 메모리는 128MB ~ 10,240MB</p></div>
+</div>
+<div class="tk"><span class="lb">실행 로그 끝줄을 줄여 쓴 것 (설명용 가짜 값)</span>REPORT <span class="v">Duration: 120.30 ms</span> <span class="q">Billed Duration: 301 ms</span> <span class="i">Init Duration: 180.20 ms</span></div>
+<p class="warn">콜드 스타트의 준비 시간도 요금에 들어가요. 환경은 언제든 치워질 수 있으니 남길 데이터는 S3 나 DB 에 저장하세요.</p>
+</section>
+
+<p class="cap">이벤트가 올 때만 켜지고 <b>부른 만큼, 일한 만큼</b> 내는 함수, 그게 Lambda예요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>

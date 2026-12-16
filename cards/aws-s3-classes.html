@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>S3 스토리지 클래스·수명주기·버저닝</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;background:rgba(155,140,255,.14);white-space:nowrap}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+.bx{--g:var(--b);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 12s ease-in-out var(--dl) infinite}
+@keyframes bx{0%,24%,100%{box-shadow:0 0 0 transparent;transform:none}4%,18%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx .an{font-size:12px;line-height:1.4;color:#b9b2e6;margin-top:6px}
+.bx .an b{color:#efeaff}
+.note{font-size:12px;color:var(--mono);margin-top:7px;text-align:center}
+/* 01 구조 */
+.tk{border-radius:14px;padding:9px 12px;background:#0a0820;border:1px solid rgba(155,140,255,.4);font:600 13px/1.6 ui-monospace,Menlo,monospace;word-break:break-all}
+.tk .lb{display:block;font-size:12px;color:var(--mono)}
+.tk .sg{animation:sgi 12s ease-in-out var(--dl) infinite}
+.tk .bk{color:var(--b);--dl:.3s}.tk .ky{color:var(--pl);--dl:1.5s}
+@keyframes sgi{0%,2%{opacity:0;filter:blur(3px)}12%{opacity:1;filter:none}90%{opacity:1}97%,100%{opacity:0}}
+.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.bxs .k2{--g:var(--pl);--dl:1.5s}.bxs .o2{--g:var(--s);--dl:3s}
+/* 02 클래스 */
+.cls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cls .bx{padding:8px 7px;animation:none}
+.cls .bx b.nm{display:block;font:800 12.5px/1.25 ui-monospace,Menlo,monospace;color:var(--g)}
+.cls .bx .an{margin-top:4px}
+.cls .c1{--g:#ffa04d;--dl:0s}.cls .c2{--g:#ffd166;--dl:3s}.cls .c3{--g:#5ee6a0}.cls .c4{--g:#5bc8ff;--dl:6s}.cls .c5{--g:#5b9dff}
+.cls .c1,.cls .c2,.cls .c4{animation:bx 12s ease-in-out var(--dl) infinite}
+.lh{font-size:12.5px;font-weight:700;color:#efeaff;margin:11px 0 4px}
+.lh small{font-size:12px;font-weight:500;color:var(--mono)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:16px}
+.tl::before{content:"";position:absolute;left:12.5%;right:12.5%;top:6px;height:2px;border-radius:2px;background:rgba(155,140,255,.45)}
+.dt{position:absolute;top:1px;left:12.5%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--k);animation:mv 12s ease-in-out infinite}
+@keyframes mv{0%,17%{left:12.5%;opacity:1}25%,42%{left:37.5%;opacity:1}50%,67%{left:62.5%;opacity:1}75%,92%{left:87.5%;opacity:1}96%{left:87.5%;opacity:0}99%{left:12.5%;opacity:0}100%{left:12.5%;opacity:1}}
+.st{--dl:0s;text-align:center;font-size:12px;line-height:1.35;color:#b9b2e6;padding:4px 2px;border-radius:10px;animation:stg 12s linear var(--dl) infinite}
+.st b{display:block;font:800 13px ui-monospace,Menlo,monospace;color:#fff}
+@keyframes stg{0%,24%,100%{background:transparent}3%,19%{background:rgba(155,140,255,.18)}}
+/* 03 버저닝 */
+.vg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px;align-items:start}
+.vs{border-radius:14px;padding:9px 10px;background:#0a0820;border:1px solid rgba(155,140,255,.4)}
+.vs .lb{font:600 12px ui-monospace,Menlo,monospace;color:var(--mono);word-break:break-all}
+.vc{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;padding:5px 9px;border-radius:10px;font:700 12.5px ui-monospace,Menlo,monospace;background:#12104a;border:1.5px solid rgba(94,230,160,.55);color:#dffbe9}
+.vc i{font-style:normal;font-size:12px;color:#0d0b24;background:var(--s);border-radius:99px;padding:0 8px;opacity:0}
+.vc.v1 i{animation:c1 12s linear infinite}
+.vc.v2{animation:a2 12s linear infinite}.vc.v2 i{animation:c2 12s linear infinite}
+.vc.dm{border-color:rgba(255,111,181,.7);color:#ffd9ec;border-style:dashed;animation:a3 12s linear infinite}
+.vc.dm i{opacity:1;background:var(--k)}
+@keyframes c1{0%,13%{opacity:1}16%,100%{opacity:0}}
+@keyframes a2{0%,12%{opacity:0;transform:translateY(-6px)}16%,100%{opacity:1;transform:none}}
+@keyframes c2{0%,13%{opacity:0}16%,39%{opacity:1}42%,69%{opacity:0}72%,100%{opacity:1}}
+@keyframes a3{0%,38%{opacity:0;transform:translateY(-6px)}42%,68%{opacity:1;transform:none}72%,100%{opacity:0;transform:none}}
+.rows{display:flex;flex-direction:column;gap:2px}
+.rw{--dl:0s;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;padding:5px 6px;border-radius:12px;animation:stg 12s linear var(--dl) infinite}
+.no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px ui-monospace,Menlo,monospace;color:#fff;background:linear-gradient(135deg,#7a62ff,#ff6fb5)}
+.lbl{font-size:12.5px;font-weight:700;color:#efeaff;line-height:1.35;border-left:3px solid var(--k);padding-left:8px}
+.lbl small{display:block;font-size:12px;font-weight:500;color:#b9b2e6}
+.warn{margin-top:10px;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffd9ec;border-radius:12px;padding:8px 11px;background:rgba(255,111,181,.12);border:1px solid rgba(255,111,181,.5)}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px}
+.cap b{color:#fff}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.sec{padding:11px 10px}.bxs,.vg{grid-template-columns:1fr}.cls{grid-template-columns:1fr;gap:5px}.cls .bx{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;align-items:center}.cls .bx .an{margin-top:0}.tk{font-size:12px}}
+@media(min-width:900px){body{max-width:1010px;padding:30px 22px 32px}h1{font-size:50px;margin-top:4px}.lead{font-size:20px;margin:9px 0 18px}.sec{padding:17px 18px;margin-top:15px}.sh{margin-bottom:13px}.sh span.t{font-size:18.5px}.pill{font-size:15px;padding:3px 13px}.tk{font-size:19px;padding:11px 16px}.tk .lb{font-size:15px}.bxs{gap:10px;margin-top:11px}.bx{padding:12px 13px}.bx .an{font-size:16.5px;margin-top:8px}.cls{gap:8px}.cls .bx{padding:11px 10px}.cls .bx b.nm{font-size:16px}.cls .bx .an{font-size:15.5px;margin-top:6px}.note{font-size:15px;margin-top:10px}.lh{font-size:17.5px;margin:15px 0 7px}.lh small{font-size:15px}.tl{padding-top:22px}.tl::before{top:9px}.dt{top:2px;width:16px;height:16px;margin-left:-8px}.st{font-size:16px;padding:5px 2px}.st b{font-size:18px}.vg{gap:14px}.vs{padding:11px 12px}.vs .lb{font-size:15px}.vc{font-size:16.5px;padding:8px 12px;margin-top:9px}.vc i{font-size:14px}.rw{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:7px 8px}.no{width:30px;height:30px;font-size:15px}.lbl{font-size:17.5px}.lbl small{font-size:15.5px}.warn{font-size:16px;padding:10px 14px;margin-top:12px}.cap{font-size:19.5px;margin-top:18px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>S3</em> 스토리지 클래스·수명주기·버저닝</h1>
+<p class="lead">자주 보는 책은 열람실에, 안 보는 책은 지하 서고에 두는 도서관이에요</p>
+
+<section class="sec" aria-label="버킷과 객체 구조">
+<div class="sh"><span class="pill">01 구조</span><span class="t">버킷이라는 통에 객체를 이름표(키)로 넣어요</span></div>
+<div class="tk" role="img" aria-label="버킷 이름과 키로 이루어진 객체 주소 예시"><span class="lb">객체 하나의 주소 (설명용 가짜 예시)</span>s3://<span class="sg bk">amzn-s3-demo-bucket</span>/<span class="sg ky">photos/puppy.jpg</span></div>
+<div class="bxs">
+<div class="bx"><span class="pill">버킷 = 도서관 건물</span><p class="an">객체를 담는 통이에요. <b>리전</b>을 골라 만들고, 이름과 리전은 나중에 못 바꿔요</p></div>
+<div class="bx k2"><span class="pill">키 = 청구기호</span><p class="an">버킷 안에서 객체를 가리키는 <b>하나뿐인 이름</b>이에요. photos/ 는 폴더처럼 보이는 이름 앞부분이에요</p></div>
+<div class="bx o2"><span class="pill">객체 = 책 한 권</span><p class="an">파일 내용에 <b>메타데이터</b>(수정 날짜·종류 같은 설명)가 붙은 한 덩어리예요</p></div>
+</div>
+</section>
+
+<section class="sec f" aria-label="스토리지 클래스와 수명주기 규칙">
+<div class="sh"><span class="pill">02 보관 등급</span><span class="t">덜 꺼낼수록 싸게 두고, 꺼낼 때 값을 치러요</span></div>
+<div class="cls">
+<div class="bx c1"><b class="nm">Standard</b><p class="an">자주 꺼내요<br><b>밀리초</b> · 최소 보관 없음</p></div>
+<div class="bx c2"><b class="nm">Standard-IA</b><p class="an">한 달에 한 번쯤<br><b>밀리초</b> · 최소 30일</p></div>
+<div class="bx c3"><b class="nm">Glacier Instant Retrieval</b><p class="an">분기에 한 번쯤<br><b>밀리초</b> · 최소 90일</p></div>
+<div class="bx c4"><b class="nm">Glacier Flexible Retrieval</b><p class="an">1년에 한 번쯤<br><b>분~시간</b> · 최소 90일</p></div>
+<div class="bx c5"><b class="nm">Glacier Deep Archive</b><p class="an">1년에 한 번도 안 꺼내요<br><b>시간</b> · 최소 180일</p></div>
+</div>
+<p class="note">Standard 말고는 꺼낼 때 GB당 요금이 붙어요. 뒤의 두 등급은 지하 서고라서 먼저 복원을 신청하고 기다려야 해요</p>
+<p class="lh">수명주기 규칙 <small>날짜가 지나면 알아서 옮기고 지우는 예약이에요 (설명용 예시 규칙)</small></p>
+<div class="tl" role="img" aria-label="업로드한 객체가 30일 뒤 Standard-IA, 90일 뒤 Glacier Flexible Retrieval 로 옮겨지고 365일 뒤 삭제되는 예시">
+<i class="dt"></i>
+<p class="st"><b>0일</b>업로드<br>Standard</p>
+<p class="st" style="--dl:3s"><b>30일</b>옮기기<br>Standard-IA</p>
+<p class="st" style="--dl:6s"><b>90일</b>옮기기<br>Glacier Flexible</p>
+<p class="st" style="--dl:9s"><b>365일</b>만료<br>자동 삭제</p>
+</div>
+</section>
+
+<section class="sec" aria-label="버저닝">
+<div class="sh"><span class="pill">03 버저닝</span><span class="t">개정판이 나와도 옛 판을 버리지 않아요</span></div>
+<div class="vg">
+<div class="vs" role="img" aria-label="같은 키에 버전이 쌓이고, 삭제하면 삭제 마커가 현재 버전이 되는 그림">
+<p class="lb">puppy.jpg 버전들 (설명용 가짜 ID)</p>
+<div class="vc dm">삭제 마커<i>현재</i></div>
+<div class="vc v2">버전 ID 121212<i>현재</i></div>
+<div class="vc v1">버전 ID 111111<i>현재</i></div>
+</div>
+<div class="rows">
+<div class="rw" style="--dl:1.6s"><span class="no">1</span><p class="lbl">덮어쓰면 새 버전이 생겨요 <small>옛 버전은 그대로 남아요</small></p></div>
+<div class="rw" style="--dl:4.7s"><span class="no">2</span><p class="lbl">지우면 삭제 마커가 얹혀요 <small>진짜로 지우는 게 아니라 마커가 현재 버전이 돼요</small></p></div>
+<div class="rw" style="--dl:8.3s"><span class="no">3</span><p class="lbl">마커를 지우면 되살아나요 <small>바로 앞 버전이 다시 현재 버전이 돼요</small></p></div>
+</div>
+</div>
+<p class="warn">버전 하나하나가 온전한 객체라서 개수만큼 보관료가 나가요. 한번 켜면 끌 수는 없고 일시 중지만 돼요. 옛 버전은 수명주기 규칙으로 정리해요.</p>
+</section>
+
+<p class="cap">자주 꺼내면 <b>Standard</b>, 묵힐수록 <b>Glacier</b>, 옮기기는 <b>수명주기</b>, 실수 대비는 <b>버저닝</b>이에요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
