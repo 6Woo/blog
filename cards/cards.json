@@ -590,5 +590,53 @@
   "title": "REST vs GraphQL — 요청을 여러 번 vs 한 번에",
   "desc": "REST 와 GraphQL 이 데이터를 가져오는 방식, over-fetching 과 under-fetching 차이를 움직이는 그림으로 비교해요.",
   "keywords": "REST GraphQL API 엔드포인트 over-fetching under-fetching 쿼리 스키마 리소스 HTTP 프론트엔드 백엔드 비교"
+ },
+ {
+  "id": "tcp-handshake",
+  "file": "tcp-handshake.html",
+  "cat": "네트워크",
+  "title": "TCP 연결과 종료",
+  "desc": "연결할 때 3번, 끊을 때 4번 주고받는 이유를 패킷이 오가는 그림으로 보여 줘요.",
+  "keywords": "TCP 3-way handshake 4-way SYN ACK FIN TIME_WAIT 핸드셰이크 연결 종료 순번"
+ },
+ {
+  "id": "b-tree-index",
+  "file": "b-tree-index.html",
+  "cat": "데이터베이스",
+  "title": "인덱스는 왜 빠를까: B-Tree",
+  "desc": "한 줄씩 훑는 풀스캔과 루트에서 리프까지 세 번 만에 찾는 B-Tree 탐색을 나란히 움직여 비교해요.",
+  "keywords": "B-Tree B+Tree index 인덱스 풀스캔 full scan O(log n) 데이터베이스 탐색 리프 루트"
+ },
+ {
+  "id": "garbage-collection",
+  "file": "garbage-collection.html",
+  "cat": "운영체제",
+  "title": "가비지 컬렉션 — 마크 앤 스윕·세대별 힙·메모리 누수",
+  "desc": "루트에서 닿는 객체만 살리는 마크 앤 스윕과 세대별 힙을 움직이는 그림으로 보고, GC 가 있어도 생기는 메모리 누수와 언어별 차이를 짚어요.",
+  "keywords": "가비지 컬렉션 garbage collection GC 마크 앤 스윕 mark sweep 도달 가능성 루트 순환 참조 세대별 힙 young old 메모리 누수 memory leak 참조 카운팅 ARC 힙"
+ },
+ {
+  "id": "cpu-scheduling",
+  "file": "cpu-scheduling.html",
+  "cat": "운영체제",
+  "title": "CPU 스케줄링 — FCFS·SJF·라운드 로빈",
+  "desc": "같은 프로세스 세 개를 FCFS·SJF·라운드 로빈으로 돌려 평균 대기시간을 직접 계산해 비교하고, 타임 퀀텀 크기가 왜 중요한지 봐요.",
+  "keywords": "CPU 스케줄링 scheduling 스케줄러 FCFS SJF 라운드 로빈 round robin 타임 퀀텀 time quantum 타임 슬라이스 평균 대기시간 문맥 전환 context switch 간트 차트 프로세스 기아"
+ },
+ {
+  "id": "regex",
+  "file": "regex.html",
+  "cat": "서버·인프라",
+  "title": "정규표현식 — 문자 클래스·수량자·그룹",
+  "desc": "문자 클래스·수량자·그룹이 전화번호와 이메일 문자열에 한 글자씩 매칭되는 과정을 움직이는 하이라이트로 보여줘요.",
+  "keywords": "정규표현식 정규식 regex regular expression 패턴 매칭 문자 클래스 수량자 그룹 캡처 \\d \\w 이메일 전화번호 검증 문자열 검색"
+ },
+ {
+  "id": "memory-hierarchy",
+  "file": "memory-hierarchy.html",
+  "cat": "운영체제",
+  "title": "메모리 계층 구조 — 레지스터·캐시·RAM·SSD",
+  "desc": "레지스터·캐시·RAM·SSD 가 위로 갈수록 빠르고 작고 비싼 이유와 캐시 히트·미스, 지역성을 피라미드로 보여줘요.",
+  "keywords": "메모리 계층 memory hierarchy 레지스터 register CPU 캐시 L1 L2 L3 RAM SSD 캐시 히트 캐시 미스 지역성 locality 시간 지역성 공간 지역성 하드웨어"
  }
 ]

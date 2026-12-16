@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>가비지 컬렉션</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff;--mono:#9a93d6;--p:#9b8cff;--k:#ff6fb5;--b:#5b9dff;--h:#5b9dff;--pl:#ffa04d;--s:#5ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%) fixed,var(--bg);min-height:100vh;max-width:780px;margin:0 auto;padding:26px 16px 34px}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.mt:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important;transition:none!important}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-align:center;margin-top:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d7dff,#ff6fb5 55%,#5b9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--sub);font-size:14.5px;font-weight:600;margin:6px 0 14px}
+.sec{position:relative;border-radius:20px;padding:12px;margin-top:12px;background:linear-gradient(180deg,#15123f,#0f0d31);border:1.5px solid rgba(155,140,255,.4);animation:sg 5.3s ease-in-out infinite}
+.sec.f{animation-duration:7.1s}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(155,140,255,.12)}50%{box-shadow:0 0 28px rgba(255,111,181,.26)}}
+.pill{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#e6deff;border:1px solid rgba(155,140,255,.6);border-radius:99px;padding:2px 10px;white-space:nowrap;flex:none;background:rgba(155,140,255,.14)}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh span.t{font-size:13px;font-weight:700;color:var(--sub)}
+.bxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bxs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bx{--g:var(--h);--dl:0s;position:relative;border-radius:14px;padding:9px 10px;background:#12104a;border:1.5px solid color-mix(in srgb,var(--g) 60%,transparent);animation:bx 10s ease-in-out var(--dl) infinite}
+.bx.p{--g:var(--pl);--dl:1.4s}.bx.s{--g:var(--s);--dl:2.8s}.bx.k{--g:var(--k);--dl:1.4s}
+@keyframes bx{0%,20%,100%{box-shadow:0 0 0 transparent}6%{box-shadow:0 0 22px color-mix(in srgb,var(--g) 55%,transparent);transform:translateY(-2px)}}
+.bx .pill{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,transparent);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.bx .an{font-size:12px;line-height:1.4;color:#b9b2e6;margin-top:6px}
+.note{font-size:12px;color:var(--mono);margin-top:7px;text-align:center}
+.hp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gr{border-radius:14px;padding:8px 10px;background:#12104a;border:1.5px solid rgba(94,230,160,.5)}
+.gr.x{border-color:rgba(255,111,181,.5);border-style:dashed}
+.gr p{font-size:12px;font-weight:700;color:#b9b2e6;margin-bottom:6px}
+.ch{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font:800 13px ui-monospace,Menlo,monospace;color:var(--mono)}
+.nd{--dl:0s;min-width:30px;height:30px;padding:0 7px;border-radius:9px;display:grid;place-items:center;color:#0d0b24;background:var(--s);animation:mk 8s linear var(--dl) infinite}
+.nd.rt{color:#fff;background:linear-gradient(135deg,#7a62ff,#ff6fb5);animation-name:none}
+.nd.d{color:#ffd9ec;background:transparent;border:1.5px dashed var(--k);opacity:.55;animation:sw 8s linear infinite}
+@keyframes mk{0%,100%{background:#4a4690;box-shadow:none}8%{background:var(--s);box-shadow:0 0 14px var(--s)}14%,92%{background:var(--s);box-shadow:none}}
+@keyframes sw{0%,45%{opacity:1}62%,90%{opacity:.15}100%{opacity:1}}
+.rows{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.rw{--dl:0s;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;padding:5px 6px;border-radius:12px;animation:rwg 8s linear var(--dl) infinite}
+@keyframes rwg{0%,45%,100%{background:transparent}3%,40%{background:rgba(155,140,255,.14)}}
+.no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px ui-monospace,Menlo,monospace;color:#fff;background:linear-gradient(135deg,#7a62ff,#ff6fb5)}
+.lbl{font-size:12.5px;font-weight:700;color:#efeaff;line-height:1.35}
+.lbl small{display:block;font-size:12px;font-weight:500;color:#b9b2e6}
+.dts{display:flex;gap:5px;margin-top:7px}
+.dts i{--dl:0s;width:12px;height:12px;border-radius:50%;background:var(--g);opacity:.25;animation:die 6s ease-in-out var(--dl) infinite}
+.dts i.lv{opacity:1;animation:none;box-shadow:0 0 8px var(--g)}
+@keyframes die{0%,100%{opacity:0}10%,35%{opacity:1}60%{opacity:.25}}
+.warn{margin-top:10px;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffd9ec;border-radius:12px;padding:8px 11px;background:rgba(255,111,181,.12);border:1px solid rgba(255,111,181,.5)}
+.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin-top:16px;position:relative}
+.cap b{color:#fff}
+@media(min-width:900px){body{max-width:980px;padding:30px 22px 36px}h1{font-size:50px;margin-top:6px}.lead{font-size:19px;margin:8px 0 18px}.sec{padding:14px 18px;margin-top:16px}.sh span.t{font-size:17px}.pill{font-size:13px}.bx{padding:11px 14px}.bx .an{font-size:17px}.gr{padding:11px 14px}.gr p{font-size:16.5px}.ch{font-size:17px;gap:9px}.nd{min-width:44px;height:40px}.dts i{width:15px;height:15px}.no{width:28px;height:28px;font-size:13px}.rw{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:6px 8px}.lbl{font-size:18.5px}.lbl small{font-size:16.5px}.note{font-size:15.5px}.warn{font-size:15.5px;padding:10px 16px}.cap{font-size:20px;margin-top:22px}.sh{margin-bottom:12px}}
+@media(max-width:560px){body{padding:44px 10px 26px}h1{margin-top:0}.lead{font-size:13px}.bxs,.bxs.two,.hp{grid-template-columns:1fr}.sec{padding:11px 10px}}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>가비지 컬렉션</em> 자동 메모리 청소</h1>
+<p class="lead">프로그램이 더는 닿을 수 없는 객체를 찾아, 그 메모리를 대신 돌려받는 일이에요</p>
+<section class="sec" aria-label="마크 앤 스윕"><div class="sh"><span class="pill">01 마크 앤 스윕</span><span class="t">루트에서 닿는 것만 살리고 나머지를 회수해요</span></div><div class="hp"><div class="gr"><p>루트에서 닿아요 → 살려요</p><div class="ch" role="img" aria-label="루트가 A 를, A 가 B 를, B 가 C 를 가리켜요"><span class="nd rt">루트</span>→<span class="nd" style="--dl:0s">A</span>→<span class="nd" style="--dl:.8s">B</span>→<span class="nd" style="--dl:1.6s">C</span></div></div><div class="gr x"><p>루트에서 못 닿아요 → 회수해요</p><div class="ch" role="img" aria-label="D 와 E 는 서로만 가리키고, F 는 아무도 가리키지 않아요"><span class="nd d">D</span>⇄<span class="nd d">E</span><span>서로만 가리킴</span><span class="nd d">F</span><span>참조 끊김</span></div></div></div><div class="rows"><div class="rw" style="--dl:0s"><span class="no">1</span><p class="lbl">마크 — 루트부터 참조를 따라가며 닿는 객체에 표시해요 <small>루트는 실행 중인 함수의 변수나 전역 변수처럼 프로그램이 바로 쓸 수 있는 출발점이에요</small></p></div><div class="rw" style="--dl:4s"><span class="no">2</span><p class="lbl">스윕 — 표시가 없는 객체의 메모리를 회수해요 <small>D·E 처럼 서로 가리키는 순환 참조도 루트에서 못 닿으면 회수돼요</small></p></div></div><p class="note">A~F 는 설명용 가짜 객체예요. 비유하면 직원이 손님이 떠난 테이블만 골라 치우는 것과 같아요</p></section>
+<section class="sec f" aria-label="세대별 힙"><div class="sh"><span class="pill">02 세대별 힙</span><span class="t">새 객체와 오래 산 객체를 나눠서 청소해요</span></div><div class="bxs two"><div class="bx s"><span class="pill">Young · 새 객체 구역</span><div class="dts" aria-hidden="true"><i style="--dl:0s"></i><i style="--dl:.7s"></i><i class="lv"></i><i style="--dl:1.4s"></i><i style="--dl:2.1s"></i><i style="--dl:2.8s"></i></div><p class="an">새로 만든 객체가 들어와요. 대부분 금방 안 쓰게 되니 여기만 자주, 빠르게 청소해요</p></div><div class="bx p"><span class="pill">Old · 오래 산 객체 구역</span><div class="dts" aria-hidden="true"><i class="lv"></i><i class="lv"></i><i class="lv"></i></div><p class="an">청소에서 여러 번 살아남은 객체가 옮겨 와요. 넓어서 오래 걸리니 가끔만 청소해요</p></div></div><p class="note">"대부분의 객체는 금방 죽는다"는 세대별 가설에 기댄 방식이에요. Java·C#·JavaScript(V8) 가 흔히 쓰고, Go 처럼 세대를 나누지 않는 GC 도 있어요</p></section>
+<section class="sec" aria-label="메모리 누수와 언어별 차이"><div class="sh"><span class="pill">03 헷갈리는 점</span><span class="t">GC 가 있어도 누수는 생겨요</span></div><div class="bxs two"><div class="bx k"><span class="pill">메모리 누수</span><p class="an">다 쓴 객체인데 참조가 남아 있는 거예요. 전역 목록이나 캐시에 넣고 빼지 않으면 루트에서 계속 닿아서 GC 가 회수하지 못해요. 가방으로 맡아 둔 빈 테이블인 셈이에요</p></div><div class="bx"><span class="pill">언어마다 달라요</span><p class="an">Python(CPython) 은 참조 횟수가 0 이 되면 바로 해제하고, 순환 참조는 별도 수집기가 맡아요. Swift 는 참조 카운팅(ARC)이라 순환은 약한 참조로 직접 끊어요. C·Rust 는 GC 가 없어요</p></div></div></section>
+<p class="cap">GC 는 <b>닿을 수 없는 것만</b> 치워요. 닿는 채로 쌓아 둔 건 내가 끊어 줘야 해요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";b.setAttribute("aria-label",o?"움직임 켜기, 지금은 꺼져 있어요":"움직임 끄기, 지금은 켜져 있어요");try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})();
+</script>
+</body></html>
