@@ -73,3 +73,9 @@ db-05-dynamodb
 aws-cloud-practitioner-4weeks
 ai-coding-beginner-5-rules
 cs-interview-http-request-journey
+aws-08-cloudfront
+aws-cost-free-tier-budgets
+cs-interview-process-thread
+cs-interview-cookie-session-token
+db-06-index
+claude-code-claude-md-permissions
