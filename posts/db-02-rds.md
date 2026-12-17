@@ -8,7 +8,7 @@ date: 2026-12-03
 
 연재: DB 공부 2편 / 이전 편: DB 지도 / 시험 연결: SAA-C03 복원력과 고성능 도메인
 
-그누가 RDS 가 정확히 뭐냐고 물어서 정리해 봤어요. 한 줄로 줄이면 RDS 는 "관계형 DB 를 직접 깔아 운영하는 수고를 AWS 가 덜어 주는 서비스"예요. 이름에 들어 있는 Relational 이 그 뜻이고요. 이번 편은 [RDS 사용 설명서](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)(2026-12-03 확인)를 기준으로 썼어요.
+RDS 는 정확히 뭘까요? 정리해 봤어요. 한 줄로 줄이면 RDS 는 "관계형 DB 를 직접 깔아 운영하는 수고를 AWS 가 덜어 주는 서비스"예요. 이름에 들어 있는 Relational 이 그 뜻이고요. 이번 편은 [RDS 사용 설명서](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)(2026-12-03 확인)를 기준으로 썼어요.
 
 ## 먼저 용어 6개
 

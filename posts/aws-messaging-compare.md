@@ -8,7 +8,7 @@ date: 2026-12-04
 
 연재: AWS 기초부터 SAA 까지 번외편 / 앞 글 [CloudTrail 과 EventBridge](/posts/aws-cloudtrail-eventbridge/), [CloudWatch](/posts/aws-cloudwatch/) 와 이어지는 글
 
-그누가 EventBridge 설명을 듣다가 "버스 같은 것도 있지 않나" 하고 물어서, 메시지를 주고받는 서비스들을 한 판에 놓고 비교해 봤어요. 이름이 비슷비슷해서 시험에서 제일 많이 헷갈리는 묶음이에요 (•̀ᴗ•́)و
+EventBridge 를 보다 보면 "버스 같은 것도 있지 않나" 싶어져요. 메시지를 주고받는 서비스들을 한 판에 놓고 비교해 봤어요. 이름이 비슷비슷해서 시험에서 제일 많이 헷갈리는 묶음이에요 (•̀ᴗ•́)و
 
 ## 먼저 정의
 

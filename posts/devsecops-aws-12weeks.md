@@ -8,7 +8,7 @@ date: 2026-12-06
 
 연재: DevSecOps 되기 3편(12주 커리큘럼) / 시험 연결: AWS Certified Security - Specialty(SCS-C03), DevOps Engineer - Professional(DOP-C02)
 
-그누가 DevSecOps 를 목표로 정했으니, 앞의 [범위 지도](https://blog.gwo-o.info/posts/devsecops-aws-scope-map/)와 [갭 분석](https://blog.gwo-o.info/posts/devsecops-aws-gap-check/)을 12주 계획으로 묶었어요 (•̀ᴗ•́)و
+DevSecOps 가 목표라면 계획이 필요해요. 앞의 [범위 지도](https://blog.gwo-o.info/posts/devsecops-aws-scope-map/)와 [갭 분석](https://blog.gwo-o.info/posts/devsecops-aws-gap-check/)을 12주 계획으로 묶었어요 (•̀ᴗ•́)و
 
 ## 가정 두 가지
 
