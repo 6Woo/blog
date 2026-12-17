@@ -57,7 +57,7 @@ todo 앱이라면 이 정도면 돼요.
 
 ## 3. 안내문은 울타리가 아니에요
 
-Memory 문서는 `CLAUDE.md` 를 맥락으로 다룰 뿐 강제되는 설정이 아니라고 적어요. Best practices 문서도 같은 말을 해요. "`.env` 를 읽지 마"라고 적으면 거의 매번 따르지만, 그 "거의"로 부족한 규칙은 도구가 집행하는 설정으로 옮기라는 거예요.
+Memory 문서는 `CLAUDE.md` 를 맥락으로 다룰 뿐 강제되는 설정이 아니라고 적어요. Best practices 문서도 같은 말을 해요. "`.env` 를 읽지 마"라고 적으면 대체로 따르지만, 그 "거의"로 부족한 규칙은 도구가 집행하는 설정으로 옮기라는 거예요.
 
 그 설정이 `settings.json` 이에요. 이것도 자리에 따라 범위가 갈려요. `~/.claude/settings.json` 은 내 모든 프로젝트에, `.claude/settings.json` 은 그 폴더에서 일하는 모두에게, `.claude/settings.local.json` 은 이 프로젝트의 나에게만 적용돼요.
 

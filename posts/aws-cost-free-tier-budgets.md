@@ -60,8 +60,8 @@ IAM 사용자와 역할은 기본적으로 이 콘솔에 못 들어가요. Activ
 - **EBS 볼륨과 스냅샷**: 인스턴스를 종료해도 볼륨이 남게 설정됐을 수 있어요. EC2 콘솔의 Volumes 를 확인해요. 볼륨을 지워도 스냅샷은 같이 지워지지 않아요.
 - **탄력적 IP**: 인스턴스를 종료하면 연결만 풀리고 계정에는 남아요. [탄력적 IP 문서](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html)는 사용 중이든 아니든 요금이 붙는다고 적으니 릴리스해요.
 - **NAT 게이트웨이**: 켜져 있는 시간과 처리한 데이터 양으로 과금돼요([NAT 요금 문서](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html)). 실습이 끝나면 삭제해요.
-- **로드밸런서와 Elastic Beanstalk**: 인스턴스 수를 유지하거나 멈춘 서비스를 다시 띄우는 쪽이라, 인스턴스보다 먼저 지워요.
-- **RDS, S3**: 저장 요금이 남아요.
+- **Auto Scaling 그룹과 Elastic Beanstalk 환경**: 종료한 인스턴스를 다시 띄우니 인스턴스보다 먼저 지워요. 로드밸런서도 켜져 있는 동안 과금되니 함께 지워요.
+- **RDS, S3**: RDS 는 실행 중이면 시간당, 멈춰도 저장 요금이 남고, S3 는 저장 요금이 남아요.
 
 ## 함께 읽기
 

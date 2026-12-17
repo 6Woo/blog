@@ -32,7 +32,7 @@ Set-Cookie: sid=FAKE-0000; Max-Age=3600; Path=/; Secure; HttpOnly; SameSite=Lax
 | `SameSite` | 다른 사이트에서 시작된 요청에 쿠키를 실을지. `Strict`, `Lax`, `None` |
 
 - `Max-Age` 도 `Expires` 도 없으면 세션 쿠키예요. 브라우저가 현재 세션이 끝났다고 볼 때 지워져요.
-- `HttpOnly` 쿠키도 `fetch()` 요청에는 그대로 실려요. MDN 의 표현은 XSS 공격을 "완화"한다예요.
+- `HttpOnly` 쿠키도 같은 출처로 가는 `fetch()` 요청에는 그대로 실려요. MDN 의 표현은 XSS 공격을 "완화"한다예요.
 - `Lax` 는 같은 사이트 요청과, 주소창이 바뀌는 최상위 이동이면서 안전한 메서드인 교차 사이트 요청에만 실어요. `None` 은 `Secure` 가 함께 있어야 해요.
 - `SameSite` 를 안 적었을 때 `Lax` 로 다루는 건 MDN 표현으로 "일부 브라우저"예요.
 
