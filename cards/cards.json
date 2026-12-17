@@ -686,5 +686,53 @@
   "title": "Route 53 과 CloudFront, 이름 찾기와 엣지 캐시",
   "desc": "별칭 레코드로 내 도메인을 CloudFront 배포에 잇고, 엣지 캐시가 히트·미스와 TTL 로 움직이는 흐름을 그림으로 따라가요.",
   "keywords": "AWS Route53 CloudFront 별칭 레코드 alias CNAME 엣지 로케이션 오리진 캐시 히트 미스 RefreshHit TTL Cache-Control max-age 무효화 invalidation CDN"
+ },
+ {
+  "id": "aws-ec2-purchase-options",
+  "file": "aws-ec2-purchase-options.html",
+  "cat": "AWS",
+  "title": "EC2 인스턴스 타입과 구매 옵션",
+  "desc": "인스턴스 이름 읽는 법과 계열별 쓰임, 온디맨드·Savings Plans·예약·스팟 중 무엇을 고를지 한 장으로 봐요.",
+  "keywords": "AWS EC2 인스턴스 타입 계열 범용 컴퓨팅 최적화 메모리 최적화 스토리지 최적화 GPU 온디맨드 Savings Plans 예약 인스턴스 스팟 인스턴스 약정 할인 비용 절감"
+ },
+ {
+  "id": "aws-elb-types",
+  "file": "aws-elb-types.html",
+  "cat": "AWS",
+  "title": "ELB 종류: ALB·NLB·GWLB",
+  "desc": "ALB·NLB·GWLB 가 어느 계층을 읽고 언제 쓰는지, 리스너·규칙·대상 그룹과 헬스 체크 흐름을 그림으로 따라가요.",
+  "keywords": "AWS ELB Elastic Load Balancing ALB NLB GWLB Application Network Gateway 로드 밸런서 리스너 규칙 대상 그룹 target group 헬스 체크 GENEVE"
+ },
+ {
+  "id": "aws-kms-secrets",
+  "file": "aws-kms-secrets.html",
+  "cat": "AWS",
+  "title": "KMS 와 Secrets Manager",
+  "desc": "KMS 는 암호화 키를, Secrets Manager 는 비밀 값을 맡아요. 봉투 암호화와 자동 교체까지 한 장으로 비교해요.",
+  "keywords": "AWS KMS Secrets Manager 암호화 키 봉투 암호화 envelope encryption 데이터 키 비밀번호 보관 자동 교체 rotation 시크릿"
+ },
+ {
+  "id": "aws-cloudformation",
+  "file": "aws-cloudformation.html",
+  "cat": "AWS",
+  "title": "CloudFormation, 글로 적은 인프라",
+  "desc": "템플릿으로 스택을 만들고, 변경 세트로 바뀔 내용을 미리 보고, 드리프트로 손으로 바뀐 설정을 찾는 흐름을 봐요.",
+  "keywords": "AWS CloudFormation 템플릿 스택 stack 변경 세트 change set 드리프트 drift IaC 인프라 코드 롤백 DeletionPolicy"
+ },
+ {
+  "id": "aws-api-gateway",
+  "file": "aws-api-gateway.html",
+  "cat": "AWS",
+  "title": "API Gateway, 앱 앞의 접수 창구",
+  "desc": "요청이 스테이지를 거쳐 Lambda 같은 통합으로 가는 길과 REST·HTTP·WebSocket 차이, 스로틀링 한도를 그림으로 봐요.",
+  "keywords": "AWS API Gateway REST API HTTP API WebSocket 스테이지 stage 통합 integration Lambda 스로틀링 throttling 429 사용량 계획 API 키"
+ },
+ {
+  "id": "aws-cognito",
+  "file": "aws-cognito.html",
+  "cat": "AWS",
+  "title": "Cognito 사용자 풀 vs ID 풀",
+  "desc": "로그인을 맡는 사용자 풀과 임시 AWS 자격 증명을 주는 ID 풀이 어떻게 다른지, 토큰이 자격 증명으로 바뀌는 흐름을 봐요.",
+  "keywords": "AWS Cognito 사용자 풀 user pool ID 풀 identity pool JWT 토큰 ID 토큰 액세스 토큰 리프레시 토큰 임시 자격 증명 STS 소셜 로그인 인증"
  }
 ]
