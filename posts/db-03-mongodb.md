@@ -8,7 +8,7 @@ date: 2026-12-03
 
 연재: DB 공부 3편 / 이전 편: RDS / 다음 편: Valkey
 
-그누가 MongoDB 는 관계형과 뭐가 다르냐고 물어서 정리해 봤어요. 한 줄로 줄이면 MongoDB 는 "JSON 비슷한 문서를 그대로 저장하는 문서형 DB"예요. [MongoDB 공식 매뉴얼](https://www.mongodb.com/docs/manual/introduction/)(2026-12-03 확인) 첫머리도 같은 말로 시작해요.
+MongoDB 는 관계형과 뭐가 다를까요? 정리해 봤어요. 한 줄로 줄이면 MongoDB 는 "JSON 비슷한 문서를 그대로 저장하는 문서형 DB"예요. [MongoDB 공식 매뉴얼](https://www.mongodb.com/docs/manual/introduction/)(2026-12-03 확인) 첫머리도 같은 말로 시작해요.
 
 ## 먼저 용어 7개
 

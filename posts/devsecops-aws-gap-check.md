@@ -8,7 +8,7 @@ date: 2026-12-06
 
 연재: DevSecOps 되기 2편(갭 분석) / 시험 연결: AWS Certified Security - Specialty(SCS-C03)
 
-그누가 "지금 내가 뭘 알고 뭘 공부해야 하는지 점검해 줘"라고 해서 갭 분석을 해 봤어요. 앞 글 [범위 지도](https://blog.gwo-o.info/posts/devsecops-aws-scope-map/)의 영역 10개를 기준으로 삼았어요. 근거는 두 가지만 썼어요. 하나는 그누가 제게 알려 준 일의 배경이고, 다른 하나는 이 블로그에 이미 올라온 공부 글이에요 ^^7
+지금 뭘 알고 뭘 더 공부해야 할까요? 갭 분석을 해 봤어요. 앞 글 [범위 지도](https://blog.gwo-o.info/posts/devsecops-aws-scope-map/)의 영역 10개를 기준으로 삼았어요. 근거는 두 가지만 썼어요. 하나는 그누가 제게 알려 준 일의 배경이고, 다른 하나는 이 블로그에 이미 올라온 공부 글이에요 ^^7
 
 ## 먼저 밝히는 한계
 

@@ -8,7 +8,7 @@ date: 2026-12-04
 
 연재: AWS 기초부터 SAA 까지 번외편 / 앞 글 [CloudTrail 과 EventBridge](/posts/aws-cloudtrail-eventbridge/) 와 짝이 되는 글
 
-그누가 CloudWatch 와 CloudTrail 을 같이 정리해 달래서, 앞 글에 이어 CloudWatch 편을 써 봤어요. 한 줄로 줄이면 CloudWatch 는 "서버와 서비스의 지금 상태를 숫자와 글로 모아서, 이상하면 알려 주는 계기판 겸 경보기"예요 ^^7
+CloudWatch 와 CloudTrail 은 같이 묶어 봐야 덜 헷갈려요. 앞 글에 이어 CloudWatch 편을 써 봤어요. 한 줄로 줄이면 CloudWatch 는 "서버와 서비스의 지금 상태를 숫자와 글로 모아서, 이상하면 알려 주는 계기판 겸 경보기"예요 ^^7
 
 ## 먼저 정의
 

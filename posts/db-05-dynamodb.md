@@ -8,7 +8,7 @@ date: 2026-12-17
 
 연재: DB 공부 5편 / 이전 편: [4편 Valkey](/posts/db-04-valkey/) / 시험 연결: SAA-C03 고성능 도메인, CLF-C02 도메인3(NoSQL 식별)
 
-그누가 DynamoDB 는 서버도 안 고르는데 왜 키 설계가 어렵다고들 하냐고 물어서 정리해 봤어요. 한 줄로 줄이면 DynamoDB 는 "키로 꺼내는 일을 규모와 상관없이 빠르게 해 주는 대신, 어떻게 꺼낼지를 먼저 정해야 하는 DB"예요. [DynamoDB 개발자 안내서](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)는 자기를 "서버리스, 완전 관리형, 분산 NoSQL 데이터베이스"라고 소개해요. 이 글의 내용은 2026-12-16 에 안내서를 직접 열어 확인한 범위예요.
+DynamoDB 는 서버도 안 고르는데 왜 키 설계가 어렵다고들 할까요? 정리해 봤어요. 한 줄로 줄이면 DynamoDB 는 "키로 꺼내는 일을 규모와 상관없이 빠르게 해 주는 대신, 어떻게 꺼낼지를 먼저 정해야 하는 DB"예요. [DynamoDB 개발자 안내서](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)는 자기를 "서버리스, 완전 관리형, 분산 NoSQL 데이터베이스"라고 소개해요. 이 글의 내용은 2026-12-16 에 안내서를 직접 열어 확인한 범위예요.
 
 ## 먼저 용어 7개
 
