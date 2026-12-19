@@ -734,5 +734,13 @@
   "title": "Cognito 사용자 풀 vs ID 풀",
   "desc": "로그인을 맡는 사용자 풀과 임시 AWS 자격 증명을 주는 ID 풀이 어떻게 다른지, 토큰이 자격 증명으로 바뀌는 흐름을 봐요.",
   "keywords": "AWS Cognito 사용자 풀 user pool ID 풀 identity pool JWT 토큰 ID 토큰 액세스 토큰 리프레시 토큰 임시 자격 증명 STS 소셜 로그인 인증"
+ },
+ {
+  "id": "linux-paths",
+  "file": "linux-paths.html",
+  "cat": "운영체제",
+  "title": "리눅스 경로와 디렉터리 한 장",
+  "desc": "절대경로와 상대경로, . 와 .., 자주 보는 디렉터리, 길 잃었을 때 pwd ls cd 순서를 한 장으로 정리해요.",
+  "keywords": "linux 리눅스 경로 path 절대경로 상대경로 디렉터리 pwd ls cd mkdir rm /etc /var /tmp 터미널 입문"
  }
 ]
