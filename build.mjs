@@ -71,6 +71,8 @@ const strip = (s) => s.replace(/^["']|["']$/g, '');
 marked.use({ extensions: [{ name: 'hl', level: 'inline', start: (x) => x.indexOf('=='), tokenizer(src) { const m = /^==(?:(yellow|pink|mint|blue):)?(?!\s)([^=\n]+?)(?<!\s)==/.exec(src); if (m) return { type: 'hl', raw: m[0], c: m[1] && m[1] !== 'yellow' ? m[1] : '', tokens: this.lexer.inlineTokens(m[2]) }; }, renderer(t) { return `<mark${t.c ? ` class="m-${t.c}"` : ''}>${this.parser.parseInline(t.tokens)}</mark>`; } },
   { name: 'num', level: 'inline', start: (x) => x.search(/\+\+|--/), tokenizer(src) { const m = /^(\+\+|--)(?![\s+-])([^+\n-][^\n]*?)(?<![\s+-])\1/.exec(src); if (m) return { type: 'num', raw: m[0], c: m[1] === '++' ? 'pos' : 'neg', tokens: this.lexer.inlineTokens(m[2]) }; }, renderer(t) { return `<span class="${t.c}">${this.parser.parseInline(t.tokens)}</span>`; } }] });
 marked.use({ walkTokens: (t) => { if (t.type === 'heading') t.depth = Math.min(t.depth + 1, 6); } });
+// 물결표 하나(1~6월)는 범위 표기다. ~~두 개~~ 만 취소선.
+marked.use({ tokenizer: { del: (src) => (src.startsWith('~~') ? false : undefined) } });
 
 const numCols = (t) => { const rows = t.match(/<tr>[\s\S]*?<\/tr>/g) ?? []; const cells = rows.map((r) => [...r.matchAll(/<(t[hd])>([\s\S]*?)<\/\1>/g)]);
   const isN = (c) => /^[\s+\-\u2212(]*\d[\d,.]*\s*(%|원|건|개|분|초|배|ms|x)?\)?\s*$/.test(c[2].replace(/<[^>]+>/g, ''));
