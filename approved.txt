@@ -79,3 +79,9 @@ cs-interview-process-thread
 cs-interview-cookie-session-token
 db-06-index
 claude-code-claude-md-permissions
+deploy-overwrote-user-data
+mac-24h-power-cost
+ai-memory-vs-docs-10-questions
+aws-lambda-vs-ec2-cost
+slow-app-5-step-check
+aws-cert-4-vs-8-weeks
