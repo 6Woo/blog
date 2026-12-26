@@ -29,4 +29,4 @@ AI 프로그램이 **클라이언트**, 자료나 기능을 내주는 쪽이 **�
 
 MCP 를 쓰는 다른 방식이 궁금하면 [MCP 와 코드 모드를 해 본 글](/posts/mcp-code-mode-measured/)도 있어요.
 
-[노트이어 홈페이지](https://noteear.com/?utm_source=blog)
+[노트이어 홈페이지](https://noteear.com/ig)
