@@ -89,3 +89,7 @@ pages-deploy-no-artifacts
 lcp-font-render-blocking
 local-model-memory-return
 seamless-loop-fake-clock
+noteear-meeting-recording
+noteear-speaker-diarization
+noteear-local-processing
+noteear-mcp-connect
