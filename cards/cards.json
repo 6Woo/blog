@@ -734,5 +734,53 @@
   "title": "Cognito 사용자 풀 vs ID 풀",
   "desc": "로그인을 맡는 사용자 풀과 임시 AWS 자격 증명을 주는 ID 풀이 어떻게 다른지, 토큰이 자격 증명으로 바뀌는 흐름을 봐요.",
   "keywords": "AWS Cognito 사용자 풀 user pool ID 풀 identity pool JWT 토큰 ID 토큰 액세스 토큰 리프레시 토큰 임시 자격 증명 STS 소셜 로그인 인증"
+ },
+ {
+  "id": "linux-paths",
+  "file": "linux-paths.html",
+  "cat": "운영체제",
+  "title": "리눅스 경로와 디렉터리 한 장",
+  "desc": "절대경로와 상대경로, . 와 .., 자주 보는 디렉터리, 길 잃었을 때 pwd ls cd 순서를 한 장으로 정리해요.",
+  "keywords": "linux 리눅스 경로 path 절대경로 상대경로 디렉터리 pwd ls cd mkdir rm /etc /var /tmp 터미널 입문"
+ },
+ {
+  "id": "linux-permissions",
+  "file": "linux-permissions.html",
+  "cat": "운영체제",
+  "title": "리눅스 권한과 사용자 한 장",
+  "desc": "ls -l 의 rwx 아홉 칸, 4 2 1 숫자 계산, chmod 와 chown, Permission denied 확인 순서를 한 장으로 정리해요.",
+  "keywords": "linux 리눅스 권한 permission chmod chown rwx 755 644 600 umask sudo root 사용자 그룹 터미널 입문"
+ },
+ {
+  "id": "linux-process-signal",
+  "file": "linux-process-signal.html",
+  "cat": "운영체제",
+  "title": "리눅스 프로세스와 시그널 한 장",
+  "desc": "ps 와 top 으로 프로세스 보기, STAT 상태 글자, kill 15번 다음 9번 순서, 작업 제어와 종료 상태 143 을 한 장으로 정리해요.",
+  "keywords": "linux 리눅스 프로세스 process 시그널 signal kill SIGTERM SIGKILL ps top pgrep bg fg jobs 좀비 터미널 입문"
+ },
+ {
+  "id": "linux-shell-pipe",
+  "file": "linux-shell-pipe.html",
+  "cat": "운영체제",
+  "title": "리눅스 셸과 파이프 한 장",
+  "desc": "표준 입출력 0 1 2, 리다이렉션과 2>&1 순서, 파이프와 sort uniq 함정, && || ; 와 따옴표를 한 장으로 정리해요.",
+  "keywords": "linux 리눅스 셸 shell bash 파이프 pipe 리다이렉션 redirect grep sort uniq tee 표준출력 stderr 따옴표 터미널 입문"
+ },
+ {
+  "id": "linux-systemd",
+  "file": "linux-systemd.html",
+  "cat": "서버·인프라",
+  "title": "리눅스 패키지와 서비스 한 장",
+  "desc": "apt 설치와 삭제, systemctl start 와 enable 의 차이, 유닛 파일 세 칸, Restart, journalctl 로그 보기를 한 장으로 정리해요.",
+  "keywords": "linux 리눅스 systemd systemctl 서비스 service apt 패키지 journalctl 유닛 unit enable start restart 서버 입문"
+ },
+ {
+  "id": "linux-network",
+  "file": "linux-network.html",
+  "cat": "네트워크",
+  "title": "리눅스 네트워크 점검 한 장",
+  "desc": "주소 ip a, 길 ip route 와 ping, 이름 hosts 와 resolv.conf, 포트 ss, 응답 curl 의 다섯 칸으로 서비스가 안 열릴 때를 점검하는 순서를 한 장으로 정리해요.",
+  "keywords": "linux 리눅스 네트워크 network ip ss curl ping dns hosts resolv.conf 포트 port 127.0.0.1 0.0.0.0 ssh 터미널 입문 디버깅"
  }
 ]
