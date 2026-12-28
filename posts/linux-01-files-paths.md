@@ -152,7 +152,7 @@ drwxr-xr-x 3 user user 4096 Dec 20 01:09 notes
 
 외울 게 많아 보이지만 같은 질문의 반복이에요. `/` 로 시작하는가, `..` 로 몇 번 올라가는가, 지금 어디 있는가. 이 세 가지를 입으로 읽으면서 경로를 따라가면 대부분의 "No such file or directory" 오류가 왜 났는지 보여요.
 
-다음 2편에서는 이 파일들을 누가 읽고 쓰고 실행할 수 있는지, `ls -l` 에서 남겨 둔 `rwx` 아홉 칸을 읽어 볼 거예요.
+다음 [2편: ls -l 의 rwx 아홉 칸, 한 번만 계산해 두면 끝나요](/posts/linux-02-permissions-users/)에서는 이 파일들을 누가 읽고 쓰고 실행할 수 있는지, `ls -l` 에서 남겨 둔 `rwx` 아홉 칸을 읽어 볼 거예요.
 
 ## 이어 읽기
 
@@ -160,6 +160,7 @@ drwxr-xr-x 3 user user 4096 Dec 20 01:09 notes
 - [네트워크 공부 5.6편 실습: 돈 한 푼 안 들이고 맨땅에서 서버 띄우기](/posts/net-05-3-server-from-scratch/): 서버에 처음 들어가는 장면이 나와요
 - [CS 면접 입문: 프로세스와 스레드, 뭐가 다른가요](/posts/cs-interview-process-thread/): 3편에서 다룰 프로세스의 CS 쪽 설명
 - [AI 가 만든 코드를 읽으려면 어떤 CS 가 필요한가](/posts/cs-roadmap-read-ai-code/): 운영체제가 전체 순서에서 어디에 놓이는지
+- 연재의 마지막 편: [리눅스 기초 6편: 서비스는 떠 있는데 안 열릴 때, 다섯 칸을 아래부터 봐요](/posts/linux-06-network-basics/)
 
 ## 근거로 삼은 자료
 
