@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Envoy 프록시</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%),var(--bg);max-width:780px;margin:0 auto;padding:44px 10px 24px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important}
+h1{font-size:clamp(24px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.2;text-align:center}
+h1 em{font-style:normal;color:#8fd3ff}
+.lead,.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin:6px 0 10px}
+.cap{margin-top:12px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.sec{margin-top:10px;padding:11px;border-radius:18px;background:#14113a;border:1.5px solid #3a3480}
+.sh{font-size:14px;font-weight:800;margin-bottom:8px}.sh b{color:#ffd166}
+.flow{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+.nd{position:relative;z-index:2;border:1.5px solid #6c63d8;border-radius:14px;background:#1d1956;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;line-height:1.35}
+.nd small{display:block;font-size:11px;color:#b9b2ee;font-weight:600}
+.nd.e{border-color:#8fd3ff;background:#123257;animation:pu 3s ease-in-out infinite}
+@keyframes pu{0%,100%{box-shadow:0 0 4px #8fd3ff55}50%{box-shadow:0 0 18px #8fd3ffcc}}
+.track{position:relative;height:20px;margin:8px 8% 0;border-top:2px dashed #6c63d8}
+.dot{position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#ff8fc8;box-shadow:0 0 10px #ff8fc8;animation:go 3s linear infinite}
+@keyframes go{0%{left:0}100%{left:calc(100% - 12px)}}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.job{border-radius:12px;padding:8px 10px;background:#1b1750;border:1.5px solid #37317c;font-size:12.5px;line-height:1.4;animation:hl 9s linear infinite}
+.job b{display:block;color:#fff;font-size:13.5px}.job{color:#cfc8ff}
+.job:nth-child(2){animation-delay:-7.5s}.job:nth-child(3){animation-delay:-6s}.job:nth-child(4){animation-delay:-4.5s}.job:nth-child(5){animation-delay:-3s}.job:nth-child(6){animation-delay:-1.5s}
+@keyframes hl{0%,15%{border-color:#ffd166;background:#2d2660}17%,100%{border-color:#37317c;background:#1b1750}}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.st{border-radius:11px;border:1.5px solid #6c63d8;background:#1d1956;padding:7px 3px;text-align:center;font-size:11px;color:#b9b2ee;line-height:1.35;animation:st 4.5s linear infinite}
+.st b{display:block;font-size:12px;color:#fff}
+.st:nth-child(2){animation-delay:-3.375s}.st:nth-child(3){animation-delay:-2.25s}.st:nth-child(4){animation-delay:-1.125s}
+@keyframes st{0%,24%{box-shadow:0 0 14px #8fd3ff;border-color:#8fd3ff}26%,100%{box-shadow:none;border-color:#6c63d8}}
+pre{margin-top:8px;padding:9px 11px;border-radius:12px;background:#0a0920;border:1px solid #37317c;font:600 11.5px/1.5 ui-monospace,Menlo,monospace;color:#d9d2ff;white-space:pre-wrap}
+pre i{font-style:normal;color:#ffd166}
+.aws{display:grid;gap:6px;font-size:12.5px;line-height:1.45;color:#d9d2ff}
+.aws p{padding:7px 10px;border-radius:11px;background:#1b1750;border:1px solid #37317c}.aws b{color:#8fd3ff}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>Envoy 프록시</em>는 무슨 일을 할까?</h1>
+<p class="lead">Lyft 에서 만든 오픈소스 프록시예요</p>
+<section class="sec" aria-label="Envoy 가 서는 자리"><p class="sh">서비스 사이에서 <b>대신 받고 대신 보내요</b></p>
+<div class="flow"><div class="nd">서비스 A<small>요청을 보냄</small></div><div class="nd e">Envoy<small>중간 대리인</small></div><div class="nd">서비스 B<small>여러 개</small></div></div>
+<div class="track"><i class="dot"></i></div></section>
+<section class="sec" aria-label="Envoy 가 맡는 일"><p class="sh">코드 대신 <b>Envoy 가 맡는 일</b></p><div class="jobs">
+<div class="job"><b>로드 밸런싱</b>여러 대에 나눠 보내요</div>
+<div class="job"><b>재시도</b>실패한 요청을 다시 보내요</div>
+<div class="job"><b>타임아웃</b>오래 걸리면 끊어요</div>
+<div class="job"><b>TLS 암호화</b>구간을 암호화해요</div>
+<div class="job"><b>관측</b>지표와 로그를 남겨요</div>
+<div class="job"><b>상태 확인</b>아픈 서버는 빼요</div>
+</div></section>
+<section class="sec" aria-label="Envoy 안의 처리 순서"><p class="sh">안에서는 <b>이 순서</b>로 지나가요</p><div class="pipe">
+<div class="st"><b>리스너</b>포트에서 받기</div><div class="st"><b>필터 체인</b>내용 해석</div><div class="st"><b>라우트</b>갈 곳 정하기</div><div class="st"><b>클러스터</b>서버 묶음</div></div>
+<pre><i>virtual_hosts:</i>            # 도메인별 규칙 묶음
+- domains: ["shop.example.com"]
+  routes:
+  - match: { prefix: "/" }
+    route: { cluster: shop }</pre></section>
+<section class="sec" aria-label="AWS 에서 만나는 곳"><p class="sh">AWS 에서는 <b>여기서</b> 만나요</p><div class="aws">
+<p><b>ECS Service Connect</b> 태스크마다 AWS 가 관리하는 Envoy 프록시가 함께 떠요</p>
+<p><b>EKS + Istio</b> Istio 의 사이드카 프록시가 Envoy 예요</p>
+<p><b>App Mesh</b> 2026년 9월 30일에 지원이 끝났어요</p></div></section>
+<p class="cap">서비스 코드는 일에 집중하고, <b>통신의 번거로움</b>은 Envoy 가 맡아요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})()
+</script>
+</body></html>

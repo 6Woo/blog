@@ -93,3 +93,5 @@ noteear-meeting-recording
 noteear-speaker-diarization
 noteear-local-processing
 noteear-mcp-connect
+envoy-proxy
+special-ip-addresses
