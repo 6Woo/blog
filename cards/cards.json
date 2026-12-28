@@ -734,5 +734,21 @@
   "title": "Cognito 사용자 풀 vs ID 풀",
   "desc": "로그인을 맡는 사용자 풀과 임시 AWS 자격 증명을 주는 ID 풀이 어떻게 다른지, 토큰이 자격 증명으로 바뀌는 흐름을 봐요.",
   "keywords": "AWS Cognito 사용자 풀 user pool ID 풀 identity pool JWT 토큰 ID 토큰 액세스 토큰 리프레시 토큰 임시 자격 증명 STS 소셜 로그인 인증"
+ },
+ {
+  "id": "envoy",
+  "file": "envoy.html",
+  "cat": "AWS",
+  "title": "Envoy 프록시는 무슨 일을 할까?",
+  "desc": "서비스 사이에서 요청을 받아 넘기는 프록시의 일과 내부 순서, AWS 에서 만나는 곳을 그림으로 봐요.",
+  "keywords": "Envoy 엔보이 프록시 서비스 메시 sidecar 사이드카 Istio ECS Service Connect App Mesh virtual_hosts 로드 밸런싱 재시도 타임아웃"
+ },
+ {
+  "id": "special-ips",
+  "file": "special-ips.html",
+  "cat": "네트워크",
+  "title": "외워두면 좋은 특별한 IP 주소",
+  "desc": "루프백, 사설망, 링크 로컬, 메타데이터, 공개 DNS 주소를 한 장에 모았어요.",
+  "keywords": "IP 주소 127.0.0.1 localhost 0.0.0.0 ::1 127.0.0.53 10.0.0.0 172.16 192.168 172.17 10.0.2.2 169.254.169.254 0.0.0.0/0 8.8.8.8 1.1.1.1 사설 IP 루프백"
  }
 ]

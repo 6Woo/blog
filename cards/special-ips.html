@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>외워두면 좋은 특별한 IP 주소</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%),var(--bg);max-width:780px;margin:0 auto;padding:44px 10px 24px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important}
+h1{font-size:clamp(24px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.2;text-align:center}
+h1 em{font-style:normal;color:#8fd3ff}
+.lead,.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin:6px 0 10px}
+.cap{margin-top:12px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.g{margin-top:9px}.gh{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;color:var(--c);margin-bottom:5px}
+.gh i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--c) 22%,transparent);position:relative;overflow:hidden}
+.gh i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:28%;border-radius:2px;background:var(--c);animation:run 4.5s linear infinite}
+@keyframes run{0%{transform:translateX(-100%)}100%{transform:translateX(360%)}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.t{border-radius:13px;padding:7px 9px 8px;background:#16133f;border:1.5px solid color-mix(in srgb,var(--c) 38%,transparent);animation:on 18s linear infinite;animation-delay:calc(var(--i)*1.2857s - 18s)}
+@keyframes on{0%,6.5%{background:color-mix(in srgb,var(--c) 30%,#16133f);border-color:var(--c)}8%,100%{background:#16133f}}
+.ip{font:800 17px ui-monospace,"SF Mono",Menlo,monospace;color:#fff;letter-spacing:-.02em}
+.t p{font-size:12px;line-height:1.4;color:#d3ccfa;margin-top:2px}.t p b{color:var(--c)}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1>외워두면 좋은 <em>특별한 IP 주소</em></h1>
+<p class="lead">보이면 바로 뜻이 떠올라야 하는 주소들이에요</p>
+<section class="g" style="--c:#6ee7a8" aria-label="내 컴퓨터"><div class="gh">내 컴퓨터<i></i></div><div class="tiles"><div class="t" style="--i:0"><div class="ip">127.0.0.1</div><p><b>나 자신</b>. 127로 시작하면 전부 내 컴퓨터 안</p></div><div class="t" style="--i:1"><div class="ip">::1</div><p>IPv6 의 <b>나 자신</b></p></div><div class="t" style="--i:2"><div class="ip">0.0.0.0</div><p>서버를 여기 열면 <b>모든 인터페이스</b>에서 받아요</p></div><div class="t" style="--i:3"><div class="ip">127.0.0.53</div><p>systemd-resolved 의 <b>로컬 DNS</b> 창구</p></div></div></section><section class="g" style="--c:#8fd3ff" aria-label="사설망 (인터넷에서 직접 안 닿음)"><div class="gh">사설망 (인터넷에서 직접 안 닿음)<i></i></div><div class="tiles"><div class="t" style="--i:4"><div class="ip">10.x.x.x</div><p>큰 사설망. 클라우드 VPC 에 자주 써요</p></div><div class="t" style="--i:5"><div class="ip">172.16~31.x.x</div><p>중간 크기 사설망 대역</p></div><div class="t" style="--i:6"><div class="ip">192.168.x.x</div><p><b>집 공유기</b>에서 흔해요</p></div><div class="t" style="--i:7"><div class="ip">172.17.x.x</div><p><b>Docker</b> 기본 네트워크에서 흔한 값. 설정 따라 달라요</p></div></div></section><section class="g" style="--c:#ffd166" aria-label="특별한 쓰임"><div class="gh">특별한 쓰임<i></i></div><div class="tiles"><div class="t" style="--i:8"><div class="ip">10.0.2.2</div><p><b>안드로이드 에뮬레이터</b>에서 내 PC 를 부르는 주소</p></div><div class="t" style="--i:9"><div class="ip">169.254.x.x</div><p><b>링크 로컬</b>. 주소를 못 받으면 스스로 붙여요</p></div><div class="t" style="--i:10"><div class="ip">169.254.169.254</div><p>EC2 <b>인스턴스 메타데이터</b> 조회</p></div><div class="t" style="--i:11"><div class="ip">0.0.0.0/0</div><p><b>모든 IPv4</b>. 라우팅 표의 기본 경로</p></div></div></section><section class="g" style="--c:#ff9ecb" aria-label="공개 DNS 서버"><div class="gh">공개 DNS 서버<i></i></div><div class="tiles"><div class="t" style="--i:12"><div class="ip">8.8.8.8</div><p><b>Google</b> Public DNS (8.8.4.4)</p></div><div class="t" style="--i:13"><div class="ip">1.1.1.1</div><p><b>Cloudflare</b> 의 1.1.1.1 (1.0.0.1)</p></div></div></section>
+<p class="cap">주소의 앞자리만 봐도 <b>어디서 온 말인지</b> 알 수 있어요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})()
+</script>
+</body></html>
