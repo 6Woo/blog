@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>환경 변수와 .env 파일</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--c:#7ee0d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%),var(--bg);max-width:780px;margin:0 auto;padding:44px 10px 24px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#f3efff;word-break:keep-all;overflow-wrap:break-word}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:600 12px inherit;cursor:pointer}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important}
+h1{font-size:clamp(24px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.2;text-align:center}
+h1 em{font-style:normal;color:var(--c)}
+.lead,.cap{text-align:center;color:#c7a9ff;font-size:13.5px;font-weight:600;margin:6px 0 10px}
+.cap{margin-top:12px}.cap b{color:#fff}
+.sec{margin-top:9px;padding:10px;border-radius:16px;background:#14113a;border:1.5px solid #322d72}
+.gh{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:800;color:var(--c);margin-bottom:7px}
+.gh i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--c) 22%,transparent);position:relative;overflow:hidden}
+.gh i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:28%;background:var(--c);animation:run 4.5s linear infinite}
+@keyframes run{0%{transform:translateX(-101%)}100%{transform:translateX(361%)}}
+.tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.t{border-radius:12px;padding:7px 9px 8px;background:#1b1750;border:1.5px solid #37317c;animation:on 18s steps(1,end) infinite}
+@keyframes on{0%{background:color-mix(in srgb,var(--c) 28%,#1b1750);border-color:var(--c)}25.000%,100%{background:#1b1750;border-color:#37317c}}
+.t b{display:block;font-size:15px;color:#fff}.t p{font-size:12px;line-height:1.4;color:#d3ccfa;margin-top:2px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.nd{display:grid;place-items:center;min-height:40px;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:#1d1956;text-align:center;font-size:12.5px;font-weight:700;padding:5px 3px}
+.track{position:relative;height:14px;margin:8px 10% 2px;border-top:2px dashed #6c63d8}
+.dot{position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:go 6s linear infinite}
+@keyframes go{0%,100%{left:0}50%{left:calc(100% - 12px)}}
+pre{padding:9px 11px;border-radius:12px;background:#0a0920;border:1px solid #37317c;font:600 12px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:#d9d2ff;white-space:pre-wrap}
+.rows p{display:flex;gap:10px;padding:6px 10px;margin-top:5px;border-radius:10px;background:#1b1750;border:1px solid #37317c;font-size:12.5px;line-height:1.45}
+.rows p:first-child{margin-top:0}.rows b{flex:none;min-width:34%;color:var(--c);font-family:ui-monospace,Menlo,monospace}.rows span{color:#e4deff}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1><em>환경 변수</em>와 .env</h1>
+<p class="lead">코드 밖에서 값을 넣어 주는 방법</p>
+<section class="sec" aria-label="값이 전달되는 길"><div class="gh">값이 전달되는 길<i></i></div><div class="flow"><div class="nd">셸</div><div class="nd">export</div><div class="nd">프로그램</div><div class="nd">값 사용</div></div><div class="track"><span class="dot"></span></div></section><section class="sec" aria-label="알아 둘 것"><div class="gh">알아 둘 것<i></i></div><div class="tiles" style="--n:2"><div class="t" style="animation-delay:-18.017s"><b>환경 변수</b><p>이름과 값의 쌍이에요</p></div><div class="t" style="animation-delay:-13.517s"><b>물려받기</b><p>자식 프로세스는 부모의 값을 복사해 받아요</p></div><div class="t" style="animation-delay:-9.017s"><b>.env 파일</b><p>운영체제가 아니라 도구가 읽어 줘요</p></div><div class="t" style="animation-delay:-4.517s"><b>환경마다 다르게</b><p>개발과 운영에 다른 값을 넣어요</p></div></div></section><section class="sec" aria-label="터미널에서"><div class="gh">터미널에서<i></i></div><pre>export APP_ENV=dev
+printenv APP_ENV        # dev
+APP_ENV=test npm test   # 이번 명령에만</pre></section><section class="sec" aria-label="주의"><div class="gh">주의<i></i></div><div class="rows"><p><b>저장소</b><span>.env 는 .gitignore 에</span></p><p><b>예시 파일</b><span>.env.example 에 이름만</span></p><p><b>브라우저</b><span>VITE_ 값은 누구나 볼 수 있어요</span></p></div></section>
+<p class="cap">비밀값이 든 <b>.env 는 저장소에 올리지 않아요</b></p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})()
+</script>
+</body></html>

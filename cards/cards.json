@@ -830,5 +830,37 @@
   "title": "AWS 공동 책임 모델",
   "desc": "AWS 와 사용자의 보안 책임이 갈리는 선을 한 장에 정리했어요.",
   "keywords": "AWS 공동 책임 모델 shared responsibility 보안 IAM EC2 S3 보안 그룹 패치"
+ },
+ {
+  "id": "env-variables",
+  "file": "env-variables.html",
+  "cat": "개발 기초",
+  "title": "환경 변수와 .env 파일",
+  "desc": "환경 변수가 무엇이고 .env 파일을 어떻게 다루는지 한 장에 정리했어요.",
+  "keywords": "환경 변수 env .env export printenv 설정 비밀값 12factor VITE"
+ },
+ {
+  "id": "yaml-json",
+  "file": "yaml-json.html",
+  "cat": "개발 기초",
+  "title": "JSON 과 YAML 읽는 법",
+  "desc": "JSON 과 YAML 의 문법 차이와 자주 틀리는 점을 한 장에 모았어요.",
+  "keywords": "JSON YAML 설정 파일 들여쓰기 탭 주석 쉼표 따옴표 yes no boolean"
+ },
+ {
+  "id": "tcp-udp",
+  "file": "tcp-udp.html",
+  "cat": "네트워크",
+  "title": "TCP 와 UDP 는 뭐가 달라요",
+  "desc": "TCP 와 UDP 의 차이와 쓰는 곳을 한 장에 정리했어요.",
+  "keywords": "TCP UDP 전송 계층 핸드셰이크 SYN ACK QUIC HTTP/3 DNS 신뢰성 순서"
+ },
+ {
+  "id": "gitignore",
+  "file": "gitignore.html",
+  "cat": "개발 기초",
+  "title": ".gitignore 와 이미 올라간 파일",
+  "desc": ".gitignore 규칙과 이미 올라간 파일을 빼는 순서를 봐요.",
+  "keywords": "gitignore git rm cached check-ignore 추적 env node_modules 비밀값 exclude"
  }
 ]
