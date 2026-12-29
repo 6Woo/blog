@@ -750,5 +750,85 @@
   "title": "외워두면 좋은 특별한 IP 주소",
   "desc": "루프백, 사설망, 링크 로컬, 메타데이터, 공개 DNS 주소를 한 장에 모았어요.",
   "keywords": "IP 주소 127.0.0.1 localhost 0.0.0.0 ::1 127.0.0.53 10.0.0.0 172.16 192.168 172.17 10.0.2.2 169.254.169.254 0.0.0.0/0 8.8.8.8 1.1.1.1 사설 IP 루프백"
+ },
+ {
+  "id": "git-merge-rebase",
+  "file": "git-merge-rebase.html",
+  "cat": "개발 기초",
+  "title": "git merge 와 rebase 는 뭐가 달라요",
+  "desc": "두 갈래를 합치는 merge 와 다시 쌓는 rebase 의 차이를 한 장에 정리했어요.",
+  "keywords": "git merge rebase 깃 병합 리베이스 fast-forward 충돌 abort continue 브랜치 커밋"
+ },
+ {
+  "id": "ports",
+  "file": "ports.html",
+  "cat": "네트워크",
+  "title": "외워두면 좋은 포트 번호",
+  "desc": "자주 만나는 기본 포트 번호와 세 구간을 한 장에 모았어요.",
+  "keywords": "포트 port 22 53 80 443 25 587 123 3306 5432 6379 27017 SSH HTTP HTTPS DNS 데이터베이스"
+ },
+ {
+  "id": "cron",
+  "file": "cron.html",
+  "cat": "운영체제",
+  "title": "cron 표현식 읽는 법",
+  "desc": "crontab 의 다섯 칸과 기호를 예시로 읽어 봐요.",
+  "keywords": "cron crontab 크론 예약 작업 스케줄 분 시 일 월 요일 */5 EventBridge"
+ },
+ {
+  "id": "semver",
+  "file": "semver.html",
+  "cat": "개발 기초",
+  "title": "버전 번호 1.4.2 읽는 법",
+  "desc": "시맨틱 버저닝의 세 자리와 npm 의 ^ 와 ~ 를 정리했어요.",
+  "keywords": "semver 시맨틱 버저닝 버전 major minor patch npm caret tilde 캐럿 틸드 package.json"
+ },
+ {
+  "id": "hash-encrypt-encode",
+  "file": "hash-encrypt-encode.html",
+  "cat": "보안·인증",
+  "title": "인코딩, 암호화, 해시의 차이",
+  "desc": "인코딩, 암호화, 해시가 각각 무엇을 위한 것인지 그림으로 봐요.",
+  "keywords": "인코딩 암호화 해시 base64 SHA-256 bcrypt argon2 salt 비밀번호 저장"
+ },
+ {
+  "id": "utf8",
+  "file": "utf8.html",
+  "cat": "개발 기초",
+  "title": "글자가 깨지는 이유: 유니코드와 UTF-8",
+  "desc": "유니코드 번호와 UTF-8 바이트, 글자가 깨지는 이유를 봐요.",
+  "keywords": "유니코드 UTF-8 인코딩 글자 깨짐 한글 바이트 charset U+AC00"
+ },
+ {
+  "id": "floating-point",
+  "file": "floating-point.html",
+  "cat": "개발 기초",
+  "title": "0.1 + 0.2 는 왜 0.3 이 아닐까",
+  "desc": "2진수 근사 때문에 생기는 소수 오차와 비교하는 법을 봐요.",
+  "keywords": "부동소수점 floating point 0.1 0.2 0.3 오차 IEEE 754 isclose decimal"
+ },
+ {
+  "id": "utc-timezone",
+  "file": "utc-timezone.html",
+  "cat": "개발 기초",
+  "title": "UTC 와 시간대, 9시간의 함정",
+  "desc": "UTC, KST, Unix time 과 시간 표기법을 한 장에 정리했어요.",
+  "keywords": "UTC KST 시간대 타임존 timezone Unix time epoch RFC 3339 ISO 8601 9시간"
+ },
+ {
+  "id": "ssh-keys",
+  "file": "ssh-keys.html",
+  "cat": "보안·인증",
+  "title": "SSH 키 로그인은 어떻게 될까",
+  "desc": "공개 키와 개인 키의 역할, 키를 만들고 등록하는 법을 봐요.",
+  "keywords": "SSH 키 공개키 개인키 ed25519 ssh-keygen authorized_keys passphrase GitHub"
+ },
+ {
+  "id": "aws-shared-responsibility",
+  "file": "aws-shared-responsibility.html",
+  "cat": "AWS",
+  "title": "AWS 공동 책임 모델",
+  "desc": "AWS 와 사용자의 보안 책임이 갈리는 선을 한 장에 정리했어요.",
+  "keywords": "AWS 공동 책임 모델 shared responsibility 보안 IAM EC2 S3 보안 그룹 패치"
  }
 ]
