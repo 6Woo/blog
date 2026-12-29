@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>외워두면 좋은 포트 번호</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--c:#6ee7a8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%),var(--bg);max-width:780px;margin:0 auto;padding:44px 10px 24px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#f3efff;word-break:keep-all;overflow-wrap:break-word}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:600 12px inherit;cursor:pointer}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important}
+h1{font-size:clamp(24px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.2;text-align:center}
+h1 em{font-style:normal;color:var(--c)}
+.lead,.cap{text-align:center;color:#c7a9ff;font-size:13.5px;font-weight:600;margin:6px 0 10px}
+.cap{margin-top:12px}.cap b{color:#fff}
+.sec{margin-top:9px;padding:10px;border-radius:16px;background:#14113a;border:1.5px solid #322d72}
+.gh{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:800;color:var(--c);margin-bottom:7px}
+.gh i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--c) 22%,transparent);position:relative;overflow:hidden}
+.gh i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:28%;background:var(--c);animation:run 4.5s linear infinite}
+@keyframes run{0%{transform:translateX(-101%)}100%{transform:translateX(361%)}}
+.tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.t{border-radius:12px;padding:7px 9px 8px;background:#1b1750;border:1.5px solid #37317c;animation:on 18s steps(1,end) infinite}
+@keyframes on{0%{background:color-mix(in srgb,var(--c) 28%,#1b1750);border-color:var(--c)}8.333%,100%{background:#1b1750;border-color:#37317c}}
+.t b{display:block;font-size:15px;color:#fff}.t p{font-size:12px;line-height:1.4;color:#d3ccfa;margin-top:2px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.nd{display:grid;place-items:center;min-height:40px;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:#1d1956;text-align:center;font-size:12.5px;font-weight:700;padding:5px 3px}
+.track{position:relative;height:14px;margin:8px 10% 2px;border-top:2px dashed #6c63d8}
+.dot{position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:go 6s linear infinite}
+@keyframes go{0%,100%{left:0}50%{left:calc(100% - 12px)}}
+pre{padding:9px 11px;border-radius:12px;background:#0a0920;border:1px solid #37317c;font:600 12px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:#d9d2ff;white-space:pre-wrap}
+.rows p{display:flex;gap:10px;padding:6px 10px;margin-top:5px;border-radius:10px;background:#1b1750;border:1px solid #37317c;font-size:12.5px;line-height:1.45}
+.rows p:first-child{margin-top:0}.rows b{flex:none;min-width:34%;color:var(--c);font-family:ui-monospace,Menlo,monospace}.rows span{color:#e4deff}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1>외워두면 좋은 <em>포트 번호</em></h1>
+<p class="lead">IP 가 건물 주소라면 포트는 호수예요</p>
+<section class="sec" aria-label="접속과 웹"><div class="gh">접속과 웹<i></i></div><div class="tiles" style="--n:2"><div class="t" style="animation-delay:-18.017s"><b>22</b><p>SSH 원격 접속</p></div><div class="t" style="animation-delay:-16.517s"><b>53</b><p>DNS 이름 찾기</p></div><div class="t" style="animation-delay:-15.017s"><b>80</b><p>HTTP</p></div><div class="t" style="animation-delay:-13.517s"><b>443</b><p>HTTPS</p></div></div></section><section class="sec" aria-label="메일과 시간"><div class="gh">메일과 시간<i></i></div><div class="tiles" style="--n:2"><div class="t" style="animation-delay:-12.017s"><b>25</b><p>SMTP 메일 전달</p></div><div class="t" style="animation-delay:-10.517s"><b>587</b><p>메일 보내기 접수</p></div><div class="t" style="animation-delay:-9.017s"><b>123</b><p>NTP 시간 맞추기</p></div><div class="t" style="animation-delay:-7.517s"><b>21</b><p>FTP 제어</p></div></div></section><section class="sec" aria-label="데이터 저장소"><div class="gh">데이터 저장소<i></i></div><div class="tiles" style="--n:2"><div class="t" style="animation-delay:-6.017s"><b>3306</b><p>MySQL</p></div><div class="t" style="animation-delay:-4.517s"><b>5432</b><p>PostgreSQL</p></div><div class="t" style="animation-delay:-3.017s"><b>6379</b><p>Redis</p></div><div class="t" style="animation-delay:-1.517s"><b>27017</b><p>MongoDB</p></div></div></section><section class="sec" aria-label="번호 구간"><div class="gh">번호 구간<i></i></div><div class="rows"><p><b>0~1023</b><span>잘 알려진 포트</span></p><p><b>1024~49151</b><span>등록 포트</span></p><p><b>49152~65535</b><span>임시로 쓰는 포트</span></p></div></section>
+<p class="cap">기본값일 뿐이라 <b>설정으로 바꿀 수 있어요</b></p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})()
+</script>
+</body></html>
