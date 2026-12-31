@@ -862,5 +862,29 @@
   "title": ".gitignore 와 이미 올라간 파일",
   "desc": ".gitignore 규칙과 이미 올라간 파일을 빼는 순서를 봐요.",
   "keywords": "gitignore git rm cached check-ignore 추적 env node_modules 비밀값 exclude"
+ },
+ {
+  "id": "aws-vpc-connect",
+  "file": "aws-vpc-connect.html",
+  "cat": "AWS",
+  "title": "AWS 에서 서로 통신하는 법 4가지",
+  "desc": "VPC 피어링, Transit Gateway, PrivateLink, Istio 가 무엇을 잇는지 그림으로 비교해요.",
+  "keywords": "VPC peering 피어링 Transit Gateway 트랜짓 게이트웨이 TGW PrivateLink 프라이빗링크 Istio 이스티오 서비스 메시 mesh 연결 통신"
+ },
+ {
+  "id": "git-commands",
+  "file": "git-commands.html",
+  "cat": "개발 기초",
+  "title": "바이브 코더가 꼭 알아야 할 Git 명령어 10개",
+  "desc": "커밋부터 pull 까지 명령어 10개를 실행 버튼으로 커밋 그래프를 움직여 보며 익혀요.",
+  "keywords": "git 깃 명령어 commit branch switch checkout merge rebase cherry-pick revert reset push pull reflog 되돌리기 바이브코딩"
+ },
+ {
+  "id": "scaling-steps",
+  "file": "scaling-steps.html",
+  "cat": "서버·인프라",
+  "title": "사용자 1명에서 100만 명까지, 서비스가 커지는 10단계",
+  "desc": "서버 한 대에서 오토스케일링까지, 슬라이더를 움직여 구조가 자라는 걸 봐요.",
+  "keywords": "확장 스케일링 scaling system design 시스템 설계 수직 확장 수평 확장 로드밸런서 복제본 캐시 CDN 메시지 큐 샤딩 오토스케일링"
  }
 ]
