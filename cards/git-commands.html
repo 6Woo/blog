@@ -226,7 +226,7 @@ const D=[
  modeDefault:1,
  steps:[[s=>{s.br.main='B';s.cm.C.dim=true;s.cm.D.dim=true},'<b>main</b>과 <b>HEAD</b>가 B로 되감겨요. C·D는 이름표를 잃지만 <code>git reflog</code>에는 한동안 남아 있어요.']],
  code:'git reset --soft HEAD~1         <span class="m"># 커밋만 취소, 변경은 staged</span>\ngit reset HEAD~1                <span class="m"># (= --mixed) 커밋+add 취소, 파일은 유지</span>\ngit reset --hard HEAD           <span class="m"># 마지막 커밋 상태로 (커밋은 유지)</span>\ngit reset --hard HEAD~1         <span class="m"># 커밋+파일 수정까지 삭제</span>\ngit reset --hard a1b2c3d        <span class="m"># 특정 커밋 상태로</span>\ngit reset 파일                  <span class="m"># add 한 파일만 취소 (파일 내용은 유지)</span>',
- when:'아직 push 안 한 내 로컬 커밋을 취소하거나 합칠 때, AI가 망친 결과를 마지막 커밋 상태로 되돌릴 때요(<code>git reset --hard HEAD</code>, 새로 만든 파일은 남아요).',
+ when:'아직 push 안 한 내 로컬 커밋을 취소하거나 합칠 때, AI가 망친 결과를 마지막 커밋 상태로 되돌릴 때요(<code>git reset --hard HEAD</code>, add 안 한 새 파일은 남고, add 한 새 파일은 지워져요).',
  warn:'<b><code>--hard</code>는 커밋하지 않은 수정을 되살릴 수 없어요.</b> 지우기 전에 <code>git status</code>를 한 번 보세요. 이미 push한 커밋을 reset하면 서버와 달라져서 force push가 필요한데, 공유 브랜치에서는 하지 마세요. 그땐 revert를 쓰세요.'},
 {n:9,name:'Push',cmd:'git push',c:'#8fb4ff',
  mean:'내 컴퓨터의 커밋을 <b>GitHub 같은 원격 저장소로 올려요</b>.',
@@ -244,7 +244,7 @@ const D=[
         [s=>{s.br.main='E'},'<b>merge 단계.</b> main이 E로 앞서 가요 (fast-forward). 내 쪽에도 새 커밋이 있으면 <code>git pull --no-rebase</code>(merge)나 <code>git pull --rebase</code> 중 하나를 골라야 해요.']],
  code:'git pull                        <span class="m"># = git fetch + git merge</span>\ngit fetch                       <span class="m"># 받아오기만 (내 파일은 안 바뀜)</span>\ngit pull --ff-only              <span class="m"># 앞으로 가기만 허용, 갈라졌으면 멈춤 (안전)</span>\ngit pull --rebase               <span class="m"># merge 대신 rebase로 합침</span>\ngit pull origin main            <span class="m"># 원격과 브랜치를 직접 지정</span>',
  when:'작업을 시작하기 전, 다른 기기나 팀원이 올린 변경을 받아올 때요. push가 rejected 됐을 때도 먼저 <code>git pull --rebase</code>예요.',
- warn:'커밋 안 한 수정이 받아올 파일과 겹치면 거부돼요. 먼저 커밋하거나 stash 하세요. 뭐가 오는지 먼저 보고 싶으면 <code>git fetch</code> 후 <code>git log HEAD..origin/main</code>을 쓰세요. 충돌이 나면 merge와 같은 방식으로 풀어요.'}
+ warn:'커밋 안 한 수정이 받아올 파일과 겹치면 거부돼요. <code>--rebase</code>는 겹치지 않아도 커밋 안 한 수정이 있으면 거부해요. 먼저 커밋하거나 stash 하세요. 뭐가 오는지 먼저 보고 싶으면 <code>git fetch</code> 후 <code>git log HEAD..origin/main</code>을 쓰세요. 충돌이 나면 파일의 표시를 고치고 <code>git add</code>까지는 같고, merge 방식은 <code>git commit</code>, rebase 방식은 <code>git rebase --continue</code>로 마무리해요. 취소는 각각 <code>git merge --abort</code>, <code>git rebase --abort</code>예요.'}
 ];
 
 /* ---------- graph renderer ---------- */
