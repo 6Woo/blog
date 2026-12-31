@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AWS 서로 통신 4가지</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b24;--tx:#f3efff;--sub:#c7a9ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:radial-gradient(90% 40% at 50% 0,#241a66 0,transparent 60%),var(--bg);max-width:780px;margin:0 auto;padding:44px 10px 24px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--tx);word-break:keep-all;overflow-wrap:break-word}
+.mt{position:fixed;top:10px;right:12px;z-index:9;height:28px;padding:0 12px;border:1px solid rgba(160,140,255,.5);border-radius:14px;background:rgba(20,16,60,.85);color:#d9d0ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+html[data-mo=off] *,html[data-mo=off] *::before,html[data-mo=off] *::after{animation:none!important}
+h1{font-size:clamp(24px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.2;text-align:center}
+h1 em{font-style:normal;color:#8fd3ff}
+.lead,.cap{text-align:center;color:var(--sub);font-size:13.5px;font-weight:600;margin:6px 0 10px}
+.cap{margin-top:12px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.sec{margin-top:10px;padding:11px;border-radius:18px;background:#14113a;border:1.5px solid #3a3480}
+.sh{font-size:14px;font-weight:800;margin-bottom:8px}.sh b{color:#ffd166}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.four .sec{margin-top:0;padding:10px}
+.four svg{display:block;width:100%;height:auto;font-family:inherit}
+.four ul{list-style:none;font-size:12px;line-height:1.5;color:#d9d2ff;margin-top:6px}
+.four li b{color:#8fd3ff}
+.lay{display:grid;grid-template-columns:96px 1fr;gap:6px;align-items:stretch;font-size:12.5px;line-height:1.4}
+.lay b{display:flex;align-items:center;justify-content:center;border-radius:11px;background:#1d1956;border:1.5px solid #6c63d8;text-align:center;padding:6px 4px}
+.lay span{display:flex;align-items:center;border-radius:11px;background:#1b1750;border:1.5px solid #37317c;padding:7px 10px;color:#d9d2ff;animation:hl 9s linear infinite}
+.lay span.n{animation-delay:-4.5s}
+@keyframes hl{0%,48%{border-color:#ffd166;background:#2d2660}52%,100%{border-color:#37317c;background:#1b1750}}
+.ln{stroke:#6c63d8;stroke-width:3;fill:none}.fl{stroke:#ff8fc8;stroke-width:4;fill:none;stroke-dasharray:6 10;animation:dash 1.5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.bx{fill:#1d1956;stroke:#6c63d8;stroke-width:2}.hub{fill:#123257;stroke:#8fd3ff;stroke-width:2;animation:pu 3s ease-in-out infinite}
+@keyframes pu{0%,100%{stroke-width:2}50%{stroke-width:5}}
+svg text{fill:#f3efff;font-size:13px;font-weight:700;text-anchor:middle}
+table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4;color:#d9d2ff}
+td{padding:6px 8px;border-top:1px solid #37317c}td:last-child{color:#ffd166;font-weight:800;text-align:right;white-space:nowrap}
+</style></head><body>
+<button id="mt" class="mt" type="button">움직임 끄기</button>
+<h1>AWS 에서 <em>서로 통신</em>하는 법 4가지</h1>
+<p class="lead">셋은 통신할 길을 만들고, Istio 는 그 위에서 서비스 호출을 다뤄요</p>
+<section class="sec" aria-label="층 구분"><div class="lay"><b>앱 층</b><span>Istio: 서비스끼리의 호출을 관리해요 (AWS 전용 아님)</span><b>네트워크 층</b><span class="n">VPC 피어링, Transit Gateway, PrivateLink: 길을 만들어요</span></div></section>
+<div class="four">
+<section class="sec"><p class="sh"><b>VPC 피어링</b></p><svg viewBox="0 0 220 120" role="img" aria-label="A 는 B, C 와 연결되지만 B 와 C 는 A 를 거쳐 통신할 수 없음"><path class="ln" d="M72 30H148"/><path class="fl" d="M72 30H148"/><path class="ln" d="M55 45L90 85"/><path class="fl" d="M55 45L90 85"/><path class="ln" style="stroke-dasharray:3 6" d="M165 45L130 85"/><rect class="bx" x="10" y="15" width="62" height="30" rx="8"/><text x="41" y="35">VPC A</text><rect class="bx" x="148" y="15" width="62" height="30" rx="8"/><text x="179" y="35">VPC B</text><rect class="bx" x="79" y="85" width="62" height="30" rx="8"/><text x="110" y="105">VPC C</text><text x="163" y="78" style="fill:#ff7a7a;font-size:20px">✕</text></svg><ul><li>VPC 둘을 <b>1:1</b> 로 연결</li><li>건너서 가기 <b>안 돼요</b></li><li>주소 겹치면 <b>못 만들어요</b></li></ul></section>
+<section class="sec"><p class="sh"><b>Transit Gateway</b></p><svg viewBox="0 0 220 120" role="img" aria-label="가운데 허브에 VPC 와 VPN 이 연결됨"><path class="ln" d="M72 30L96 52"/><path class="fl" d="M72 30L96 52"/><path class="ln" d="M148 30L124 52"/><path class="fl" d="M148 30L124 52"/><path class="ln" d="M72 92L96 70"/><path class="fl" d="M72 92L96 70"/><path class="ln" d="M148 92L124 70"/><path class="fl" d="M148 92L124 70"/><rect class="bx" x="10" y="10" width="62" height="30" rx="8"/><text x="41" y="30">VPC A</text><rect class="bx" x="148" y="10" width="62" height="30" rx="8"/><text x="179" y="30">VPC B</text><rect class="bx" x="10" y="80" width="62" height="30" rx="8"/><text x="41" y="100">VPC C</text><rect class="bx" x="148" y="80" width="62" height="30" rx="8"/><text x="179" y="100">VPN</text><rect class="hub" x="85" y="46" width="50" height="30" rx="8"/><text x="110" y="66">TGW</text></svg><ul><li><b>허브</b> 하나에 모아 연결</li><li>라우트 테이블로 길 분리</li><li>연결 수와 처리량에 <b>과금</b></li></ul></section>
+<section class="sec"><p class="sh"><b>PrivateLink</b></p><svg viewBox="0 0 220 120" role="img" aria-label="사용자 VPC 에서 입구를 거쳐 상대 서비스로 호출"><path class="ln" d="M66 60H84"/><path class="fl" d="M66 60H84"/><path class="ln" d="M138 60H156"/><path class="fl" d="M138 60H156"/><rect class="bx" x="4" y="45" width="62" height="30" rx="8"/><text x="35" y="65">사용자</text><rect class="hub" x="84" y="45" width="54" height="30" rx="8"/><text x="111" y="65">입구</text><rect class="bx" x="156" y="45" width="60" height="30" rx="8"/><text x="186" y="65">서비스</text><text x="35" y="100">VPC A</text><text x="186" y="100">VPC B</text><text x="110" y="28" style="fill:#ffd166">한쪽에서만 시작 →</text></svg><ul><li><b>서비스 하나</b>만 열어요</li><li>상대는 먼저 못 걸어요</li><li>주소가 겹쳐도 <b>돼요</b></li></ul></section>
+<section class="sec"><p class="sh"><b>Istio</b></p><svg viewBox="0 0 220 120" role="img" aria-label="두 앱의 프록시끼리 암호화해 통신"><path class="ln" d="M76 93H144"/><path class="fl" d="M76 93H144"/><rect class="ln" x="8" y="14" width="204" height="96" rx="12" style="stroke-dasharray:6 5"/><text x="110" y="34" style="fill:#c7a9ff">서비스 메시</text><rect class="bx" x="18" y="48" width="58" height="30" rx="8"/><text x="47" y="68">앱 A</text><rect class="bx" x="144" y="48" width="58" height="30" rx="8"/><text x="173" y="68">앱 B</text><rect class="hub" x="24" y="78" width="52" height="30" rx="8"/><text x="50" y="98">프록시</text><rect class="hub" x="144" y="78" width="52" height="30" rx="8"/><text x="170" y="98">프록시</text><text x="110" y="86" style="fill:#ffd166">mTLS</text></svg><ul><li>재시도, 라우팅, <b>암호화</b></li><li>사이드카, 앰비언트 방식</li><li>쿠버네티스와 VM(사이드카), <b>어느 클라우드든</b></li></ul></section>
+</div>
+<section class="sec" aria-label="VPC 10개를 전부 서로 잇기"><p class="sh">VPC <b>10개</b>를 전부 서로 이으면</p><table>
+<tr><td>VPC 피어링: 두 개씩 모두 연결</td><td>45개</td></tr>
+<tr><td>Transit Gateway: 허브에 하나씩 연결</td><td>10개</td></tr></table></section>
+<section class="sec" aria-label="고르는 기준"><p class="sh">이럴 때 <b>이걸</b> 골라요</p><table>
+<tr><td>VPC 몇 개를 그냥 잇기</td><td>VPC 피어링</td></tr>
+<tr><td>VPC 가 많거나 사내망까지 연결</td><td>Transit Gateway</td></tr>
+<tr><td>서비스 하나만 남에게 열기</td><td>PrivateLink</td></tr>
+<tr><td>서비스 호출을 암호화하고 조절</td><td>Istio</td></tr></table></section>
+<p class="cap">Istio 는 길을 만들지 않아요. <b>길이 먼저</b>, 메시는 그 다음이에요</p>
+<script>
+(()=>{const b=document.getElementById("mt"),R=document.documentElement;
+const set=o=>{R.dataset.mo=o?"off":"on";b.textContent=o?"움직임 켜기":"움직임 끄기";try{localStorage.mo=o?"off":"on"}catch(e){}};
+b.onclick=()=>set(R.dataset.mo!="off");let st=0;try{st=localStorage.mo=="off"}catch(e){}set(st)})()
+</script>
+</body></html>
