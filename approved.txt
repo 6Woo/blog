@@ -109,3 +109,4 @@ environment-variables-and-dotenv
 json-vs-yaml
 tcp-vs-udp
 gitignore-basics
+noteear-on-device-meeting-notes
